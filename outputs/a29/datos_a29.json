@@ -1,0 +1,247 @@
+{
+  "model_id": "a29",
+  "model_slug": "meat-raw-material-surplus-prediction",
+  "fecha": "Diciembre 2026",
+  "model_key": "ml29-meat-raw-material-surplus-prediction",
+  "version": "1.0.0 (memoria v3.1)",
+  "descripcion": "Regresor HistGradientBoosting (scikit-learn) que estima, antes de iniciar la transformación, la fracción de la materia prima asignada a una orden de producción cárnica que quedará como excedente no reutilizable y la convierte a kg. Sobre esa estimación, reglas deterministas construyen la lista diaria de revisión (las K = 2 órdenes de cada día con más kg estimados por encima del umbral de relevancia) y asignan una acción sugerida. Título del caso de uso: «optimización de costes operativos y producción (ANN/ENN)»; lo entregado no incluye redes ENN ni optimizador (pendiente de decisión, KI-01).",
+  "task_type": "Regresión tabular (fracción de MP asignada → kg) + priorización diaria determinista",
+  "framework": "scikit-learn: Pipeline (FunctionTransformer de 9 variables derivadas → ColumnTransformer con imputación mediana + StandardScaler / moda + OneHotEncoder) → HistGradientBoostingRegressor (learning_rate 0,045; max_iter 420; max_leaf_nodes 31; min_samples_leaf 16; l2 0,40; random_state 43)",
+  "artefacto": "modelo_excedentes.joblib (bundle joblib con el pipeline, las columnas predictoras, el umbral de relevancia y la capacidad diaria K; 1,49 MiB; SHA-256 6545215495…4926)",
+  "objetivo": "Anticipar el excedente de materia prima que quedará tras transformar cada orden, usando solo información preoperativa, para concentrar la revisión humana en las órdenes con más kg de desperdicio previsto. La utilidad se mide como captura: fracción del excedente real total que cae en las órdenes marcadas, comparada con una regla de balance sin modelo y con el máximo alcanzable (oráculo).",
+  "caso_uso": "Con la materia prima ya asignada y antes de fabricar, se envía el CSV de órdenes del día (modo batch): el servicio devuelve por orden los kg estimados, el umbral de relevancia, el rango dentro del día, la marca revisar y la acción sugerida. El modo inline evalúa una sola orden, que se trata como un día de una orden (rango 1). El reentrenamiento (/train) rehace el ajuste del Gradient Boosting seleccionado con partición temporal 60/20/20 por días completos y guarda el modelo solo en el run de MLflow.",
+  "inputs": [
+    {
+      "nombre": "id_orden",
+      "tipo": "str",
+      "descripcion": "Identificador de la orden; no interviene en la predicción, enlaza entrada y salida",
+      "obligatorio": "No",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "fecha_produccion",
+      "tipo": "date (YYYY-MM-DD)",
+      "descripcion": "Fecha programada; genera variables de calendario y agrupa la lista diaria",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "familia_producto",
+      "tipo": "categórica",
+      "descripcion": "bacon, chorizo, jamon_cocido, mortadela, salchicha, salchichon",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "tipo_materia_prima",
+      "tipo": "categórica",
+      "descripcion": "ave, cerdo_magro, grasa_cerdo, mezcla_carnica, panceta, vacuno",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "linea_produccion",
+      "tipo": "categórica",
+      "descripcion": "L1_picado, L2_embutido, L3_coccion, L4_loncheado",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "turno",
+      "tipo": "categórica",
+      "descripcion": "manana, tarde, noche",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "proveedor_mp",
+      "tipo": "categórica",
+      "descripcion": "Proveedor (ficticio en el entrenamiento: proveedor_A…E)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "cantidad_mp_asignada_kg",
+      "tipo": "float (kg)",
+      "descripcion": "Materia prima liberada; > 0 (si no, 422 o fila en errores). Rango de entrenamiento 350–2.750",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "consumo_teorico_receta_kg",
+      "tipo": "float (kg)",
+      "descripcion": "Consumo previsto por receta (330–2.696)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "tamano_lote_planificado_kg",
+      "tipo": "float (kg)",
+      "descripcion": "Producto planificado (290–2.350)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "vida_util_restante_dias",
+      "tipo": "int (días)",
+      "descripcion": "Días hasta la caducidad de la MP (1–18)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "rendimiento_historico_pct",
+      "tipo": "float (%)",
+      "descripcion": "Rendimiento esperado (77–95)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "indice_calidad_mp",
+      "tipo": "float",
+      "descripcion": "Calidad de la MP (60–100)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "porcentaje_grasa_mp",
+      "tipo": "float (%)",
+      "descripcion": "Contenido graso (5–79,5)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "indice_cadena_frio",
+      "tipo": "float",
+      "descripcion": "Estado de conservación (62–100)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "demanda_compatible_72h_kg",
+      "tipo": "float (kg)",
+      "descripcion": "Demanda compatible PLANIFICADA para las 72 h siguientes (0–1.276); nunca la realizada (fuga temporal)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "excedente_estimado_kg",
+      "tipo": "float (kg)",
+      "descripcion": "max(0, fracción estimada) × MP asignada",
+      "rango": "≥ 0 (0–~480 kg en test)",
+      "interpretacion": "kg de MP que se prevé que queden sin reutilizar; error típico ±25 kg"
+    },
+    {
+      "nombre": "excedente_estimado_pct_mp_asignada",
+      "tipo": "float (%)",
+      "descripcion": "Excedente estimado en % de la MP asignada",
+      "rango": "0–100",
+      "interpretacion": "magnitud relativa al tamaño de la orden"
+    },
+    {
+      "nombre": "umbral_relevancia_kg",
+      "tipo": "float (kg)",
+      "descripcion": "max(20 kg; 2,5 % de la MP asignada)",
+      "rango": "≥ 20",
+      "interpretacion": "umbral experimental, no aprobado por negocio"
+    },
+    {
+      "nombre": "supera_umbral_relevancia",
+      "tipo": "int (0/1)",
+      "descripcion": "1 si el estimado alcanza el umbral",
+      "rango": "0 / 1",
+      "interpretacion": "informativo; no implica revisar (prevalencia sintética del 64 %)"
+    },
+    {
+      "nombre": "rango_dia",
+      "tipo": "int",
+      "descripcion": "Posición de la orden en su día por kg estimados",
+      "rango": "1…nº de órdenes del día",
+      "interpretacion": "1 = la de mayor excedente previsto; en inline siempre 1"
+    },
+    {
+      "nombre": "revisar",
+      "tipo": "int (0/1)",
+      "descripcion": "1 si rango_dia ≤ K (2) y supera el umbral",
+      "rango": "0 / 1",
+      "interpretacion": "órdenes que el equipo debería revisar ese día"
+    },
+    {
+      "nombre": "kg_sobre_necesidad_estimada",
+      "tipo": "float (kg)",
+      "descripcion": "MP asignada − lote / rendimiento histórico (≥ 0)",
+      "rango": "≥ 0",
+      "interpretacion": "sobreasignación respecto a lo necesario"
+    },
+    {
+      "nombre": "accion_sugerida",
+      "tipo": "str",
+      "descripcion": "ninguna · adelantar_consumo_mp_vida_corta (vida útil ≤ 3 d) · ajustar_cantidad_liberada (sobreasignación ≥ umbral) · buscar_orden_compatible_72h (demanda < excedente) · revisar_estado_mp",
+      "rango": "5 valores",
+      "interpretacion": "regla determinista evaluada en ese orden; no es una recomendación óptima ni causal"
+    }
+  ],
+  "metricas": [
+    {
+      "nombre": "Regresión en test — declarada por el equipo de IA",
+      "valor": "MAE 25,36 kg; RMSE 37,95 kg; R² 0,737; WAPE 38,8 %; sesgo +0,73 kg; MAE relativo 2,13 pp de la MP asignada",
+      "descripcion": "Memoria v3.1, Tabla 17 (= final_model_metrics.json); 1.561 órdenes sintéticas, 2025-08-07 a 2025-12-30",
+      "interpretacion": "error medio de unos 25 kg por orden; P90 del error 58 kg, máximo 403 kg"
+    },
+    {
+      "nombre": "Lista diaria K = 2 en test — declarada",
+      "valor": "Captura 42,8 % del excedente revisando el 18,6 % de las órdenes; regla de balance 24,9 %; oráculo 46,5 %",
+      "descripcion": "Memoria Tabla 18; 4/4 criterios de aceptación pre-registrados cumplidos (Tabla 19); robustez 4/5 semillas",
+      "interpretacion": "1,72× la regla sin modelo y 92 % de lo alcanzable — cifras sobre datos sintéticos, requieren validación con datos reales antes de despliegue"
+    },
+    {
+      "nombre": "Validación (selección del modelo) — declarada",
+      "valor": "MAE relativo 2,160 pp; MAE 24,81 kg; R² 0,758; captura 44,3 %",
+      "descripcion": "Memoria Tabla 13: mejor de 5 candidatos (Dummy, Ridge, Random Forest, MLP, Gradient Boosting)",
+      "interpretacion": "la red neuronal (MLP) quedó 4.ª (MAE 40,95 kg)"
+    },
+    {
+      "nombre": "Verificación tras la integración (2026-12-03)",
+      "valor": "20/20 golden cases dentro de tolerancia con Δ = 0,00 kg (17 órdenes inline + 3 días completos en batch); 1.561/1.561 órdenes del test idénticas a test_predictions.csv (kg, rango_dia, revisar y accion_sugerida)",
+      "descripcion": "outputs/a29/verification_report.md, contra el endpoint HTTP real (scikit-learn 1.5.2 del repo; artefacto serializado con 1.9.1)",
+      "interpretacion": "el servicio reproduce exactamente el modelo entregado; no mide la precisión frente a la realidad"
+    },
+    {
+      "nombre": "Reentrenamiento verificado (/train, 8.000 órdenes)",
+      "valor": "MAE test 25,25 kg; MAE relativo 2,125 pp; R² 0,738; sesgo −0,004 kg; captura 42,9 %; 2,6 s de ajuste",
+      "descripcion": "Port literal del trainer original; con scikit-learn 1.9.1 el mismo código reproduce exactamente las cifras declaradas, la diferencia se debe solo al pin 1.5.2 del repo",
+      "interpretacion": "el procedimiento de entrenamiento se reproduce fielmente"
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Datos 100 % sintéticos",
+      "descripcion": "Entrenado y evaluado con un generador sintético (semilla 42). Las métricas, la captura del 42,8 % y cualquier ahorro derivado requieren validación con datos reales antes de despliegue; no hay piloto ni análisis antes/después."
+    },
+    {
+      "tipo": "Alcance frente al título del caso de uso",
+      "descripcion": "No es una red ANN/ENN ni un optimizador de costes: es un regresor de árboles más reglas. La propia memoria deja las ENN y el optimizador fuera de alcance (1.1, 10.1). Pendiente de decisión del responsable (KI-01)."
+    },
+    {
+      "tipo": "Umbral y capacidad K experimentales",
+      "descripcion": "20 kg / 2,5 % y K = 2 están fijados en el artefacto y no se han calibrado con costes reales; deben acordarse con Operaciones."
+    },
+    {
+      "tipo": "Errores individuales grandes",
+      "descripcion": "P99 del error absoluto 118,9 kg y máximo 403 kg (OP-006739, infraestimación). Un buen agregado no excluye omitir órdenes con excedente alto."
+    },
+    {
+      "tipo": "Validación de entrada mínima",
+      "descripcion": "Solo se comprueba que existan las 15 columnas y que la MP asignada sea > 0; categorías desconocidas se ignoran y los vacíos se imputan, sin aviso de fuera de dominio."
+    },
+    {
+      "tipo": "Versión de librería",
+      "descripcion": "Artefacto de scikit-learn 1.9.1 servido con 1.5.2: inferencia idéntica verificada; el reentrenamiento difiere en la 2.ª-3.ª cifra decimal. Cualquier cambio del pin exige repetir la verificación."
+    }
+  ],
+  "fichero_nombre": "data/splits/test.csv de la entrega (20 golden cases en inbox/a29/manifest.yaml; expected = data/predictions/test_predictions.csv)",
+  "fichero_registros": "1.561 órdenes (146 días); golden: 17 órdenes inline + 3 días completos (22, 19 y 1 órdenes)",
+  "fichero_resultado": "Δ = 0,00 kg en los 20 golden cases y en las 1.561 órdenes; 290 órdenes marcadas para revisión, mismas acciones sugeridas que el original",
+  "observaciones_tecnicas": "Solo CPU; inferencia de 1.561 órdenes en 0,38 s vía API. Entorno del equipo: Python 3.14.3, scikit-learn 1.9.1, numpy 2.5.4, pandas 3.0.6; servido con scikit-learn 1.5.2 (InconsistentVersionWarning, sin impacto verificado). El pickle referencia src.data_processing.preprocess: el plugin lo resuelve con una copia literal y un alias de módulo (el servicio de explicabilidad necesitará lo mismo). Reentrenamiento síncrono de ~5 s con 8.000 órdenes; requiere órdenes de ≥ 3 fechas. Monitorización recomendada (memoria 10.3): error y sesgo, órdenes revisadas, excedentes relevantes no identificados y deriva de entradas; prueba en modo sombra con datos reales antes de uso productivo."
+}
