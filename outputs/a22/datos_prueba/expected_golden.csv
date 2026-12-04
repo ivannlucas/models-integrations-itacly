@@ -1,0 +1,4 @@
+case_id,horizonte,as_of,fecha_referencia,fecha_objetivo,mes_objetivo,precio_publicado_actual,esperado_prediccion,tolerancia
+tabla18_4w,4w,2026-10-05,2026-10-03,2026-10-31,2026-08,45.05,45.15,0.005
+tabla18_12w,12w,2026-10-05,2026-10-03,2026-12-26,2026-10,45.05,45.03,0.005
+tabla18_26w,26w,2026-10-05,2026-10-03,2027-04-03,2027-02,45.05,43.23,0.005

@@ -1,0 +1,107 @@
+{
+  "model_id": "a22",
+  "model_slug": "dairy-raw-milk-price-forecast",
+  "fecha": "Diciembre 2026",
+  "descripcion": "Herramienta que estima cuál será el precio de la leche cruda en España (euros por cada 100 litros) dentro de 4, 12 y 26 semanas, a partir del precio publicado por la Comisión Europea y de cuatro señales de mercado: la mantequilla, la leche desnatada en polvo, el maíz para pienso y el petróleo Brent.",
+  "objetivo": "Ayudarte a anticipar el coste de la leche cruda, la principal materia prima del queso, para planificar compras, revisar costes y presupuestos y negociar contratos de suministro con más antelación. Se pide un error medio a 4 semanas no superior al 1,5 % (unos 0,57 € por cada 100 litros) y que acierte más que limitarse a repetir el último precio publicado en los tres plazos.",
+  "caso_uso": "Cada semana, tras actualizar las fuentes de datos, consultas la predicción: obtienes, para cada plazo (4, 12 y 26 semanas), el precio que se espera que esté publicado en esa fecha, cuánto cambia respecto al precio actual y a qué mes corresponde. Compruebas el estado de las fuentes y los avisos, comparas la tendencia con tu planificación de compras o de contratos y, si la predicción parte de un dato provisional o de fuentes antiguas, la revisas antes de decidir. El modelo se actualiza periódicamente con los datos más recientes de forma automática.",
+  "que_no_responde": "No te dice el precio exacto que pagarás en tu contrato ni por qué sube o baja el mercado; tampoco anticipa crisis, cambios regulatorios o subidas bruscas sin precedente en el histórico.",
+  "entradas_contexto": "El sistema trabaja solo con datos públicos ya publicados de dos proveedores: el Observatorio del Mercado Lácteo de la Comisión Europea (precio de la leche cruda en España y cotizaciones europeas de mantequilla y leche desnatada en polvo) e Investing.com (futuros de maíz y de petróleo Brent). No necesitas introducir mediciones propias.",
+  "inputs": [
+    {
+      "nombre": "Fecha de corte (opcional)",
+      "descripcion": "Desde qué fecha quieres la predicción; por defecto, hoy. Sirve también para ver qué habría predicho el sistema en una fecha pasada."
+    },
+    {
+      "nombre": "Plazos de predicción (opcional)",
+      "descripcion": "4, 12 y/o 26 semanas vista (por defecto, los tres)."
+    },
+    {
+      "nombre": "Fuentes de datos actualizadas (opcional)",
+      "descripcion": "Si dispones de una descarga más reciente de las fuentes, puedes enviarla en lugar de las que tiene el sistema."
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "Precio esperado",
+      "descripcion": "Precio de la leche cruda (euros por 100 litros) que se espera que esté publicado dentro de 4, 12 o 26 semanas.",
+      "interpretacion": "Por el retraso de publicación, corresponde al precio de dos meses antes de esa fecha (el sistema indica el mes)."
+    },
+    {
+      "nombre": "Cambio previsto",
+      "descripcion": "Cuánto sube o baja el precio esperado respecto al último publicado.",
+      "interpretacion": "A 26 semanas, fíjate sobre todo en la dirección del cambio y léela junto al precio actual."
+    },
+    {
+      "nombre": "Precio actual de partida",
+      "descripcion": "Último precio publicado, su mes y si todavía es provisional.",
+      "interpretacion": "Si es provisional, revisa la predicción cuando se publique el valor definitivo."
+    },
+    {
+      "nombre": "Estado de las fuentes y avisos",
+      "descripcion": "Último dato disponible de cada fuente, cuánto retraso tiene y mensajes de aviso.",
+      "interpretacion": "Si alguna fuente aparece como desactualizada, la predicción parte de datos antiguos: actualízalas antes de usarla."
+    }
+  ],
+  "ejemplo_interpretacion": "Con los datos disponibles a 5 de octubre de 2026, el último precio publicado es 45,05 €/100L (agosto de 2026, todavía provisional). El sistema prevé 45,15 € a 4 semanas (será el valor definitivo de agosto), 45,03 € a 12 semanas (precio de octubre) y 43,23 € a 26 semanas (precio de febrero de 2027). Es decir, estabilidad a corto plazo y una bajada de unos 1,8 € por cada 100 litros en el semestre. Como el punto de partida es provisional, conviene revisar la predicción cuando se publique el dato definitivo de agosto.",
+  "margen_error": "En la evaluación sobre 2011-2024 se equivoca de media unos 0,46 € por cada 100 litros a 4 semanas (un 1,2 %), 0,90 € a 12 semanas (2,1 %) y 1,82 € a 26 semanas (4,1 %). En 2024-2026 el error fue de 0,56 € a 4 semanas y 1,54 € a 12 semanas, y de 3,19 € a 26 semanas, coincidiendo con una subida prolongada de precios.",
+  "revisar_manualmente": [
+    "Cuando el precio de partida aparezca como provisional: revisa la predicción tras la publicación del valor definitivo.",
+    "Cuando alguna fuente aparezca como desactualizada o la semana de referencia quede lejos de la fecha de consulta.",
+    "Predicciones a 26 semanas durante subidas o bajadas prolongadas: el sistema tiende a anticipar un cambio de tendencia que puede tardar en llegar.",
+    "Periodos de crisis de suministro, shocks energéticos, tensiones geopolíticas, cambios regulatorios o crisis sanitarias.",
+    "Si el error de las últimas 12 semanas supera en más de un 50 % el error habitual del plazo: es la señal para reentrenar el modelo."
+  ],
+  "que_no_hace": [
+    "No predice el precio de la mantequilla, de la leche desnatada en polvo ni de otros productos lácteos: solo el de la leche cruda en España.",
+    "No da predicciones por comunidad autónoma, por explotación ni por contrato.",
+    "No predice a plazos distintos de 4, 12 y 26 semanas.",
+    "No descarga por sí mismo los datos nuevos del Observatorio ni de Investing.com: hay que actualizar las fuentes.",
+    "No sustituye el criterio del equipo de compras ni el seguimiento del mercado."
+  ],
+  "puede_equivocarse": "Sí. En la evaluación histórica acierta más que repetir el último precio publicado en los tres plazos, con la mayor ventaja a 12 y 26 semanas, y en 2024-2026 lo sigue haciendo a 4 y 12 semanas. A 26 semanas, en ese mismo periodo de subida prolongada, repetir el último precio habría sido algo más preciso. Úsalo como una ayuda más para la decisión, nunca como garantía, y contrástalo con el precio publicado y con el conocimiento del mercado.",
+  "kpis": [
+    {
+      "kpi": "Error porcentual medio a 4 semanas (MAPE)",
+      "valor_umbral": "<= 1,5 %",
+      "descripcion": "Cumple: 1,17 % en la evaluación 2011-2024 y 1,15 % en la confirmación 2024-2026 (repetir el último precio: 1,43 %)."
+    },
+    {
+      "kpi": "Mejorar a la referencia de repetir el último precio publicado (error medio en euros)",
+      "valor_umbral": "Error menor en 4, 12 y 26 semanas",
+      "descripcion": "Cumple en la evaluación 2011-2024: un 16,7 %, 41,2 % y 31,2 % menos de error, ganando en 7, 8 y 8 de los 8 periodos evaluados."
+    },
+    {
+      "kpi": "Condición de despliegue: confirmación 2024-2026",
+      "valor_umbral": "Error menor que repetir el último precio a 4 y 12 semanas",
+      "descripcion": "Cumple: un 9,8 % y un 9,9 % menos de error. A 26 semanas queda un 10,6 % por encima, sin diferencia estadísticamente significativa."
+    },
+    {
+      "kpi": "Señal de reentrenamiento",
+      "valor_umbral": "Error de las últimas 12 semanas > 1,5 veces el de validación (0,46 / 0,90 / 1,82 €/100L)",
+      "descripcion": "Además, reentrenamiento recomendado cada trimestre y como mínimo una vez al año, o tras un cambio estructural del mercado."
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Datos que hay que mantener al día",
+      "descripcion": "El sistema no descarga solo los datos nuevos: si no se actualizan las fuentes, predice desde la última semana disponible (03/10/2026 en la versión actual) y avisa de que están desactualizadas."
+    },
+    {
+      "tipo": "Retraso de publicación y datos provisionales",
+      "descripcion": "El precio de la leche de cada mes se publica dos meses después y el último suele llegar provisional; las predicciones basadas en un dato provisional deben revisarse."
+    },
+    {
+      "tipo": "Plazo de 26 semanas en tendencias largas",
+      "descripcion": "A seis meses anticipa bien los cambios de tendencia, pero en subidas o bajadas que se prolongan más de lo habitual puede quedarse por detrás del mercado."
+    },
+    {
+      "tipo": "Cambios bruscos de mercado",
+      "descripcion": "Ante crisis, cambios regulatorios o situaciones sin precedente en el histórico el comportamiento pasado deja de ser buena guía y la predicción pierde fiabilidad."
+    },
+    {
+      "tipo": "Solo leche cruda en España, a 4, 12 o 26 semanas",
+      "descripcion": "No sirve para otros productos lácteos, otros ámbitos geográficos ni otros plazos."
+    }
+  ]
+}

@@ -131,7 +131,7 @@ sin motivo. Antes de fijar `training.supported`:
   opcional (`str = ""`).
 - ⚠ **Excepción: modelos que promueven su base** (ver el párrafo "Modelos que promueven su
   base" más abajo). El artefacto base nunca se sobrescribe **en el sitio**. En los modelos con
-  `BASE_ARTIFACT_FOLDER` (ml13, 14, 15, 16, 17, 18, 19, 21, 23 y 24) cada `/train` publica una versión
+  `BASE_ARTIFACT_FOLDER` (ml13, 14, 15, 16, 17, 18, 19, 21, 22, 23 y 24) cada `/train` publica una versión
   nueva en `artifacts/fixed/<carpeta>/versions/<vN>/` y mueve `current.json`; `POST /rollback`
   vuelve atrás. En el resto, el modelo reentrenado vive solo en su run de MLflow. Diseño:
   `docs/superpowers/specs/2026-10-14-reentreno-actualiza-base-design.md`.
@@ -355,6 +355,7 @@ del run.
 | Device explícito | Pasa `device=` explícito a YOLO y a cualquier `.predict()` de librería | El detector de modelo10 daba un 500 real |
 | Artefacto base | Comprueba con md5 que `artifacts/<ARTIFACT_FOLDER_NAME>/` es **bit a bit** el entregado por el equipo de IA | ml25 servía un modelo generado por un `train()` antiguo |
 | `predict_inline` de series temporales | Si para construir la secuencia se repite (`tile`) una sola fila, documéntalo como aproximación en `known_issues` | ml23, ml16, ml40, ml46 |
+| `model.save()` de Keras en el servidor | Con TensorFlow instalado (está en `requirements.txt`), el serializador de Keras 3 importa TF entero solo para un `isinstance(obj, tf.TensorShape)`, también con backend torch: +~460 MB de RSS en el proceso que entrena. Guarda con el probe desactivado (`drnn.save_keras_model` de ml22) | Detectado en ml22 (03/12/2026): el `/train` síncrono cargaba TF junto al modelo servido |
 
 ## Registro en app/registry.py
 

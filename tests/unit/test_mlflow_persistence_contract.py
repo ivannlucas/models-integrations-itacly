@@ -203,5 +203,6 @@ def test_promoting_models_are_the_documented_ones():
         "ml15-wine-ipi-price-forecast", "ml16-meat-raw-material-price-alert",
         "ml17-meat-market-price-analysis", "ml18-meat-spatial-price-forecast",
         "ml19-cereals-cost-forecast", "ml21-cereals-price-spatial",
-        "ml23-lactic-market-price-forecast", "ml24-dairy-spatial-price-forecast",
+        "ml22-dairy-raw-milk-price-forecast", "ml23-lactic-market-price-forecast",
+        "ml24-dairy-spatial-price-forecast",
     }

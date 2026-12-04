@@ -284,6 +284,20 @@ from app.plugins.ml18_meat_spatial_price_forecast.train_dto import (
     TrainRequest as Ml18_TrainReq,
     TrainResponse as Ml18TrainResp,
 )
+from app.plugins.ml22_dairy_raw_milk_price_forecast.exceptions import (
+    InsufficientHistoryError as Ml22InsufficientHistoryError,
+    SourceDataError as Ml22SourceDataError,
+)
+from app.plugins.ml22_dairy_raw_milk_price_forecast.predict_dto import (
+    PredictBatchResponse as Ml22BatchResp,
+    PredictInlineResponse as Ml22InlineResp,
+    PredictRequest as Ml22_Request,
+    PredictResponse as Ml22_Response,
+)
+from app.plugins.ml22_dairy_raw_milk_price_forecast.train_dto import (
+    TrainRequest as Ml22_TrainReq,
+    TrainResponse as Ml22TrainResp,
+)
 from app.plugins.ml24_dairy_spatial_price_forecast.exceptions import (
     InsufficientPriceHistoryError,
     SeriesContractError,
@@ -2725,6 +2739,34 @@ def _ml24_batch(plugin: FakePlugin, *, data_path: str) -> Ml24BatchResp:
                          output_path=None)
 
 
+_ML22_PRED = {"4w": 45.15, "12w": 45.03, "26w": 43.23}   # memoria Tabla 18 (as_of 2026-10-05)
+_ML22_STATUS = [{"fuente": "Leche cruda ES (MMO, mensual)", "ultimo_dato": "2026-08",
+                 "desfase": "0 mes(es)", "desactualizada": False}]
+
+
+def _ml22_rows(horizons) -> list[dict]:
+    """Fake ml22 rows (one per horizon) with the values of the memoria's Tabla 18."""
+    return [{"fecha_referencia": "2026-10-03", "horizonte": h, "precio_publicado_actual": 45.05,
+             "mes_precio_actual": "2026-08", "prediccion": _ML22_PRED[h]} for h in horizons]
+
+
+def _ml22_inline(plugin: FakePlugin, *, features: dict, model_key, threshold) -> Ml22InlineResp:
+    """Fake inline response for the ml22 raw milk price forecast."""
+    _ = plugin, model_key, threshold
+    rows = _ml22_rows(features.get("horizons") or list(_ML22_PRED))
+    return Ml22InlineResp(model_id="ml22-dairy-raw-milk-price-forecast", predictions=rows,
+                          n_predictions=len(rows), source_status=_ML22_STATUS, warnings=[])
+
+
+def _ml22_batch(plugin: FakePlugin, *, data_path: str) -> Ml22BatchResp:
+    """Fake batch response for the ml22 raw milk price forecast."""
+    _ = plugin, data_path
+    rows = _ml22_rows(list(_ML22_PRED))
+    return Ml22BatchResp(model_id="ml22-dairy-raw-milk-price-forecast", predictions=rows,
+                         n_predictions=len(rows), source_status=_ML22_STATUS, warnings=[],
+                         output_path=None)
+
+
 def _ml19_horizons() -> list[Ml19Horizon]:
     """Shared fake multi-horizon payload for ml19 inline/batch fakes."""
     return [
@@ -2775,6 +2817,7 @@ def _ml19_batch(plugin: FakePlugin, *, data_path: str) -> Ml19BatchResp:
 
 
 FAKE_FACTORIES: dict[str, tuple[Callable, Callable]] = {
+    "ml22-dairy-raw-milk-price-forecast": (_ml22_inline, _ml22_batch),
     "ml24-dairy-spatial-price-forecast": (_ml24_inline, _ml24_batch),
     "ml18-meat-spatial-price-forecast": (_ml18_inline, _ml18_batch),
     "ml19-cereals-cost-forecast": (_ml19_inline, _ml19_batch),
@@ -2893,6 +2936,27 @@ def _ml24_train(plugin: FakePlugin, *, data_path: str) -> Ml24TrainResp:
     )
 
 
+def _ml22_train(plugin: FakePlugin, *, data_path: str) -> Ml22TrainResp:
+    """Fake train response for ml22 (shape of a final-scheme retraining)."""
+    _ = plugin, data_path
+
+    def horizon(mae, naive, until):
+        return {"val_internal_mae": mae, "val_internal_mae_persistence": naive,
+                "component_mae": {"drnn": mae, "xgb": mae, "lgbm": mae, "catboost": mae},
+                "ensemble_weights": {"drnn": 0.25, "xgb": 0.25, "lgbm": 0.25, "catboost": 0.25},
+                "drnn_epochs": 40, "n_train_sub": 862, "n_val_internal": 215,
+                "trained_until": until}
+
+    return Ml22TrainResp(
+        detail="milk_v15 reentrenado desde cero (4w/12w/26w, esquema final del equipo de IA)",
+        h4w=horizon(0.7, 0.85, "2026-09-05"),
+        h12w=horizon(1.7, 2.4, "2026-07-11"),
+        h26w=horizon(4.0, 4.7, "2026-04-04"),
+        n_weeks=1081, first_week="2006-01-21", last_week="2026-10-03", as_of="2026-10-05",
+        training_time_s=300.0, mlflow_run_id="", upload_warning=None,
+    )
+
+
 def _ml19_train(plugin: FakePlugin, *, data_path: str) -> Ml19TrainResp:
     """Fake train response for ml19 (walk-forward metrics of the delivered selection)."""
     _ = plugin, data_path
@@ -2939,6 +3003,7 @@ def _ml19_train(plugin: FakePlugin, *, data_path: str) -> Ml19TrainResp:
 
 
 TRAIN_FACTORIES: dict[str, Callable] = {
+    "ml22-dairy-raw-milk-price-forecast": _ml22_train,
     "ml19-cereals-cost-forecast": _ml19_train,
     "ml24-dairy-spatial-price-forecast": _ml24_train,
     "ml14-wine-phyto-price-forecast": _ml14_train,
@@ -2979,6 +3044,17 @@ TRAIN_FACTORIES: dict[str, Callable] = {
 # ── Test registry (avoids importing heavy plugin modules like cv2/torch) ───
 
 TEST_REGISTRY: list[ModelEntry] = [
+    ModelEntry(
+        model_id="ml22-dairy-raw-milk-price-forecast",
+        prefix="/models/ml22-dairy-raw-milk-price-forecast",
+        version="1.0.0",
+        plugin_class=FakePlugin,
+        predict_request_type=Ml22_Request,
+        predict_response_type=Ml22_Response,
+        extra_predict_exceptions=(Ml22SourceDataError, Ml22InsufficientHistoryError),
+        train_request_type=Ml22_TrainReq,
+        train_response_type=Ml22TrainResp,
+    ),
     ModelEntry(
         model_id="ml24-dairy-spatial-price-forecast",
         prefix="/models/ml24-dairy-spatial-price-forecast",

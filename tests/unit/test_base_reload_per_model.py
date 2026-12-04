@@ -449,3 +449,33 @@ def test_ml24_reloads_the_promoted_base_with_its_series(
     assert len(served_v1) == len(served_v0)
     out = _predict_inline(container, {"ccaa": ["CYL"], "horizons": [1]})
     assert out.n_predictions == 1
+
+
+# ── ml22 ───────────────────────────────────────────────────────────────────────
+
+def test_ml22_reloads_the_promoted_base_with_its_sources(
+    monkeypatch, isolated_base_store,
+):
+    """ml22 serves v1 after /train (2 GRU epochs, 20 trees) and predicts from its sources."""
+    pytest.importorskip("keras")
+    pytest.importorskip("catboost")
+    from app.plugins.ml22_dairy_raw_milk_price_forecast import model_loader, training
+    from app.plugins.ml22_dairy_raw_milk_price_forecast.constants import ARTIFACT_FOLDER_NAME
+    from app.plugins.ml22_dairy_raw_milk_price_forecast.plugin import (
+        Ml22DairyRawMilkPriceForecastPlugin,
+    )
+
+    monkeypatch.setattr(training, "TRAIN_EPOCHS", 2)
+    monkeypatch.setitem(training.TRAIN_XGB_PARAMS, "n_estimators", 20)
+    monkeypatch.setitem(training.TRAIN_LGBM_PARAMS, "n_estimators", 20)
+    monkeypatch.setitem(training.TRAIN_CATBOOST_PARAMS, "iterations", 20)
+    container, store = _start_on_v0(monkeypatch, isolated_base_store, ARTIFACT_FOLDER_NAME,
+                                    model_loader, Ml22DairyRawMilkPriceForecastPlugin)
+    sources_dir = isolated_base_store / ARTIFACT_FOLDER_NAME / "data"
+
+    resp = _train_and_reload(container, store, isolated_base_store, ARTIFACT_FOLDER_NAME,
+                             str(sources_dir), as_of=date(2026, 10, 5))
+    assert resp.last_week == "2026-10-03" and resp.n_weeks == 1081
+    out = _predict_inline(container, {"as_of": "2026-10-05"})
+    assert out.n_predictions == 3
+    assert all(r["modelo"].startswith(f"{ARTIFACT_FOLDER_NAME}@v1/") for r in out.predictions)

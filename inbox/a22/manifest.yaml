@@ -1,0 +1,314 @@
+model_id: ml22-dairy-raw-milk-price-forecast
+sector: lacteo
+nombre: "Modelo predictivo de coste de materias primas basado en DRNN"
+# Título literal del entregable v7.0 (16/10/2026), acrónimo DRNN-LECHE, AIR Institute. El fichero
+# del entregable se titula "22 - Desarrollo de un modelo predictivo de costes de materias primas
+# basado en DRNN - v7.0.docx". Línea servida: milk_v15 (precio de la leche cruda en España).
+task_type: regression   # serie temporal semanal, multihorizonte directo (4, 12 y 26 semanas), predicción del delta de precio
+framework:              # requirements-v15.txt del código entregado (Python 3.13.0, Linux x86-64, CPU)
+  - tensorflow==2.21.0 / keras==3.15.1   # DRNN (GRU + atención temporal); el plugin usa Keras 3 con backend torch, ver known_issues KI-02
+  - xgboost==3.4.1
+  - lightgbm==4.7.0
+  - catboost==1.2.10
+  - scikit-learn==1.9.1   # StandardScaler + PCA del embedding (joblib)
+  - pandas==3.0.6
+  - numpy==2.5.3
+  - joblib==1.6.0
+
+# ============================================================================
+# FUENTES Y ALCANCE
+# ============================================================================
+# - Código: inbox/a22/codigo/ (sin .git propio). README.md es la guía de reproducción del equipo.
+# - Memoria: inbox/a22/entregable/22 - ... - v7.0.docx. Sigue la estructura estándar (Entradas y
+#   salidas, Arquitectura, Hiperparámetros, Validación, Despliegue, Limitaciones): no hace falta
+#   confirmación humana por estructura. Sin "Ficha de Valoración del Estado Técnico" (la v4-v6
+#   recogen correcciones tras feedback de ITACYL).
+# - requirements.txt y requirements-v15.txt: ASCII/LF, sin problemas de encoding.
+# - El repositorio entrega TRES líneas (memoria §1 y §5.3, README "Resumen"):
+#     1. milk_v15: modelo principal, "única línea que emite la predicción operativa y la única con
+#        ingesta de datos e inferencia de producción". => ES LA QUE SIRVE EL PLUGIN.
+#     2. v13 butter/SMP: "tácticos, informativos", milk_v15 no depende de ellos. NO se integra.
+#     3. ARIMAX: "control metodológico", no supera a la persistencia en ningún fold y necesita
+#        exógenas futuras. NO se integra.
+#   (v14 leche se conserva "solo por trazabilidad". NO se integra.)  Ver known_issues KI-01.
+
+artifacts:
+  folder: models/artifacts/milk_v15_prod_20261005_180837/   # "modelo de producción" (memoria §4.1, §8.2)
+  scheme: "final (train_v15_milk_price_regression_reduced.py --eval-scheme final --outliers per_fold --ensemble ml --run-tag prod): un único fold por horizonte, entrenado con todas las semanas con target observado"
+  files:   # md5 del entregable; se copian bit a bit a artifacts/ml22_dairy_raw_milk_price_forecast/
+    feature_reducer_reduced.joblib: 2bc423b99e62679924175ebfa4a7370f   # dict: feat_cols_base (47), z_cols, seq_len=12, target_col, nan_method...
+    reduced_dataset.csv: 4c63228801446ab0e822086dcc8120ad              # 1081 semanas x 49 (2006-01-21..2026-10-03): dataset exacto del entrenamiento
+    results_v15_milk_reduced.json: 96c338b5d532418a1457d78c2a760640    # esquema final: sin holdout, results vacío
+    run_manifest.json: d56f88b024d385d4d7230077fbdca430                # sha256 de los CSV de entrada, del script y del config
+    fold_models/<4w|12w|26w>/fold_1/:
+      - metadata.json           # feature_columns (47), ensemble_weights, train_sub_idx, val_internal_idx, holdout_idx=[]
+      - feature_scaler.joblib   # StandardScaler (solo secuencias GRU)
+      - embedding_pca.joblib    # PCA(4) del embedding de 32 de la GRU
+      - drnn_model.keras        # GRU(64)->GRU(32)->TemporalAttention(32)->Dense(64)->Dense(32)->[delta, vol]
+      - drnn_encoder.keras      # mismo grafo hasta Dense(32) (embedding)
+      - xgb_regressor.json
+      - lgbm_regressor.txt
+      - catboost_regressor.cbm
+      - outlier_bounds.json     # límites IQR del fold (train_sub): imprescindibles para inferir (memoria §8.4)
+      - holdout_predictions.csv # vacío en el esquema final
+    md5_por_horizonte:
+      4w:  {drnn_model.keras: 2692a4a0ef4acf4363e157a9c3155e9f, xgb_regressor.json: 3aeb24467102308e107fd372488dd216, lgbm_regressor.txt: 0ab6b070f5071f664f0838e470179c1d, catboost_regressor.cbm: 6dbbe9e70b5924a3ff90e9026b2eb97a, outlier_bounds.json: 08e7eb12cb469a9d0d89def4011f72a7, metadata.json: 662b04ea2ce233a25f24231b30760d47}
+      12w: {drnn_model.keras: c2fb2b099318392ef95f34d8c319d2ef, xgb_regressor.json: 9b90e1767b2f71f4ba0810b4642c7110, lgbm_regressor.txt: 5ceed1bce65aaba8f5db5292f1a5c160, catboost_regressor.cbm: f3d11412e21fd9597c81330d60c59d5e, outlier_bounds.json: 1fe01897d5432c80c303bacc1ce779f8, metadata.json: 940408a45e2ab29666358dce0e00cfd1}
+      26w: {drnn_model.keras: 2d6020ab0ff39b53faf3e47c0acefec8, xgb_regressor.json: b7005e28cb54f26542f7c8423e7f8990, lgbm_regressor.txt: fdc3f41ade4a3eb1e0c296eb0aa3c4ac, catboost_regressor.cbm: 4bf6f8b386c2a971de423f2802a157fc, outlier_bounds.json: 98b76f5c0d02b8fc04b476ab55b5bace, metadata.json: 58cc0e6103fca2b196ed9c377e9ed0d3}
+  extra_bundled_data_required_at_inference:
+    # infer_v15_milk_price.py "no necesita fichero de entrada: reconstruye las variables desde los
+    # ficheros canónicos" (README §4, memoria §8.4). Son los que escribe la ingesta del 2026-10-01,
+    # con los que se entrenó el artefacto (sha256 del dataset = run_manifest.json).
+    data/milk_prices.csv: a0c78b00469acb2a9a50089aaf7d181b            # data/raw/historical_eu_milk_price/data/ (date;price, dd.mm.yyyy, mensual, 1977-01..2026-08)
+    data/milk_prices_status.json: 3fcbb641bd02030f2029073e347edf1f    # provisional_months: [2026-08-01]
+    data/dairy_product_prices.csv: b63e4caf0ad3a53263e133738dd47eb8   # data/raw/... (BUTTER;SMP;... dd/mm/yyyy, semanal en domingo, 2001-01..2026-09-27)
+    data/US_Corn-Futures.csv: e9bdf4cf43de4526fe33c6ac36dc6feb        # data/processed/future-prices/data/ (fecha;ultimo;..., dd.mm.yyyy, diario)
+    data/Brent_Oil-Futures.csv: e72ee4cbec025c2fea01763c0bc7682c
+  plugin_layout: >
+    artifacts/ml22_dairy_raw_milk_price_forecast/ = carpeta milk_v15_prod_20261005_180837 completa
+    (misma estructura fold_models/<h>/fold_1/) + data/ con los 5 ficheros de fuentes. La serie
+    semanal de lácteos (dairy_product_prices_weekly_interpolated.csv) no se empaqueta: el plugin
+    la deriva en memoria del crudo con la misma transformación que build_weekly_milk_base_series
+    (reordenar, quitar duplicados y reformatear la fecha; los lácteos no se interpolan).
+
+inputs:
+  base_variables:   # memoria §3.2 y Tabla 2; src/features/base_dataset_reduced.py
+    - {name: milk_price, unidad: "€/100L", fuente: "EU Milk Market Observatory, 'Raw Milk Prices', Spain", frecuencia: mensual, alineacion: "serie publicada: en cada sábado, el último mes ya publicado (el mes M está disponible desde el día 1 de M+2), escalonada, sin interpolar"}
+    - {name: dairy_butter, unidad: "€/100kg", fuente: "EU MMO, 'Dairy Products Prices' BUTTER", frecuencia: semanal (domingo), alineacion: "merge_asof backward, tolerancia 10 días"}
+    - {name: dairy_smp, unidad: "€/100kg", fuente: "EU MMO, SMP", frecuencia: semanal (domingo), alineacion: "merge_asof backward, tolerancia 10 días"}
+    - {name: fut_corn_close, unidad: "USc/bu", fuente: "Investing.com US Corn Futures", frecuencia: diaria, alineacion: "media semanal W-MON + ffill; merge_asof backward 10 días"}
+    - {name: fut_brent_close, unidad: "USD/bbl", fuente: "Investing.com Brent Oil Futures", frecuencia: diaria, alineacion: "ídem"}
+  calendario: "semanas que terminan en sábado (rejilla de 7 días anclada en 1977-01-01), desde TRAIN_START_DATE=2006-01-21 hasta el último sábado <= fecha de corte con todas las fuentes disponibles"
+  derived_features:   # src/features/milk_features.py::engineer_milk_features (45) + 2 agregados de anomalía = 47
+    n_features: 47
+    familias: "milk_* (29: mom/ret 1,2,4,8,12,26; roll mean/std 4,8,12,26,52; accel_4w; range_pct; rsi_14; macd_hist; bb_pct; mean_reversion; vol_regime), dairy_smp/dairy_butter (+_ret4w, _ret12w, _z), ratio_milk_smp/butter/corn, fut_corn_close, fut_brent_close, week_sin, week_cos, month, n_extreme, max_abs_z"
+    imputacion: "ffill().bfill() + interpolación lineal residual (config.yaml data.missing_values: forward_fill, threshold 0.2)"
+    recorte: "IQR 1.5 por fold con límites de train_sub guardados en outlier_bounds.json; el target no se recorta"
+    secuencia_gru: "12 semanas anteriores a t (filas t-12..t-1), escaladas con el StandardScaler del fold"
+  fixed: []
+  control: []
+  plugin_contract:
+    predict_inline:
+      as_of: "fecha de corte YYYY-MM-DD opcional (por defecto, hoy) = --as-of del original; la predicción parte de la última semana <= as_of con todas las fuentes"
+      horizons: "subconjunto opcional de [4w, 12w, 26w] = --horizons"
+      datos: "fuentes empaquetadas con la versión vigente del modelo base (data/)"
+    predict_batch:
+      data_path: "ZIP o carpeta (local o s3://) con los 4 ficheros canónicos que escribe scripts/ingest_v15_sources.py --apply (milk_prices.csv, dairy_product_prices.csv, US_Corn-Futures.csv, Brent_Oil-Futures.csv) y, opcional, milk_prices_status.json"
+      as_of: "igual que inline"
+      horizons: "igual que inline"
+      uso: "inferencia semanal con datos nuevos sin reentrenar (memoria §8.3: ingesta + inferencia semanales, reentreno trimestral)"
+  min_history: "seq_len (12) semanas en el dataset reducido antes de la semana de referencia; el original arranca el calendario en 2006-01-21 y rellena con bfill las ventanas de 52 semanas"
+
+outputs:
+  predict_inline:   # columnas de la salida --output de infer_v15_milk_price.py (memoria §8.6)
+    cabecera: [fecha_corte, fecha_referencia, desfase_referencia_dias, precio_publicado_actual, mes_precio_actual, dato_provisional_en_entrada, estado_fuentes (fuente, ultimo_dato, desfase, desactualizada), fuentes_desactualizadas, avisos]
+    por_horizonte: [horizonte, fecha_objetivo, mes_objetivo, precio_publicado_actual, mes_precio_actual, prediccion (€/100L, 2 decimales), delta (3 decimales), validacion, dato_provisional_en_entrada, modelo, entrenado_hasta]
+    semantica: "prediccion = precio que estará publicado en la semana t+h, es decir, el del mes (mes de t+h) - 2 (mes_objetivo). Si mes_objetivo == mes_precio_actual, equivale a anticipar el valor definitivo de ese mes."
+  predict_batch: "mismo contenido que predict_inline, sobre las fuentes de data_path"
+
+constraints:
+  horizontes_oficiales: "Solo 4, 12 y 26 semanas (memoria §4.1: otros horizontes no corresponden a ningún ciclo comercial); el DTO no admite otros."
+  historial_insuficiente: "InsufficientHistoryError (422) si la fecha de corte deja menos de seq_len+1 semanas en el dataset (el original fallaría al construir la secuencia)."
+  fuentes: "SourceDataError (422 en predict, 400 en train) si falta alguno de los 4 ficheros canónicos o su formato no es el de la ingesta."
+  kpi: "MAPE a 4 semanas <= 1,5 % y mejorar a la persistencia en MAE en los 3 horizontes (memoria §2 y §7.2) -- criterio de aceptación, no restricción de inferencia"
+
+training:
+  supported: true
+  # El motor servido se entrena con scripts/train_v15_milk_price_regression_reduced.py (entregado
+  # completo) con --eval-scheme final --outliers per_fold --ensemble ml (README §5, memoria §6.2).
+  # Es exactamente el procedimiento que produjo milk_v15_prod_20261005_180837.
+  source: codigo_entrenamiento   # scripts/build_weekly_milk_dataset_reduced.py + src/features/{base_dataset_reduced,milk_features}.py + scripts/train_v15_milk_price_regression_reduced.py + config/config.yaml (data.*)
+  input_schema: "ZIP o carpeta con los 4 ficheros canónicos de la ingesta (+ milk_prices_status.json opcional); mismo contrato que predict_batch"
+  target_column: milk_price   # serie publicada semanal; el objetivo es delta_h = milk_price(t+h) - milk_price(t)
+  required_columns:
+    milk_prices.csv: [date, price]                              # sep ';', dd.mm.yyyy, día 1 de cada mes
+    dairy_product_prices.csv: [<fecha sin cabecera>, BUTTER, SMP]   # sep ';', dd/mm/yyyy (resto de lácteos se ignoran)
+    US_Corn-Futures.csv: [fecha, ultimo]                        # sep ';', dd.mm.yyyy o yyyy-mm-dd
+    Brent_Oil-Futures.csv: [fecha, ultimo]
+  hyperparams:   # constantes literales de train_v15_milk_price_regression_reduced.py + config.yaml
+    seq_len: 12
+    drnn: {gru_units: [64, 32], return_sequences: true, dropout: 0.25, recurrent_dropout: 0.1, attention_units: 32, dense: [64, 32], dense_dropout: [0.25, 0.125], outputs: {delta: linear, vol: softplus}, loss: {delta: "Huber(delta=2.0)", vol: mse}, loss_weights: {delta: 1.0, vol: 0.1}, optimizer: "Adam(1e-3)", epochs: 120, batch_size: 32, early_stopping: {monitor: val_loss, patience: 20, restore_best_weights: true}, reduce_lr: {factor: 0.5, patience: 10, min_lr: 1.0e-6}, min_train_seqs: 50, min_val_seqs: 10}
+    embedding_pca: {n_components: 4, random_state: 42, ajuste: "filas no nulas del embedding de train_sub"}
+    xgboost: {n_estimators: 1000, max_depth: 5, learning_rate: 0.02, subsample: 0.8, colsample_bytree: 0.7, min_child_weight: 5, reg_alpha: 0.3, reg_lambda: 2.0, gamma: 0.1, objective: "reg:squarederror", eval_metric: mae, early_stopping_rounds: 50, random_state: 42}
+    lightgbm: {n_estimators: 1000, max_depth: 5, learning_rate: 0.02, subsample: 0.8, colsample_bytree: 0.7, min_child_weight: 5, reg_alpha: 0.3, reg_lambda: 2.0, random_state: 42, early_stopping: 50}
+    catboost: {iterations: 1000, depth: 5, learning_rate: 0.02, l2_leaf_reg: 3.0, random_seed: 42, early_stopping_rounds: 50}
+    ensemble: "ml: pesos = inverso del MAE (en precio) de cada componente en val_internal, normalizados"
+    inner_validation: "20 % final de las semanas con target (mínimo 26): early stopping de la GRU, nº de árboles y pesos"
+    outliers: "per_fold: IQR 1.5 sobre train_sub, solo predictores"
+    seeds: "global 42 (config.yaml training.random_seed); por fold 42 + 100*h + i_fold (esquema final: 442, 1242, 2642)"
+    eval_scheme: "final: un modelo por horizonte con todas las semanas con target observado, sin holdout"
+  plugin_adaptations:
+    - "Keras 3 con backend torch (el del servidor) en vez de TensorFlow: misma arquitectura y mismos hiperparámetros; TemporalAttention reescrita con keras.ops. No hay paridad bit a bit con el entrenamiento TF (el README reconoce que tampoco la hay entre máquinas)."
+    - "Semillas locales (inicializadores, dropout y barajado de fit dentro de torch.random.fork_rng) en vez de set_global_seed: /train corre dentro del proceso que sirve (modelo que promueve su base) y no debe alterar su RNG global. Sin keras.backend.clear_session() por el mismo motivo."
+    - "as_of opcional en TrainRequest: fija la fecha de corte del calendario (el original usa 'hoy'). Con las fuentes empaquetadas y as_of=2026-10-05 reproduce el dataset exacto del artefacto entregado."
+    - "Solo el esquema final: walk-forward y confirmación son evidencia de validación, no producen el modelo servido."
+    - "Los .keras se guardan sin que Keras importe TensorFlow (su serializador lo importa solo para un isinstance con tf.TensorShape): +~460 MB de RSS evitados en el proceso que sirve."
+    - "outlier_bounds.json y data/milk_prices_status.json se escriben siempre (vacíos si no aplica): una versión nueva del modelo base hereda los ficheros que no trae, y heredaría los límites o los meses provisionales de la anterior."
+    - "No se ejecuta la ingesta (Excel del MMO + CSV de Investing.com, validación de revisiones y archivo): la hace el entorno controlado con scripts/ingest_v15_sources.py y envía los ficheros canónicos."
+  metrics_returned: "por horizonte (h4w, h12w, h26w): val_internal_mae y val_internal_mae_persistence, component_mae (drnn, xgb, lgbm, catboost), ensemble_weights, drnn_epochs, n_train_sub, n_val_internal, trained_until (última semana de entrenamiento; su objetivo es h semanas después). MAE en val_internal optimista: val_internal decide el early stopping y los pesos (KI-07). Además n_weeks, first_week, last_week, as_of, training_time_s, base_version y upload_warning."
+  duracion_estimada: "205 s (3,4 min) para los 3 horizontes con el dataset entregado (1081 semanas), CPU de 12 hilos sin GPU, medido el 2026-12-03 (memoria Tabla 7: 502 s en Xeon de 48 núcleos). Pico de memoria del proceso servidor + reentreno: 0,60 GiB (cgroup, CPU); cabe en el límite de 2Gi del pod."
+  persistencia: "Cada /train publica una versión nueva del modelo base (versions/<vN>/: reducer, fold_models/<h>/fold_1/*, reduced_dataset.csv, results/run manifest y data/ con las fuentes recibidas, que pasan a ser las de la inferencia sin data_path). Con mlflow_run_id se sube también al run. Spec: docs/superpowers/specs/2026-10-14-reentreno-actualiza-base-design.md."
+  entorno: "Modelo de serie temporal: reentreno solo desde el entorno controlado programado (decisión 2026-10-15); sin front, SHAP ni ODD."
+
+metrics_reported:
+  # Fuente: models/artifacts/viz_v15_20261006_102055/report.json (calculado por report_v15_milk.py
+  # sobre milk_v15_wf_per_fold_20261005_180837 y milk_v15_confirm2_per_fold_20261005_161545) =
+  # memoria Tablas 9, 13, 14 y 16. Referencia de tolerancia, no caso verificable 1:1.
+  walk_forward:   # 8 folds x 52 semanas, serie publicada, media de folds (Tabla 13)
+    4w:  {MAE: 0.4601, MAPE: 1.168, RMSE: 0.6405, R2: 0.7532, DirAcc: 0.7043, MAE_persistencia: 0.5523, MAPE_persistencia: 1.429, reduccion_MAE_pct: 16.70, folds_ganados: "7/8", DM_p: 0.0005}
+    12w: {MAE: 0.8959, MAPE: 2.094, RMSE: 1.1145, R2: 0.5248, DirAcc: 0.8606, MAE_persistencia: 1.5242, MAPE_persistencia: 3.861, reduccion_MAE_pct: 41.22, folds_ganados: "8/8", DM_p: 7.7e-7}
+    26w: {MAE: 1.8185, MAPE: 4.083, RMSE: 2.0864, R2: -0.5104, DirAcc: 0.7957, MAE_persistencia: 2.6419, MAPE_persistencia: 6.415, reduccion_MAE_pct: 31.17, folds_ganados: "8/8", DM_p: 0.0024}
+    componentes_MAE:   # Tabla 9
+      4w:  {drnn: 0.485, xgb: 0.487, lgbm: 0.466, catboost: 0.460, ensemble: 0.460}
+      12w: {drnn: 0.982, xgb: 0.913, lgbm: 0.962, catboost: 0.932, ensemble: 0.896}
+      26w: {drnn: 2.153, xgb: 1.953, lgbm: 1.868, catboost: 1.852, ensemble: 1.818}
+  confirmacion_2024_2026:   # bloques de 26 semanas, excluye agosto de 2026 provisional (Tabla 16)
+    4w:  {n: 125, MAE: 0.558, MAE_persistencia: 0.619, variacion_MAE_pct: -9.8, MAPE: 1.15, DirAcc: 0.61, DM_p: 0.24}
+    12w: {n: 123, MAE: 1.537, MAE_persistencia: 1.706, variacion_MAE_pct: -9.9, MAPE: 3.12, DirAcc: 0.63, DM_p: 0.68}
+    26w: {n: 123, MAE: 3.187, MAE_persistencia: 2.881, variacion_MAE_pct: 10.6, MAPE: 6.41, DirAcc: 0.40, DM_p: 0.81}
+  mae_validacion_referencia_reentreno: {4w: 0.46, 12w: 0.90, 26w: 1.82}   # memoria §10.3
+  fidelidad_inferencia_original: "infer_v15_milk_price.py --self-check sobre el artefacto walk-forward: 1248 predicciones de holdout con |Δ| máx 2e-6 €/100L (memoria §8.3; reproducido en el venv del repo el 2026-12-03: 1.98e-6)"
+
+golden_cases:
+  # 1) Pipeline completo con el modelo servido: Tabla 18 de la memoria ("Predicción vigente",
+  #    semana de referencia 03/10/2026, artefacto milk_v15_prod_20261005_180837, precio de partida
+  #    agosto 2026 = 45,05 €/100L provisional). La memoria redondea a 2 decimales (delta a 2 en la
+  #    tabla; el CSV del original da 3). Tolerancia: 0.005 €/100L.
+  - id: tabla18_4w
+    input: {as_of: "2026-10-05", horizons: ["4w"]}
+    expected: {fecha_referencia: "2026-10-03", fecha_objetivo: "2026-10-31", mes_objetivo: "2026-08", precio_publicado_actual: 45.05, prediccion: 45.15, delta_aprox: 0.10, dato_provisional_en_entrada: true}
+    source: memoria_tabla_18
+  - id: tabla18_12w
+    input: {as_of: "2026-10-05", horizons: ["12w"]}
+    expected: {fecha_objetivo: "2026-12-26", mes_objetivo: "2026-10", prediccion: 45.03}
+    source: memoria_tabla_18
+  - id: tabla18_26w
+    input: {as_of: "2026-10-05", horizons: ["26w"]}
+    expected: {fecha_objetivo: "2027-04-03", mes_objetivo: "2027-02", prediccion: 43.23}
+    source: memoria_tabla_18
+  # 2) Fidelidad del camino de inferencia del plugin sobre los holdouts del walk-forward
+  #    (models/artifacts/milk_v15_wf_per_fold_20261005_180837/predictions_milk_<h>.csv). Requieren
+  #    cargar ese artefacto (no el servido) con el código de inferencia del plugin: los ejecuta el
+  #    script de verificación. Tolerancia: 1e-3 €/100L (la del --self-check original). La
+  #    verificación recorre además las 1248 filas completas, no solo estas 18.
+  - {id: wf_4w_f1, input: {artifact: wf, horizon: 4w, date: "2012-01-28"}, expected: {current: 32.52, y_true: 32.82, y_pred_ensemble: 32.624347}, source: dataset_test_split}
+  - {id: wf_4w_f3, input: {artifact: wf, horizon: 4w, date: "2015-07-11"}, expected: {current: 29.709999, y_true: 29.42, y_pred_ensemble: 29.351833}, source: dataset_test_split}
+  - {id: wf_4w_f5, input: {artifact: wf, horizon: 4w, date: "2018-12-22"}, expected: {current: 31.549999, y_true: 32.330002, y_pred_ensemble: 31.737764}, source: dataset_test_split}
+  - {id: wf_4w_f7a, input: {artifact: wf, horizon: 4w, date: "2022-06-04"}, expected: {current: 40.68, y_true: 41.84, y_pred_ensemble: 41.042668}, source: dataset_test_split}
+  - {id: wf_4w_f7b, input: {artifact: wf, horizon: 4w, date: "2022-12-31"}, expected: {current: 53.98, y_true: 56.990002, y_pred_ensemble: 54.147054}, source: dataset_test_split}
+  - {id: wf_4w_f8, input: {artifact: wf, horizon: 4w, date: "2024-02-24"}, expected: {current: 50.580002, y_true: 50.189999, y_pred_ensemble: 50.473081}, source: dataset_test_split}
+  - {id: wf_12w_f1, input: {artifact: wf, horizon: 12w, date: "2012-03-24"}, expected: {current: 32.330002, y_true: 30.780001, y_pred_ensemble: 30.949748}, source: dataset_test_split}
+  - {id: wf_12w_f3, input: {artifact: wf, horizon: 12w, date: "2015-08-08"}, expected: {current: 29.42, y_true: 29.030001, y_pred_ensemble: 28.91459}, source: dataset_test_split}
+  - {id: wf_12w_f5, input: {artifact: wf, horizon: 12w, date: "2018-12-22"}, expected: {current: 31.549999, y_true: 32.040001, y_pred_ensemble: 31.543084}, source: dataset_test_split}
+  - {id: wf_12w_f7a, input: {artifact: wf, horizon: 12w, date: "2022-05-07"}, expected: {current: 37.18, y_true: 41.84, y_pred_ensemble: 39.40823}, source: dataset_test_split}
+  - {id: wf_12w_f7b, input: {artifact: wf, horizon: 12w, date: "2022-12-03"}, expected: {current: 53.98, y_true: 57.959999, y_pred_ensemble: 53.884832}, source: dataset_test_split}
+  - {id: wf_12w_f8, input: {artifact: wf, horizon: 12w, date: "2024-01-13"}, expected: {current: 50.68, y_true: 49.900002, y_pred_ensemble: 50.829705}, source: dataset_test_split}
+  - {id: wf_26w_f1, input: {artifact: wf, horizon: 26w, date: "2012-06-30"}, expected: {current: 30.780001, y_true: 31.26, y_pred_ensemble: 31.097385}, source: dataset_test_split}
+  - {id: wf_26w_f3, input: {artifact: wf, horizon: 26w, date: "2015-09-19"}, expected: {current: 28.83, y_true: 29.9, y_pred_ensemble: 28.73472}, source: dataset_test_split}
+  - {id: wf_26w_f5, input: {artifact: wf, horizon: 26w, date: "2018-12-08"}, expected: {current: 31.549999, y_true: 31.65, y_pred_ensemble: 30.771948}, source: dataset_test_split}
+  - {id: wf_26w_f7a, input: {artifact: wf, horizon: 26w, date: "2022-02-26"}, expected: {current: 35.34, y_true: 42.52, y_pred_ensemble: 39.078172}, source: dataset_test_split}
+  - {id: wf_26w_f7b, input: {artifact: wf, horizon: 26w, date: "2022-09-24"}, expected: {current: 44.950001, y_true: 58.16, y_pred_ensemble: 43.520578}, source: dataset_test_split}
+  - {id: wf_26w_f8, input: {artifact: wf, horizon: 26w, date: "2023-10-07"}, expected: {current: 50.290001, y_true: 49.900002, y_pred_ensemble: 46.883092}, source: dataset_test_split}
+  # 3) Reconstrucción del dataset: el plugin, con las fuentes empaquetadas y fecha de corte
+  #    2026-10-03, debe reproducir reduced_dataset.csv del artefacto (1081 x 49, |Δ| < 1e-6), el
+  #    check [1] del --self-check original (memoria §8.3).
+  - id: dataset_reconstruccion
+    input: {as_of: "2026-10-03", fuentes: empaquetadas}
+    expected: {shape: [1081, 49], fecha_min: "2006-01-21", fecha_max: "2026-10-03", max_abs_diff_vs_reduced_dataset_csv: 1.0e-6}
+    source: dataset_test_split   # reduced_dataset.csv del artefacto entregado
+
+known_issues:
+  - id: KI-01
+    tema: alcance
+    detalle: >
+      Solo se integra milk_v15. v13 butter/SMP (informativo), ARIMAX (control metodológico, usa
+      exógenas futuras y no bate a la persistencia) y v14 (trazabilidad) no se sirven: la memoria
+      (§1, §5.3) los excluye de la predicción operativa. Sus artefactos quedan en inbox/a22/codigo/.
+  - id: KI-02
+    tema: backend de Keras
+    detalle: >
+      Los .keras se guardaron con TensorFlow; en el servidor Keras 3 corre siempre con backend torch
+      (memoria del repo: registry importa ml1/ml37 primero). La capa TemporalAttention del original
+      usa tf.nn/tf.matmul: el plugin la reescribe con keras.ops (misma fórmula). Comprobado el
+      2026-12-03: los 1248 holdouts del walk-forward se reproducen con |Δ| máx 1.96e-6 y el
+      artefacto de producción da 45.149/45.033/43.225 (Tabla 18).
+  - id: KI-03
+    tema: versiones
+    detalle: >
+      Los joblib (StandardScaler, PCA) se guardaron con scikit-learn 1.9.1 y el repo usa 1.5.2
+      (InconsistentVersionWarning); xgboost 3.4.1 frente a 3.2.0. Sin efecto numérico: Tabla 18 y
+      self-check reproducidos exactamente en el venv del repo.
+  - id: KI-04
+    tema: datos congelados
+    detalle: >
+      Sin data_path, la inferencia usa las fuentes de la versión vigente del modelo base (v0:
+      ingesta del 2026-10-01, última semana completa 2026-10-03, agosto de 2026 provisional). Con
+      la fecha de corte por defecto (hoy) la semana de referencia sigue siendo 2026-10-03 y la
+      respuesta marca todas las fuentes como desactualizadas, igual que el original. Datos nuevos:
+      /predict batch con las fuentes actualizadas, o /train (que las deja como fuentes de la nueva base).
+  - id: KI-05
+    tema: ingesta fuera del plugin
+    detalle: >
+      La descarga y validación de las fuentes (Excel del MMO, CSV de Investing.com, control de
+      revisiones >5 %/>10 %, archivo y milk_prices_status.json) es scripts/ingest_v15_sources.py.
+      El plugin recibe ya los ficheros canónicos: no repite las validaciones frente a la serie
+      anterior.
+  - id: KI-06
+    tema: fecha de corte histórica
+    detalle: >
+      Con as_of anterior a la última semana, la reconstrucción usa los valores vigentes (ya
+      revisados) de las fuentes, no los que estaban publicados en esa fecha: igual que el original
+      (--as-of). Las predicciones históricas no son exactamente las que se habrían emitido entonces.
+  - id: KI-07
+    tema: métricas del reentreno
+    detalle: >
+      El esquema final no tiene holdout. /train devuelve el MAE en la validación interna (20 % final),
+      que también decide el early stopping y los pesos del ensemble: es optimista y no comparable con
+      la Tabla 13. La evidencia de generalización sigue siendo el walk-forward del entregable.
+  - id: KI-08
+    tema: reproducibilidad del reentreno
+    detalle: >
+      Un reentreno del plugin no es idéntico bit a bit al del equipo de IA: la GRU corre con
+      backend torch y, con la misma semilla, sus generadores aleatorios dan números distintos que los
+      de TensorFlow. El original sí es determinista: ejecutado el 2026-12-04 en esta máquina con su
+      entorno (Python 3.13.15 + requirements-v15.txt, CPU) reproduce el walk-forward entregado con
+      diferencia 0.0 en los 24 folds. Comparación estadística, walk-forward 8x52 con las mismas
+      semillas (42 / 43 / 44): original TF a 12w 0.896 / 1.003 / 0.957, plugin 1.022 / 0.960 / 0.942;
+      a 4w original 0.460 / 0.417 / 0.469 y plugin 0.441; a 26w original 1.818 / 1.768 / 1.884 y
+      plugin 1.900. El plugin cae dentro de la variabilidad por semilla del original (la cifra
+      publicada es la de la semilla más favorable a 12w). Reentreno final (as_of 2026-10-05): mismos
+      índices train_sub / val_internal, MAE val_internal 0.701 / 1.667 / 3.668 frente a 0.665 /
+      1.629 / 3.740 del artefacto entregado; dos ejecuciones del plugin dan ficheros idénticos.
+      Detalle en outputs/a22/verification_report.md.
+  - id: KI-13
+    tema: script de entrenamiento distinto del registrado
+    detalle: >
+      Los run_manifest.json de milk_v15 (prod, wf_per_fold, confirm2_per_fold y las dos evidencias
+      de selección) registran el sha256 183e2072... de train_v15_milk_price_regression_reduced.py;
+      el fichero entregado da 4c3b5842... (no es por finales de línea ni BOM). Ejecutado sin
+      modificar, reproduce el walk-forward entregado con diferencia 0.0, así que el cambio no afecta
+      a los números; las entradas (weekly_features_reduced.csv, weekly_target_price.csv) y
+      config.yaml sí coinciden con los manifiestos. Pendiente de confirmar con el equipo de IA.
+  - id: KI-09
+    tema: config.yaml desactualizado
+    detalle: >
+      config/config.yaml describe v14/v13/ARIMAX ("Versión auditada: v14 leche"); los
+      hiperparámetros de milk_v15 son constantes del script de entrenamiento. Solo data.* y
+      training.random_seed se leen del config. El plugin los copia a constants.py.
+  - id: KI-10
+    tema: recorte de variables de nivel
+    detalle: >
+      Los límites IQR del modelo de producción salen de train_sub (hasta ~2022): las medias móviles
+      de la leche quedan acotadas en torno a 37 €/100L frente a los precios actuales (memoria §10.1).
+      Es comportamiento del modelo, ya reflejado en sus métricas; no se corrige.
+  - id: KI-11
+    tema: tablas de la memoria
+    detalle: >
+      En el .docx algunas celdas de la Tabla 13 (26 semanas y persistencia a 12/26) y la columna
+      "Variación del MAE" de la Tabla 16 salen vacías al extraer el texto. Las cifras se toman de
+      report.json, que coincide con el texto de la memoria (-16,7 %, -41,2 %, -31,2 %; -9,8 %, -9,9 %).
+  - id: KI-12
+    tema: plataforma
+    detalle: >
+      Modelo de serie temporal con base versionada: sin front, sin SHAP y sin ODD; el reentreno lo
+      lanza solo el entorno controlado (decisión del 2026-10-15, igual que ml13-19, 21, 23 y 24).

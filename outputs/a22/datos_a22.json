@@ -1,0 +1,202 @@
+{
+  "model_id": "a22",
+  "model_slug": "dairy-raw-milk-price-forecast",
+  "fecha": "Diciembre 2026",
+  "model_key": "ml22-dairy-raw-milk-price-forecast",
+  "version": "milk_v15 (modelo de producción entrenado con la ingesta del 01/10/2026)",
+  "descripcion": "Modelo de predicción del precio de la leche cruda en España (€/100L, serie tal como la publica el EU Milk Market Observatory) a 4, 12 y 26 semanas vista. Para cada horizonte predice el cambio del precio publicado respecto al vigente mediante un ensemble híbrido: una red recurrente GRU con atención temporal y tres regresores de boosting (XGBoost, LightGBM y CatBoost) que reciben las variables del modelo más 4 componentes principales del embedding de la red, combinados con pesos inversos a su error. Usa solo cinco variables de dos proveedores públicos: leche cruda, mantequilla, leche desnatada en polvo (SMP), futuros de maíz y futuros de Brent.",
+  "task_type": "Regresión de serie temporal semanal, multihorizonte directo (4, 12 y 26 semanas), predicción del delta de precio",
+  "framework": "Keras 3 (backend torch) para la GRU con atención; XGBoost 3.2, LightGBM y CatBoost 1.2.10 para el ensemble tabular; scikit-learn (StandardScaler, PCA del embedding); pandas / numpy",
+  "artefacto": "feature_reducer_reduced.joblib + fold_models/{4w,12w,26w}/fold_1/ (drnn_model.keras, drnn_encoder.keras, embedding_pca.joblib, feature_scaler.joblib, xgb_regressor.json, lgbm_regressor.txt, catboost_regressor.cbm, outlier_bounds.json, metadata.json) + data/ con las fuentes canónicas con que se construyó (5,9 MB en total)",
+  "objetivo": "Anticipar la evolución del coste de la principal materia prima del queso para proteger el margen industrial en la planificación de compras, la revisión de costes y la negociación de contratos de suministro. El horizonte de 26 semanas, que cubre el semestre de los contratos, es el de mayor valor para el negocio. Criterios de éxito: MAPE a 4 semanas igual o inferior al 1,5 % y mejorar a la persistencia (repetir el último precio publicado) en MAE en los tres horizontes.",
+  "caso_uso": "Predicción semanal en lote. Modo inline: sin enviar datos, predice desde las fuentes de la versión vigente del modelo base, con fecha de corte opcional (as_of; por defecto hoy) y filtro de horizontes. Modo batch: recibe un ZIP o carpeta con los cuatro ficheros canónicos de la ingesta y predice desde la última semana con todas las fuentes disponibles. Cada predicción incluye el precio publicado de partida, el mes al que corresponde el precio objetivo, el estado de frescura de cada fuente y avisos (fuentes desactualizadas, dato provisional). /train reentrena los tres horizontes con el procedimiento de producción y publica una versión nueva del modelo base, cuyas fuentes pasan a ser las de la predicción; /rollback vuelve a la versión anterior. El reentreno lo lanza un entorno controlado programado, no el usuario final.",
+  "inputs": [
+    {
+      "nombre": "as_of (inline)",
+      "tipo": "date YYYY-MM-DD",
+      "descripcion": "Fecha de corte: la predicción parte de la última semana completa (sábado) con todas las fuentes disponibles en esa fecha",
+      "obligatorio": "No",
+      "valor_defecto": "hoy"
+    },
+    {
+      "nombre": "horizons (inline)",
+      "tipo": "list[str]",
+      "descripcion": "Horizontes a devolver: 4w, 12w y/o 26w (únicos admitidos)",
+      "obligatorio": "No",
+      "valor_defecto": "[\"4w\", \"12w\", \"26w\"]"
+    },
+    {
+      "nombre": "data_path (batch y train)",
+      "tipo": "str (ruta local o s3:// a ZIP o carpeta)",
+      "descripcion": "Ficheros canónicos de la ingesta: milk_prices.csv, dairy_product_prices.csv, US_Corn-Futures.csv y Brent_Oil-Futures.csv, más milk_prices_status.json opcional",
+      "obligatorio": "Sí (batch y train)",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "milk_prices.csv",
+      "tipo": "CSV ';' (date dd.mm.yyyy, price)",
+      "descripcion": "Precio mensual de la leche cruda en España (€/100L), día 1 de cada mes; el mes M se publica a principios de M+2",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "dairy_product_prices.csv",
+      "tipo": "CSV ';' (fecha dd/mm/yyyy, BUTTER, SMP, ...)",
+      "descripcion": "Cotizaciones semanales europeas de mantequilla y leche desnatada en polvo (€/100kg); el resto de columnas se ignoran",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "US_Corn-Futures.csv / Brent_Oil-Futures.csv",
+      "tipo": "CSV ';' (fecha, ultimo, ...)",
+      "descripcion": "Cierres diarios de los futuros continuos de maíz y Brent; se agregan a la media semanal",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "milk_prices_status.json",
+      "tipo": "JSON",
+      "descripcion": "Meses de leche marcados como provisionales en la ingesta",
+      "obligatorio": "No",
+      "valor_defecto": "ningún mes provisional"
+    },
+    {
+      "nombre": "as_of (train)",
+      "tipo": "date YYYY-MM-DD",
+      "descripcion": "Fecha de corte del dataset de entrenamiento",
+      "obligatorio": "No",
+      "valor_defecto": "hoy"
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "predictions[].prediccion",
+      "tipo": "float (€/100L, 2 decimales)",
+      "descripcion": "Precio de la leche que estará publicado en la fecha objetivo = precio publicado actual + delta del ensemble",
+      "rango": "continuo positivo; 43,2-45,2 en la predicción vigente de 03/10/2026",
+      "interpretacion": "Corresponde al precio del mes mes_objetivo (dos meses antes de la fecha objetivo, por el retraso de publicación)"
+    },
+    {
+      "nombre": "predictions[].delta",
+      "tipo": "float (€/100L, 3 decimales)",
+      "descripcion": "Cambio previsto respecto al precio publicado actual",
+      "rango": "continuo, positivo o negativo",
+      "interpretacion": "Leer la dirección junto con el nivel, especialmente a 26 semanas"
+    },
+    {
+      "nombre": "predictions[].fecha_referencia / fecha_objetivo / mes_objetivo",
+      "tipo": "str",
+      "descripcion": "Semana de partida, semana objetivo (+4, +12 o +26 semanas) y mes del precio que estará publicado entonces",
+      "rango": "-",
+      "interpretacion": "Si mes_objetivo coincide con mes_precio_actual, la predicción equivale al valor definitivo de ese mes"
+    },
+    {
+      "nombre": "predictions[].precio_publicado_actual / mes_precio_actual / dato_provisional_en_entrada",
+      "tipo": "float / str / bool",
+      "descripcion": "Precio de partida, su mes y si ese mes es provisional",
+      "rango": "-",
+      "interpretacion": "Con dato provisional la predicción debe revisarse tras la siguiente ingesta"
+    },
+    {
+      "nombre": "predictions[].validacion / modelo / entrenado_hasta",
+      "tipo": "str",
+      "descripcion": "Resumen de la validación del horizonte, versión del modelo base que predice y última semana de entrenamiento",
+      "rango": "-",
+      "interpretacion": "Trazabilidad de la predicción"
+    },
+    {
+      "nombre": "source_status / fuentes_desactualizadas / desfase_referencia_dias",
+      "tipo": "list[dict] / str / int",
+      "descripcion": "Último dato de cada fuente en la fecha de corte, su desfase y si está desactualizada (leche: mes que debería estar publicado; lácteos > 14 días; futuros > 7 días)",
+      "rango": "-",
+      "interpretacion": "Con fuentes desactualizadas la predicción parte de datos antiguos"
+    },
+    {
+      "nombre": "warnings",
+      "tipo": "list[str]",
+      "descripcion": "Avisos de fuentes desactualizadas, desfase de la semana de referencia, dato provisional o mes objetivo igual al actual",
+      "rango": "-",
+      "interpretacion": "Leerlos antes de usar la predicción"
+    }
+  ],
+  "metricas": [
+    {
+      "nombre": "Validación walk-forward declarada (8 folds x 52 semanas, 2011-2024)",
+      "valor": "MAE 0,460 / 0,896 / 1,818 €/100L; MAPE 1,17 / 2,09 / 4,08 % (4/12/26 semanas)",
+      "descripcion": "Media de los 8 folds sobre la serie publicada (memoria, Tabla 13); persistencia MAE 0,552 / 1,524 / 2,642",
+      "interpretacion": "Reduce el MAE de la persistencia un 16,7 / 41,2 / 31,2 % y gana en 7/8, 8/8 y 8/8 folds (Diebold-Mariano p = 0,0005 / 7,7e-7 / 0,0024)"
+    },
+    {
+      "nombre": "Acierto de dirección walk-forward declarado (DirAcc)",
+      "valor": "0,70 / 0,86 / 0,80",
+      "descripcion": "Proporción de semanas en que acierta el signo del cambio del precio",
+      "interpretacion": "La dirección es especialmente fiable a 12 y 26 semanas"
+    },
+    {
+      "nombre": "Confirmación fuera de muestra 2024-2026 declarada",
+      "valor": "MAE 0,558 / 1,537 / 3,187 €/100L frente a persistencia 0,619 / 1,706 / 2,881; MAPE 1,15 / 3,12 / 6,41 %",
+      "descripcion": "Bloques de 26 semanas reentrenando al inicio de cada bloque (memoria, Tabla 16); excluye agosto de 2026 provisional",
+      "interpretacion": "Mejora a la persistencia a 4 y 12 semanas (-9,8 / -9,9 %); a 26 semanas queda un 10,6 % por encima, sin significación estadística (p = 0,81)"
+    },
+    {
+      "nombre": "Verificación tras integración: predicción vigente",
+      "valor": "45,15 / 45,03 / 43,23 €/100L (3/3 casos exactos)",
+      "descripcion": "Servicio desplegado con fecha de corte 05/10/2026, semana de referencia 03/10/2026; tolerancia 0,005 €/100L",
+      "interpretacion": "Reproduce exactamente la predicción vigente publicada en la memoria (Tabla 18)"
+    },
+    {
+      "nombre": "Verificación tras integración: fidelidad de la inferencia",
+      "valor": "1.248 predicciones de validación con diferencia máxima 2,0e-6 €/100L; 18/18 casos de referencia",
+      "descripcion": "Camino de inferencia del servicio sobre los modelos de los 8 folds del walk-forward; dataset reconstruido idéntico (1.081 semanas x 49 columnas, diferencia 5,7e-14)",
+      "interpretacion": "La integración reproduce numéricamente el modelo validado"
+    },
+    {
+      "nombre": "Verificación tras integración: reentreno",
+      "valor": "Walk-forward con el reentreno del servicio: MAE 0,441 / 1,022 / 1,900 €/100L (persistencia 0,552 / 1,524 / 2,642); a 12 semanas 0,94-1,02 con tres semillas",
+      "descripcion": "Mismo esquema, datos y cortes que la validación declarada. El procedimiento original, repetido con las mismas tres semillas, da 0,90-1,00 a 12 semanas (0,896 es la semilla publicada). Reentreno de producción en ~3,5 min y 0,6 GiB",
+      "interpretacion": "Equivalente al procedimiento original dentro de su variabilidad por semilla; cumple los criterios de la memoria y bate a la persistencia en los tres horizontes"
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Fuentes que hay que mantener al día",
+      "descripcion": "Sin data_path el servicio predice con las fuentes de la versión vigente del modelo base (ingesta del 01/10/2026, última semana completa 03/10/2026). Con la fecha de hoy la semana de referencia sigue siendo esa y la respuesta marca todas las fuentes como desactualizadas. Para partir de datos nuevos hay que enviar las fuentes actualizadas (batch) o reentrenar con ellas."
+    },
+    {
+      "tipo": "Ingesta fuera del servicio",
+      "descripcion": "La descarga del Excel del Observatorio y de los CSV de Investing.com, el control de revisiones de la serie y el marcado de meses provisionales se hacen fuera del servicio; este recibe ya los ficheros canónicos y no repite esas validaciones."
+    },
+    {
+      "tipo": "Retraso de publicación y dato provisional",
+      "descripcion": "El precio del mes M se publica a principios de M+2 y el último mes suele llegar provisional. Las predicciones emitidas con un dato provisional deben revisarse cuando se publique el definitivo. Si el Observatorio publicara con más demora habría que reconstruir la serie y reentrenar."
+    },
+    {
+      "tipo": "Horizonte de 26 semanas en tendencias prolongadas",
+      "descripcion": "A 26 semanas el modelo tiende a anticipar la reversión del precio: acierta en los giros de mercado pero pierde frente a la persistencia en subidas largas como la de 2024-2025. La confirmación 2024-2026 no es concluyente a ese horizonte; la evidencia procede del walk-forward."
+    },
+    {
+      "tipo": "Recorte de variables de nivel",
+      "descripcion": "Los límites de recorte del modelo de producción se calculan con su bloque de entrenamiento (hasta mediados de 2022): con los precios actuales las medias móviles de la leche quedan acotadas en torno a 37 €/100L y el modelo se apoya en variables relativas. Ya está reflejado en las métricas."
+    },
+    {
+      "tipo": "Calidad de las fuentes externas",
+      "descripcion": "Los futuros continuos encadenan contratos y no se corrige el salto del cambio de contrato. Mantequilla y SMP son precios europeos y la leche es de España: relación económica, no correspondencia directa."
+    },
+    {
+      "tipo": "Fechas de corte históricas",
+      "descripcion": "Con una fecha de corte pasada se usan los valores vigentes (ya revisados) de las fuentes, no los publicados entonces: no reproduce exactamente las predicciones que se habrían emitido en esa fecha."
+    },
+    {
+      "tipo": "Métricas y reproducibilidad del reentreno",
+      "descripcion": "El modelo de producción no tiene conjunto de prueba: /train devuelve el MAE de la validación interna (20 % final), que también decide la parada temprana y los pesos del ensemble, por lo que es optimista. El reentreno usa Keras con backend torch y no es idéntico bit a bit al entrenamiento original con TensorFlow."
+    },
+    {
+      "tipo": "Alcance",
+      "descripcion": "Solo el precio de la leche cruda en España y solo a 4, 12 y 26 semanas. No se sirven los modelos tácticos de mantequilla y SMP ni el control ARIMAX."
+    }
+  ],
+  "fichero_nombre": "fuentes_ingesta_2026-10-01.zip (los cuatro ficheros canónicos y los meses provisionales de la ingesta del 01/10/2026)",
+  "fichero_registros": "596 meses de leche (1977-2026, agosto de 2026 provisional), 1.343 semanas de mantequilla y SMP (2001-2026), 6.792 y 5.609 sesiones de futuros de maíz y Brent; 1.081 semanas reconstruidas (21/01/2006-03/10/2026)",
+  "fichero_resultado": "Con fecha de corte 05/10/2026: semana de referencia 03/10/2026, precio publicado de partida 45,05 €/100L (agosto de 2026, provisional) y predicción de 45,15 / 45,03 / 43,23 €/100L a 4, 12 y 26 semanas (meses objetivo 2026-08, 2026-10 y 2027-02)",
+  "observaciones_tecnicas": "CPU suficiente; no requiere GPU. Carga del modelo en menos de 1 s con el artefacto en disco; cada predicción reconstruye las 47 variables desde las fuentes (0,2-0,4 s por petición inline y 0,7 s en batch con el ZIP de fuentes). /train: ~3,5 min para los tres horizontes con 12 hilos de CPU y pico de 0,6 GiB del proceso servidor + reentreno (cabe en un pod de 2 GiB). Los modelos .keras se guardaron con TensorFlow y se cargan con Keras 3 sobre torch con la capa de atención reescrita, con paridad numérica comprobada. Reentreno recomendado cada trimestre, al menos una vez al año, tras revisiones del Observatorio sobre datos ya usados o si el MAE de las últimas 12 semanas supera en más de un 50 % el de validación (0,46 / 0,90 / 1,82 €/100L)."
+}

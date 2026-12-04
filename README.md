@@ -167,7 +167,7 @@ Available endpoints (from current implementation):
 
 - `GET /` → returns a JSON welcome message.
 
-### Modelo base versionado (ml13, 14, 15, 16, 17, 18, 19, 21, 23, 24)
+### Modelo base versionado (ml13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24)
 
 - `POST /models/<id>/train` — `mlflow_run_id` opcional. Cada reentreno correcto se publica como
   nueva versión del modelo base (`artifacts/fixed/<carpeta>/versions/<vN>/`, puntero
@@ -186,6 +186,11 @@ Available endpoints (from current implementation):
 - ml24 publica la serie de entrenamiento (sus 5 productos) como la serie de inferencia y acepta
   `exog_path` para renovar las exógenas mensuales; sin `validation_year`/`test_year`, el test es el
   último año completo de la serie y la validación el anterior.
+- ml22 recibe en `data_path` un ZIP (o directorio) con los 4 ficheros canónicos de
+  `scripts/ingest_v15_sources.py` (`milk_prices.csv`, `dairy_product_prices.csv`,
+  `US_Corn-Futures.csv`, `Brent_Oil-Futures.csv`, y `milk_prices_status.json` opcional) y los
+  publica como fuentes de la versión nueva: el inline predice con ellas. `as_of` opcional fija la
+  fecha de corte del dataset (por defecto, hoy).
 - `/train` es solo síncrono: `?wait=false` responde 501 (ver "Entrenamiento asíncrono").
 - `/train` solo lo llama un entorno controlado (un script con una secuencia fija según la
   degradación esperada de cada modelo). Desde la plataforma estos modelos solo predicen, y no
@@ -213,7 +218,7 @@ curl -s "$BASE/models/<model-id>/train/<run_id>"
 |---|---|
 | 202 | Trabajo creado o ya existente para ese `job_id` (reintentar el POST es seguro) |
 | 400 | `mlflow_run_id` vacío, o el run no existe en MLflow |
-| 501 | El modelo publica su base en cada `/train` (ml13–19, 21, 23, 24): solo síncrono |
+| 501 | El modelo publica su base en cada `/train` (ml13–19, 21–24): solo síncrono |
 | 409 | Ya hay otro entrenamiento de ese modelo en curso en el pod (también `POST /train` síncrono si hay uno asíncrono en curso, y al revés) |
 | 404 | (GET) No hay trabajo con ese `job_id` para este modelo |
 | 503 | MLflow no accesible (reintentable) |
