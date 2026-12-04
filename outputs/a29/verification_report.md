@@ -153,6 +153,30 @@ siguen cumpliéndose: captura/regla 1,72 ≥ 1,20; captura/oráculo 0,92 ≥ 0,8
 ≈ 0 ≤ 5 %. La diferencia la causa **solo la versión de la librería** (KI-03) y afecta solo a
 `/train`. La inferencia del modelo base es exacta.
 
+## Revisión de la PR #53 (2026-12-04)
+
+La revisión de la PR detectó tres fallos de la integración. Ninguno afecta a la fidelidad del
+modelo servido. Los tres se han corregido y se han comprobado contra el servidor real (uvicorn
+con MLflow sqlite):
+
+| Comentario | Antes | Ahora |
+|---|---|---|
+| Batch: un valor no numérico en una columna numérica (día 2025-11-14, una celda cambiada) | 500 para todo el lote (`TypeError` en `add_model_features` o `ValueError` del imputador) | 200: esa orden va a `errors` con la columna afectada (`"Valor no numérico en cantidad_mp_asignada_kg."`) y las otras 21 tienen lista diaria. Probado con `cantidad_mp_asignada_kg = "abc"` y con `vida_util_restante_dias = "5 dias"` |
+| Batch con todas las órdenes no numéricas | 500 | 422 `SurplusInputContractError`, que indica la fila y la columna |
+| `/train` con 3 fechas y una sola orden en el día de test | 200, con el modelo guardado en MLflow y métricas degeneradas (R² null, WAPE ≈ 4,7e10) | 400 antes de entrenar: "deja splits con menos de 2 órdenes: {'test': 1}"; el run de MLflow queda sin artefactos |
+| Golden test unitario | Solo los casos inline, con la tolerancia del manifest (17-115 kg) | Inline con ±0,01 kg (la API redondea a 0,01) y comparación exacta de los demás campos. Ahora también cubre los 3 días batch: mismas órdenes, kg ±0,01 y `rango_dia`/`revisar`/`accion_sugerida` exactos. Se salta si no están en local el artefacto o el `test.csv` entregado |
+
+- En batch, las columnas numéricas se convierten con `pd.to_numeric(errors="coerce")`. Las
+  celdas vacías siguen como NaN y el pipeline las imputa, como en el original.
+- `/train` exige al menos 2 órdenes en cada split (`TRAIN_MIN_ORDERS_PER_SPLIT`), porque con 1
+  muestra R² no está definido. Además añade un aviso en `notes` si alguna métrica sale no finita
+  o si el excedente real de un split suma 0 kg; en ese caso el WAPE no es interpretable.
+- Con estos cambios la inferencia sigue siendo exacta: las 1.561 órdenes del test coinciden con
+  `test_predictions.csv` (Δ máx. 0,0 kg; `rango_dia`, `revisar`, `accion_sugerida` y orden de
+  filas iguales).
+- Tests de ml29: 33 (antes 27), incluidos los del golden batch, que aquí se ejecutaron. Suite
+  completa: 1.698 passed, 47 skipped. flake8 limpio y pylint 10.00 en el plugin y su test.
+
 ## Hallazgos y decisiones pendientes (detalle en `inbox/a29/manifest.yaml` → `known_issues`)
 
 1. **KI-01 — Título frente a lo entregado (requiere decisión).** El caso de uso habla de "ANN y

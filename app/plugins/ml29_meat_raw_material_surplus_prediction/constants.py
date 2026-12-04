@@ -60,6 +60,9 @@ TRAIN_HGB_PARAMS = {
     "random_state": TRAIN_SEED + 1,  # trainer.py: random_state=seed + 1
 }
 TRAIN_MIN_DATES = 3  # chronological_split needs a non-empty train, validation and test day
+# Orders each split must have: R² (r2_score) is undefined with a single sample, and the
+# validation/test metrics of a one-order split are meaningless.
+TRAIN_MIN_ORDERS_PER_SPLIT = 2
 
 # ── Metrics of the served model (models/metrics/final_model_metrics.json, memoria Tablas 13/17/18)
 REPORTED_METRICS = {

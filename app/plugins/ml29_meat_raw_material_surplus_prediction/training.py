@@ -46,6 +46,7 @@ from app.plugins.ml29_meat_raw_material_surplus_prediction.constants import (
     TARGET_KG,
     TRAIN_HGB_PARAMS,
     TRAIN_MIN_DATES,
+    TRAIN_MIN_ORDERS_PER_SPLIT,
     TRAIN_TRAIN_FRACTION,
     TRAIN_VALIDATION_FRACTION,
 )
@@ -77,8 +78,9 @@ def prepare_training_frame(data: pd.DataFrame) -> pd.DataFrame:
     """Validate the training table and process it like ``preprocess_dataset``.
 
     Raises ``ValueError`` (→ 400) with the reason when columns are missing, values cannot be
-    parsed, the target or the assigned raw material are invalid, or there are fewer than
-    ``TRAIN_MIN_DATES`` production days (the chronological split would leave a split empty).
+    parsed, the target or the assigned raw material are invalid, there are fewer than
+    ``TRAIN_MIN_DATES`` production days (the chronological split would leave a split empty) or
+    a split would have fewer than ``TRAIN_MIN_ORDERS_PER_SPLIT`` orders.
     """
     missing = [col for col in REQUIRED_TRAIN_COLUMNS if col not in data.columns]
     if missing:
@@ -111,7 +113,34 @@ def prepare_training_frame(data: pd.DataFrame) -> pd.DataFrame:
             f"Se necesitan órdenes de al menos {TRAIN_MIN_DATES} fechas distintas para la "
             f"partición temporal train/validation/test (hay {n_dates})."
         )
+    check_split_sizes(processed)
     return processed
+
+
+def _split(processed: pd.DataFrame):
+    """``chronological_split`` with the configured fractions (config.yaml ``split``)."""
+    return trainer_core.chronological_split(
+        processed,
+        train_fraction=TRAIN_TRAIN_FRACTION,
+        validation_fraction=TRAIN_VALIDATION_FRACTION,
+    )
+
+
+def check_split_sizes(processed: pd.DataFrame) -> None:
+    """Raise ``ValueError`` if a split would have fewer than ``TRAIN_MIN_ORDERS_PER_SPLIT`` orders.
+
+    With a one-order validation or test split the metrics are degenerate (R² undefined, WAPE
+    dividing by ~0) and the retrained model would be stored in MLflow without warning.
+    """
+    train, validation, test, _ = _split(processed)
+    sizes = {"train": len(train), "validation": len(validation), "test": len(test)}
+    small = {name: size for name, size in sizes.items() if size < TRAIN_MIN_ORDERS_PER_SPLIT}
+    if small:
+        raise ValueError(
+            f"La partición temporal por días deja splits con menos de "
+            f"{TRAIN_MIN_ORDERS_PER_SPLIT} órdenes: {small}. Se necesitan más órdenes por fecha "
+            f"o más fechas."
+        )
 
 
 def build_pipeline():
@@ -154,7 +183,13 @@ def _score(model, data: pd.DataFrame, prefix: str, notes: list[str]) -> dict[str
         notes.append(
             f"{prefix}: una sola clase de {TARGET_CLASS}; no se calculan las métricas de umbral."
         )
-    return {key: float(value) for key, value in metrics.items()}
+    if float(np.abs(data[TARGET_KG].to_numpy(dtype=float)).sum()) <= 0.0:
+        notes.append(f"{prefix}: el excedente real suma 0 kg; {prefix}_wape no es interpretable.")
+    metrics = {key: float(value) for key, value in metrics.items()}
+    undefined = sorted(key for key, value in metrics.items() if not np.isfinite(value))
+    if undefined:
+        notes.append(f"{prefix}: métricas no definidas con estos datos: {undefined}.")
+    return metrics
 
 
 def _bundle(model, cutoffs: dict[str, str]) -> dict[str, Any]:
@@ -184,11 +219,7 @@ def fit_and_evaluate(processed: pd.DataFrame) -> TrainResult:
     """Split, fit on train (→ validation), refit on train+validation (→ test), build bundle."""
     # pylint: disable=protected-access  # verbatim private helpers of the original trainer
     started = time.perf_counter()
-    train, validation, test, cutoffs = trainer_core.chronological_split(
-        processed,
-        train_fraction=TRAIN_TRAIN_FRACTION,
-        validation_fraction=TRAIN_VALIDATION_FRACTION,
-    )
+    train, validation, test, cutoffs = _split(processed)
     notes: list[str] = []
     development_model = build_pipeline()
     development_model.fit(train[PREDICTOR_COLUMNS], trainer_core._relative_target(train))

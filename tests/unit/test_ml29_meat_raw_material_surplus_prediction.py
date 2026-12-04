@@ -46,6 +46,10 @@ PREFIX = f"/models/{MODEL_ID}"
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 MANIFEST = REPO_ROOT / "inbox" / "a29" / "manifest.yaml"
 ARTIFACT = REPO_ROOT / "artifacts" / ARTIFACT_FOLDER_NAME / MODEL_FILENAME
+TEST_SPLIT = REPO_ROOT / "inbox" / "a29" / "codigo" / "data" / "splits" / "test.csv"
+# Delivered predictions are reproduced exactly (Δ 0,00 kg); the API rounds to 0.01 kg. The
+# wider manifest tolerance is for the verification report, not for this regression test.
+GOLDEN_ABS_KG = 0.01
 
 # Golden caso_001 (OP-006440 of the delivered test split): only used for the HTTP wiring tests.
 INLINE_ORDER = {
@@ -313,6 +317,18 @@ def test_train_needs_three_dates():
         training.prepare_training_frame(_synthetic_orders(n_days=2))
 
 
+def test_train_rejects_split_with_a_single_order():
+    """Three dates whose test day has one order: 400 before training (R² would be undefined)."""
+    table = _synthetic_orders(n_days=3)
+    last_day = table["fecha_produccion"].max()
+    table = pd.concat([
+        table[table["fecha_produccion"] != last_day],
+        table[table["fecha_produccion"] == last_day].head(1),
+    ])
+    with pytest.raises(ValueError, match="menos de 2"):
+        training.prepare_training_frame(table)
+
+
 def test_train_rejects_non_positive_assigned_mp():
     """The trainer needs a positive assigned raw material (it divides by it)."""
     table = _synthetic_orders()
@@ -344,6 +360,46 @@ def test_batch_reports_invalid_rows_and_ranks_the_rest(trained):
     assert all(p["accion_sugerida"] == "ninguna" for p in predictions if p["revisar"] == 0)
     by_row = {p["row"]: p for p in predictions}
     assert by_row[0]["id_orden"] == orders.loc[0, "id_orden"]
+
+
+@pytest.mark.parametrize(
+    ("column", "value"),
+    [("cantidad_mp_asignada_kg", "abc"), ("vida_util_restante_dias", "5 dias")],
+)
+def test_batch_non_numeric_value_is_error_row(trained, column, value):
+    """A non-numeric value in a numeric predictor makes that order an error row (no 500)."""
+    _, uploaded, table = trained
+    bundle = mlflow_utils._load(str(uploaded))  # pylint: disable=protected-access
+    orders = table.drop(columns=[TARGET_KG]).head(8).copy()  # one full day
+    orders[column] = orders[column].astype(object)
+    orders.loc[4, column] = value
+    predictions, errors = inference.predict_batch_frame(bundle, orders)
+    assert [e["row"] for e in errors] == [4]
+    assert column in errors[0]["error"]
+    assert sorted(p["rango_dia"] for p in predictions) == list(range(1, 8))
+    assert all(np.isfinite(p["excedente_estimado_kg"]) for p in predictions)
+
+
+def test_batch_numeric_coercion_keeps_clean_predictions(trained):
+    """Coercing the numeric columns does not change the predictions of a clean file."""
+    _, uploaded, table = trained
+    bundle = mlflow_utils._load(str(uploaded))  # pylint: disable=protected-access
+    orders = table.drop(columns=[TARGET_KG]).head(16).copy()
+    as_text = orders.astype({"vida_util_restante_dias": str})  # e.g. read as text, still numbers
+    clean, _ = inference.predict_batch_frame(bundle, orders)
+    texted, errors = inference.predict_batch_frame(bundle, as_text)
+    assert not errors
+    assert [p["excedente_estimado_kg"] for p in clean] == [
+        p["excedente_estimado_kg"] for p in texted]
+
+
+def test_batch_all_rows_non_numeric_is_contract_error(trained):
+    """If every order has a non-numeric value the request fails with a 422 naming the column."""
+    _, uploaded, table = trained
+    bundle = mlflow_utils._load(str(uploaded))  # pylint: disable=protected-access
+    orders = table.drop(columns=[TARGET_KG]).head(3).assign(consumo_teorico_receta_kg="n/d")
+    with pytest.raises(SurplusInputContractError, match="consumo_teorico_receta_kg"):
+        inference.predict_batch_frame(bundle, orders)
 
 
 def test_batch_without_predictor_column_is_contract_error(trained):
@@ -387,7 +443,7 @@ def test_stats_without_artifacts_reports_contract():
     reason="artefacto de ml29 no disponible en local",
 )
 def test_golden_inline_cases_with_delivered_artifact():
-    """Every inline golden case: surplus within tolerance, deterministic fields exact."""
+    """Every inline golden case reproduces the delivered prediction (±0.01 kg, rest exact)."""
     yaml = pytest.importorskip("yaml")
     cases = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["golden_cases"]
     instance = Ml29MeatRawMaterialSurplusPredictionPlugin()
@@ -397,7 +453,39 @@ def test_golden_inline_cases_with_delivered_artifact():
     for case in inline:
         got = instance.predict_inline(features=case["input"])
         exp = case["expected"]
-        assert abs(got.excedente_estimado_kg - exp["excedente_estimado_kg"]) <= case[
-            "tolerance_kg"], case["id"]
+        assert abs(got.excedente_estimado_kg - exp["excedente_estimado_kg"]) <= GOLDEN_ABS_KG, (
+            case["id"])
         assert got.umbral_relevancia_kg == exp["umbral_relevancia_kg"], case["id"]
+        assert got.supera_umbral_relevancia == exp["supera_umbral_relevancia"], case["id"]
         assert got.kg_sobre_necesidad_estimada == exp["kg_sobre_necesidad_estimada"], case["id"]
+        assert got.excedente_estimado_pct_mp_asignada == exp[
+            "excedente_estimado_pct_mp_asignada"], case["id"]
+
+
+@pytest.mark.skipif(
+    not (ARTIFACT.exists() and MANIFEST.exists() and TEST_SPLIT.exists()),
+    reason="artefacto de ml29 o split de test entregado no disponibles en local",
+)
+def test_golden_batch_days_with_delivered_artifact(tmp_path):
+    """Every batch golden day: same orders, kg ±0.01 and the exact daily review list."""
+    yaml = pytest.importorskip("yaml")
+    cases = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["golden_cases"]
+    instance = Ml29MeatRawMaterialSurplusPredictionPlugin()
+    instance.load()
+    test_split = pd.read_csv(TEST_SPLIT)
+    batch = [case for case in cases if case["mode"] == "batch"]
+    assert len(batch) >= 3
+    for case in batch:
+        day = case["id"].removeprefix("dia_")
+        path = tmp_path / f"{case['id']}.csv"
+        test_split[test_split["fecha_produccion"] == day].to_csv(path, index=False)
+        response = instance.predict_batch(data_path=str(path))
+        assert not response.errors, case["id"]
+        got = {p["id_orden"]: p for p in response.predictions}
+        assert sorted(got) == sorted(e["id_orden"] for e in case["expected"]), case["id"]
+        for exp in case["expected"]:
+            pred = got[exp["id_orden"]]
+            assert abs(pred["excedente_estimado_kg"] - exp["excedente_estimado_kg"]) <= (
+                GOLDEN_ABS_KG), (case["id"], exp["id_orden"])
+            for key in ("rango_dia", "revisar", "accion_sugerida"):
+                assert pred[key] == exp[key], (case["id"], exp["id_orden"], key)

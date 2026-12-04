@@ -3,8 +3,9 @@
 ``estimate_kg`` is the first half of the original ``run_inference`` (regressor → clip at 0 →
 fraction × assigned raw material) and the daily review list is built by the verbatim
 ``format_output``. The only additions are input checks: the 15 predictor columns must exist
-(the original stops too) and ``cantidad_mp_asignada_kg`` must be positive (manifest
-constraints); rows that break the latter are reported instead of predicted.
+(the original stops too), numeric predictors must be numbers (the original's
+``preprocess_dataset`` raises) and ``cantidad_mp_asignada_kg`` must be positive (manifest
+constraints); rows that break the last two are reported instead of predicted.
 """
 from __future__ import annotations
 
@@ -47,6 +48,25 @@ def check_columns(frame: pd.DataFrame) -> None:
         raise SurplusInputContractError(f"Faltan columnas predictoras: {missing}")
     if frame.empty:
         raise SurplusInputContractError("El fichero no contiene ninguna orden.")
+
+
+def coerce_numeric(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[Any, list[str]]]:
+    """Copy of ``frame`` with the numeric predictors as numbers, plus the rows that are not.
+
+    A non-empty value that is not a number (``"abc"``, ``"5 dias"``) is reported as
+    ``{row label: [columns]}``; empty cells stay NaN and the pipeline imputes them, as in the
+    original. Numeric columns of a clean file are returned unchanged.
+    """
+    work = frame.copy()
+    bad: dict[Any, list[str]] = {}
+    for column in NUMERIC_COLUMNS:
+        raw = work[column]
+        numeric = pd.to_numeric(raw, errors="coerce")
+        blank = raw.isna() | (raw.astype(str).str.strip() == "")
+        for idx in work.index[numeric.isna() & ~blank]:
+            bad.setdefault(idx, []).append(column)
+        work[column] = numeric
+    return work, bad
 
 
 def invalid_assigned_mask(frame: pd.DataFrame) -> np.ndarray:
@@ -113,22 +133,36 @@ def predict_batch_frame(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Predict every valid order of ``data``; return (predictions, error rows).
 
-    Orders without a positive ``cantidad_mp_asignada_kg`` cannot be estimated (the surplus is a
-    fraction of it): they are reported as error rows and left out of the daily ranking. If no
-    order is valid the whole request fails with ``NonPositiveAssignedRawMaterialError``.
+    Orders that cannot be estimated are reported as error rows and left out of the daily
+    ranking: a non-numeric value in a numeric predictor, or no positive
+    ``cantidad_mp_asignada_kg`` (the surplus is a fraction of it). If no order is valid the whole
+    request fails: ``SurplusInputContractError`` when some row has non-numeric values,
+    ``NonPositiveAssignedRawMaterialError`` otherwise.
     """
     check_columns(data)
-    invalid = invalid_assigned_mask(data)
-    errors = [
-        {
+    data, non_numeric = coerce_numeric(data)
+    non_positive = invalid_assigned_mask(data)
+    errors = []
+    for position, idx in enumerate(data.index):
+        if idx in non_numeric:
+            message = f"Valor no numérico en {', '.join(non_numeric[idx])}."
+        elif non_positive[position]:
+            message = NON_POSITIVE_MESSAGE
+        else:
+            continue
+        errors.append({
             ROW_COLUMN: int(idx),
             ID_COLUMN: _json_value(data.at[idx, ID_COLUMN]) if ID_COLUMN in data.columns else None,
-            "error": NON_POSITIVE_MESSAGE,
-        }
-        for idx in data.index[invalid]
-    ]
+            "error": message,
+        })
+    invalid = data.index.isin(list(non_numeric)) | non_positive
     valid = data.loc[~invalid]
     if valid.empty:
+        if non_numeric:
+            raise SurplusInputContractError(
+                "Ninguna orden se puede predecir: "
+                + " ".join(f"fila {e[ROW_COLUMN]}: {e['error']}" for e in errors[:5])
+            )
         raise NonPositiveAssignedRawMaterialError(
             f"Ninguna orden tiene una cantidad_mp_asignada_kg válida. {NON_POSITIVE_MESSAGE}"
         )

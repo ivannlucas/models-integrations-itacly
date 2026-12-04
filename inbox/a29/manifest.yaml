@@ -186,7 +186,7 @@ training:
     0,42791037). Con el pin del repo (scikit-learn 1.5.2) los árboles difieren: MAE 25,2518 kg,
     MAE rel. 2,1253 pp, R² 0,7378, sesgo −0,0036 kg, captura 0,42893 (KI-03).
   duracion_estimada: "[V] ~2 s de ajuste (2 fits HGB sobre 4.884 y 6.439 filas, CPU) con el dataset de referencia de 8.000 órdenes"
-  min_data: "al menos 3 fechas distintas para que train/validation/test no queden vacíos [C chronological_split]; el plugin lo comprueba antes y responde 400"
+  min_data: "al menos 3 fechas distintas para que train/validation/test no queden vacíos [C chronological_split] y al menos 2 órdenes en cada split (con 1, R² no está definido); el plugin lo comprueba antes de entrenar y responde 400"
 
 metrics_reported:
   dataset: test_hold_out_temporal
@@ -1053,7 +1053,9 @@ known_issues:
       rangos, unidades ni categorías (las desconocidas se ignoran por handle_unknown='ignore' y
       los NaN se imputan). El plugin lo mantiene, y añade solo la restricción con evidencia de
       código cantidad_mp_asignada_kg > 0 (excepción de dominio → 422). Para inline, el DTO
-      exige los 15 campos.
+      exige los 15 campos. En batch, un valor no numérico en una columna numérica (el original
+      falla en preprocess_dataset con errors="raise") deja esa orden en errors indicando la
+      columna, y el resto del lote se predice; si ninguna orden es válida, la respuesta es 422.
   - id: KI-10
     tipo: estructura_entrega
     descripcion: >
