@@ -17,6 +17,7 @@ assertions check behaviour (which model a request without run is served), not in
 Each fixture imports its plugin lazily: every plugin module is called ``plugin`` and several need
 optional heavy backends (torch, tensorflow) only when that case runs.
 """
+import contextlib
 import tempfile
 import threading
 import zipfile
@@ -760,6 +761,42 @@ def ml24(monkeypatch, tmp_path):
 
 
 @pytest.fixture
+def ml22(monkeypatch, tmp_path):
+    """ml22 plugin with model loading/inference replaced by a Probe; returns (probe, calls)."""
+    # pylint: disable-next=import-outside-toplevel
+    from app.plugins.ml22_dairy_raw_milk_price_forecast import plugin
+
+    probe = Probe()
+    monkeypatch.setattr(plugin.model_loader, "load_model_bundle",
+                        lambda: {"model": _FakeModel(BASE, probe), "sources": None,
+                                 "label": BASE})
+    monkeypatch.setattr(plugin, "download_user_model_from_mlflow",
+                        lambda run_id: ({"model": _FakeModel(f"USER-{run_id}", probe),
+                                         "sources": None, "label": run_id},
+                                        tempfile.mkdtemp()))
+
+    @contextlib.contextmanager
+    def opened_sources(_data_path):
+        yield None
+
+    monkeypatch.setattr(plugin, "opened_sources", opened_sources)
+
+    def run_inference(bundle, _sources, **_kwargs):
+        bundle["model"].probe.touch(bundle["model"].name)
+        raise _Stop
+
+    monkeypatch.setattr(plugin.inference, "run_inference", run_inference)
+    instance = plugin.Ml22DairyRawMilkPriceForecastPlugin()
+    instance.load()
+    sources_dir = str(tmp_path)
+    return probe, {
+        "predict_inline": lambda run_id: instance.predict_inline(features={}, mlflow_run_id=run_id),
+        "predict_batch": lambda run_id: instance.predict_batch(
+            data_path=sources_dir, mlflow_run_id=run_id),
+    }
+
+
+@pytest.fixture
 def ml26(monkeypatch, tmp_path):
     """ml26 plugin with model loading/inference replaced by a Probe; returns (probe, calls)."""
     # pylint: disable-next=import-outside-toplevel
@@ -871,7 +908,7 @@ CASES = [("ml5", "predict_inline"),
          ("ml9", "predict_inline"), ("ml9", "predict_batch"),
          ("ml2", "predict_inline"), ("ml2", "predict_batch"), ("ml2", "stats")] + [
     (name, method)
-    for name in ("ml1", "ml4", "ml6", "ml8", "ml13", "ml14", "ml17", "ml18", "ml21", "ml24",
+    for name in ("ml1", "ml4", "ml6", "ml8", "ml13", "ml14", "ml17", "ml18", "ml21", "ml22", "ml24",
                  "ml25", "ml26", "ml29", "ml30", "ml34", "ml35", "ml37", "ml38", "ml46")
     for method in ("predict_inline", "predict_batch")
 ]

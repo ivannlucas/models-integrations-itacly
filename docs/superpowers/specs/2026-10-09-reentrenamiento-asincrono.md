@@ -107,7 +107,7 @@ su `mlflow_run_id` (la plataforma ya crea un run por cada entrenamiento que lanz
 
 ## Dos flujos de reentreno (decisión 2026-10-25)
 
-- **Modelo base versionado** (ml13, 14, 15, 16, 17, 18, 19, 21, 23, 24): los llama el portal DATAGIA
+- **Modelo base versionado** (ml13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24): los llama el portal DATAGIA
   vía orquestador y cada reentreno sustituye el modelo base (`versions/<vN>/` + `current.json`).
   **Siguen síncronos por ahora:** `POST /train?wait=false` responde `501`. En asíncrono el proceso
   hijo publicaría la base sin que el proceso que sirve la recargara, y su `mlflow_run_id` es

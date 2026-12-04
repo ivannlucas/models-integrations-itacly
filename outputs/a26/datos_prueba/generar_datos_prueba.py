@@ -70,7 +70,7 @@ train_lots = pd.read_csv(CODE / "data/splits/train.csv.gz", usecols=["lot_id"]).
 lot_types = seq.drop_duplicates("lot_id").set_index("lot_id").wine_type
 picked = []
 for wt in ("red", "rose", "white"):
-    picked += sorted(l for l in train_lots if lot_types[l] == wt)[:4]
+    picked += sorted(lot for lot in train_lots if lot_types[lot] == wt)[:4]
 TRAIN_COLS = ["lot_id", "timestamp", "timestamp_index", "target_only", "wine_type", "volume_l",
               "ambient_temp_c", "stage", "stage_progress", "temperature_c", "dissolved_oxygen_mg_l",
               "density_g_ml", "co2_g_l", "free_sulfite_mg_l", "ph_lab", "free_sulfite_lab",

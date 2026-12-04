@@ -1,0 +1,4 @@
+case_id,http_status,motivo
+rechazo_historial_insuficiente,422,InsufficientHistoryError: menos de seq_len+1 semanas
+rechazo_horizonte_no_oficial,422,"validación del DTO: solo 4w, 12w y 26w"
+rechazo_fuentes_inexistentes,422,SourceDataError: no se encuentran los ficheros

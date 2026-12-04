@@ -74,7 +74,7 @@ def main(repo: Path) -> None:
             case_id = f"{cereal}_{categoria}"
             body = {"mode": "inline", "image_base64": base64.b64encode(data).decode("ascii")}
             (out / f"predict_inline_{case_id}.json").write_text(json.dumps(body) + "\n",
-                                                               encoding="utf-8")
+                                                                encoding="utf-8")
             rows.append({"id": case_id, "filename": name, "ground_truth_cereal": cereal,
                          "ground_truth_categoria": categoria})
 

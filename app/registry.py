@@ -431,6 +431,22 @@ from app.plugins.ml24_dairy_spatial_price_forecast.train_dto import (
     TrainResponse as Ml24_TrainResp,
 )
 
+from app.plugins.ml22_dairy_raw_milk_price_forecast.exceptions import (
+    InsufficientHistoryError as Ml22_InsufficientHistoryError,
+    SourceDataError as Ml22_SourceDataError,
+)
+from app.plugins.ml22_dairy_raw_milk_price_forecast.plugin import (
+    Ml22DairyRawMilkPriceForecastPlugin,
+)
+from app.plugins.ml22_dairy_raw_milk_price_forecast.predict_dto import (
+    PredictRequest as Ml22_Request,
+    PredictResponse as Ml22_Response,
+)
+from app.plugins.ml22_dairy_raw_milk_price_forecast.train_dto import (
+    TrainRequest as Ml22_TrainReq,
+    TrainResponse as Ml22_TrainResp,
+)
+
 from app.plugins.ml38_wine_machinery_fault_detection.exceptions import (
     FeatureContractError,
     UnsupportedOperatingConfigurationError,
@@ -895,6 +911,17 @@ REGISTRY: list[ModelEntry] = [
         ),
         train_request_type=Ml24_TrainReq,
         train_response_type=Ml24_TrainResp,
+    ),
+    ModelEntry(
+        model_id="ml22-dairy-raw-milk-price-forecast",
+        prefix="/models/ml22-dairy-raw-milk-price-forecast",
+        version="1.0.0",
+        plugin_class=Ml22DairyRawMilkPriceForecastPlugin,
+        predict_request_type=Ml22_Request,
+        predict_response_type=Ml22_Response,
+        extra_predict_exceptions=(Ml22_SourceDataError, Ml22_InsufficientHistoryError),
+        train_request_type=Ml22_TrainReq,
+        train_response_type=Ml22_TrainResp,
     ),
     ModelEntry(
         model_id="ml38-wine-machinery-fault-detection",

@@ -1,4 +1,4 @@
-# Reentreno que actualiza el modelo base (ml13, 14, 15, 16, 17, 18, 19, 21, 23, 24)
+# Reentreno que actualiza el modelo base (ml13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24)
 
 **Fecha:** 14 de octubre de 2026 · **Rama:** `feature/retrain-updates-base-model` (desde `main` 1c2ebe6)
 **Estado:** implementado (commit e34bb9d). Revisado el 15 de octubre de 2026: decisiones de operación
@@ -222,7 +222,7 @@ Al arrancar, si S3 falla al leer `current.json` o descargar, el modelo no carga,
 ## 6. Reglas del repo
 
 - `CLAUDE.md` y `.claude/skills/plugin-integration/SKILL.md`: la regla pasa a ser *"la base nunca se
-  sobrescribe en el sitio. En los modelos con `BASE_ARTIFACT_FOLDER` (13, 14, 15, 16, 17, 18, 19, 21, 23 y 24)
+  sobrescribe en el sitio. En los modelos con `BASE_ARTIFACT_FOLDER` (13, 14, 15, 16, 17, 18, 19, 21, 22, 23 y 24)
   cada `/train` publica una versión nueva en `versions/<vN>/` y mueve `current.json`. En el resto,
   el modelo reentrenado vive solo en su run de MLflow"*.
 - README: endpoints `/rollback` y el campo `base_version`.
@@ -470,3 +470,34 @@ es. El pin se mantiene por el resto de resultados de la tabla.
 `test_base_reload_per_model.py` (recarga real desde `versions/v1/` con los artefactos entregados).
 La lista de modelos que promueven su base del test de contrato MLflow se lee ahora del registro
 (`BASE_ARTIFACT_FOLDER`), con un test que la compara con la documentada.
+
+## 11. Ampliación a ml22 (03/12/2026)
+
+ml22 (precio de la leche cruda de vaca en España a 4, 12 y 26 semanas; modelo milk_v15 del equipo
+de IA) es un modelo de series temporales nuevo: se integra directamente con este patrón
+(`BASE_ARTIFACT_FOLDER` + `persist_retrained_bundle`) y sin front, SHAP ni ODD (§9).
+
+- **`/train` = esquema de producción del original** (`--eval-scheme final --outliers per_fold
+  --ensemble ml`): un modelo por horizonte con todas las semanas de objetivo observado, sin
+  holdout. El walk-forward 8 × 52 queda en `training.py` solo como evidencia de verificación.
+- **Entrada.** ZIP (local o s3://) o directorio con los 4 ficheros canónicos que escribe
+  `scripts/ingest_v15_sources.py` y el `milk_prices_status.json` opcional. La ingesta (xlsx del
+  MMO, exportaciones de Investing.com) queda fuera del plugin, en el script del entorno controlado.
+  `as_of` opcional (por defecto, hoy) fija la fecha de corte del dataset.
+- **Bundle.** El layout del artefacto entregado (`feature_reducer_reduced.joblib`,
+  `reduced_dataset.csv`, `fold_models/{4w,12w,26w}/fold_1/…`) más `data/` con las fuentes
+  recibidas, que pasan a ser las del modelo base (como el panel de ml21 o el dataset de ml19).
+  `outlier_bounds.json` y `data/milk_prices_status.json` se escriben siempre, para que la versión
+  nueva no herede los límites ni los meses provisionales de la anterior.
+- **Backend y semillas.** La GRU se reentrena con Keras 3 sobre torch (el original usa
+  TensorFlow), con semillas explícitas en las capas y el RNG de torch bifurcado y sembrado por
+  fold, nunca global. No es idéntico bit a bit al artefacto TF, pero sí reproducible: dos
+  reentrenos con los mismos datos dan ficheros idénticos (comprobado).
+- **TensorFlow fuera del proceso.** `model.save()` de Keras importaba TensorFlow solo para una
+  comprobación de tipos (+~460 MB junto al modelo servido); el plugin guarda con ese probe
+  desactivado.
+- **Coste.** 205 s en 12 hilos de CPU (memoria: 502 s en 48 núcleos); pico de memoria del proceso
+  servidor + reentreno, 0,60 GiB (cgroup, CPU): cabe en el límite de 2Gi.
+- **Tests.** `test_ml22_base_promotion.py`, `test_ml22_dairy_raw_milk_price_forecast.py` (con un
+  reentreno real reducido y su reproducibilidad) y el caso de ml22 en
+  `test_base_reload_per_model.py` y `test_user_model_isolation.py`.
