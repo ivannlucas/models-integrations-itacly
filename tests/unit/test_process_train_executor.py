@@ -2,9 +2,12 @@
 # pylint: disable=protected-access  # tests the watchdog/renice helpers and live child procs
 from __future__ import annotations
 
+import builtins
 import logging
 import os
+import sys
 import time
+import types
 
 import pytest
 
@@ -371,3 +374,51 @@ def test_child_uses_load_for_training_with_the_train_kwargs(tmp_path):
     record = store.get("run-lft")
     assert record.status is TrainJobStatus.SUCCEEDED, record.error
     assert _LoadForTrainingPlugin.seen == kwargs
+
+
+class _OrderRecordingPlugin(EchoTrainPlugin):
+    """Records when the child loads it, relative to the Keras import."""
+
+    events: list = []
+
+    def load_for_training(self, **train_kwargs) -> None:
+        """Records the load and marks the plugin ready to train."""
+        del train_kwargs
+        _OrderRecordingPlugin.events.append("plugin load")
+        self.loaded = True
+
+
+@pytest.mark.parametrize("backend, expected", [
+    ("torch", ["keras", "plugin load"]),
+    (None, ["plugin load"]),
+])
+def test_child_imports_keras_before_the_plugin_on_the_torch_backend(
+    tmp_path, monkeypatch, backend, expected,
+):
+    """With KERAS_BACKEND=torch the child imports Keras before the plugin can import TensorFlow.
+
+    Loading Triton (pulled in by Keras on torch) after TensorFlow segfaults the child: ml3's
+    training died with SIGSEGV in the pod. Keras is faked so the test stays light.
+    """
+    if backend is None:
+        monkeypatch.delenv("KERAS_BACKEND", raising=False)
+    else:
+        monkeypatch.setenv("KERAS_BACKEND", backend)
+    monkeypatch.setitem(sys.modules, "keras", types.ModuleType("keras"))
+    real_import = builtins.__import__
+
+    def spy(name, *args, **kwargs):
+        if name == "keras":
+            _OrderRecordingPlugin.events.append("keras")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", spy)
+    _OrderRecordingPlugin.events = []
+    store = FileJobStore(str(tmp_path))
+    _queue(store, "run-keras")
+    run_train_job(job_id="run-keras", plugin_class=_OrderRecordingPlugin,
+                  train_kwargs={"data_path": "x", "mlflow_run_id": "run-keras"},
+                  store=store, heartbeat_s=60)
+    monkeypatch.setattr(builtins, "__import__", real_import)
+    assert store.get("run-keras").status is TrainJobStatus.SUCCEEDED
+    assert _OrderRecordingPlugin.events == expected
