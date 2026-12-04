@@ -1,0 +1,148 @@
+{
+  "model_id": "a29",
+  "model_slug": "meat-raw-material-surplus-prediction",
+  "fecha": "Diciembre 2026",
+  "model_key": "ml29-meat-raw-material-surplus-prediction",
+  "version": "1.0.0 (memoria v3.1)",
+  "descripcion": "Herramienta de aviso temprano para plantas de embutidos y elaborados cárnicos. Antes de empezar a fabricar cada orden, estima cuántos kilos de la materia prima preparada sobrarán sin poder aprovecharse y, cada día, te señala las dos órdenes en las que conviene fijarse primero, con una pista de qué revisar.",
+  "objetivo": "Que el equipo de planificación, producción y almacén dedique su tiempo de revisión a las órdenes donde se prevé más sobrante, para poder actuar antes de que la materia prima pierda su utilidad. El beneficio en ahorro o reducción real de desperdicio está por demostrar: los resultados actuales proceden de datos simulados y requieren validación con datos reales antes de despliegue.",
+  "caso_uso": "1) Cuando la materia prima ya está asignada a las órdenes del día y antes de empezar a fabricar, cargas el listado de órdenes. 2) Obtienes, para cada orden, los kilos de sobrante previstos y su posición dentro del día. 3) Las dos órdenes con más sobrante previsto (si superan el mínimo relevante) quedan marcadas para revisar, con una sugerencia: adelantar el consumo de materia prima con poca vida útil, ajustar la cantidad liberada, buscar otra orden compatible en los próximos tres días o revisar el estado de la materia prima. 4) Tu equipo decide si actúa o no.",
+  "que_no_responde": "No te dice cuánta materia prima debes comprar o liberar ni cuál es la mejor decisión: solo qué órdenes conviene revisar hoy y por qué podría sobrar material.",
+  "entradas_contexto": "Los datos salen de la planificación de producción y del almacén en el momento en que la materia prima ya está asignada a la orden y todavía no se ha empezado a fabricar.",
+  "inputs": [
+    {
+      "nombre": "Fecha de producción",
+      "descripcion": "Día en que está programada la orden."
+    },
+    {
+      "nombre": "Familia de producto",
+      "descripcion": "Chorizo, salchichón, jamón cocido, mortadela, salchicha o bacon."
+    },
+    {
+      "nombre": "Materia prima principal",
+      "descripcion": "Cerdo magro, grasa de cerdo, vacuno, mezcla cárnica, ave o panceta."
+    },
+    {
+      "nombre": "Línea y turno",
+      "descripcion": "Línea de producción programada (picado, embutido, cocción, loncheado) y turno (mañana, tarde o noche)."
+    },
+    {
+      "nombre": "Proveedor",
+      "descripcion": "Proveedor de la materia prima."
+    },
+    {
+      "nombre": "Materia prima asignada",
+      "descripcion": "Kilos de materia prima liberados para la orden (tiene que ser mayor que cero)."
+    },
+    {
+      "nombre": "Consumo previsto por receta y tamaño del lote",
+      "descripcion": "Kilos que debería consumir la receta y kilos de producto que se planea fabricar."
+    },
+    {
+      "nombre": "Rendimiento habitual",
+      "descripcion": "Porcentaje de rendimiento que suele tener este proceso."
+    },
+    {
+      "nombre": "Estado de la materia prima",
+      "descripcion": "Días de vida útil que le quedan, índice de calidad, porcentaje de grasa e índice de cadena de frío."
+    },
+    {
+      "nombre": "Demanda compatible prevista (72 h)",
+      "descripcion": "Kilos que el plan vigente prevé consumir en otras órdenes compatibles en los próximos tres días. Debe ser la previsión del momento, no lo que se consumió después."
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "Sobrante estimado (kg y %)",
+      "descripcion": "Kilos de materia prima que se prevé que sobren tras fabricar la orden, y su peso sobre lo asignado.",
+      "interpretacion": "Cuanto mayor, más material en riesgo de desperdiciarse. Diferencias de pocos kilos entre órdenes no son significativas."
+    },
+    {
+      "nombre": "Mínimo relevante",
+      "descripcion": "Sobrante a partir del cual se considera que merece la pena revisar: 20 kg o el 2,5 % de lo asignado, lo que sea mayor.",
+      "interpretacion": "Es un valor provisional; debe acordarse con Operaciones."
+    },
+    {
+      "nombre": "Posición en el día y marca «revisar»",
+      "descripcion": "Lugar de la orden entre las del mismo día según el sobrante previsto, y si es una de las dos que conviene revisar.",
+      "interpretacion": "Revisa primero las marcadas. Si consultas una sola orden, siempre aparecerá en la posición 1: para la lista diaria carga todas las órdenes del día."
+    },
+    {
+      "nombre": "Kilos por encima de lo necesario",
+      "descripcion": "Materia prima asignada por encima de la que haría falta con el rendimiento habitual.",
+      "interpretacion": "Si es alto, probablemente se liberó material de más."
+    },
+    {
+      "nombre": "Acción sugerida",
+      "descripcion": "Pista de qué revisar en las órdenes marcadas: adelantar consumo por vida útil corta, ajustar la cantidad liberada, buscar una orden compatible en 72 h o revisar el estado de la materia prima.",
+      "interpretacion": "Es una regla sencilla y orientativa; no es la mejor decisión posible ni explica la causa del sobrante."
+    }
+  ],
+  "ejemplo_interpretacion": "Si para una orden de jamón cocido con 1.000 kg asignados obtienes «excedente estimado 130 kg», «revisar = 1» y la acción «ajustar cantidad liberada», significa que es una de las dos órdenes del día con más sobrante previsto (por encima de los 25 kg que se consideran relevantes para ese tamaño) y que se ha liberado más materia prima de la que el rendimiento habitual necesita (unos 63 kg de más): conviene revisar la cantidad antes de fabricar. Una orden con 15 kg estimados y «revisar = 0» no requiere atención ese día.",
+  "margen_error": "En las pruebas, la estimación se desvía de media unos 25 kg por orden del sobrante real, y en 9 de cada 10 órdenes menos de 58 kg. Diferencias de unos pocos kilos entre dos órdenes no son significativas. Ocasionalmente se equivoca mucho (hasta 400 kg en el peor caso de prueba). Todas estas cifras proceden de datos simulados, no de una planta real.",
+  "revisar_manualmente": [
+    "Órdenes con mucha materia prima asignada o productos con sobrantes habitualmente altos (en las pruebas, la salchicha concentraba los mayores errores).",
+    "Valores fuera de lo habitual (por ejemplo, más de 2.750 kg asignados, rendimientos por debajo del 77 % o vida útil superior a 18 días) o productos, líneas o proveedores nuevos que la herramienta no conoce.",
+    "Días con muchas órdenes con sobrante previsto alto: solo se marcan dos y la tercera puede ser igual de importante.",
+    "Cuando la demanda prevista de los próximos tres días cambie después de hacer la consulta.",
+    "Antes de aplicar cualquier acción sugerida: es una pista orientativa, no una orden."
+  ],
+  "que_no_hace": [
+    "No recomienda cantidades de compra ni sustituye al sistema de aprovisionamiento.",
+    "No optimiza costes ni calcula ahorros: el sobrante evitado no está demostrado.",
+    "No ejecuta decisiones de forma automática ni modifica órdenes de producción.",
+    "No explica las causas del sobrante: la acción sugerida es una regla simple, no un diagnóstico.",
+    "No sirve para decisiones de calidad o seguridad alimentaria.",
+    "No usa redes neuronales evolutivas (ENN), a pesar del nombre del caso de uso."
+  ],
+  "puede_equivocarse": "Sí. En pruebas con datos simulados, revisando dos órdenes al día (menos de una de cada cinco) se habría concentrado algo más del 40 % de todo el sobrante, casi el doble que con una regla manual sencilla, pero con errores individuales que a veces superan los 100 kg. Esas cifras proceden íntegramente de datos sintéticos: requieren validación con datos reales antes de despliegue, empezando por una prueba en modo sombra. Es una ayuda para decidir qué revisar, no una garantía.",
+  "kpis": [
+    {
+      "kpi": "Sobrante concentrado en las órdenes revisadas (2 por día)",
+      "valor_umbral": "≥ 1,2 veces lo que consigue la regla manual de balance",
+      "descripcion": "CUMPLE en datos simulados: 42,8 % frente a 24,9 % (1,72 veces). Requiere validación con datos reales antes de despliegue."
+    },
+    {
+      "kpi": "Cercanía al máximo posible revisando 2 órdenes al día",
+      "valor_umbral": "≥ 85 % de lo alcanzable",
+      "descripcion": "CUMPLE en datos simulados: 92 %. Requiere validación con datos reales."
+    },
+    {
+      "kpi": "Reducción del error frente a una estimación fija",
+      "valor_umbral": "≥ 35 % menos error medio",
+      "descripcion": "CUMPLE en datos simulados: 48 % menos (25 kg frente a 49 kg de media)."
+    },
+    {
+      "kpi": "Sin tendencia a sobrestimar o infraestimar",
+      "valor_umbral": "Sesgo ≤ 5 % del sobrante medio",
+      "descripcion": "CUMPLE en datos simulados: 1,1 % (en 1 de 5 simulaciones alternativas no se cumplió)."
+    },
+    {
+      "kpi": "Reducción semanal real de kg de sobrante (propuesto para piloto)",
+      "valor_umbral": "Por definir con Operaciones",
+      "descripcion": "NO MEDIDO: requiere un piloto con datos reales comparando órdenes revisadas y no revisadas."
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Probado solo con datos simulados",
+      "descripcion": "Todas las cifras proceden de una planta simulada. Requiere validación con datos reales antes de despliegue, empezando por una prueba en paralelo sin cambiar la producción."
+    },
+    {
+      "tipo": "No es un optimizador de costes",
+      "descripcion": "Aunque el caso de uso se llama «optimización de costes», la herramienta solo prioriza qué revisar; no calcula la mejor decisión ni el ahorro."
+    },
+    {
+      "tipo": "Mínimo relevante y número de órdenes revisadas provisionales",
+      "descripcion": "Los 20 kg / 2,5 % y las 2 órdenes diarias son valores de prueba; deben ajustarse a la capacidad real del equipo."
+    },
+    {
+      "tipo": "Puede fallar en órdenes concretas",
+      "descripcion": "Aunque acierta de media, a veces se queda muy corto (en una prueba previó 63 kg y sobraron 466 kg)."
+    },
+    {
+      "tipo": "No avisa de datos raros",
+      "descripcion": "Acepta productos, proveedores o valores que no ha visto antes sin avisarte; en esos casos el resultado es poco fiable."
+    }
+  ]
+}

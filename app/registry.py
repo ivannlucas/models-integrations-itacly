@@ -447,6 +447,22 @@ from app.plugins.ml38_wine_machinery_fault_detection.train_dto import (
     TrainResponse as Ml38_TrainResp,
 )
 
+from app.plugins.ml29_meat_raw_material_surplus_prediction.exceptions import (
+    NonPositiveAssignedRawMaterialError,
+    SurplusInputContractError,
+)
+from app.plugins.ml29_meat_raw_material_surplus_prediction.plugin import (
+    Ml29MeatRawMaterialSurplusPredictionPlugin,
+)
+from app.plugins.ml29_meat_raw_material_surplus_prediction.predict_dto import (
+    PredictRequest as Ml29_Request,
+    PredictResponse as Ml29_Response,
+)
+from app.plugins.ml29_meat_raw_material_surplus_prediction.train_dto import (
+    TrainRequest as Ml29_TrainReq,
+    TrainResponse as Ml29_TrainResp,
+)
+
 
 # ── Registry entry dataclass ──────────────────────────────────────────────────
 
@@ -890,5 +906,16 @@ REGISTRY: list[ModelEntry] = [
         extra_predict_exceptions=(UnsupportedOperatingConfigurationError, FeatureContractError),
         train_request_type=Ml38_TrainReq,
         train_response_type=Ml38_TrainResp,
+    ),
+    ModelEntry(
+        model_id="ml29-meat-raw-material-surplus-prediction",
+        prefix="/models/ml29-meat-raw-material-surplus-prediction",
+        version="1.0.0",
+        plugin_class=Ml29MeatRawMaterialSurplusPredictionPlugin,
+        predict_request_type=Ml29_Request,
+        predict_response_type=Ml29_Response,
+        extra_predict_exceptions=(SurplusInputContractError, NonPositiveAssignedRawMaterialError),
+        train_request_type=Ml29_TrainReq,
+        train_response_type=Ml29_TrainResp,
     ),
 ]

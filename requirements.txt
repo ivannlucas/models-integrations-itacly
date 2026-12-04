@@ -35,7 +35,10 @@ torchvision==0.28.0
 # Detectron2 — must be installed from source after torch is available:
 #   python -m pip install --no-build-isolation \
 #     'git+https://github.com/facebookresearch/detectron2.git'
-setuptools==80.9.0
+# setuptools>=84.1.0 fixes PYSEC-2026-3447 and GHSA-xmj3-9gf7-h52w. Since setuptools 82 there is
+# no pkg_resources, which detectron2.model_zoo imports: ml5 resolves its config file without
+# importing that module (ml5 model_loader.model_zoo_config_file).
+setuptools==84.2.1
 
 opencv-python-headless
 lightgbm

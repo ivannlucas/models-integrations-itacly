@@ -169,6 +169,20 @@ from app.plugins.ml38_wine_machinery_fault_detection.train_dto import (
     TrainRequest as Ml38_TrainReq,
     TrainResponse as Ml38TrainResp,
 )
+from app.plugins.ml29_meat_raw_material_surplus_prediction.exceptions import (
+    NonPositiveAssignedRawMaterialError as Ml29NonPositiveMpError,
+    SurplusInputContractError as Ml29InputContractError,
+)
+from app.plugins.ml29_meat_raw_material_surplus_prediction.predict_dto import (
+    PredictBatchResponse as Ml29BatchResp,
+    PredictInlineResponse as Ml29InlineResp,
+    PredictRequest as Ml29_Request,
+    PredictResponse as Ml29_Response,
+)
+from app.plugins.ml29_meat_raw_material_surplus_prediction.train_dto import (
+    TrainRequest as Ml29_TrainReq,
+    TrainResponse as Ml29TrainResp,
+)
 from app.plugins.ml31_cereals_residue_optimizer.predict_dto import (
     PredictBatchResponse as Ml31ResidueBatchResp,
     PredictOptimizeResponse as Ml31ResidueOptimizeResp,
@@ -1133,6 +1147,72 @@ def _ml38_train(plugin: FakePlugin, *, data_path: str) -> Ml38TrainResp:
         n_groups=114,
         training_time_s=72.0,
         mlflow_run_id="run-test-ml38",
+        upload_warning=None,
+    )
+
+
+def _ml29_inline(plugin: FakePlugin, *, features: dict, model_key, threshold) -> Ml29InlineResp:
+    """Fake inline response for ml29 (golden caso_001, OP-006440, of the delivered test split)."""
+    _ = plugin, model_key, threshold
+    return Ml29InlineResp(
+        model_id="ml29-meat-raw-material-surplus-prediction",
+        id_orden=features.get("id_orden"),
+        fecha_produccion="2025-08-07",
+        familia_producto="jamon_cocido",
+        excedente_estimado_kg=130.09,
+        excedente_estimado_pct_mp_asignada=13.009,
+        umbral_relevancia_kg=25.0,
+        supera_umbral_relevancia=1,
+        rango_dia=1,
+        revisar=1,
+        kg_sobre_necesidad_estimada=63.1,
+        accion_sugerida="ajustar_cantidad_liberada",
+        xai_feature_values={"cantidad_mp_asignada_kg": 1000.0},
+    )
+
+
+def _ml29_batch(plugin: FakePlugin, *, data_path: str) -> Ml29BatchResp:
+    """Fake batch response for ml29: one order flagged for review and one that is not."""
+    _ = plugin, data_path
+    return Ml29BatchResp(
+        model_id="ml29-meat-raw-material-surplus-prediction",
+        predictions=[
+            {"row": 0, "id_orden": "OP-006440", "fecha_produccion": "2025-08-07",
+             "excedente_estimado_kg": 130.09, "rango_dia": 1, "revisar": 1,
+             "accion_sugerida": "ajustar_cantidad_liberada"},
+            {"row": 1, "id_orden": "OP-006441", "fecha_produccion": "2025-08-07",
+             "excedente_estimado_kg": 21.64, "rango_dia": 9, "revisar": 0,
+             "accion_sugerida": "ninguna"},
+        ],
+        output_path=None,
+        errors=[],
+        n_ordenes=2,
+        n_revisar=1,
+        daily_capacity=2,
+    )
+
+
+def _ml29_train(plugin: FakePlugin, *, data_path: str) -> Ml29TrainResp:
+    """Fake retraining response for ml29 (refit metrics with scikit-learn 1.5.2, manifest KI-03)."""
+    _ = plugin, data_path
+    return Ml29TrainResp(
+        detail="Reentrenamiento completado (Gradient Boosting, refit train+validation)",
+        test_mae_kg=25.2518,
+        test_rmse_kg=37.8578,
+        test_r2_kg=0.7378,
+        test_wape=0.386,
+        test_bias_kg=-0.0036,
+        test_mae_pp=2.1253,
+        test_capture_model=0.4289,
+        test_capture_balance_rule=0.2491,
+        test_capture_oracle=0.4652,
+        val_mae_pp=2.1645,
+        n_train=4884,
+        n_validation=1555,
+        n_test=1561,
+        split_cutoffs={"validation_start": "2025-03-14", "test_start": "2025-08-07"},
+        training_time_s=2.0,
+        mlflow_run_id="run-test-ml29",
         upload_warning=None,
     )
 
@@ -2813,6 +2893,7 @@ FAKE_FACTORIES: dict[str, tuple[Callable, Callable]] = {
     "ml15-wine-ipi-price-forecast": (_ml15_inline, _ml15_batch),
     "ml13-wine-price-fluctuation-prediction": (_ml13_inline, _ml13_batch),
     "ml38-wine-machinery-fault-detection": (_ml38_inline, _ml38_batch),
+    "ml29-meat-raw-material-surplus-prediction": (_ml29_inline, _ml29_batch),
 }
 
 
@@ -2973,6 +3054,7 @@ TRAIN_FACTORIES: dict[str, Callable] = {
     "ml6-meat-poultry-disease-classification": _ml6_poultry_train,
     "ml13-wine-price-fluctuation-prediction": _ml13_train,
     "ml38-wine-machinery-fault-detection": _ml38_train,
+    "ml29-meat-raw-material-surplus-prediction": _ml29_train,
 }
 
 
@@ -3394,6 +3476,17 @@ TEST_REGISTRY: list[ModelEntry] = [
         extra_predict_exceptions=(Ml38UnsupportedConfigError, Ml38FeatureContractError),
         train_request_type=Ml38_TrainReq,
         train_response_type=Ml38TrainResp,
+    ),
+    ModelEntry(
+        model_id="ml29-meat-raw-material-surplus-prediction",
+        prefix="/models/ml29-meat-raw-material-surplus-prediction",
+        version="1.0.0",
+        plugin_class=FakePlugin,
+        predict_request_type=Ml29_Request,
+        predict_response_type=Ml29_Response,
+        extra_predict_exceptions=(Ml29InputContractError, Ml29NonPositiveMpError),
+        train_request_type=Ml29_TrainReq,
+        train_response_type=Ml29TrainResp,
     ),
 ]
 
