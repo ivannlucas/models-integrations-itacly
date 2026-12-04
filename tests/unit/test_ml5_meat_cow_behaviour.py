@@ -1,5 +1,11 @@
 """Endpoint tests for the ``ml5-meat-cow-behaviour`` model."""
+import sys
+import types
+
+import pytest
+
 from app.domain.services.exceptions import InsufficientFramesError, InvalidVideoError
+from app.plugins.ml5_meat_cow_behaviour.model_loader import model_zoo_config_file
 
 PREFIX = "/models/ml5-meat-cow-behaviour"
 
@@ -89,3 +95,20 @@ def test_train_without_mlflow_run_id_is_422(client):
     """mlflow_run_id is required — no default, never a silent/unpersisted retrain."""
     resp = client.post(f"{PREFIX}/train", json={"data_path": "/tmp/x.zip"})
     assert resp.status_code == 422
+
+
+def test_model_zoo_config_file_does_not_import_model_zoo(tmp_path, monkeypatch):
+    """The detector config is resolved inside the detectron2 package without importing
+    detectron2.model_zoo, which needs pkg_resources (gone since setuptools 82)."""
+    cfg = tmp_path / "detectron2" / "model_zoo" / "configs" / "COCO-Detection" / "x.yaml"
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text("MODEL: {}\n", encoding="utf-8")
+    fake = types.ModuleType("detectron2")
+    fake.__file__ = str(tmp_path / "detectron2" / "__init__.py")
+    monkeypatch.setitem(sys.modules, "detectron2", fake)
+    monkeypatch.delitem(sys.modules, "detectron2.model_zoo", raising=False)
+
+    assert model_zoo_config_file("COCO-Detection/x.yaml") == str(cfg)
+    assert "detectron2.model_zoo" not in sys.modules
+    with pytest.raises(RuntimeError, match="not available"):
+        model_zoo_config_file("COCO-Detection/missing.yaml")

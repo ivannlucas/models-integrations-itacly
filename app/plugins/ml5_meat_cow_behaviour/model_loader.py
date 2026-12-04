@@ -5,6 +5,7 @@ Detectron2, pytorchvideo and ``torch.hub`` are imported lazily inside
 collection) does not require those heavy, source-installed dependencies.
 """
 import logging
+from pathlib import Path
 
 import torch
 from torch import nn
@@ -58,16 +59,29 @@ def _safe_device() -> str:
     return str(safe_torch_device())
 
 
+def model_zoo_config_file(config_path: str) -> str:
+    """Return the path of a config shipped in Detectron2's model zoo.
+
+    Same result as ``detectron2.model_zoo.get_config_file``, without importing
+    ``detectron2.model_zoo``: that module imports ``pkg_resources`` at import time, and
+    setuptools>=82 no longer ships ``pkg_resources`` (requirements.txt pins a newer
+    setuptools for its security fixes).
+    """
+    import detectron2  # pylint: disable=import-outside-toplevel
+
+    cfg_file = Path(detectron2.__file__).parent / "model_zoo" / "configs" / config_path
+    if not cfg_file.is_file():
+        raise RuntimeError(f"{config_path} not available in Detectron2's model zoo")
+    return str(cfg_file)
+
+
 def _load_detector(detector_path: str, device: str):
     """Build a Detectron2 Faster R-CNN predictor with the trained weights."""
-    from detectron2 import model_zoo  # pylint: disable=import-outside-toplevel
     from detectron2.config import get_cfg  # pylint: disable=import-outside-toplevel
     from detectron2.engine import DefaultPredictor  # pylint: disable=import-outside-toplevel
 
     cfg = get_cfg()
-    cfg.merge_from_file(
-        model_zoo.get_config_file("COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml")
-    )
+    cfg.merge_from_file(model_zoo_config_file("COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml"))
     cfg.MODEL.WEIGHTS = detector_path
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 1
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.5

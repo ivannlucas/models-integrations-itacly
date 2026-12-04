@@ -534,6 +534,35 @@ def ml38(monkeypatch, tmp_path):
     }
 
 
+# ── ml29 ──────────────────────────────────────────────────────────────────────
+
+@pytest.fixture
+def ml29(monkeypatch, tmp_path):
+    """ml29 plugin with bundle loading/inference replaced by a Probe; returns (probe, calls)."""
+    # pylint: disable-next=import-outside-toplevel
+    from app.plugins.ml29_meat_raw_material_surplus_prediction import inference, plugin
+
+    probe = Probe()
+    monkeypatch.setattr(plugin, "load_artifacts", lambda: _FakeModel(BASE, probe))
+    monkeypatch.setattr(plugin, "download_user_model_from_mlflow",
+                        lambda run_id: (_FakeModel(f"USER-{run_id}", probe), tempfile.mkdtemp()))
+
+    def use(bundle, *_args):
+        bundle.probe.touch(bundle.name)
+        raise _Stop
+
+    monkeypatch.setattr(inference, "predict_one", use)
+    monkeypatch.setattr(inference, "predict_batch_frame", use)
+    instance = plugin.Ml29MeatRawMaterialSurplusPredictionPlugin()
+    instance.load()
+    csv = _csv_with(tmp_path, ["cantidad_mp_asignada_kg"])
+    return probe, {
+        "predict_inline": lambda run_id: instance.predict_inline(features={}, mlflow_run_id=run_id),
+        "predict_batch": lambda run_id: instance.predict_batch(
+            data_path=csv, mlflow_run_id=run_id),
+    }
+
+
 # ── ml46 ──────────────────────────────────────────────────────────────────────
 
 @pytest.fixture
@@ -880,7 +909,7 @@ CASES = [("ml5", "predict_inline"),
          ("ml2", "predict_inline"), ("ml2", "predict_batch"), ("ml2", "stats")] + [
     (name, method)
     for name in ("ml1", "ml4", "ml6", "ml8", "ml13", "ml14", "ml17", "ml18", "ml21", "ml22", "ml24",
-                 "ml25", "ml26", "ml30", "ml34", "ml35", "ml37", "ml38", "ml46")
+                 "ml25", "ml26", "ml29", "ml30", "ml34", "ml35", "ml37", "ml38", "ml46")
     for method in ("predict_inline", "predict_batch")
 ]
 

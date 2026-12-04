@@ -1,0 +1,1086 @@
+# Manifest a29 — generado con el skill manifest-extraction (2026-12-03).
+# Fuentes: inbox/a29/codigo/ (repo del equipo de IA, tag v3.1 = commit 1247709) e
+# inbox/a29/entregable/ (memoria v3.1, 16/10/2026). [C] = código, [M] = memoria, [V] = verificado
+# ejecutando el código/artefacto entregado.
+model_id: ml29_meat_raw_material_surplus_prediction
+api_model_id: ml29-meat-raw-material-surplus-prediction
+sector: carnico
+nombre: "Desarrollo de un modelo para la optimización de costes operativos y producción"
+nombre_alternativo_portada: "Desarrollo de un modelo de ANN y ENN para la optimización de costes en procesos cárnicos (ENNAP)"
+nombre_fichero_memoria: "29 - Desarrollo de un modelo basado en ENN y algoritmos ANN para la optimización de costes operativos y producción v3.1.docx"
+descripcion_real: >
+  Predicción, antes de iniciar la transformación, de los kg de materia prima que quedarán como
+  excedente no reutilizable en cada orden de producción cárnica, y lista diaria de revisión
+  acotada a la capacidad del equipo (K órdenes/día con más excedente estimado que superan el
+  umbral de relevancia), con una acción sugerida por reglas deterministas. NO es una red ENN/ANN
+  ni un optimizador de costes (ver known_issues KI-01).
+version_entregable: "3.1"
+task_type: regression   # regresión tabular + postproceso determinista de priorización diaria
+framework:
+  # Entorno del equipo de IA [M Tabla 8] [C models/manifest_sha256.json]
+  - python==3.14.3
+  - scikit-learn==1.9.1
+  - numpy==2.5.4
+  - pandas==3.0.6
+  - scipy==1.18.1
+  - joblib==1.6.0
+  - PyYAML==6.0.3
+  # En este repo se sirve con el pin scikit-learn==1.5.2 (Python 3.12): ver KI-03.
+
+artifacts:
+  folder: models/artifacts/
+  files:
+    - name: modelo_excedentes.joblib
+      descripcion: >
+        dict serializado con joblib: regressor (sklearn Pipeline: FunctionTransformer(add_model_features)
+        → ColumnTransformer[mediana+StandardScaler | moda+OneHotEncoder(handle_unknown=ignore)] →
+        HistGradientBoostingRegressor), regressor_name, predictor_columns, alert, review, cutoffs,
+        target, prediction_mode='relative_to_assigned_raw_material', target_denominator,
+        target_definition.
+      size_bytes: 1557312
+      md5: 16cbcf04afda35bcff2bafe275d0540f
+      sha256: 6545215495938ca4092757281569e2ca13461f2d08d3c119849efb1eee574926  # = memoria Tabla 25 [V]
+      pickle_module_refs:
+        - src.data_processing.preprocess.add_model_features   # el plugin vendoriza y hace alias (KI-04)
+  plugin_folder: artifacts/ml29_meat_raw_material_surplus_prediction/
+  s3: s3://<STORAGE_BUCKET>/artifacts/fixed/ml29_meat_raw_material_surplus_prediction/
+
+inputs:
+  # 15 predictores preoperativos [C synthetic.PREDICTOR_COLUMNS] [M 3.4 Tabla 4, 4.3].
+  # Rangos = min/max del dataset procesado de 8.000 órdenes [V].
+  identificador:
+    - name: id_orden
+      type: str
+      required: false
+      description: "Identificador de la orden; no interviene en la predicción, enlaza entrada y salida [M 4.3]"
+  fixed:
+    - {name: fecha_produccion, type: date, format: "YYYY-MM-DD", description: "Fecha programada de la orden", train_range: ["2024-01-01", "2025-12-30"]}
+    - {name: familia_producto, type: categorical, domain: [bacon, chorizo, jamon_cocido, mortadela, salchicha, salchichon], description: "Familia de producto"}
+    - {name: tipo_materia_prima, type: categorical, domain: [ave, cerdo_magro, grasa_cerdo, mezcla_carnica, panceta, vacuno], description: "Materia prima principal"}
+    - {name: linea_produccion, type: categorical, domain: [L1_picado, L2_embutido, L3_coccion, L4_loncheado], description: "Línea programada"}
+    - {name: turno, type: categorical, domain: [manana, tarde, noche], description: "Turno operativo"}
+    - {name: proveedor_mp, type: categorical, domain: [proveedor_A, proveedor_B, proveedor_C, proveedor_D, proveedor_E], description: "Proveedor (ficticio)"}
+    - {name: cantidad_mp_asignada_kg, type: float, unit: kg, train_range: [350.0, 2750.0], description: "Materia prima liberada para la orden (> 0, ver constraints)"}
+    - {name: consumo_teorico_receta_kg, type: float, unit: kg, train_range: [329.57, 2695.51], description: "Consumo previsto según la receta"}
+    - {name: tamano_lote_planificado_kg, type: float, unit: kg, train_range: [290.0, 2350.0], description: "Producto planificado"}
+    - {name: vida_util_restante_dias, type: int, unit: dias, train_range: [1, 18], description: "Días hasta la caducidad de la MP"}
+    - {name: rendimiento_historico_pct, type: float, unit: "%", train_range: [77.33, 95.46], description: "Rendimiento esperado"}
+    - {name: indice_calidad_mp, type: float, train_range: [60.12, 100.0], description: "Calidad de la materia prima"}
+    - {name: porcentaje_grasa_mp, type: float, unit: "%", train_range: [5.0, 79.51], description: "Contenido graso"}
+    - {name: indice_cadena_frio, type: float, train_range: [62.07, 100.0], description: "Estado de conservación"}
+    - {name: demanda_compatible_72h_kg, type: float, unit: kg, train_range: [0.0, 1275.9], description: "Demanda compatible PLANIFICADA para las 72 h siguientes (nunca la realizada: fuga temporal) [M 3.3, 3.4]"}
+  control: null            # no hay variables de decisión: el modelo no optimiza (KI-01)
+  derived_if_missing: null # el original no deriva ningún predictor; NaN se imputa dentro del pipeline (mediana/moda) [C trainer._preprocessor] [M 4.3]
+  engineered_internally:   # dentro del pipeline serializado, no las aporta el usuario [C preprocess.add_model_features] [M Tabla 5]
+    - fecha_ordinal (días desde 2024-01-01)
+    - mes_sin / mes_cos
+    - dia_semana_sin / dia_semana_cos
+    - diferencia_asignada_teorica_kg
+    - ratio_asignacion_teorica
+    - ratio_demanda_compatible
+    - carga_estimada_linea (lote / capacidad de línea; capacidad 1.200 kg si la línea es desconocida)
+  total_features_regresor: 42   # 9 numéricas + 9 derivadas + 24 one-hot [M Tabla 5]
+
+outputs:
+  # Campos por orden [C postprocess.format_output] [M 4.4 Tabla 9-10]
+  predict_inline:
+    - {name: id_orden, type: str}
+    - {name: fecha_produccion, type: str}
+    - {name: familia_producto, type: str}
+    - {name: excedente_estimado_kg, type: float, unit: kg, description: "max(0, ratio estimado) × cantidad_mp_asignada_kg, redondeado a 2 decimales"}
+    - {name: excedente_estimado_pct_mp_asignada, type: float, unit: "%", description: "100 × kg / MP asignada, 3 decimales"}
+    - {name: umbral_relevancia_kg, type: float, unit: kg, formula: "max(20, 0.025 × cantidad_mp_asignada_kg)"}
+    - {name: supera_umbral_relevancia, type: int, description: "1 si excedente_estimado_kg >= umbral. Informativo"}
+    - {name: rango_dia, type: int, description: "Posición dentro de su día por kg estimados (1 = mayor); rank method='first'"}
+    - {name: revisar, type: int, formula: "rango_dia <= K (review.daily_capacity=2) y supera_umbral_relevancia"}
+    - {name: kg_sobre_necesidad_estimada, type: float, unit: kg, formula: "max(0, MP asignada − lote / clip(rend_hist/100, 0.5, 1)), 1 decimal"}
+    - {name: accion_sugerida, type: str, domain: [ninguna, adelantar_consumo_mp_vida_corta, ajustar_cantidad_liberada, buscar_orden_compatible_72h, revisar_estado_mp],
+       rules_in_order: ["revisar=0 → ninguna", "vida_util_restante_dias <= 3 → adelantar_consumo_mp_vida_corta",
+                        "sobreasignación >= umbral → ajustar_cantidad_liberada", "demanda planificada < excedente estimado → buscar_orden_compatible_72h",
+                        "resto → revisar_estado_mp"]}
+    - {name: excedente_observado_kg_solo_auditoria, type: float, optional: true, description: "Solo si la entrada trae excedente_post_transformacion_kg (evaluación retrospectiva) [M 4.4]"}
+  predict_batch: "Mismos campos por orden; filas ordenadas por fecha_produccion y rango_dia (como el original). rango_dia/revisar se calculan con todas las órdenes del CSV de cada día."
+  inline_semantics: >
+    Una petición inline es una sola orden: el original, sobre un CSV de una fila, devuelve
+    rango_dia=1 y revisar=supera_umbral_relevancia. El plugin reproduce ese comportamiento; la
+    lista diaria con K real requiere el modo batch con todas las órdenes del día (KI-05).
+
+constraints:
+  # Restricciones duras con evidencia en código. Las de negocio (umbral 20 kg / 2,5 %, K=2) son
+  # parámetros de política, no restricciones (memoria 3.3 y 10.1: "experimentales").
+  cantidad_mp_asignada_positiva:
+    regla: "cantidad_mp_asignada_kg > 0"
+    evidencia: "[C] trainer._relative_target: raise ValueError('La materia prima asignada debe ser positiva.'); el excedente se estima como fracción de la MP asignada y postprocess divide por ella"
+    plugin: "excepción de dominio local del plugin → 422 (app/domain no se modifica en esta integración)"
+  politica_revision:
+    alert: {absolute_threshold_kg: 20.0, assigned_fraction_threshold: 0.025}
+    review: {daily_capacity: 2}
+    fuente: "[C] config/config.yaml (= bundle['alert'], bundle['review'] del artefacto) [M 4.4 Tabla 10]"
+
+training:
+  supported: true
+  # Evidencia [C]: scripts/train.py → src/main.py train() → src/training/trainer.py::train_and_evaluate
+  # entrena el MISMO pipeline que se sirve (HistGradientBoostingRegressor dentro del Pipeline
+  # serializado en modelo_excedentes.joblib). El /train del plugin NO repite la comparativa de
+  # 5 candidatos (Dummy, Ridge, RF, MLP, HGB) ni la robustez de 5 semillas: hace refit de la
+  # arquitectura seleccionada y desplegada (regla plugin-integration).
+  source: codigo_entrenamiento   # src/training/trainer.py, config/config.yaml; memoria 6.1-6.3, Tabla 14
+  target_column: excedente_post_transformacion_kg
+  target_transform: "y = excedente_post_transformacion_kg / cantidad_mp_asignada_kg (fracción de MP asignada) [C trainer._relative_target] [M 3.3]"
+  required_columns:
+    - fecha_produccion
+    - familia_producto
+    - tipo_materia_prima
+    - linea_produccion
+    - turno
+    - proveedor_mp
+    - cantidad_mp_asignada_kg
+    - consumo_teorico_receta_kg
+    - tamano_lote_planificado_kg
+    - vida_util_restante_dias
+    - rendimiento_historico_pct
+    - indice_calidad_mp
+    - porcentaje_grasa_mp
+    - indice_cadena_frio
+    - demanda_compatible_72h_kg
+    - excedente_post_transformacion_kg
+  optional_columns:
+    id_orden: "si viene, se eliminan duplicados por id_orden (keep='last') como preprocess_dataset [C]"
+    excedente_relevante: >
+      etiqueta secundaria de evaluación (solo métricas de umbral y precision de la lista). Si no
+      viene se calcula con su definición documentada: excedente >= max(20 kg, 2,5 % MP asignada)
+      [C synthetic.py L367-368] [M 3.3]
+  hyperparams:
+    split: {tipo: cronologico_por_fechas_completas, train_fraction: 0.60, validation_fraction: 0.20, test_fraction: 0.20}   # [C trainer.chronological_split] [M 3.5, 6.3]
+    final_fit: "train + validation (6.439 órdenes en la referencia), evaluación única en test [C] [M 6.1]"
+    preprocessing: "SimpleImputer(median)+StandardScaler en numéricas y derivadas; SimpleImputer(most_frequent)+OneHotEncoder(handle_unknown='ignore', sparse_output=False) en categóricas"
+    model: HistGradientBoostingRegressor
+    learning_rate: 0.045
+    max_iter: 420
+    max_leaf_nodes: 31
+    min_samples_leaf: 16
+    l2_regularization: 0.40
+    early_stopping: false
+    random_state: 43          # seed (42) + 1 [C trainer._candidate_regressors] [M 6.1, Tabla 14]
+    alert: {absolute_threshold_kg: 20.0, assigned_fraction_threshold: 0.025}
+    review_daily_capacity: 2
+  metrics_returned:
+    # Las mismas que reporta la memoria (Tabla 13, 17, 18, 20) para poder compararlas
+    - test_mae_kg
+    - test_rmse_kg
+    - test_r2_kg
+    - test_wape
+    - test_bias_kg
+    - test_mae_pp            # MAE relativo, puntos porcentuales de MP asignada
+    - test_capture_model     # captura con K=2
+    - test_capture_balance_rule
+    - test_capture_oracle
+    - val_mae_pp             # modelo ajustado solo con train, evaluado en validación (Tabla 13)
+    - n_train
+    - n_validation
+    - n_test
+    - training_time_s
+  reproduccion: >
+    [V] El refit portado del original reproduce EXACTAMENTE las métricas declaradas con
+    scikit-learn 1.9.1 (MAE test 25,361915671736128 kg, sesgo +0,728761747 kg, captura
+    0,42791037). Con el pin del repo (scikit-learn 1.5.2) los árboles difieren: MAE 25,2518 kg,
+    MAE rel. 2,1253 pp, R² 0,7378, sesgo −0,0036 kg, captura 0,42893 (KI-03).
+  duracion_estimada: "[V] ~2 s de ajuste (2 fits HGB sobre 4.884 y 6.439 filas, CPU) con el dataset de referencia de 8.000 órdenes"
+  min_data: "al menos 3 fechas distintas para que train/validation/test no queden vacíos [C chronological_split] y al menos 2 órdenes en cada split (con 1, R² no está definido); el plugin lo comprueba antes de entrenar y responde 400"
+
+metrics_reported:
+  dataset: test_hold_out_temporal
+  periodo_test: ["2025-08-07", "2025-12-30"]
+  n_samples_test: 1561
+  split: "60/20/20 por fechas completas"
+  random_seed: 42
+  source: "inbox/a29/codigo/models/metrics/final_model_metrics.json + memoria Tablas 17-21"
+  regression_relative:
+    mae_pp: 2.1317370010147316
+    rmse_pp: 2.857266526689154
+    r2_ratio: 0.6653765961250048
+    bias_pp: 0.09908168563987471
+  regression_total_kg:
+    mae_kg: 25.361915671736128
+    rmse_kg: 37.94697028303061
+    r2: 0.7365757154355648
+    wape: 0.38772820917311923
+    bias_kg: 0.728761747054837
+  review_list_k2:
+    fraction_orders_reviewed: 0.18641896220371557
+    capture_model: 0.4279103744407363
+    capture_balance_rule: 0.24907509224593533
+    capture_oracle: 0.4652036266099212
+    capture_ratio_vs_balance_rule: 1.7179974544312124
+    capture_fraction_of_oracle: 0.919834562681826
+    precision_relevant_in_reviewed: 0.9312714776632303
+  validation_mae_pp: 2.159993404448138
+  abs_error_percentiles_kg: {p50: 17.78, p75: 34.33, p90: 57.69, p95: 75.05, p99: 118.87, max: 403.19}
+  acceptance_criteria_preregistered:   # [C acceptance_criteria.json] [M Tabla 19]
+    min_capture_ratio_vs_balance_rule: {umbral: 1.20, observado: 1.718, cumple: true}
+    min_capture_fraction_of_oracle: {umbral: 0.85, observado: 0.920, cumple: true}
+    min_mae_kg_reduction_vs_dummy: {umbral: 0.35, observado: 0.482, cumple: true}
+    max_abs_bias_fraction_of_mean_excess: {umbral: 0.05, observado: 0.011, cumple: true}
+  robustness_5_seeds: "MAE 24,7 ± 0,6 kg; R² 0,728 ± 0,034; captura 42,5 % ± 0,8 %; 4/5 semillas cumplen los 4 criterios (la 202 falla el de sesgo) [M 7.5]"
+  datos: "100 % sintéticos: ninguna cifra acredita ahorro ni reducción real de excedente (KI-02)"
+
+# ── Golden cases ──────────────────────────────────────────────────────────────────────────────
+# Fuente: data/splits/test.csv (input, precisión completa) + data/predictions/test_predictions.csv
+# (expected = salida del código y artefacto del equipo de IA). Selección reproducible con el
+# script de extracción (17 órdenes inline variadas + 3 días completos en batch).
+# Tolerancia (skill verification: "2× el MAE relativo reportado"): la memoria reporta el MAE
+# relativo en puntos porcentuales de la MP asignada (2,1317 pp, Tabla 17), así que por orden:
+#   tolerance_kg = 2 × 0,021317 × cantidad_mp_asignada_kg   sobre excedente_estimado_kg.
+# Los campos deterministas (umbral, supera_umbral, kg_sobre_necesidad, rango_dia, revisar,
+# accion_sugerida) se comparan exactos. observed_kg_solo_referencia es el valor real del
+# dataset: NO se usa para aprobar/suspender (el modelo tiene MAE 25 kg), solo como contexto.
+golden_cases:
+- id: caso_001
+  source: dataset_test_split
+  mode: inline
+  why: revisar=1, accion ajustar_cantidad_liberada (rango 1 del 2025-08-07)
+  input:
+    id_orden: OP-006440
+    fecha_produccion: '2025-08-07'
+    familia_producto: jamon_cocido
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L3_coccion
+    turno: manana
+    proveedor_mp: proveedor_E
+    cantidad_mp_asignada_kg: 1000.0
+    consumo_teorico_receta_kg: 957.96
+    tamano_lote_planificado_kg: 860.0
+    vida_util_restante_dias: 5
+    rendimiento_historico_pct: 91.79
+    indice_calidad_mp: 69.91
+    porcentaje_grasa_mp: 13.99
+    indice_cadena_frio: 77.17
+    demanda_compatible_72h_kg: 0.0
+  expected:
+    excedente_estimado_kg: 130.09
+    excedente_estimado_pct_mp_asignada: 13.009
+    umbral_relevancia_kg: 25.0
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 63.1
+  tolerance_kg: 42.63
+  observed_kg_solo_referencia: 116.8
+- id: caso_002
+  source: dataset_test_split
+  mode: inline
+  why: revisar=1, accion adelantar_consumo_mp_vida_corta
+  input:
+    id_orden: OP-006457
+    fecha_produccion: '2025-08-07'
+    familia_producto: mortadela
+    tipo_materia_prima: mezcla_carnica
+    linea_produccion: L2_embutido
+    turno: manana
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 1040.0
+    consumo_teorico_receta_kg: 1015.47
+    tamano_lote_planificado_kg: 910.0
+    vida_util_restante_dias: 3
+    rendimiento_historico_pct: 88.66
+    indice_calidad_mp: 73.24
+    porcentaje_grasa_mp: 29.18
+    indice_cadena_frio: 71.07
+    demanda_compatible_72h_kg: 154.9
+  expected:
+    excedente_estimado_kg: 88.78
+    excedente_estimado_pct_mp_asignada: 8.537
+    umbral_relevancia_kg: 26.0
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 13.6
+  tolerance_kg: 44.34
+  observed_kg_solo_referencia: 87.62
+- id: caso_003
+  source: dataset_test_split
+  mode: inline
+  why: revisar=1, accion buscar_orden_compatible_72h
+  input:
+    id_orden: OP-006495
+    fecha_produccion: '2025-08-11'
+    familia_producto: bacon
+    tipo_materia_prima: panceta
+    linea_produccion: L4_loncheado
+    turno: noche
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 1000.0
+    consumo_teorico_receta_kg: 980.27
+    tamano_lote_planificado_kg: 810.0
+    vida_util_restante_dias: 4
+    rendimiento_historico_pct: 79.08
+    indice_calidad_mp: 70.66
+    porcentaje_grasa_mp: 44.35
+    indice_cadena_frio: 69.33
+    demanda_compatible_72h_kg: 43.9
+  expected:
+    excedente_estimado_kg: 124.75
+    excedente_estimado_pct_mp_asignada: 12.475
+    umbral_relevancia_kg: 25.0
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 0.0
+  tolerance_kg: 42.63
+  observed_kg_solo_referencia: 139.04
+- id: caso_004
+  source: dataset_test_split
+  mode: inline
+  why: revisar=1, accion revisar_estado_mp
+  input:
+    id_orden: OP-006462
+    fecha_produccion: '2025-08-08'
+    familia_producto: salchicha
+    tipo_materia_prima: ave
+    linea_produccion: L2_embutido
+    turno: noche
+    proveedor_mp: proveedor_D
+    cantidad_mp_asignada_kg: 2300.0
+    consumo_teorico_receta_kg: 2273.16
+    tamano_lote_planificado_kg: 1980.0
+    vida_util_restante_dias: 5
+    rendimiento_historico_pct: 85.06
+    indice_calidad_mp: 74.81
+    porcentaje_grasa_mp: 11.95
+    indice_cadena_frio: 79.02
+    demanda_compatible_72h_kg: 555.9
+  expected:
+    excedente_estimado_kg: 223.25
+    excedente_estimado_pct_mp_asignada: 9.707
+    umbral_relevancia_kg: 57.5
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 0.0
+  tolerance_kg: 98.06
+  observed_kg_solo_referencia: 362.75
+- id: caso_005
+  source: dataset_test_split
+  mode: inline
+  why: 'peor error absoluto del test (memoria 7.3: observado 466,06 kg, estimado 62,87 kg)'
+  input:
+    id_orden: OP-006739
+    fecha_produccion: '2025-09-03'
+    familia_producto: salchicha
+    tipo_materia_prima: ave
+    linea_produccion: L3_coccion
+    turno: tarde
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 2075.0
+    consumo_teorico_receta_kg: 2041.27
+    tamano_lote_planificado_kg: 1810.0
+    vida_util_restante_dias: 7
+    rendimiento_historico_pct: 91.3
+    indice_calidad_mp: 85.24
+    porcentaje_grasa_mp: 10.07
+    indice_cadena_frio: 90.5
+    demanda_compatible_72h_kg: 232.8
+  expected:
+    excedente_estimado_kg: 62.87
+    excedente_estimado_pct_mp_asignada: 3.03
+    umbral_relevancia_kg: 51.88
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 92.5
+  tolerance_kg: 88.47
+  observed_kg_solo_referencia: 466.06
+- id: caso_006
+  source: dataset_test_split
+  mode: inline
+  why: excedente estimado alto (buscar_orden_compatible_72h)
+  input:
+    id_orden: OP-006641
+    fecha_produccion: '2025-08-26'
+    familia_producto: salchicha
+    tipo_materia_prima: ave
+    linea_produccion: L2_embutido
+    turno: tarde
+    proveedor_mp: proveedor_E
+    cantidad_mp_asignada_kg: 2600.0
+    consumo_teorico_receta_kg: 2532.77
+    tamano_lote_planificado_kg: 2250.0
+    vida_util_restante_dias: 6
+    rendimiento_historico_pct: 88.6
+    indice_calidad_mp: 69.71
+    porcentaje_grasa_mp: 9.69
+    indice_cadena_frio: 74.13
+    demanda_compatible_72h_kg: 0.0
+  expected:
+    excedente_estimado_kg: 478.66
+    excedente_estimado_pct_mp_asignada: 18.41
+    umbral_relevancia_kg: 65.0
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 60.5
+  tolerance_kg: 110.85
+  observed_kg_solo_referencia: 581.45
+- id: caso_007
+  source: dataset_test_split
+  mode: inline
+  why: minima cantidad_mp_asignada_kg del test
+  input:
+    id_orden: OP-006707
+    fecha_produccion: '2025-09-01'
+    familia_producto: bacon
+    tipo_materia_prima: panceta
+    linea_produccion: L4_loncheado
+    turno: manana
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 400.0
+    consumo_teorico_receta_kg: 394.8
+    tamano_lote_planificado_kg: 330.0
+    vida_util_restante_dias: 16
+    rendimiento_historico_pct: 83.11
+    indice_calidad_mp: 90.98
+    porcentaje_grasa_mp: 43.5
+    indice_cadena_frio: 82.9
+    demanda_compatible_72h_kg: 18.4
+  expected:
+    excedente_estimado_kg: 13.62
+    excedente_estimado_pct_mp_asignada: 3.404
+    umbral_relevancia_kg: 20.0
+    supera_umbral_relevancia: 0
+    kg_sobre_necesidad_estimada: 2.9
+  tolerance_kg: 17.05
+  observed_kg_solo_referencia: 6.29
+- id: caso_008
+  source: dataset_test_split
+  mode: inline
+  why: maxima cantidad_mp_asignada_kg del test
+  input:
+    id_orden: OP-006729
+    fecha_produccion: '2025-09-03'
+    familia_producto: salchicha
+    tipo_materia_prima: ave
+    linea_produccion: L3_coccion
+    turno: manana
+    proveedor_mp: proveedor_B
+    cantidad_mp_asignada_kg: 2700.0
+    consumo_teorico_receta_kg: 2664.09
+    tamano_lote_planificado_kg: 2350.0
+    vida_util_restante_dias: 6
+    rendimiento_historico_pct: 92.23
+    indice_calidad_mp: 88.1
+    porcentaje_grasa_mp: 11.67
+    indice_cadena_frio: 80.81
+    demanda_compatible_72h_kg: 293.4
+  expected:
+    excedente_estimado_kg: 384.17
+    excedente_estimado_pct_mp_asignada: 14.228
+    umbral_relevancia_kg: 67.5
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 152.0
+  tolerance_kg: 115.11
+  observed_kg_solo_referencia: 491.89
+- id: caso_009
+  source: dataset_test_split
+  mode: inline
+  why: minimo excedente estimado del test
+  input:
+    id_orden: OP-006442
+    fecha_produccion: '2025-08-07'
+    familia_producto: jamon_cocido
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L3_coccion
+    turno: noche
+    proveedor_mp: proveedor_A
+    cantidad_mp_asignada_kg: 940.0
+    consumo_teorico_receta_kg: 910.33
+    tamano_lote_planificado_kg: 820.0
+    vida_util_restante_dias: 10
+    rendimiento_historico_pct: 90.16
+    indice_calidad_mp: 95.09
+    porcentaje_grasa_mp: 13.45
+    indice_cadena_frio: 90.14
+    demanda_compatible_72h_kg: 295.2
+  expected:
+    excedente_estimado_kg: 0.0
+    excedente_estimado_pct_mp_asignada: 0.0
+    umbral_relevancia_kg: 23.5
+    supera_umbral_relevancia: 0
+    kg_sobre_necesidad_estimada: 30.5
+  tolerance_kg: 40.08
+  observed_kg_solo_referencia: 0.0
+- id: caso_010
+  source: dataset_test_split
+  mode: inline
+  why: vida util minima
+  input:
+    id_orden: OP-006448
+    fecha_produccion: '2025-08-07'
+    familia_producto: chorizo
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L2_embutido
+    turno: manana
+    proveedor_mp: proveedor_D
+    cantidad_mp_asignada_kg: 525.0
+    consumo_teorico_receta_kg: 496.18
+    tamano_lote_planificado_kg: 430.0
+    vida_util_restante_dias: 1
+    rendimiento_historico_pct: 87.72
+    indice_calidad_mp: 74.76
+    porcentaje_grasa_mp: 10.24
+    indice_cadena_frio: 76.94
+    demanda_compatible_72h_kg: 105.0
+  expected:
+    excedente_estimado_kg: 72.97
+    excedente_estimado_pct_mp_asignada: 13.899
+    umbral_relevancia_kg: 20.0
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 34.8
+  tolerance_kg: 22.38
+  observed_kg_solo_referencia: 58.75
+- id: caso_011
+  source: dataset_test_split
+  mode: inline
+  why: familia bacon (fila central)
+  input:
+    id_orden: OP-007073
+    fecha_produccion: '2025-10-04'
+    familia_producto: bacon
+    tipo_materia_prima: panceta
+    linea_produccion: L4_loncheado
+    turno: tarde
+    proveedor_mp: proveedor_B
+    cantidad_mp_asignada_kg: 1100.0
+    consumo_teorico_receta_kg: 1075.7
+    tamano_lote_planificado_kg: 880.0
+    vida_util_restante_dias: 15
+    rendimiento_historico_pct: 83.36
+    indice_calidad_mp: 91.51
+    porcentaje_grasa_mp: 42.4
+    indice_cadena_frio: 96.31
+    demanda_compatible_72h_kg: 209.0
+  expected:
+    excedente_estimado_kg: 39.13
+    excedente_estimado_pct_mp_asignada: 3.558
+    umbral_relevancia_kg: 27.5
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 44.3
+  tolerance_kg: 46.9
+  observed_kg_solo_referencia: 35.78
+- id: caso_012
+  source: dataset_test_split
+  mode: inline
+  why: familia chorizo (fila central)
+  input:
+    id_orden: OP-007269
+    fecha_produccion: '2025-10-26'
+    familia_producto: chorizo
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L2_embutido
+    turno: tarde
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 1100.0
+    consumo_teorico_receta_kg: 1084.56
+    tamano_lote_planificado_kg: 970.0
+    vida_util_restante_dias: 8
+    rendimiento_historico_pct: 87.7
+    indice_calidad_mp: 92.76
+    porcentaje_grasa_mp: 12.38
+    indice_cadena_frio: 95.17
+    demanda_compatible_72h_kg: 75.4
+  expected:
+    excedente_estimado_kg: 1.64
+    excedente_estimado_pct_mp_asignada: 0.149
+    umbral_relevancia_kg: 27.5
+    supera_umbral_relevancia: 0
+    kg_sobre_necesidad_estimada: 0.0
+  tolerance_kg: 46.9
+  observed_kg_solo_referencia: 1.83
+- id: caso_013
+  source: dataset_test_split
+  mode: inline
+  why: familia jamon_cocido (fila central)
+  input:
+    id_orden: OP-007243
+    fecha_produccion: '2025-10-23'
+    familia_producto: jamon_cocido
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L3_coccion
+    turno: manana
+    proveedor_mp: proveedor_B
+    cantidad_mp_asignada_kg: 950.0
+    consumo_teorico_receta_kg: 940.79
+    tamano_lote_planificado_kg: 870.0
+    vida_util_restante_dias: 2
+    rendimiento_historico_pct: 92.35
+    indice_calidad_mp: 91.85
+    porcentaje_grasa_mp: 10.97
+    indice_cadena_frio: 90.73
+    demanda_compatible_72h_kg: 59.0
+  expected:
+    excedente_estimado_kg: 72.56
+    excedente_estimado_pct_mp_asignada: 7.638
+    umbral_relevancia_kg: 23.75
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 7.9
+  tolerance_kg: 40.5
+  observed_kg_solo_referencia: 51.73
+- id: caso_014
+  source: dataset_test_split
+  mode: inline
+  why: familia mortadela (fila central)
+  input:
+    id_orden: OP-007219
+    fecha_produccion: '2025-10-20'
+    familia_producto: mortadela
+    tipo_materia_prima: grasa_cerdo
+    linea_produccion: L2_embutido
+    turno: manana
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 1425.0
+    consumo_teorico_receta_kg: 1405.4
+    tamano_lote_planificado_kg: 1270.0
+    vida_util_restante_dias: 11
+    rendimiento_historico_pct: 91.73
+    indice_calidad_mp: 79.05
+    porcentaje_grasa_mp: 70.37
+    indice_cadena_frio: 88.04
+    demanda_compatible_72h_kg: 149.9
+  expected:
+    excedente_estimado_kg: 128.34
+    excedente_estimado_pct_mp_asignada: 9.006
+    umbral_relevancia_kg: 35.62
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 40.5
+  tolerance_kg: 60.75
+  observed_kg_solo_referencia: 114.2
+- id: caso_015
+  source: dataset_test_split
+  mode: inline
+  why: familia salchicha (fila central)
+  input:
+    id_orden: OP-007228
+    fecha_produccion: '2025-10-21'
+    familia_producto: salchicha
+    tipo_materia_prima: ave
+    linea_produccion: L2_embutido
+    turno: manana
+    proveedor_mp: proveedor_A
+    cantidad_mp_asignada_kg: 1100.0
+    consumo_teorico_receta_kg: 1052.93
+    tamano_lote_planificado_kg: 960.0
+    vida_util_restante_dias: 6
+    rendimiento_historico_pct: 90.51
+    indice_calidad_mp: 87.76
+    porcentaje_grasa_mp: 12.46
+    indice_cadena_frio: 84.68
+    demanda_compatible_72h_kg: 59.1
+  expected:
+    excedente_estimado_kg: 57.2
+    excedente_estimado_pct_mp_asignada: 5.2
+    umbral_relevancia_kg: 27.5
+    supera_umbral_relevancia: 1
+    kg_sobre_necesidad_estimada: 39.3
+  tolerance_kg: 46.9
+  observed_kg_solo_referencia: 0.0
+- id: caso_016
+  source: dataset_test_split
+  mode: inline
+  why: familia salchichon (fila central)
+  input:
+    id_orden: OP-007260
+    fecha_produccion: '2025-10-25'
+    familia_producto: salchichon
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L2_embutido
+    turno: manana
+    proveedor_mp: proveedor_A
+    cantidad_mp_asignada_kg: 780.0
+    consumo_teorico_receta_kg: 771.46
+    tamano_lote_planificado_kg: 660.0
+    vida_util_restante_dias: 5
+    rendimiento_historico_pct: 88.41
+    indice_calidad_mp: 100.0
+    porcentaje_grasa_mp: 13.01
+    indice_cadena_frio: 100.0
+    demanda_compatible_72h_kg: 219.3
+  expected:
+    excedente_estimado_kg: 0.0
+    excedente_estimado_pct_mp_asignada: 0.0
+    umbral_relevancia_kg: 20.0
+    supera_umbral_relevancia: 0
+    kg_sobre_necesidad_estimada: 33.5
+  tolerance_kg: 33.26
+  observed_kg_solo_referencia: 0.0
+- id: caso_017
+  source: dataset_test_split
+  mode: inline
+  why: no supera el umbral de relevancia
+  input:
+    id_orden: OP-006467
+    fecha_produccion: '2025-08-08'
+    familia_producto: jamon_cocido
+    tipo_materia_prima: cerdo_magro
+    linea_produccion: L3_coccion
+    turno: manana
+    proveedor_mp: proveedor_C
+    cantidad_mp_asignada_kg: 1880.0
+    consumo_teorico_receta_kg: 1836.22
+    tamano_lote_planificado_kg: 1680.0
+    vida_util_restante_dias: 8
+    rendimiento_historico_pct: 89.67
+    indice_calidad_mp: 84.17
+    porcentaje_grasa_mp: 15.45
+    indice_cadena_frio: 87.57
+    demanda_compatible_72h_kg: 219.3
+  expected:
+    excedente_estimado_kg: 41.88
+    excedente_estimado_pct_mp_asignada: 2.228
+    umbral_relevancia_kg: 47.0
+    supera_umbral_relevancia: 0
+    kg_sobre_necesidad_estimada: 6.5
+  tolerance_kg: 80.15
+  observed_kg_solo_referencia: 0.0
+- id: dia_2025-11-14
+  source: dataset_test_split
+  mode: batch
+  why: 'dia completo del test (22 ordenes): valida rango_dia, revisar y accion_sugerida'
+  input:
+    data_path_rows: data/splits/test.csv filtrado por fecha_produccion == 2025-11-14
+    n_ordenes: 22
+  expected:
+  - id_orden: OP-007503
+    excedente_estimado_kg: 250.78
+    rango_dia: 1
+    revisar: 1
+    accion_sugerida: revisar_estado_mp
+  - id_orden: OP-007502
+    excedente_estimado_kg: 212.85
+    rango_dia: 2
+    revisar: 1
+    accion_sugerida: buscar_orden_compatible_72h
+  - id_orden: OP-007496
+    excedente_estimado_kg: 130.93
+    rango_dia: 3
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007500
+    excedente_estimado_kg: 117.04
+    rango_dia: 4
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007497
+    excedente_estimado_kg: 97.85
+    rango_dia: 5
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007514
+    excedente_estimado_kg: 87.8
+    rango_dia: 6
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007513
+    excedente_estimado_kg: 80.08
+    rango_dia: 7
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007512
+    excedente_estimado_kg: 80.05
+    rango_dia: 8
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007498
+    excedente_estimado_kg: 72.72
+    rango_dia: 9
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007501
+    excedente_estimado_kg: 68.12
+    rango_dia: 10
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007516
+    excedente_estimado_kg: 54.36
+    rango_dia: 11
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007515
+    excedente_estimado_kg: 41.84
+    rango_dia: 12
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007510
+    excedente_estimado_kg: 33.06
+    rango_dia: 13
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007499
+    excedente_estimado_kg: 26.75
+    rango_dia: 14
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007505
+    excedente_estimado_kg: 24.51
+    rango_dia: 15
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007504
+    excedente_estimado_kg: 23.83
+    rango_dia: 16
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007495
+    excedente_estimado_kg: 19.41
+    rango_dia: 17
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007511
+    excedente_estimado_kg: 15.92
+    rango_dia: 18
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007508
+    excedente_estimado_kg: 7.97
+    rango_dia: 19
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007509
+    excedente_estimado_kg: 4.18
+    rango_dia: 20
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007506
+    excedente_estimado_kg: 0.0
+    rango_dia: 21
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-007507
+    excedente_estimado_kg: 0.0
+    rango_dia: 22
+    revisar: 0
+    accion_sugerida: ninguna
+  tolerance_kg: 2 x 0.02132 x cantidad_mp_asignada_kg de cada orden; rango_dia/revisar/accion_sugerida
+    exactos
+- id: dia_2025-09-12
+  source: dataset_test_split
+  mode: batch
+  why: 'dia completo del test (19 ordenes): valida rango_dia, revisar y accion_sugerida'
+  input:
+    data_path_rows: data/splits/test.csv filtrado por fecha_produccion == 2025-09-12
+    n_ordenes: 19
+  expected:
+  - id_orden: OP-006834
+    excedente_estimado_kg: 189.86
+    rango_dia: 1
+    revisar: 1
+    accion_sugerida: adelantar_consumo_mp_vida_corta
+  - id_orden: OP-006841
+    excedente_estimado_kg: 156.29
+    rango_dia: 2
+    revisar: 1
+    accion_sugerida: buscar_orden_compatible_72h
+  - id_orden: OP-006831
+    excedente_estimado_kg: 151.25
+    rango_dia: 3
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006840
+    excedente_estimado_kg: 143.6
+    rango_dia: 4
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006827
+    excedente_estimado_kg: 113.34
+    rango_dia: 5
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006844
+    excedente_estimado_kg: 112.32
+    rango_dia: 6
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006832
+    excedente_estimado_kg: 102.91
+    rango_dia: 7
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006829
+    excedente_estimado_kg: 93.66
+    rango_dia: 8
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006830
+    excedente_estimado_kg: 90.0
+    rango_dia: 9
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006842
+    excedente_estimado_kg: 85.87
+    rango_dia: 10
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006833
+    excedente_estimado_kg: 60.71
+    rango_dia: 11
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006828
+    excedente_estimado_kg: 30.31
+    rango_dia: 12
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006843
+    excedente_estimado_kg: 19.86
+    rango_dia: 13
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006839
+    excedente_estimado_kg: 12.74
+    rango_dia: 14
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006835
+    excedente_estimado_kg: 11.62
+    rango_dia: 15
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006836
+    excedente_estimado_kg: 7.47
+    rango_dia: 16
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006826
+    excedente_estimado_kg: 6.64
+    rango_dia: 17
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006837
+    excedente_estimado_kg: 1.0
+    rango_dia: 18
+    revisar: 0
+    accion_sugerida: ninguna
+  - id_orden: OP-006838
+    excedente_estimado_kg: 0.0
+    rango_dia: 19
+    revisar: 0
+    accion_sugerida: ninguna
+  tolerance_kg: 2 x 0.02132 x cantidad_mp_asignada_kg de cada orden; rango_dia/revisar/accion_sugerida
+    exactos
+- id: dia_2025-10-22
+  source: dataset_test_split
+  mode: batch
+  why: 'dia completo del test (1 ordenes): valida rango_dia, revisar y accion_sugerida'
+  input:
+    data_path_rows: data/splits/test.csv filtrado por fecha_produccion == 2025-10-22
+    n_ordenes: 1
+  expected:
+  - id_orden: OP-007239
+    excedente_estimado_kg: 1.65
+    rango_dia: 1
+    revisar: 0
+    accion_sugerida: ninguna
+  tolerance_kg: 2 x 0.02132 x cantidad_mp_asignada_kg de cada orden; rango_dia/revisar/accion_sugerida
+    exactos
+
+
+known_issues:
+  - id: KI-01
+    tipo: alcance_memoria_vs_titulo
+    requiere_decision_humana: true
+    descripcion: >
+      El título del caso de uso (portada: "optimización de costes operativos y producción";
+      ficha del proyecto: "modelo de ANN y ENN para la optimización de costes en procesos
+      cárnicos"; nombre del fichero: "basado en ENN y algoritmos ANN") no corresponde a lo
+      entregado. El modelo servido es un HistGradientBoostingRegressor (árboles, no ANN) que
+      estima kg de excedente, más reglas deterministas de priorización. La propia memoria dice
+      que las ENN "quedan fuera del alcance" (1.1), que la MLP (ANN) solo fue un candidato y
+      quedó 4.ª en validación (Tabla 13), y que no hay optimizador ("segunda fase", 10.1). El
+      registro de cambios muestra dos cambios de enfoque completos (v2.0 y v3.0). La memoria
+      SÍ sigue la estructura de secciones estándar del proyecto (10 capítulos), por eso no se
+      detuvo la extracción; queda pendiente decidir cómo se titula el modelo en las fichas y si
+      el entregable cumple el caso de uso contratado.
+  - id: KI-02
+    tipo: datos_sinteticos
+    descripcion: >
+      Dataset 100 % sintético (src/data_processing/synthetic.py, semilla 42). Coeficientes,
+      umbrales y distribuciones son supuestos del generador (memoria 1, 3.1, 3.2). Toda cifra de
+      negocio (captura del 42,8 % del excedente, 1,72× la regla de balance, ahorro potencial)
+      requiere validación con datos reales antes de despliegue: la memoria no acredita reducción
+      de excedente ni ahorro económico (7.5, 10.1).
+  - id: KI-03
+    tipo: version_libreria
+    descripcion: >
+      Artefacto serializado con scikit-learn 1.9.1 / Python 3.14.3 / numpy 2.5.4; el repo fija
+      scikit-learn==1.5.2 (Python 3.12) por el servicio XAI. [V] Con 1.5.2 el joblib carga con
+      InconsistentVersionWarning y reproduce bit a bit las 1.561 predicciones de
+      test_predictions.csv (Δ máx 0,0 kg; revisar y accion_sugerida 1.561/1.561 iguales). El
+      refit (/train) con 1.5.2 NO reproduce exacto (MAE test 25,2518 frente a 25,3619 kg; sesgo
+      −0,0036 frente a +0,7288 kg; captura 42,89 % frente a 42,79 %); con 1.9.1 el mismo código
+      reproduce exacto. La diferencia se debe solo a la versión de HistGradientBoosting. La
+      compatibilidad de pickles entre 1.9 y 1.5 no está garantizada por scikit-learn: cualquier
+      cambio del pin exige repetir la verificación.
+  - id: KI-04
+    tipo: pickle_module_path
+    descripcion: >
+      El Pipeline serializado contiene FunctionTransformer(add_model_features) referenciado como
+      src.data_processing.preprocess.add_model_features. Sin ese módulo importable joblib.load
+      falla. El plugin vendoriza la función (copia literal) y registra el alias en sys.modules
+      (mismo patrón que ml30/ml47). El servicio de explicabilidad necesitará el mismo alias para
+      cargar el artefacto base (skill explainability-integration). Los modelos reentrenados con
+      /train referencian la ruta del plugin, no src.*.
+  - id: KI-05
+    tipo: semantica_inline
+    descripcion: >
+      rango_dia, revisar y accion_sugerida dependen de todas las órdenes del mismo día. En
+      inline (una orden) el plugin reproduce lo que hace el original con un CSV de una fila:
+      rango_dia=1 y revisar=supera_umbral_relevancia. La lista diaria real (K=2 de ~11 órdenes)
+      solo se obtiene con /predict batch con todas las órdenes del día.
+  - id: KI-06
+    tipo: capacidad_K_fija
+    descripcion: >
+      K (review.daily_capacity=2) y el umbral de relevancia (20 kg / 2,5 %) se leen del propio
+      artefacto (bundle['review'], bundle['alert']), como el original. La memoria dice que K
+      "la fija el cliente" (7.2, 10.1): exponer K como parámetro de petición sería una
+      ampliación de producto, no implementada.
+  - id: KI-07
+    tipo: trazabilidad_git
+    descripcion: >
+      La memoria cita el commit d1889f1 (pre-registro de criterios) y 72f5802 (tag v3.1); ninguno
+      existe en el .git entregado. En el repo, v3.1 = 1247709 y el pre-registro es 1036e1d (como
+      dice el README), ambos del 16/10/2026 con 9 minutos de diferencia entre el pre-registro y
+      el commit de la lista diaria. Los SHA-256 de la Tabla 25 sí coinciden con los ficheros.
+      La propia memoria (7.5) advierte que los umbrales se fijaron conociendo los resultados de
+      la v3.0 sobre las mismas órdenes de test.
+  - id: KI-08
+    tipo: formato_memoria
+    descripcion: >
+      Varias celdas de la memoria (Tablas 9, 10, 19 y 22: "≤ K", "≤ 3 días", "≥ 1,20", sesgos
+      negativos "−4,38 kg") están dentro de controles de contenido (w:sdt) y python-docx/pandoc
+      las devuelven vacías. Se extrajeron leyendo todos los w:t; coinciden con config.yaml y
+      con los CSV de métricas. La fecha de portada (18-03-2026) no coincide con la de la
+      versión 3.1 (16/10/2026).
+  - id: KI-09
+    tipo: validacion_entrada
+    descripcion: >
+      El original solo comprueba que existan las 15 columnas (memoria 3.1, 4.3): no valida
+      rangos, unidades ni categorías (las desconocidas se ignoran por handle_unknown='ignore' y
+      los NaN se imputan). El plugin lo mantiene, y añade solo la restricción con evidencia de
+      código cantidad_mp_asignada_kg > 0 (excepción de dominio → 422). Para inline, el DTO
+      exige los 15 campos. En batch, un valor no numérico en una columna numérica (el original
+      falla en preprocess_dataset con errors="raise") deja esa orden en errors indicando la
+      columna, y el resto del lote se predice; si ninguna orden es válida, la respuesta es 422.
+  - id: KI-10
+    tipo: estructura_entrega
+    descripcion: >
+      El código llegó como inbox/a29/Codigo/ y Entregable/ (con mayúscula). .gitignore excluye
+      inbox/*/codigo/ y solo lo ignoraba en Windows (core.ignorecase=true); en Linux/CI se habrían
+      podido commitear 132 MB y un .git anidado. Renombrado a codigo/ y entregable/.
+      requirements.txt entregado: UTF-8 sin BOM, LF (sin el problema UTF-16LE habitual).
+      No se añaden dependencias nuevas al repo (sklearn, pandas, numpy y joblib ya están).
+  - id: KI-11
+    tipo: train_fidelidad
+    descripcion: >
+      /train porta chronological_split, el pipeline y los hiperparámetros del HGB seleccionado,
+      el refit sobre train+validation y la evaluación única en test con las fórmulas del
+      original (_regression_metrics, _relative_metrics, review_capture). No repite la
+      comparativa de 5 candidatos ni la robustez de 5 semillas, ni genera los CSV/figuras de
+      evidencias. El modelo reentrenado se guarda solo en el run de MLflow (a29 no es un modelo
+      que promueva su base).
+  - id: KI-12
+    tipo: licencia
+    descripcion: >
+      La memoria (3.1, 9.3, 10.3) indica que no hay licencia formal para código, datos ni
+      modelo; debe formalizarse antes de una distribución externa.
+  - id: KI-13
+    tipo: error_extremo
+    descripcion: >
+      Errores individuales grandes: P99 118,9 kg, máximo 403,2 kg (OP-006739, salchicha:
+      observado 466,06, estimado 62,87). Incluido como golden case (caso_005) para que conste
+      que el plugin reproduce también la infraestimación del modelo entregado.
