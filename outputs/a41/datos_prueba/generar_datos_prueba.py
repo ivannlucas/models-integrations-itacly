@@ -28,6 +28,7 @@ ZENODO_URL = "https://zenodo.org/api/records/3384388/files/-6_dB_fan.zip/content
 SR = 16000
 N_TRAIN_NORMAL = 40  # mínimo que admite fan: split 80/20 → 32 de train = batch_size (drop_last)
 INLINE = {"caso_001": "anomalo", "caso_012": "normal", "caso_013": "falso_positivo"}
+TRAIN_SNR = "-6_dB"  # combinación que reentrena train_fan_id00_-6dB.zip: fan/id_00/-6_dB
 
 
 class _HttpRangeFile(io.RawIOBase):
@@ -115,6 +116,21 @@ def main(repo: Path, cache: Path) -> None:
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+        zf.writestr("manifest.csv", buf.getvalue())
+
+    # ── predict batch con el modelo reentrenado: los mismos 22 WAV con snr=-6_dB, que es su
+    # SNR real y la única combinación que reentrena train_fan_id00_-6dB.zip (abajo). El run de
+    # MLflow de ese entrenamiento rechaza el manifest de predict_batch_golden.zip (0_dB). ──
+    with zipfile.ZipFile(out / "predict_batch_reentrenado_fan_id00_-6dB.zip", "w",
+                         zipfile.ZIP_DEFLATED) as zf:
+        for row in rows:
+            member = "fan/id_00/" + row["filename"]
+            zf.writestr(row["filename"], mono[member])
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=["filename", "machine", "machine_id", "snr"],
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows({**row, "snr": TRAIN_SNR} for row in rows)
         zf.writestr("manifest.csv", buf.getvalue())
 
     # ── esperados ──
