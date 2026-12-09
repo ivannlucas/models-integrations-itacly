@@ -19,6 +19,7 @@ Regenerar (descarga ~120 MB de Zenodo por rangos, ~1 min):
 | `predict_inline_caso_013_falso_positivo.json` | ídem | WAV normal que el modelo marca como anómalo (falso positivo documentado) |
 | `predict_batch_golden.zip` | `POST .../predict` con `{"mode": "batch", "data_path": "<ruta>"}` | `manifest.csv` (`filename,machine,machine_id,snr`) + los 22 WAV de los golden cases |
 | `expected_golden.csv` | — | `maha_score` y `predicted_label` esperados de los 22 casos (umbral 6.6067) |
+| `predict_batch_reentrenado_fan_id00_-6dB.zip` | `POST .../predict` batch con `mlflow_run_id` del train de abajo | Los mismos 22 WAV con `snr=-6_dB` en el `manifest.csv` (su SNR real), la combinación que reentrena `train_fan_id00_-6dB.zip` |
 | `train_fan_id00_-6dB.zip` | `POST .../train` con `{"data_path": "<ruta>", "mlflow_run_id": "<run>"}` | `-6_dB_fan/id_00/normal/` (40 WAV) + `abnormal/` (los 11 anómalos de los golden) |
 
 Tolerancias (manifest): `predicted_label` exacto; `maha_score` ±0,5 % relativo; `mse_score` **no se compara**
@@ -31,7 +32,10 @@ unidad pero no el SNR). Los valores esperados son los de esa combinación.
 **Train.** Entrena desde cero, con el procedimiento original, la combinación `fan/id_00/-6_dB`. El
 resultado se guarda **solo en el run de MLflow** y no toca el checkpoint base. Para predecir con él, hay que
 pasar `mlflow_run_id` y `"snr": "-6_dB"`. Con otra combinación responde `UserModelUnavailableError` y no
-recurre al modelo base. 40 normales es el mínimo para `fan`: el split 80/20 deja 32 de train, que es el
+recurre al modelo base; el mensaje dice qué combinaciones contiene el run. Por eso `predict_batch_golden.zip`
+(manifest con `0_dB`) falla fila a fila con el modelo reentrenado: en lote se usa
+`predict_batch_reentrenado_fan_id00_-6dB.zip`. Ojo: sus 11 normales (`normal/00000000`–`00000010`) están
+entre los 40 normales del ZIP de train, así que con el modelo reentrenado no son datos no vistos. 40 normales es el mínimo para `fan`: el split 80/20 deja 32 de train, que es el
 `batch_size`, y el original descarta el lote incompleto. Con menos clips, error explícito. Es una
 prueba de humo: con 32 clips el modelo no aprende casi nada (AUC 0,52). El reentrenamiento real usa los
 ~1000 normales de la combinación.

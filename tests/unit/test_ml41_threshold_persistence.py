@@ -228,6 +228,8 @@ def test_predict_with_run_missing_the_combination_fails_instead_of_serving_base(
         runtime.instance.predict_inline(features=FEATURES, mlflow_run_id="run-1")
     batch = runtime.instance.predict_batch(data_path=str(runtime.batch), mlflow_run_id="run-1")
     assert "fan/id_00/0_dB" in batch.predictions[0]["error"]
+    # The message names what the run does hold, so the user can fix the manifest.
+    assert "solo incluye: fan/id_02/0_dB" in batch.predictions[0]["error"]
     assert "predicted_label" not in batch.predictions[0]
 
 

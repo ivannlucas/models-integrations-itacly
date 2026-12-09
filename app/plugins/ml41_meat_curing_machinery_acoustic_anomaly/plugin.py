@@ -312,10 +312,15 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
                 if key in combinations:
                     return combinations[key], tmp
                 shutil.rmtree(tmp, ignore_errors=True)
+                # Say which combinations the run does hold: a batch manifest (machine,
+                # machine_id, snr per row) easily asks for another one, and the message is
+                # what the platform user reads.
+                held = ", ".join("/".join(c) for c in sorted(combinations)) or "ninguna"
                 raise UserModelUnavailableError(
-                    f"El run de MLflow '{mlflow_run_id}' no contiene un modelo reentrenado para "
-                    f"la combinación {machine}/{machine_id}/{snr}. No se usa el modelo base en "
-                    "su lugar: reentrena esa combinación o predice sin mlflow_run_id."
+                    f"El modelo reentrenado (run de MLflow '{mlflow_run_id}') no incluye la "
+                    f"combinación {machine}/{machine_id}/{snr}; solo incluye: {held}. No se usa "
+                    "el modelo base en su lugar: indica una de esas combinaciones (en el "
+                    "manifest.csv, en lote), reentrena esta o predice con el modelo base."
                 )
         self._require_loaded()
         loaded = self._cache.get(machine, machine_id, snr, self._device)
