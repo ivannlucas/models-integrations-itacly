@@ -144,7 +144,7 @@
     },
     {
       "tipo": "El fallback sin imagen NO clasifica patología",
-      "descripcion": "Cuando no se aporta imagen, el sistema usa un experto RandomForest que solo estima el riesgo (metodo=RIESGO_TABULAR_EXPERT, enfermedad=IMAGEN_NO_DISPONIBLE). El RandomForest clasificador existe como artefacto pero no se invoca para diagnosticar: su accuracy real aislada es del 11,6% sobre 15 clases (ver métricas), casi aleatoria."
+      "descripcion": "Cuando no se aporta imagen, el sistema usa un experto RandomForest que solo estima el riesgo (Metodo=RIESGO_TABULAR_EXPERT, Prediccion=IMAGEN_NO_DISPONIBLE). El RandomForest clasificador existe como artefacto pero no se invoca para diagnosticar: su accuracy real aislada es del 11,6% sobre 15 clases (ver métricas), casi aleatoria."
     },
     {
       "tipo": "El índice de riesgo apenas tiene capacidad predictiva",
