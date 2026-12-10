@@ -40,6 +40,8 @@ CLASSES = (
 HEALTHY_CLASSES = ("HEALTHY_HOJA", "HEALTHY_RACIMO")
 # predictor.py::run_inference_tabular_only, modo desacoplado
 NO_IMAGE_LABEL = "IMAGEN_NO_DISPONIBLE"
+# predictor.py::predict_dataframe: Nombre_Imagen of a row without photo (Path_Imagen N/A)
+NO_IMAGE_NAME = "SIN_IMAGEN"
 
 IMAGE_SIZE = (224, 224)
 # keras/src/applications/efficientnet.py::IMAGENET_STDDEV_RGB -- copiado aqui (modulo privado de

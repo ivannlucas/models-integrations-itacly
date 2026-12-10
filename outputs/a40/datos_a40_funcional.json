@@ -1,7 +1,7 @@
 {
   "model_id": "a40",
   "model_slug": "meat-refrigeration-aeration-fault-diagnosis",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml40-meat-refrigeration-aeration-fault-diagnosis",
   "version": "1.0.0",
   "descripcion": "Sistema de vigilancia que revisa, ciclo a ciclo, el funcionamiento de los equipos de refrigeración y de las cámaras de aireado/secado de embutidos, y diagnostica si cada ciclo ha sido normal o presenta un fallo concreto (por ejemplo: condensador sucio, fuga de refrigerante, ventilador averiado, encostramiento del embutido o exceso de humedad/hielo). Combina el aprendizaje sobre datos históricos con reglas físicas del propio proceso para que el diagnóstico sea coherente, y acompaña cada resultado de un nivel de confianza.",
@@ -9,7 +9,7 @@
   "framework": "scikit-learn (RandomForestClassifier, 200 árboles por subsistema) + capa neurosimbólica de reglas físicas + voto por ciclo; pandas/numpy/joblib/PyYAML",
   "artefacto": "refrigeracion_model.pkl (171 MB) + refrigeracion_scaler.pkl + refrigeracion_thresholds.yaml + refrigeracion_stats.yaml; aireado_model.pkl (11,6 MB) + aireado_thresholds.yaml + aireado_stats.yaml",
   "objetivo": "Detectar a tiempo los fallos de los equipos de frío y de secado para poder planificar el mantenimiento antes de que el problema estropee el producto: evitar mermas, proteger la cadena de frío y la calidad del curado, reducir el gasto energético y las paradas imprevistas.",
-  "caso_uso": "Al terminar cada ciclo de funcionamiento (o periódicamente), envías el histórico minuto a minuto de los sensores del equipo. El sistema identifica automáticamente si se trata de un equipo de refrigeración o de una cámara de aireado, analiza el ciclo completo y te devuelve un único diagnóstico por ciclo: el estado detectado (normal o tipo de fallo), la confianza del diagnóstico y un indicador de salud del propio sistema. Con ese resultado, el responsable de mantenimiento decide si intervenir y con qué prioridad.",
+  "caso_uso": "Al terminar cada ciclo de funcionamiento (o periódicamente), envías el histórico minuto a minuto de los sensores del equipo. El sistema identifica automáticamente si se trata de un equipo de refrigeración o de una cámara de aireado, analiza el ciclo completo y te devuelve un único diagnóstico por ciclo: el estado detectado (normal o tipo de fallo) y la confianza del diagnóstico. Con ese resultado, el responsable de mantenimiento decide si intervenir y con qué prioridad.",
   "inputs": [
     {
       "nombre": "run_id, time_min",
@@ -58,30 +58,30 @@
     {
       "nombre": "run_id",
       "tipo": "int",
-      "descripcion": "Ciclo operativo diagnosticado",
+      "descripcion": "Identificador del ciclo diagnosticado",
       "rango": "según entrada",
       "interpretacion": "un diagnóstico por ciclo, no por minuto"
     },
     {
-      "nombre": "prediction / prediction_name",
-      "tipo": "int / str",
-      "descripcion": "Clase final tras Random Forest + reglas físicas + voto por ciclo",
-      "rango": "refrigeración: 0-12 (NORMAL...UNDERCHARGE_AND_COND_FOUL); aireado: 0-3 (NORMAL, ENCOSTRAMIENTO, SATURACION_HIELO, FALLO_VENTILADOR)",
-      "interpretacion": "0 = operación correcta; cualquier otro valor identifica el tipo de fallo diagnosticado"
+      "nombre": "prediction",
+      "tipo": "str",
+      "descripcion": "Etiqueta del fallo detectado (Random Forest + reglas físicas + voto por ciclo)",
+      "rango": "refrigeración: 13 clases (NORMAL … UNDERCHARGE_AND_COND_FOUL); aireado: 4 clases (NORMAL, ENCOSTRAMIENTO, SATURACION_HIELO, FALLO_VENTILADOR)",
+      "interpretacion": "NORMAL = operación correcta; cualquier otra etiqueta identifica el tipo de fallo diagnosticado"
     },
     {
       "nombre": "confidence",
       "tipo": "float",
-      "descripcion": "Confianza media del ciclo (media del máximo de probabilidad por minuto)",
+      "descripcion": "Probabilidad media de acierto calculada por el modelo durante el ciclo",
       "rango": "0-1",
       "interpretacion": "valores < 0,75 indican diagnóstico poco fiable; las clases COND_FOUL_SEVERE/NON_CONDENSABLES operan típicamente en 0,5-0,7"
     },
     {
-      "nombre": "model_health",
-      "tipo": "str",
-      "descripcion": "Salud del modelo según la confianza media de la petición frente al umbral del 75%",
-      "rango": "ESTABLE / DEGRADADO",
-      "interpretacion": "DEGRADADO sugiere deriva de sensores o datos fuera de la distribución de entrenamiento"
+      "nombre": "fault_id",
+      "tipo": "int",
+      "descripcion": "(Opcional) Código del fallo real del ciclo: solo aparece si los datos de entrada estaban etiquetados",
+      "rango": "refrigeración 0-12; aireado 0-3",
+      "interpretacion": "permite auditar el rendimiento comparándolo con prediction"
     }
   ],
   "metricas": [
@@ -145,14 +145,14 @@
   "fichero_nombre": "data/splits/refrigeracion_test.csv y data/splits/aireado_test.csv",
   "fichero_registros": "370.500 filas / 260 ciclos (refrigeración) + 6.000 filas / 30 ciclos (aireado)",
   "fichero_resultado": "predict batch sobre ambos ficheros reproduce los 23 golden_cases del manifest (predicción exacta por ciclo, confianza con Δ máx. ≈ 5e-07) y las accuracies por ciclo 0,9462 / 1,0000",
-  "observaciones_tecnicas": "Solo CPU (sin GPU). refrigeracion_model.pkl pesa 171 MB en disco (distribución vía blob/S3, nunca commiteado a git); RAM recomendada ≥ 8 GB. Inferencia batch del split completo de refrigeración (370.500 filas) ≈ 2-3 min en CPU local; aireado < 10 s; reentrenamiento aireado < 1 min. Los artefactos están serializados con scikit-learn 1.8/1.9 y los Random Forest predicen con valores NaN en las filas de calentamiento (warm-up) de cada ciclo, lo que exige scikit-learn ≥ 1.4 (recomendado fijar ≥ 1.8 en despliegue). Salud del modelo monitorizable vía confianza media por petición (umbral 75%).",
+  "observaciones_tecnicas": "Solo CPU (sin GPU). refrigeracion_model.pkl pesa 171 MB en disco (distribución vía blob/S3, nunca commiteado a git); RAM recomendada ≥ 8 GB. Inferencia batch del split completo de refrigeración (370.500 filas) ≈ 2-3 min en CPU local; aireado < 10 s; reentrenamiento aireado < 1 min. Los artefactos están serializados con scikit-learn 1.8/1.9 y los Random Forest predicen con valores NaN en las filas de calentamiento (warm-up) de cada ciclo, lo que exige scikit-learn ≥ 1.4 (recomendado fijar ≥ 1.8 en despliegue). Salud del modelo monitorizable vía confianza media por petición (model_health ESTABLE/DEGRADADO, umbral 75%), que la respuesta devuelve aparte de las filas. La plataforma solo ofrece predicción por CSV: un ciclo son al menos 100 (refrigeración) o 60 (aireado) lecturas por sensor.",
   "que_no_responde": "El sistema no predice cuándo ocurrirá una avería futura ni su causa raíz exacta: diagnostica el estado actual de cada ciclo de funcionamiento ya registrado y lo clasifica en un catálogo cerrado de fallos conocidos.",
   "entradas_contexto": "Los datos provienen de los sensores ya instalados en el equipo: sondas de temperatura, presión y consumo del circuito frigorífico en el caso de la refrigeración, y sondas de temperatura, humedad y ventilación de la cámara de secado en el caso del aireado. Solo hay que aportarlos como un histórico por ciclo de funcionamiento, minuto a minuto.",
   "ejemplo_interpretacion": "Si envías el último ciclo completo de una cámara de secado y el sistema devuelve ENCOSTRAMIENTO con confianza 0,97, significa que durante ese ciclo el aire ha estado secando la superficie del embutido demasiado rápido (mucha ventilación con humedad baja) y conviene actuar sobre la humedad/ventilación antes de que el defecto se consolide. Si devuelve NORMAL con confianza 0,95, el ciclo se ha comportado según lo esperado.",
   "margen_error": "En las pruebas, el sistema acierta el diagnóstico en unos 94-95 de cada 100 ciclos de refrigeración y en la práctica totalidad de los ciclos de aireado. Cuando se equivoca en refrigeración, casi siempre es confundiendo entre sí dos fallos muy parecidos: condensador muy sucio y presencia de aire/gases en el circuito — ambos requieren intervención, pero distinta. Ten en cuenta que estas cifras provienen de datos simulados: hasta que el sistema no se calibre con datos reales de tu planta, deben tomarse como orientativas.",
   "revisar_manualmente": [
     "Cualquier diagnóstico de 'condensador muy sucio' (COND_FOUL_SEVERE) o 'gases no condensables' (NON_CONDENSABLES): son las dos clases que el sistema confunde entre sí, y además su resultado puede variar según qué otros ciclos se envíen juntos en la misma petición.",
-    "Diagnósticos con confianza por debajo de 0,75 o con salud del modelo DEGRADADO.",
+    "Diagnósticos con confianza por debajo de 0,75.",
     "Alertas de ENCOSTRAMIENTO sobre datos crudos nuevos de planta mientras no se haya revisado el umbral calibrado de esa regla (con los datos de ejemplo del proveedor produce falsas alarmas).",
     "Los primeros 100 minutos (refrigeración) o 60 minutos (aireado) de cada ciclo: el sistema aún no tiene histórico suficiente y no diagnostica ese tramo.",
     "Cualquier resultado durante el periodo inicial de uso con datos reales, hasta completar la calibración con datos de la propia planta."

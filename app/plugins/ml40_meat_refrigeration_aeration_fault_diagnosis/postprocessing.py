@@ -188,6 +188,23 @@ def collapse_by_run(df: pd.DataFrame, system: str) -> pd.DataFrame:
     return df_runs
 
 
+def client_rows(df_runs: pd.DataFrame) -> pd.DataFrame:
+    """The CSV the memoria (sec. 7.4, "Contenido Optimizado") hands to the client, one row per
+    cycle: run_id, prediction (the fault label), confidence (mean of the cycle, 0-1) and, only
+    when the input was labeled, fault_id for later performance audits.
+
+    ``df_runs`` is :func:`collapse_by_run`'s frame (integer ``prediction`` + ``prediction_name``).
+    """
+    out = pd.DataFrame({
+        "run_id": df_runs["run_id"],
+        "prediction": df_runs["prediction_name"].astype(str),
+        "confidence": df_runs["confidence"],
+    })
+    if "fault_id" in df_runs.columns:
+        out["fault_id"] = df_runs["fault_id"]
+    return out
+
+
 def health_status(mean_confidence: float) -> str:
     """Stateless health flag: mean confidence (0-1) of the current request vs 75% threshold.
 

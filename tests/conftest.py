@@ -846,15 +846,18 @@ def _ml1_inline(plugin: FakePlugin, *, features: dict, model_key, threshold) -> 
     _ = plugin, model_key, threshold
     if features.get("image_base64"):
         return Ml1InlineResp(
-            model_id="ml1-wine-pest-disease-detection",
-            enfermedad="MILDIU", confianza=0.87, riesgo=0.42, metodo="HIBRIDO_ENSAMBLE",
+            model_id="ml1-wine-pest-disease-detection", ID=0,
+            Nombre_Imagen=features.get("image_name") or "IMAGEN_INLINE",
+            Metodo="HIBRIDO_ENSAMBLE", Prediccion="MILDIU", Confianza=87.0, Riesgo=0.42,
         )
     return Ml1InlineResp(
         model_id="ml1-wine-pest-disease-detection",
-        enfermedad="IMAGEN_NO_DISPONIBLE",
-        confianza=0.0,
-        riesgo=0.31,
-        metodo="RIESGO_TABULAR_EXPERT",
+        ID=0,
+        Nombre_Imagen="SIN_IMAGEN",
+        Metodo="RIESGO_TABULAR_EXPERT",
+        Prediccion="IMAGEN_NO_DISPONIBLE",
+        Confianza=0.0,
+        Riesgo=0.31,
     )
 
 
@@ -862,8 +865,8 @@ def _ml1_batch(plugin: FakePlugin, *, data_path: str) -> Ml1BatchResp:
     """Fake batch response for the ml1 vineyard pest/disease model."""
     _ = plugin, data_path
     preds = [
-        Ml1BatchPred(id=0, nombre_imagen="leaf_001.jpg", enfermedad="MILDIU",
-                     confianza=0.87, riesgo=0.42, metodo="HIBRIDO_ENSAMBLE"),
+        Ml1BatchPred(ID=0, Nombre_Imagen="leaf_001.jpg", Metodo="HIBRIDO_ENSAMBLE",
+                     Prediccion="MILDIU", Confianza=87.0, Riesgo=0.42),
     ]
     return Ml1BatchResp(
         model_id="ml1-wine-pest-disease-detection", predictions=preds,
@@ -2006,13 +2009,12 @@ def _ml40_meat_inline(
         model_id="ml40-meat-refrigeration-aeration-fault-diagnosis",
         system="aireado",
         run_id=0,
-        prediction=0,
-        prediction_name="NORMAL",
+        prediction="NORMAL",
         confidence=0.9987,
         n_rows_used=100,
         model_health="ESTABLE",
         model_name="ml40-meat-refrigeration-aeration-fault-diagnosis",
-        xai_feature_values={"prediction": 0, "confidence": 0.9987, "n_rows": 100},
+        xai_feature_values={"prediction": "NORMAL", "confidence": 0.9987, "n_rows": 100},
     )
 
 
@@ -2023,8 +2025,7 @@ def _ml40_meat_batch(plugin: FakePlugin, *, data_path: str) -> Ml40MeatBatchResp
         model_id="ml40-meat-refrigeration-aeration-fault-diagnosis",
         system="refrigeracion",
         predictions=[
-            {"run_id": 1, "fault_id": 0, "prediction": 0, "prediction_name": "NORMAL",
-             "confidence": 0.9539},
+            {"run_id": 1, "prediction": "NORMAL", "confidence": 0.9539, "fault_id": 0},
         ],
         n_runs=1,
         avg_confidence=0.9539,

@@ -53,9 +53,9 @@ def test_predict_inline_with_image_uses_hybrid_ensemble(client):
     assert resp.status_code == 200
     body = resp.json()
     assert body["model_id"] == MODEL_ID
-    assert body["metodo"] == "HIBRIDO_ENSAMBLE"
-    assert 0.0 <= body["confianza"] <= 1.0
-    assert 0.0 <= body["riesgo"] <= 1.0
+    assert body["Metodo"] == "HIBRIDO_ENSAMBLE"
+    assert 0.0 <= body["Confianza"] <= 100.0
+    assert 0.0 <= body["Riesgo"] <= 1.0
 
 
 def test_predict_inline_without_image_uses_tabular_fallback(client):
@@ -63,9 +63,10 @@ def test_predict_inline_without_image_uses_tabular_fallback(client):
     resp = client.post(f"{PREFIX}/predict", json=INLINE_PAYLOAD_NO_IMAGE)
     assert resp.status_code == 200
     body = resp.json()
-    assert body["metodo"] == "RIESGO_TABULAR_EXPERT"
-    assert body["enfermedad"] == "IMAGEN_NO_DISPONIBLE"
-    assert body["confianza"] == 0.0
+    assert body["Metodo"] == "RIESGO_TABULAR_EXPERT"
+    assert body["Prediccion"] == "IMAGEN_NO_DISPONIBLE"
+    assert body["Confianza"] == 0.0
+    assert body["Nombre_Imagen"] == "SIN_IMAGEN"
 
 
 def test_predict_inline_missing_sensors_returns_422(client):
@@ -129,3 +130,50 @@ def test_train_without_mlflow_run_id_returns_422(client):
     """mlflow_run_id is required — every retrain must be persisted to a specific MLflow run."""
     resp = client.post(f"{PREFIX}/train", json={"data_path": "/tmp/a1_sensores_train.csv"})
     assert resp.status_code == 422
+
+
+# ── Output columns of the original predictor.py::predict_dataframe ───────────────────────────
+
+
+def test_output_row_uses_the_original_columns_with_confidence_in_percent():
+    """ID, Nombre_Imagen, Metodo, Prediccion, Confianza, Riesgo — Confianza is the percentage
+    the original prints ("64.87%") as a number, Riesgo rounded to 4 decimals like it."""
+    from app.plugins.ml1_wine_pest_disease_detection import plugin as ml1_plugin
+
+    row = ml1_plugin._output_row(  # pylint: disable=protected-access
+        0, "Downy Mildew_116.jpg",
+        {"enfermedad": "MILDIU", "confianza": 0.648712, "riesgo": 0.358531,
+         "metodo": "HIBRIDO_ENSAMBLE"},
+    )
+    assert list(row) == ["ID", "Nombre_Imagen", "Metodo", "Prediccion", "Confianza", "Riesgo"]
+    assert row == {"ID": 0, "Nombre_Imagen": "Downy Mildew_116.jpg", "Metodo": "HIBRIDO_ENSAMBLE",
+                   "Prediccion": "MILDIU", "Confianza": 64.87, "Riesgo": 0.3585}
+
+
+def test_batch_row_without_photo_is_named_sin_imagen(monkeypatch):
+    """Path_Imagen N/A (or empty) -> Nombre_Imagen SIN_IMAGEN; a path keeps only its file name."""
+    import pandas as pd
+
+    from app.plugins.ml1_wine_pest_disease_detection import plugin as ml1_plugin
+    from app.plugins.ml1_wine_pest_disease_detection.constants import SENSOR_COLS
+
+    monkeypatch.setattr(
+        ml1_plugin.inference, "run_inference_tabular_only",
+        lambda bundle, sensors: {"enfermedad": "IMAGEN_NO_DISPONIBLE", "confianza": 0.0,
+                                 "riesgo": 0.2985, "metodo": "RIESGO_TABULAR_EXPERT"},
+    )
+    monkeypatch.setattr(ml1_plugin.preprocessing, "resolve_image_path_for_batch",
+                        lambda raw, dirs: None)
+    sensors = {col: 1.0 for col in SENSOR_COLS}
+    for raw in ("N/A", float("nan")):
+        out = ml1_plugin._predict_batch_row(  # pylint: disable=protected-access
+            {}, {"rf_riesgo": object()}, 1, pd.Series({"Path_Imagen": raw, **sensors}), [],
+        )
+        assert out.Nombre_Imagen == "SIN_IMAGEN"
+        assert (out.Prediccion, out.Confianza, out.Riesgo) == ("IMAGEN_NO_DISPONIBLE", 0.0, 0.2985)
+
+    out = ml1_plugin._predict_batch_row(  # pylint: disable=protected-access
+        {}, {"rf_riesgo": object()}, 2,
+        pd.Series({"Path_Imagen": "data/raw/images/Mites_0069.png", **sensors}), [],
+    )
+    assert out.Nombre_Imagen == "Mites_0069.png"

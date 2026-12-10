@@ -23,6 +23,13 @@ class PredictInlineRequest(PluginDTO):
             "en modo de contingencia tabular (solo riesgo, via Random Forest)."
         ),
     )
+    image_name: str | None = Field(
+        default=None,
+        description=(
+            "Nombre del fichero de la imagen, solo para la columna Nombre_Imagen de la salida. "
+            "Sin imagen la salida lleva SIN_IMAGEN."
+        ),
+    )
     sensors: dict[str, float] = Field(..., description=_SENSORS_DESC)
     mlflow_run_id: str = Field(
         default="", description="MLflow run ID de los RandomForest reentrenados por el usuario"
@@ -51,29 +58,39 @@ PredictRequest = Annotated[
 ]
 
 
-class PredictInlineResponse(PluginDTO):
-    """Inline response: predicted pathology/pest class, confidence and epidemiological risk."""
+class PredictionRow(BaseModel):
+    """The columns of the original predictor.py::predict_dataframe output, in its order:
+    ID, Nombre_Imagen, Metodo, Prediccion, Confianza, Riesgo. Confianza is a percentage
+    (0-100, two decimals) instead of the original "64.87%" text, so it stays numeric."""
 
-    model_id: str
-    enfermedad: str = Field(
+    ID: int = Field(..., description="Fila del CSV de entrada (0 en inline)")
+    Nombre_Imagen: str = Field(
+        ..., description="Nombre del fichero de la imagen, o SIN_IMAGEN si la fila no trae foto"
+    )
+    Metodo: str = Field(..., description="HIBRIDO_ENSAMBLE | RIESGO_TABULAR_EXPERT")
+    Prediccion: str = Field(
         ..., description="Una de las 15 clases, o IMAGEN_NO_DISPONIBLE si no se aporto imagen"
     )
-    confianza: float = Field(
-        ..., description="Probabilidad softmax de la clase ganadora [0, 1]; 0.0 sin imagen"
+    Confianza: float = Field(
+        ...,
+        description=(
+            "Confianza de la clase ganadora en porcentaje [0, 100], dos decimales; 0 sin imagen"
+        ),
     )
-    riesgo: float = Field(..., description="Indice de riesgo epidemiologico [0, 1]")
-    metodo: str = Field(..., description="HIBRIDO_ENSAMBLE | RIESGO_TABULAR_EXPERT")
+    Riesgo: float = Field(
+        ..., description="Indice de riesgo epidemiologico [0, 1], cuatro decimales"
+    )
 
 
-class BatchPrediction(BaseModel):
-    """One row of a predict_batch result."""
+class PredictInlineResponse(PluginDTO, PredictionRow):
+    """Inline response: model_id + the same columns as one batch row."""
 
-    id: int
-    nombre_imagen: str
-    enfermedad: str
-    confianza: float
-    riesgo: float
-    metodo: str
+    model_id: str
+
+
+class BatchPrediction(PredictionRow):
+    """One row of a predict_batch result (error: why the row could not be diagnosed)."""
+
     error: str | None = None
 
 

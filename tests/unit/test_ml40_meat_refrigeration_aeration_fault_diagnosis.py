@@ -43,8 +43,8 @@ def test_predict_inline(client):
     assert resp.status_code == 200
     body = resp.json()
     assert body["model_id"] == MODEL_ID
-    assert body["prediction_name"] == "NORMAL"
-    assert isinstance(body["prediction"], int)
+    assert body["prediction"] == "NORMAL"
+    assert "prediction_name" not in body
     assert 0.0 <= body["confidence"] <= 1.0
     assert body["model_health"] in ("ESTABLE", "DEGRADADO")
 
@@ -85,7 +85,7 @@ def test_predict_batch(client):
     assert body["model_id"] == MODEL_ID
     assert body["system"] in ("refrigeracion", "aireado")
     assert body["n_runs"] == len(body["predictions"])
-    assert body["predictions"][0]["prediction_name"] == "NORMAL"
+    assert body["predictions"][0]["prediction"] == "NORMAL"
     assert body["model_health"] in ("ESTABLE", "DEGRADADO")
 
 

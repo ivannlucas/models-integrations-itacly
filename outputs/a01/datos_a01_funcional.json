@@ -1,7 +1,7 @@
 {
   "model_id": "a01",
   "model_slug": "wine-pest-disease-detection",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "descripcion": "Un asistente de diagnóstico para la vid: le envías una foto de una hoja o un racimo, junto con las lecturas de los sensores de campo de los últimos 5 días, y te dice qué plaga o enfermedad hay (si la hay) y cómo de favorables están las condiciones ambientales para que se extienda.",
   "objetivo": "Detectar lo antes posible plagas y enfermedades en el viñedo, para que puedas intervenir solo donde y cuando hace falta, en vez de aplicar tratamientos fitosanitarios de forma preventiva y generalizada.",
   "caso_uso": "Haces una foto a una hoja o racimo con dudas, recoges la lectura de los sensores de la zona de los últimos 5 días, y envías ambas cosas al sistema. Si tienes foto, te devuelve el diagnóstico (una de 15 plagas/enfermedades conocidas, o 'sana') junto con el riesgo ambiental. Si no tienes foto a mano, igualmente puedes consultar solo el riesgo ambiental con los sensores.",
@@ -17,37 +17,51 @@
       "descripcion": "Mes, temperaturas máxima/mínima media, humedad relativa máxima/mínima, humedad del suelo, lluvia acumulada, horas de humedad foliar y grados-día acumulados. Hacen falta los 9 valores."
     },
     {
+      "nombre": "Gases: VOC y CO2 (opcionales)",
+      "descripcion": "Puedes indicar también la concentración de compuestos orgánicos volátiles (VOC) y de CO2. Son opcionales: el sistema los admite, pero en su configuración actual no los usa para el cálculo."
+    },
+    {
       "nombre": "Fotos y sensores de varias muestras a la vez (lote)",
       "descripcion": "Si tienes que revisar varias zonas de golpe, puedes subir un archivo comprimido con todas las fotos y un listado de sensores por foto, en vez de consultarlas una a una."
     }
   ],
   "outputs": [
     {
-      "nombre": "Diagnóstico",
-      "descripcion": "La plaga o enfermedad detectada (o 'sana'), o un aviso de que no se ha podido analizar la foto.",
-      "interpretacion": "Si no mandaste foto, este campo saldrá como 'sin imagen disponible' — solo tendrás el riesgo ambiental, no el diagnóstico."
+      "nombre": "ID",
+      "descripcion": "El número de la muestra dentro del archivo que enviaste (empieza en 0).",
+      "interpretacion": "Sirve para saber a qué fila de tu listado corresponde cada resultado."
     },
     {
-      "nombre": "Confianza del diagnóstico",
-      "descripcion": "Qué tan de acuerdo están entre sí los tres modelos que componen el sistema a la hora de dar ese diagnóstico.",
-      "interpretacion": "Cuanto más alta, más fiable es el diagnóstico. Si es baja, conviene revisar la muestra a mano."
+      "nombre": "Nombre de la imagen (Nombre_Imagen)",
+      "descripcion": "El nombre del fichero de la foto analizada, o 'SIN_IMAGEN' si esa muestra no traía foto.",
+      "interpretacion": "Si pone 'SIN_IMAGEN', el resultado sale solo de los sensores: tendrás el riesgo, pero no el diagnóstico."
     },
     {
-      "nombre": "Índice de riesgo",
+      "nombre": "Método usado (Metodo)",
+      "descripcion": "Si el resultado viene de analizar la foto (diagnóstico + riesgo) o solo de los sensores (riesgo únicamente).",
+      "interpretacion": "Te permite saber si el diagnóstico es real o si solo tienes la estimación de riesgo ambiental."
+    },
+    {
+      "nombre": "Diagnóstico (Prediccion)",
+      "descripcion": "La plaga o enfermedad detectada (o 'sana'), o un aviso de que no había foto que analizar.",
+      "interpretacion": "Si no mandaste foto, este campo saldrá como 'IMAGEN_NO_DISPONIBLE'."
+    },
+    {
+      "nombre": "Confianza del diagnóstico (Confianza, %)",
+      "descripcion": "Un porcentaje de 0 a 100 que indica cuánto coinciden entre sí los tres modelos que componen el sistema al dar ese diagnóstico.",
+      "interpretacion": "Cuanto más alto, más fiable es el diagnóstico. Si es bajo, conviene revisar la muestra a mano."
+    },
+    {
+      "nombre": "Índice de riesgo (Riesgo)",
       "descripcion": "Un número entre 0 y 1 que indica cómo de favorables están las condiciones ambientales (humedad, temperatura...) para que la plaga o enfermedad se extienda.",
       "interpretacion": "Tómalo como orientación, no como dato preciso: en las pruebas, el índice apenas mejora a dar siempre el mismo valor medio. No lo uses por sí solo para decidir un tratamiento."
-    },
-    {
-      "nombre": "Método usado",
-      "descripcion": "Si el resultado viene de analizar la foto (diagnóstico + riesgo fiables) o solo de los sensores (riesgo únicamente, sin diagnóstico de la foto).",
-      "interpretacion": "Te permite saber si el diagnóstico es real o si solo tienes la estimación de riesgo ambiental."
     }
   ],
-  "ejemplo_interpretacion": "Si envías una foto de una hoja con manchas y los sensores de la zona, y el sistema devuelve 'MILDIU' con confianza 0,95 y riesgo 0,65, significa: alta seguridad de que es mildiu, y las condiciones ambientales actuales son razonablemente favorables para que progrese — conviene intervenir pronto. Si en cambio no mandas foto y solo consultas los sensores, el sistema solo te dará ese 0,65 de riesgo, sin decirte si hay o no una enfermedad presente.",
+  "ejemplo_interpretacion": "Si envías una foto de una hoja con manchas y los sensores de la zona, y el sistema devuelve 'MILDIU' con una confianza del 95 % y riesgo 0,65, significa: alta seguridad de que es mildiu, y las condiciones ambientales actuales son razonablemente favorables para que progrese — conviene intervenir pronto. Si en cambio no mandas foto y solo consultas los sensores, el sistema solo te dará ese 0,65 de riesgo, sin decirte si hay o no una enfermedad presente.",
   "margen_error": "De cada 100 fotos analizadas, el sistema acierta en el diagnóstico en unas 95 (verificado de forma independiente sobre 1470 fotos reales: 94,7%; con fotos de cámara a resolución completa, en torno al 94%). Para algunas plagas poco frecuentes (Lobesia, Oídio en racimo, mosquito verde) acierta solo unas 6 de cada 10 veces — en esos casos conviene no fiarse solo del diagnóstico automático. El índice de riesgo es solo orientativo.",
   "revisar_manualmente": [
     "Diagnósticos de Lobesia, Oídio en racimo o mosquito verde (Empoasca) con confianza baja — son las plagas donde el sistema acierta menos.",
-    "Cualquier diagnóstico con confianza por debajo de un tercio (los tres modelos no se ponen de acuerdo entre sí).",
+    "Cualquier diagnóstico con confianza por debajo del 33 % (los tres modelos no se ponen de acuerdo entre sí).",
     "El índice de riesgo en general — en las pruebas apenas acierta más que un valor fijo, así que no sirve para decidir por sí solo.",
     "Fotos tomadas con una cámara térmica fuera de su resolución habitual, o en condiciones de campo muy distintas a las habituales (polvo, contraluz extremo...)."
   ],
