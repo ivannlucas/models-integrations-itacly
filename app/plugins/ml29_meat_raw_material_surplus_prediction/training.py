@@ -50,6 +50,7 @@ from app.plugins.ml29_meat_raw_material_surplus_prediction.constants import (
     TRAIN_TRAIN_FRACTION,
     TRAIN_VALIDATION_FRACTION,
 )
+from app.plugins.ml29_meat_raw_material_surplus_prediction.inference import normalize_dates
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +86,7 @@ def prepare_training_frame(data: pd.DataFrame) -> pd.DataFrame:
     missing = [col for col in REQUIRED_TRAIN_COLUMNS if col not in data.columns]
     if missing:
         raise ValueError(f"El CSV de entrenamiento no tiene las columnas requeridas: {missing}")
-    frame = data.copy()
+    frame = normalize_dates(data)
     if ID_COLUMN not in frame.columns:
         # preprocess_dataset drops duplicated ids; without ids every row is its own order.
         frame[ID_COLUMN] = [f"fila-{i:06d}" for i in range(len(frame))]

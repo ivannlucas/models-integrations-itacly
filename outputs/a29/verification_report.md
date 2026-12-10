@@ -202,3 +202,27 @@ con MLflow sqlite):
 **LISTO PARA PR** en lo técnico: checklist en verde y 20/20 golden cases exactos. Antes de abrir
 el PR hace falta **revisión humana** de KI-01 (alcance y título), copiar el artefacto a S3 y
 validar el contenido de las fichas.
+
+## QA en INT (2026-12-10): fechas exportadas por la plataforma
+
+**Síntoma:** la predicción por lotes desde la plataforma fallaba con `ORCH_PREDICT_FAILED` y el
+mensaje "Cannot subtract tz-naive and tz-aware datetime-like objects".
+
+**Causa:** la plataforma guarda las columnas de fecha de una fuente de datos como fecha-hora ISO
+8601 en UTC y así las exporta al CSV del lote y del entrenamiento (`"2025-08-07T00:00:00.000Z"`).
+`add_model_features` (código entregado) resta `Timestamp("2024-01-01")`, sin zona, a la columna
+ya convertida, que lleva zona. Con fechas `YYYY-MM-DD` (los CSV del equipo de IA y los tests) no
+ocurría.
+
+**Arreglo:** `inference.normalize_dates` reduce `fecha_produccion` a su día natural antes del
+código entregado, que no se modifica. Se aplica en lote, inline y entrenamiento. Los valores con
+zona se pasan antes a `Europe/Madrid`, así que una medianoche UTC (`00:00Z`) y una medianoche
+local guardada en UTC (`22:00Z` o `23:00Z` del día anterior) dan el mismo día programado. Los
+valores que no son fechas siguen igual que antes.
+
+**Comprobación:**
+- Los tres días dorados, exportados como lo hace la plataforma, dan las mismas 42 predicciones,
+  posiciones, marcas de revisión y acciones que con fechas simples. El test dorado de lotes cubre
+  ahora los dos formatos.
+- Hay tests nuevos para la normalización y para lote y entrenamiento con fechas de la plataforma.
+- Suite completa: 1.790 passed.

@@ -363,6 +363,49 @@ def test_batch_reports_invalid_rows_and_ranks_the_rest(trained):
 
 
 @pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("2025-08-07T00:00:00.000Z", "2025-08-07"),  # platform export of a UTC midnight
+        ("2025-08-06T22:00:00.000Z", "2025-08-07"),  # local midnight (CEST) stored in UTC
+        ("2025-01-06T23:00:00.000Z", "2025-01-07"),  # local midnight (CET) stored in UTC
+        ("2025-08-07 00:00:00", "2025-08-07"),
+        ("2025-08-07", "2025-08-07"),
+        ("no es una fecha", "no es una fecha"),
+    ],
+)
+def test_normalize_dates_reduces_platform_date_times_to_the_plant_day(raw, expected):
+    """fecha_produccion becomes the calendar day; values that are not dates stay as they are."""
+    frame = pd.DataFrame({"fecha_produccion": [raw], "x": [1]})
+    out = inference.normalize_dates(frame)
+    assert out["fecha_produccion"].tolist() == [expected]
+    assert frame["fecha_produccion"].tolist() == [raw]  # the input is not modified
+
+
+def _platform_dates(frame: pd.DataFrame) -> pd.DataFrame:
+    """The date column as the platform exports it to the batch/training CSV (ISO 8601 UTC)."""
+    return frame.assign(fecha_produccion=frame["fecha_produccion"].astype(str) + "T00:00:00.000Z")
+
+
+def test_batch_with_platform_date_times_predicts_like_plain_dates(trained):
+    """ISO UTC date-times (platform CSV export) give the same predictions and daily list."""
+    _, uploaded, table = trained
+    bundle = mlflow_utils._load(str(uploaded))  # pylint: disable=protected-access
+    orders = table.drop(columns=[TARGET_KG]).head(16).copy()
+    plain, _ = inference.predict_batch_frame(bundle, orders)
+    exported, errors = inference.predict_batch_frame(bundle, _platform_dates(orders))
+    assert not errors
+    assert exported == plain
+
+
+def test_train_with_platform_date_times_matches_plain_dates():
+    """The training table exported by the platform is processed like the plain-date one."""
+    table = _synthetic_orders()
+    plain = training.prepare_training_frame(table)
+    exported = training.prepare_training_frame(_platform_dates(table))
+    pd.testing.assert_frame_equal(exported, plain)
+
+
+@pytest.mark.parametrize(
     ("column", "value"),
     [("cantidad_mp_asignada_kg", "abc"), ("vida_util_restante_dias", "5 dias")],
 )
@@ -466,8 +509,13 @@ def test_golden_inline_cases_with_delivered_artifact():
     not (ARTIFACT.exists() and MANIFEST.exists() and TEST_SPLIT.exists()),
     reason="artefacto de ml29 o split de test entregado no disponibles en local",
 )
-def test_golden_batch_days_with_delivered_artifact(tmp_path):
-    """Every batch golden day: same orders, kg ±0.01 and the exact daily review list."""
+@pytest.mark.parametrize("platform_export", [False, True], ids=["plain-dates", "platform-dates"])
+def test_golden_batch_days_with_delivered_artifact(tmp_path, platform_export):
+    """Every batch golden day: same orders, kg ±0.01 and the exact daily review list.
+
+    Run on the split's own dates and on the dates as the platform exports a data source
+    (ISO 8601 date-times in UTC).
+    """
     yaml = pytest.importorskip("yaml")
     cases = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["golden_cases"]
     instance = Ml29MeatRawMaterialSurplusPredictionPlugin()
@@ -478,9 +526,11 @@ def test_golden_batch_days_with_delivered_artifact(tmp_path):
     for case in batch:
         day = case["id"].removeprefix("dia_")
         path = tmp_path / f"{case['id']}.csv"
-        test_split[test_split["fecha_produccion"] == day].to_csv(path, index=False)
+        orders = test_split[test_split["fecha_produccion"] == day]
+        (_platform_dates(orders) if platform_export else orders).to_csv(path, index=False)
         response = instance.predict_batch(data_path=str(path))
         assert not response.errors, case["id"]
+        assert {p["fecha_produccion"] for p in response.predictions} == {day}, case["id"]
         got = {p["id_orden"]: p for p in response.predictions}
         assert sorted(got) == sorted(e["id_orden"] for e in case["expected"]), case["id"]
         for exp in case["expected"]:
