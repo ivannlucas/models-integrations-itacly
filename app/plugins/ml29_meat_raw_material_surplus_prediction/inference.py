@@ -41,6 +41,44 @@ NON_POSITIVE_MESSAGE = (
 )
 
 
+PLANT_TIMEZONE = "Europe/Madrid"
+
+
+def _calendar_date(value: Any) -> Any:
+    """``YYYY-MM-DD`` of a parseable date or date-time; any other value is returned unchanged."""
+    if value is None or (isinstance(value, float) and math.isnan(value)) or value == "":
+        return value
+    try:
+        stamp = pd.Timestamp(value)
+    except (TypeError, ValueError):
+        return value
+    if pd.isna(stamp):
+        return value
+    if stamp.tzinfo is not None:
+        stamp = stamp.tz_convert(PLANT_TIMEZONE)
+    return stamp.strftime("%Y-%m-%d")
+
+
+def normalize_dates(frame: pd.DataFrame) -> pd.DataFrame:
+    """Copy of ``frame`` with ``fecha_produccion`` as plain ``YYYY-MM-DD`` calendar dates.
+
+    The platform stores the date columns of a data source as ISO 8601 date-times in UTC and
+    exports them that way to the batch and training CSVs (``2025-08-07T00:00:00.000Z``). The
+    original code subtracts a naive ``Timestamp("2024-01-01")`` from the parsed column, which
+    fails on time-zone-aware values ("Cannot subtract tz-naive and tz-aware datetime-like
+    objects"), and the daily review list groups orders by the date text. Each order's date is
+    therefore reduced to its calendar day. Values with a time zone are converted to the plant's
+    time zone first, so a midnight stored in UTC (00:00Z) and a local midnight stored in UTC
+    (22:00Z or 23:00Z of the previous day) both give the scheduled day. Values that are not
+    dates are left as they are, and the original handles them as before.
+    """
+    if DATE_COLUMN not in frame.columns:
+        return frame
+    work = frame.copy()
+    work[DATE_COLUMN] = work[DATE_COLUMN].map(_calendar_date)
+    return work
+
+
 def check_columns(frame: pd.DataFrame) -> None:
     """Raise ``SurplusInputContractError`` if any of the 15 predictors is missing."""
     missing = sorted(set(PREDICTOR_COLUMNS) - set(frame.columns))
@@ -140,7 +178,7 @@ def predict_batch_frame(
     ``NonPositiveAssignedRawMaterialError`` otherwise.
     """
     check_columns(data)
-    data, non_numeric = coerce_numeric(data)
+    data, non_numeric = coerce_numeric(normalize_dates(data))
     non_positive = invalid_assigned_mask(data)
     errors = []
     for position, idx in enumerate(data.index):
@@ -175,6 +213,8 @@ def predict_one(bundle: dict, features: dict[str, Any]) -> dict[str, Any]:
     if isinstance(row[DATE_COLUMN], date):
         # The request DTO parses the date; the original reads it from CSV as "YYYY-MM-DD".
         row[DATE_COLUMN] = row[DATE_COLUMN].strftime("%Y-%m-%d")
+    else:
+        row[DATE_COLUMN] = _calendar_date(row[DATE_COLUMN])
     if features.get(ID_COLUMN) is not None:
         row[ID_COLUMN] = str(features[ID_COLUMN])
     data = pd.DataFrame([row])
