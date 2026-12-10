@@ -179,7 +179,7 @@ class Ml40MeatRefrigerationAerationFaultDiagnosisPlugin(PluginRuntimeMixin, Mode
             return PredictBatchResponse(
                 model_id=MODEL_ID,
                 system=system,
-                predictions=_serialize_records(runs_df),
+                predictions=_serialize_records(postprocessing.client_rows(runs_df)),
                 n_runs=len(runs_df),
                 avg_confidence=avg_conf,
                 model_health=health,
@@ -225,14 +225,13 @@ class Ml40MeatRefrigerationAerationFaultDiagnosisPlugin(PluginRuntimeMixin, Mode
                 model_id=MODEL_ID,
                 system=system,
                 run_id=int(row["run_id"]),
-                prediction=int(row["prediction"]),
-                prediction_name=str(row["prediction_name"]),
+                prediction=str(row["prediction_name"]),
                 confidence=confidence,
                 n_rows_used=len(raw_df),
                 model_health=health,
                 model_name=MODEL_ID,
                 xai_feature_values={
-                    "prediction": int(row["prediction"]),
+                    "prediction": str(row["prediction_name"]),
                     "confidence": confidence,
                     "n_rows": len(raw_df),
                 },
@@ -334,13 +333,14 @@ class Ml40MeatRefrigerationAerationFaultDiagnosisPlugin(PluginRuntimeMixin, Mode
             ]
         outputs = [
             OutputField(name="run_id", type="int", description="Ciclo diagnosticado"),
-            OutputField(name="prediction", type="int",
-                        description="Clase de fallo final (RF + reglas físicas + voto por ciclo)"),
-            OutputField(name="prediction_name", type="str",
-                        description=("Nombre de la clase (refrigeracion: 13 clases; "
-                                     "aireado: 4 clases)")),
+            OutputField(name="prediction", type="str",
+                        description=("Etiqueta del fallo detectado tras RF + reglas físicas + "
+                                     "voto por ciclo (refrigeracion: 13 clases; aireado: 4)")),
             OutputField(name="confidence", type="float",
-                        description="Confianza media del ciclo (0-1)"),
+                        description="Probabilidad media de acierto del modelo en el ciclo (0-1)"),
+            OutputField(name="fault_id", type="int",
+                        description=("Opcional: código del fallo real, solo si la entrada venía "
+                                     "etiquetada (auditoría de rendimiento)")),
             OutputField(name="model_health", type="str",
                         description="ESTABLE/DEGRADADO según confianza media vs. 75% (stateless)"),
         ]

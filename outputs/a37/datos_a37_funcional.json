@@ -1,7 +1,7 @@
 {
-  "model_id": "a37",
+  "model_id": "a37 + a39",
   "model_slug": "wine-press-predictive-maintenance",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml37-wine-press-predictive-maintenance",
   "version": "1.1.0",
   "descripcion": "Herramienta que revisa un ciclo de trabajo de una prensa o de una línea de embotellado y te dice cómo están cuatro de sus componentes: el refrigerador, la válvula, la bomba y el acumulador. Combina lo que ha aprendido de datos históricos con reglas físicas de expertos para lanzar alertas, y te muestra en qué sensores se ha fijado para llegar a cada diagnóstico.",

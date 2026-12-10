@@ -1,8 +1,11 @@
 """Unit tests for ml40 postprocessing.run_inference."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from app.plugins.ml40_meat_refrigeration_aeration_fault_diagnosis.postprocessing import (
+    client_rows,
+    collapse_by_run,
     run_inference,
 )
 
@@ -49,3 +52,20 @@ def test_run_inference_scales_int_columns_without_truncation():
     pd.testing.assert_frame_equal(
         model.seen[["sensor_a", "sensor_b"]], expected, check_dtype=True
     )
+
+
+def test_client_rows_are_the_memoria_columns():
+    """Memoria sec. 7.4: run_id, prediction (fault label), confidence; fault_id only if the
+    input was labeled. The integer class and its separate name column are not exported."""
+    df = pd.DataFrame({
+        "run_id": [7, 7, 8], "prediction": [1, 1, 0], "confidence": [0.8, 0.9, 0.95],
+    })
+    out = client_rows(collapse_by_run(df, "aireado"))
+    assert list(out.columns) == ["run_id", "prediction", "confidence"]
+    assert out["prediction"].tolist() == ["ENCOSTRAMIENTO", "NORMAL"]
+    assert out["confidence"].tolist() == pytest.approx([0.85, 0.95])
+
+    labeled = df.assign(fault_id=[1, 1, 0], fault=["ENCOSTRAMIENTO"] * 2 + ["NORMAL"])
+    out = client_rows(collapse_by_run(labeled, "aireado"))
+    assert list(out.columns) == ["run_id", "prediction", "confidence", "fault_id"]
+    assert out["fault_id"].tolist() == [1, 0]

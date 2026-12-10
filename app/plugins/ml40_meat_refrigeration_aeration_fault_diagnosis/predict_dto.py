@@ -34,8 +34,9 @@ class PredictBatchResponse(PluginDTO):
     model_id: str
     system: str = Field(..., description="Subsistema detectado: refrigeracion o aireado")
     predictions: list[dict[str, Any]] = Field(
-        ..., description="Una fila por run_id: prediction, prediction_name, confidence (0-1) y, "
-                         "si la entrada venía etiquetada, fault_id/fault para auditoría."
+        ..., description="Una fila por run_id (memoria, sec. 7.4): run_id, prediction (etiqueta "
+                         "del fallo), confidence (0-1) y, si la entrada venía etiquetada, "
+                         "fault_id para auditoría."
     )
     n_runs: int
     avg_confidence: float = Field(..., description="Confianza media (0-1) del lote")
@@ -79,10 +80,9 @@ class PredictInlineResponse(PluginDTO):
     model_id: str
     system: str
     run_id: int
-    prediction: int = Field(
-        ..., description="Clase final tras RF + reglas físicas + voto por ciclo"
+    prediction: str = Field(
+        ..., description="Etiqueta del fallo detectado tras RF + reglas físicas + voto por ciclo"
     )
-    prediction_name: str
     confidence: float = Field(..., description="Confianza media del ciclo (0-1)")
     n_rows_used: int = Field(
         ..., description="Filas realmente puntuadas tras la ingeniería de variables"

@@ -1,7 +1,7 @@
 {
-  "model_id": "a43",
+  "model_id": "a43 + a44",
   "model_slug": "cereals-dnsl-anomaly-fault-detection",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml43-cereals-dnsl-anomaly-fault-detection",
   "version": "1.0.0",
   "descripcion": "Sistema que vigila continuamente el horno cerealista y avisa cuando detecta señales de fallo o anomalía, antes de que se conviertan en una parada no planificada. Además de la alerta, explica qué parte del horno parece estar implicada y qué revisar primero.",

@@ -1,7 +1,7 @@
 {
   "model_id": "a01",
   "model_slug": "wine-pest-disease-detection",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml1-wine-pest-disease-detection",
   "version": "1.0.0",
   "descripcion": "Sistema experto multimodal (VID-Deep_Ensemble) para diagnóstico fitopatológico de la vid: un detector YOLOv8 localiza y recorta la hoja o el racimo de interés, y un Deep Ensemble de tres backbones (MobileNetV3Small, EfficientNetB0, DenseNet121) clasifica entre 15 plagas/patologías a partir de esa imagen. Una rama tabular paralela, alimentada por 9 sensores IIoT, estima de forma independiente un índice de riesgo epidemiológico continuo (0-1). Variante de producción: modo desacoplado (la clase proviene en exclusiva de la imagen, el riesgo en exclusiva de los sensores) y sin gases (CO2/VOC no son necesarios).",
@@ -9,7 +9,7 @@
   "framework": "keras3(backend=torch) + ultralytics (YOLOv8) + scikit-learn (RandomForestClassifier/Regressor)",
   "artefacto": "best.pt (detector YOLOv8) + 3 ensemble_member_<backbone>_no_gases_desacoplado.weights.h5 (Deep Ensemble) + rf_riesgo_expert_no_gases.joblib (experto de riesgo de respaldo, re-serializado con scikit-learn 1.5.2) + class_mapping_no_gases.json — 574 MB en total",
   "objetivo": "Detección y monitorización fitosanitaria temprana de la vid en Castilla y León mediante visión computacional y datos fisicoquímicos de campo, identificando 15 enfermedades fúngicas y plagas sobre hoja o racimo y cuantificando el riesgo epidemiológico ambiental, para permitir intervenciones fitosanitarias dirigidas en lugar de tratamientos preventivos generalizados.",
-  "caso_uso": "El cliente envía una imagen de hoja/racimo (base64) junto con la lectura de 9 sensores IIoT de los últimos 5 días; el sistema devuelve la patología diagnosticada (voto por mayoría/soft-voting de los 3 backbones), la confianza del ensemble y el índice de riesgo. Si no se aporta imagen, el sistema cae a un modo de contingencia: un experto RandomForest estima solo el riesgo a partir de los sensores (no clasifica patología — ver limitaciones). En modo batch, el cliente sube un ZIP con un CSV (columna Path_Imagen + 9 sensores) y las imágenes referenciadas; cada fila se procesa de forma independiente, con la misma lógica de contingencia por fila.",
+  "caso_uso": "El cliente envía una imagen de hoja/racimo (base64) junto con la lectura de 9 sensores IIoT de los últimos 5 días; el sistema devuelve una fila con ID, Nombre_Imagen, Metodo, Prediccion (patología diagnosticada por soft-voting de los 3 backbones), Confianza (en %) y Riesgo. Si no se aporta imagen, el sistema cae a un modo de contingencia: un experto RandomForest estima solo el riesgo a partir de los sensores (no clasifica patología — ver limitaciones). En modo batch, el cliente sube un ZIP con un CSV (columna Path_Imagen + 9 sensores) y las imágenes referenciadas; cada fila se procesa de forma independiente, con la misma lógica de contingencia por fila.",
   "inputs": [
     {
       "nombre": "image_base64",
@@ -19,10 +19,17 @@
       "valor_defecto": "sin imagen -> modo de contingencia tabular (solo riesgo)"
     },
     {
+      "nombre": "image_name",
+      "tipo": "string | null",
+      "descripcion": "Nombre del fichero de la foto, que se devuelve en Nombre_Imagen.",
+      "obligatorio": "No",
+      "valor_defecto": "SIN_IMAGEN si no hay foto"
+    },
+    {
       "nombre": "sensors",
       "tipo": "dict[string, float]",
-      "descripcion": "9 sensores IIoT de los últimos 5 días: Mes, Temp_Max_Media_5d_C, Temp_Min_Media_5d_C, Hum_Rel_Max_5d_Pct, Hum_Rel_Min_5d_Pct, Hum_Suelo_Pct, Lluvia_Acum_5d_mm, Horas_Humedad_Foliar, GDD_Acumulado. CO2_ppm/VOC_ppb se aceptan pero se ignoran (configuración de producción, exclude_gases=true).",
-      "obligatorio": "Sí (coincidencia exacta con los 9 campos)",
+      "descripcion": "9 sensores IIoT de los últimos 5 días: Mes, Temp_Max_Media_5d_C, Temp_Min_Media_5d_C, Hum_Rel_Max_5d_Pct, Hum_Rel_Min_5d_Pct, Hum_Suelo_Pct, Lluvia_Acum_5d_mm, Horas_Humedad_Foliar, GDD_Acumulado. Admite además los gases CO2_ppm y VOC_ppb, opcionales: la configuración de producción (exclude_gases=true) no los usa en el cálculo.",
+      "obligatorio": "Sí (los 9 sensores; los gases son opcionales)",
       "valor_defecto": "N/A"
     },
     {
@@ -42,32 +49,46 @@
   ],
   "outputs": [
     {
-      "nombre": "enfermedad",
+      "nombre": "ID",
+      "tipo": "int",
+      "descripcion": "Número de fila del CSV de entrada (0 en una consulta individual).",
+      "rango": "0 … n-1",
+      "interpretacion": "permite cruzar cada resultado con su fila de entrada"
+    },
+    {
+      "nombre": "Nombre_Imagen",
       "tipo": "string",
-      "descripcion": "Una de las 15 clases (ALTICA, BLACK_ROT, BOTRYTIS, EMPOASCA, ERINOSIS, ESCA_HOJA, ESCA_RACIMO, HEALTHY_HOJA, HEALTHY_RACIMO, ISARIOPSIS, LOBESIA, MILDIU, OIDIO, OIDIO_RACIMO, RED_MITE) o IMAGEN_NO_DISPONIBLE si no se aportó foto.",
-      "rango": "15 clases + 1 etiqueta de contingencia",
-      "interpretacion": "diagnóstico fitopatológico por voto mayoritario/promedio del ensemble"
+      "descripcion": "Nombre del fichero de la foto analizada; SIN_IMAGEN si la fila no trae foto.",
+      "rango": "nombre de fichero | SIN_IMAGEN",
+      "interpretacion": "SIN_IMAGEN indica que el resultado sale solo de los sensores"
     },
     {
-      "nombre": "confianza",
-      "tipo": "float",
-      "descripcion": "Probabilidad softmax promedio de la clase ganadora entre los 3 backbones.",
-      "rango": "[0, 1]; 0.0 si no hay imagen",
-      "interpretacion": "a mayor valor, mayor acuerdo entre los 3 modelos del ensemble"
-    },
-    {
-      "nombre": "riesgo",
-      "tipo": "float",
-      "descripcion": "Índice de riesgo epidemiológico, estimado por la rama tabular (con imagen) o por el experto RandomForest (sin imagen).",
-      "rango": "[0, 1]",
-      "interpretacion": "potencial de propagación según las condiciones microclimáticas; no depende de la imagen. Orientativo: ver limitaciones (apenas mejora a un valor constante)"
-    },
-    {
-      "nombre": "metodo",
+      "nombre": "Metodo",
       "tipo": "string",
       "descripcion": "Motor que generó la respuesta.",
       "rango": "HIBRIDO_ENSAMBLE | RIESGO_TABULAR_EXPERT",
-      "interpretacion": "HIBRIDO_ENSAMBLE = con imagen (clase + riesgo fiables); RIESGO_TABULAR_EXPERT = sin imagen (solo riesgo, enfermedad=IMAGEN_NO_DISPONIBLE)"
+      "interpretacion": "HIBRIDO_ENSAMBLE = con imagen (clase + riesgo); RIESGO_TABULAR_EXPERT = sin imagen (solo riesgo, Prediccion=IMAGEN_NO_DISPONIBLE)"
+    },
+    {
+      "nombre": "Prediccion",
+      "tipo": "string",
+      "descripcion": "Una de las 15 clases (ALTICA, BLACK_ROT, BOTRYTIS, EMPOASCA, ERINOSIS, ESCA_HOJA, ESCA_RACIMO, HEALTHY_HOJA, HEALTHY_RACIMO, ISARIOPSIS, LOBESIA, MILDIU, OIDIO, OIDIO_RACIMO, RED_MITE) o IMAGEN_NO_DISPONIBLE si no se aportó foto.",
+      "rango": "15 clases + 1 etiqueta de contingencia",
+      "interpretacion": "diagnóstico fitopatológico por promedio (soft-voting) del ensemble"
+    },
+    {
+      "nombre": "Confianza",
+      "tipo": "float (%)",
+      "descripcion": "Confianza de la clase ganadora: probabilidad softmax promedio de los 3 backbones expresada en porcentaje, con dos decimales.",
+      "rango": "0–100 %; 0 si no hay imagen",
+      "interpretacion": "a mayor valor, mayor acuerdo entre los 3 modelos del ensemble"
+    },
+    {
+      "nombre": "Riesgo",
+      "tipo": "float",
+      "descripcion": "Índice de riesgo epidemiológico (cuatro decimales), estimado por la rama tabular (con imagen) o por el experto RandomForest (sin imagen).",
+      "rango": "[0, 1]",
+      "interpretacion": "potencial de propagación según las condiciones microclimáticas; no depende de la imagen. Orientativo: ver limitaciones (apenas mejora a un valor constante)"
     }
   ],
   "metricas": [
@@ -123,7 +144,7 @@
     },
     {
       "tipo": "El fallback sin imagen NO clasifica patología",
-      "descripcion": "Cuando no se aporta imagen, el sistema usa un experto RandomForest que solo estima el riesgo (metodo=RIESGO_TABULAR_EXPERT, enfermedad=IMAGEN_NO_DISPONIBLE). El RandomForest clasificador existe como artefacto pero no se invoca para diagnosticar: su accuracy real aislada es del 11,6% sobre 15 clases (ver métricas), casi aleatoria."
+      "descripcion": "Cuando no se aporta imagen, el sistema usa un experto RandomForest que solo estima el riesgo (Metodo=RIESGO_TABULAR_EXPERT, Prediccion=IMAGEN_NO_DISPONIBLE). El RandomForest clasificador existe como artefacto pero no se invoca para diagnosticar: su accuracy real aislada es del 11,6% sobre 15 clases (ver métricas), casi aleatoria."
     },
     {
       "tipo": "El índice de riesgo apenas tiene capacidad predictiva",

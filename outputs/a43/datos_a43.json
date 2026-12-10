@@ -1,7 +1,7 @@
 {
-  "model_id": "a43",
+  "model_id": "a43 + a44",
   "model_slug": "cereals-dnsl-anomaly-fault-detection",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml43-cereals-dnsl-anomaly-fault-detection",
   "version": "1.0.0",
   "descripcion": "Modelo híbrido Deep Neuro-Fuzzy (BiLSTM + reglas fuzzy tipo ANFIS/TSK, fusión tardía) que clasifica ventanas de 180 registros de telemetría de un horno industrial de procesado de cereales como Normal o Fallo. Incorpora una capa XAI (SHAP sobre la rama temporal + activación de reglas fuzzy) que genera un estado interpretativo, los bloques de subsistema implicados y acciones correctivas recomendadas (casos de uso 43 y 44 servidos como un único modelo).",

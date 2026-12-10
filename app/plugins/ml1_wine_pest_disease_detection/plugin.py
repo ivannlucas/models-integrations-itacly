@@ -50,6 +50,7 @@ from app.plugins.ml1_wine_pest_disease_detection.constants import (
     IGNORED_GAS_COLS,
     METRICS_REPORTED,
     MODEL_ID,
+    NO_IMAGE_NAME,
     SENSOR_COLS,
     VERSION,
 )
@@ -133,6 +134,10 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
                 features.get("sensors") or {}
             )
             image_base64 = features.get("image_base64")
+            nombre_imagen = (
+                _image_file_name(features.get("image_name")) or "IMAGEN_INLINE"
+                if image_base64 else NO_IMAGE_NAME
+            )
 
             if image_base64:
                 img_bgr = preprocessing.decode_image_base64(image_base64)
@@ -150,7 +155,9 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
                 "predict_inline done — metodo=%s count=%d mlflow=%s",
                 result["metodo"], self._predict_count, bool(mlflow_run_id),
             )
-            return PredictInlineResponse(model_id=MODEL_ID, **result)
+            return PredictInlineResponse(
+                model_id=MODEL_ID, **_output_row(0, nombre_imagen, result)
+            )
 
     # ── predict_batch ─────────────────────────────────────────────────────────
 
@@ -251,14 +258,18 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
                                     "(producción, exclude_gases=true).")),
         ]
         outputs = [
-            OutputField(name="enfermedad", type="str",
-                        description="Una de 15 clases, o IMAGEN_NO_DISPONIBLE sin foto."),
-            OutputField(name="confianza", type="float",
-                        description="Probabilidad softmax [0,1]; 0.0 sin imagen."),
-            OutputField(name="riesgo", type="float",
-                        description="Índice de riesgo epidemiológico [0,1]."),
-            OutputField(name="metodo", type="str",
+            OutputField(name="ID", type="int",
+                        description="Fila del CSV de entrada (0 en inline)."),
+            OutputField(name="Nombre_Imagen", type="str",
+                        description="Nombre de la imagen, o SIN_IMAGEN si no hay foto."),
+            OutputField(name="Metodo", type="str",
                         description="HIBRIDO_ENSAMBLE | RIESGO_TABULAR_EXPERT."),
+            OutputField(name="Prediccion", type="str",
+                        description="Una de 15 clases, o IMAGEN_NO_DISPONIBLE sin foto."),
+            OutputField(name="Confianza", type="float",
+                        description="Confianza de la clase ganadora en % [0,100]; 0 sin imagen."),
+            OutputField(name="Riesgo", type="float",
+                        description="Índice de riesgo epidemiológico [0,1]."),
         ]
         return StatsResponse(
             model_name=MODEL_ID,
@@ -307,7 +318,10 @@ def _predict_batch_row(
 ) -> BatchPrediction:
     """Diagnose one batch row; a contract/image error becomes that row's ``error``."""
     raw_name = row.get("Path_Imagen", "N/A")
-    nombre_imagen = str(raw_name) if pd.notna(raw_name) else "N/A"
+    # predictor.py::predict_dataframe: the file name of Path_Imagen, or SIN_IMAGEN for N/A.
+    nombre_imagen = (
+        _image_file_name(raw_name) if pd.notna(raw_name) and str(raw_name) != "N/A" else ""
+    ) or NO_IMAGE_NAME
     try:
         # Like predictor.py:317, only the sensor columns are read — any other column
         # (an ID, the label, a cached path...) is ignored, not a contract error.
@@ -329,13 +343,32 @@ def _predict_batch_row(
             result = inference.run_inference_tabular_only(
                 {**bundle, **rf_override}, sensors_aligned,
             )
-        return BatchPrediction(id=idx, nombre_imagen=nombre_imagen, **result)
+        return BatchPrediction(**_output_row(idx, nombre_imagen, result))
     except (DataContractError, InvalidImageError) as exc:
         return BatchPrediction(
-            id=idx, nombre_imagen=nombre_imagen,
-            enfermedad="", confianza=0.0, riesgo=0.0, metodo="",
+            ID=idx, Nombre_Imagen=nombre_imagen,
+            Metodo="", Prediccion="", Confianza=0.0, Riesgo=0.0,
             error=str(exc),
         )
+
+
+def _image_file_name(raw) -> str:
+    """The file name part of an image path ("" for nothing): Path(...).name, like the original."""
+    text = str(raw or "").strip().replace("\\", "/")
+    return text.rsplit("/", 1)[-1]
+
+
+def _output_row(idx: int, nombre_imagen: str, result: dict) -> dict:
+    """inference.py's result as the original predict_dataframe columns. Confianza is the
+    percentage the original prints ("64.87%") as a number; Riesgo is rounded to 4 like it."""
+    return {
+        "ID": idx,
+        "Nombre_Imagen": nombre_imagen,
+        "Metodo": result["metodo"],
+        "Prediccion": result["enfermedad"],
+        "Confianza": round(float(result["confianza"]) * 100, 2),
+        "Riesgo": round(float(result["riesgo"]), 4),
+    }
 
 
 def _read_image_bgr(path: Path):

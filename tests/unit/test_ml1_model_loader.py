@@ -145,4 +145,4 @@ def test_predict_batch_ignores_non_sensor_columns(monkeypatch, tmp_path):
 
     assert response.n_predictions == 1
     assert response.predictions[0].error is None
-    assert response.predictions[0].riesgo == pytest.approx(0.42)
+    assert response.predictions[0].Riesgo == pytest.approx(0.42)

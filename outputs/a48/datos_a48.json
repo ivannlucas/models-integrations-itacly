@@ -1,68 +1,68 @@
 {
-  "model_id": "a48",
+  "model_id": "a47 + a48",
   "model_slug": "dnsl-fallas-maquinaria-pasteurizado-xai",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml48-dairy-dnsl-critical-point-detection",
   "version": "1.3 (entrega IA) · plugin 1.0.0",
-  "descripcion": "Modelo que sirve modelo-47 (detección de fallos en pasteurización con XAI integrada): red convolucional 1D multitarea con pérdida físico-informada (DNSL) que diagnostica el estado de cuatro componentes de un pasteurizador (enfriador, válvula, bomba y acumulador) a partir de un ciclo de 60 s de siete sensores a 10 Hz, y añade explicabilidad integrada: ventanas temporales críticas (Grad-CAM), importancia por sensor (SHAP opcional), riesgo por componente y acciones de mantenimiento priorizadas.",
+  "descripcion": "Modelo de detección de fallos en maquinaria de pasteurizado (caso de uso 47) con la capa de explicabilidad del caso de uso 48: red convolucional 1D multitarea con pérdida físico-informada (DNSL) que diagnostica el estado de cuatro componentes de un pasteurizador (enfriador, válvula, bomba y acumulador) a partir de un ciclo de 60 s de siete sensores a 10 Hz, y añade explicabilidad integrada: ventanas temporales críticas (Grad-CAM), importancia por sensor (SHAP opcional), riesgo por componente y acciones de mantenimiento priorizadas.",
   "task_type": "Clasificación multietiqueta (4 componentes × 3 estados) con explicabilidad y recomendación prescriptiva",
   "framework": "PyTorch (1D-CNN CNN_Pasteurizer + PhysicsGuidedLoss) + scikit-learn (StandardScaler) + SHAP (GradientExplainer) + pandas / numpy",
   "artefacto": "neurosymbolic_cnn.pth + scaler_cnn_dns.pkl + feature_columns.pkl + ts1_mean_train.pkl + shap_background.npy (+ shap_background_meta.json). Pesos del Entregable 47 v2.0",
   "objetivo": "Dotar al diagnóstico de fallos de maquinaria de pasteurizado (Entregable 47) de explicabilidad, diagnóstico causal aproximado y recomendación prescriptiva, de modo que el técnico de planta sepa no solo qué componente degrada, sino cuándo se manifiesta dentro del ciclo, qué sensor domina la decisión y qué acción priorizar.",
-  "caso_uso": "Modo inline: se envía un ciclo de 60 s (siete sensores a 10 Hz) y se obtiene el estado de los cuatro componentes con su confianza y su xai_result (estado del sistema, componentes alterados, variables clave y acciones, con la ventana crítica y el riesgo por componente); SHAP es opcional. Modo batch: se envía un CSV con varios ciclos (Cycle_ID) y cada fila devuelve su predicción y su propio xai_result o xai_error.",
+  "caso_uso": "Se sube un CSV con uno o varios ciclos de 60 s (siete sensores a 10 Hz, agrupados por Cycle_ID) y cada ciclo devuelve el estado de los cuatro componentes con su confianza y su xai_result (estado del sistema, componentes alterados, variables clave y acciones, con la ventana crítica y el riesgo por componente) o su xai_error; SHAP es opcional. No hay predicción con datos introducidos a mano: un ciclo son 600 lecturas de cada uno de los siete sensores.",
   "inputs": [
     {
       "nombre": "PS1",
-      "tipo": "list[float]",
-      "descripcion": "Presión de entrada del circuito (bar). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Presión de entrada del circuito (bar). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "PS3",
-      "tipo": "list[float]",
-      "descripcion": "Presión de salida / retorno (bar). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Presión de salida / retorno (bar). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "EPS1",
-      "tipo": "list[float]",
-      "descripcion": "Potencia activa del motor (W). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Potencia activa del motor (W). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "FS1",
-      "tipo": "list[float]",
-      "descripcion": "Caudal volumétrico (L/min). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Caudal volumétrico (L/min). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "TS1",
-      "tipo": "list[float]",
-      "descripcion": "Temperatura de entrada (°C). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Temperatura de entrada (°C). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "TS2",
-      "tipo": "list[float]",
-      "descripcion": "Temperatura de salida (°C). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Temperatura de salida (°C). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "VS1",
-      "tipo": "list[float]",
-      "descripcion": "Vibración mecánica (mm/s). Serie de un ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
-      "obligatorio": "Sí (o data_path)",
+      "tipo": "float (columna)",
+      "descripcion": "Vibración mecánica (mm/s). Columna del CSV: serie de cada ciclo de 60 s a 10 Hz (600 pasos; se rellena con ceros o se trunca a 600)",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "Time_Segundos",
-      "tipo": "list[float]",
+      "tipo": "float (columna)",
       "descripcion": "Marca temporal de cada muestra (0,0–60,0 s); ordena la serie y se remuestrea a 10 Hz",
       "obligatorio": "No",
       "valor_defecto": "0,0, 0,1, 0,2…"
@@ -70,49 +70,35 @@
     {
       "nombre": "Cycle_ID",
       "tipo": "int",
-      "descripcion": "Identificador del ciclo; en batch agrupa las filas de cada ciclo",
-      "obligatorio": "No (batch con varios ciclos: Sí)",
+      "descripcion": "Identificador del ciclo; agrupa las filas de cada ciclo",
+      "obligatorio": "Sí con varios ciclos",
       "valor_defecto": "-"
     },
     {
       "nombre": "data_path",
       "tipo": "string",
-      "descripcion": "Alternativa a los arrays: CSV (local o s3://) con las columnas anteriores; en batch es la entrada",
-      "obligatorio": "No (batch: Sí)",
+      "descripcion": "CSV (local o s3://) con las columnas anteriores",
+      "obligatorio": "Sí",
       "valor_defecto": "-"
-    },
-    {
-      "nombre": "apply_digital_twin",
-      "tipo": "bool",
-      "descripcion": "Desplaza TS1/TS2 al baseline de 65 °C. Solo para datos del banco de laboratorio UCI; con datos reales de planta debe ser false",
-      "obligatorio": "No",
-      "valor_defecto": "variable APPLY_DIGITAL_TWIN (false)"
     },
     {
       "nombre": "include_xai",
       "tipo": "bool",
-      "descripcion": "XAI de cada ciclo (xai_result / xai_error): Grad-CAM, riesgo y acciones. Inline y batch",
+      "descripcion": "XAI de cada ciclo (xai_result / xai_error): Grad-CAM, riesgo y acciones",
       "obligatorio": "No",
       "valor_defecto": "true"
     },
     {
       "nombre": "include_shap",
       "tipo": "bool",
-      "descripcion": "Añade SHAP (sensor más relevante) a la XAI. Requiere include_xai; coste alto en CPU. En batch solo se calcula en los primeros n_samples ciclos",
-      "obligatorio": "No",
-      "valor_defecto": "false"
-    },
-    {
-      "nombre": "include_cam",
-      "tipo": "bool",
-      "descripcion": "Inline: devuelve además la curva Grad-CAM (600 valores) por componente",
+      "descripcion": "Añade SHAP (sensor más relevante) a la XAI. Requiere include_xai; coste alto en CPU. Solo se calcula en los primeros n_samples ciclos",
       "obligatorio": "No",
       "valor_defecto": "false"
     },
     {
       "nombre": "n_samples",
       "tipo": "int",
-      "descripcion": "Batch con include_shap: ciclos máximos con SHAP (el resto lleva solo Grad-CAM, siempre presente en todos los ciclos)",
+      "descripcion": "Con include_shap: ciclos máximos con SHAP (el resto lleva solo Grad-CAM, siempre presente en todos los ciclos)",
       "obligatorio": "No",
       "valor_defecto": "50"
     }
@@ -156,7 +142,7 @@
     {
       "nombre": "xai_result",
       "tipo": "object",
-      "descripcion": "XAI del ciclo (inline: en la respuesta; batch: en cada fila). Mismo contrato que modelo-43: Estado_del_sistema.Estado_interpretativo, Bloques_principales, Variables_clave, Acciones_sugeridas / Mensaje_operativo y Detalle_componentes (ventana crítica Grad-CAM, riesgo, acción, sensor SHAP)",
+      "descripcion": "XAI de cada ciclo (en cada fila del resultado): Estado_del_sistema.Estado_interpretativo, Bloques_principales, Variables_clave, Acciones_sugeridas / Mensaje_operativo y Detalle_componentes (ventana crítica Grad-CAM, riesgo, acción, sensor SHAP)",
       "rango": "una por ciclo",
       "interpretacion": "Estado = peor estado de los 4 componentes (Normal / Warning / Crítico); Bloques = componentes alterados; Variables = sensores de la regla física (y el sensor SHAP si se pidió); Acciones = acciones prescriptivas por urgencia"
     },
@@ -196,7 +182,7 @@
     {
       "nombre": "Verificación tras integración: golden",
       "valor": "20/20 ciclos",
-      "descripcion": "20 ciclos de test (semilla 42, cubren las 12 parejas componente/clase); etiqueta real de profile.txt; plugin ml48 con apply_digital_twin=true",
+      "descripcion": "20 ciclos de test (semilla 42, cubren las 12 parejas componente/clase) con los datos del banco de laboratorio; etiqueta real de profile.txt",
       "interpretacion": "El plugin reproduce las clases esperadas de los 20 ciclos (cableado y preprocesado correctos); no sustituye a las métricas de test"
     },
     {
@@ -210,10 +196,6 @@
     {
       "tipo": "Datos de laboratorio, no de leche real",
       "descripcion": "Entrenado y evaluado con el banco hidráulico UCI (aceite, fallos inyectados de forma controlada), adaptado con un gemelo térmico. Las métricas son optimistas respecto a planta; requiere calibración (transfer learning) con datos etiquetados de un pasteurizador real antes de producción. El equipo de IA no dispone aún de datos reales."
-    },
-    {
-      "tipo": "Gemelo digital según el origen de los datos",
-      "descripcion": "Con datos UCI hay que aplicar apply_digital_twin=true (offset de TS1/TS2 a 65 °C con ts1_mean_train); con datos reales de planta debe ser false. Aplicarlo mal desplaza las temperaturas y degrada el diagnóstico."
     },
     {
       "tipo": "Explicabilidad post-hoc, no causal",
@@ -234,15 +216,14 @@
   ],
   "fichero_nombre": "golden_cycles_10hz.csv (ciclos extraídos de data/processed/hydraulic_10hz_raw.csv)",
   "fichero_registros": "21 ciclos × 601 filas a 10 Hz: 20 ciclos del split de test y el ciclo 123 (validación)",
-  "fichero_resultado": "predict_batch con apply_digital_twin=true reproduce las etiquetas reales de los 20 ciclos de test (20/20) y el informe local del ciclo 123 (13/13 columnas del xai_report_cycle.csv de la v1.3), con shap 0.52.0 y scikit-learn 1.5.2",
-  "observaciones_tecnicas": "Python 3.12; PyTorch ≥ 2.13 (CPU suficiente, sin GPU), scikit-learn 1.5.2 (el scaler se regeneró con esta versión), shap ≥ 0,51 (verificado 0,52.0), pandas / numpy. Artefactos ≈ 4 MB (pesos 592 KB + fondo SHAP 3,4 MB) en s3://xai/artifacts/fixed/ml48_dairy_dnsl_critical_point_detection/. Grad-CAM < 0,1 s por ciclo (20 ciclos con XAI en < 1 s); SHAP ≈ 5–8 s por ciclo, opcional y limitado por n_samples en batch. El plugin se despliega con MODEL=ml48-dairy-dnsl-critical-point-detection y sirve modelo-47; monitorizar deriva con el detector ODD (modelo-47) y revisar umbrales y acciones al disponer de datos reales.",
+  "fichero_resultado": "El lote reproduce las etiquetas reales de los 20 ciclos de test (20/20) y el informe local del ciclo 123 (13/13 columnas del xai_report_cycle.csv de la v1.3), con shap 0.52.0 y scikit-learn 1.5.2",
+  "observaciones_tecnicas": "Python 3.12; PyTorch ≥ 2.13 (CPU suficiente, sin GPU), scikit-learn 1.5.2 (el scaler se regeneró con esta versión), shap ≥ 0,51 (verificado 0,52.0), pandas / numpy. Artefactos ≈ 4 MB (pesos 592 KB + fondo SHAP 3,4 MB) en s3://xai/artifacts/fixed/ml48_dairy_dnsl_critical_point_detection/. Grad-CAM < 0,1 s por ciclo (20 ciclos con XAI en < 1 s); SHAP ≈ 5–8 s por ciclo, opcional y limitado por n_samples en batch. Un único servicio (MODEL=ml48-dairy-dnsl-critical-point-detection) sirve el modelo base del caso de uso 47 y su explicabilidad del caso de uso 48. La plataforma solo ofrece predicción por CSV. Monitorizar la deriva con el detector ODD y revisar umbrales y acciones al disponer de datos reales.",
   "que_no_responde": "No te dice cuánto tiempo falta exactamente para que falle un componente ni sustituye la inspección del técnico: te indica el estado actual de cada componente, en qué momento del ciclo aparece la anomalía y qué actuación se recomienda.",
-  "entradas_contexto": "Los datos son las lecturas de siete sensores del pasteurizador durante un ciclo completo de 60 segundos (diez lecturas por segundo), que llegan del sistema de planta o de un archivo CSV con varios ciclos.",
+  "entradas_contexto": "Los datos son las lecturas de siete sensores del pasteurizador durante uno o varios ciclos completos de 60 segundos (diez lecturas por segundo), en un archivo CSV.",
   "ejemplo_interpretacion": "Si para un ciclo el estado del sistema sale «Crítico» porque el enfriador está en «Crítico» con una confianza del 96 %, la acción sugerida es «Fouling: Detener producción y ejecutar limpieza CIP inmediata», debes parar y limpiar; si válvula, bomba y acumulador salen «Sano», no requieren intervención en ese ciclo.",
   "margen_error": "En las pruebas con ciclos que el modelo no había visto, acertó el estado de los cuatro componentes a la vez en cerca del 99 % de los ciclos. Los pocos errores fueron falsas alarmas (un componente sano marcado como «Warning»), no fallos reales pasados por alto.",
   "revisar_manualmente": [
     "Cuando un componente salga «Crítico» o «Warning» con confianza baja (por debajo del 70-80 %): confirma con una inspección antes de parar la producción.",
-    "Cuando las temperaturas de tus datos sean de planta real y no de laboratorio: comprueba con el equipo técnico que no se está aplicando el ajuste de laboratorio (gemelo digital).",
     "Cuando el ciclo tenga menos de 60 s de datos o huecos en alguna lectura: el diagnóstico de ese ciclo no es fiable.",
     "Cuando la explicación señale un sensor o un instante que no tenga sentido físico para ti: trátala como una pista, no como una causa demostrada."
   ],

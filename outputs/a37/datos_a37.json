@@ -1,7 +1,7 @@
 {
-  "model_id": "a37",
+  "model_id": "a37 + a39",
   "model_slug": "wine-press-predictive-maintenance",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml37-wine-press-predictive-maintenance",
   "version": "1.1.0",
   "descripcion": "Modelo de mantenimiento predictivo para prensas y equipos de embotellado. Una red LSTM multitarea clasifica el estado de cuatro componentes (refrigerador, válvula, bomba y acumulador) a partir de un ciclo de 60 s de 14 sensores físicos, y una capa neurosimbólica combina esa predicción con 9 reglas físicas en alertas de severidad por componente. Incluye la capa de explicabilidad del caso de uso 39 sobre el mismo modelo: importancia de cada sensor por componente con Integrated Gradients y, opcionalmente, SHAP.",
