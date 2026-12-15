@@ -163,17 +163,71 @@ def test_batch_row_without_photo_is_named_sin_imagen(monkeypatch):
                                  "riesgo": 0.2985, "metodo": "RIESGO_TABULAR_EXPERT"},
     )
     monkeypatch.setattr(ml1_plugin.preprocessing, "resolve_image_path_for_batch",
-                        lambda raw, dirs: None)
+                        lambda *args: None)
+    no_images = ml1_plugin._BatchImages([], {})  # pylint: disable=protected-access
     sensors = {col: 1.0 for col in SENSOR_COLS}
     for raw in ("N/A", float("nan")):
         out = ml1_plugin._predict_batch_row(  # pylint: disable=protected-access
-            {}, {"rf_riesgo": object()}, 1, pd.Series({"Path_Imagen": raw, **sensors}), [],
+            {}, {"rf_riesgo": object()}, 1, pd.Series({"Path_Imagen": raw, **sensors}), no_images,
         )
         assert out.Nombre_Imagen == "SIN_IMAGEN"
         assert (out.Prediccion, out.Confianza, out.Riesgo) == ("IMAGEN_NO_DISPONIBLE", 0.0, 0.2985)
 
     out = ml1_plugin._predict_batch_row(  # pylint: disable=protected-access
         {}, {"rf_riesgo": object()}, 2,
-        pd.Series({"Path_Imagen": "data/raw/images/Mites_0069.png", **sensors}), [],
+        pd.Series({"Path_Imagen": "data/raw/images/Mites_0069.png", **sensors}), no_images,
     )
     assert out.Nombre_Imagen == "Mites_0069.png"
+
+
+def test_batch_zip_with_a_wrapper_folder_uses_the_photos(monkeypatch, tmp_path):
+    """QA 2026-12-15 (prueba_batch_modelo_1.zip): CSV and images/ inside one wrapper folder.
+    Every row must be diagnosed from its photo (HIBRIDO_ENSAMBLE) and carry its thumbnail —
+    before the fix every row fell back to RIESGO_TABULAR_EXPERT / IMAGEN_NO_DISPONIBLE."""
+    import base64
+    import zipfile
+
+    import cv2
+    import numpy as np
+
+    from app.plugins.ml1_wine_pest_disease_detection import plugin as ml1_plugin
+    from app.plugins.ml1_wine_pest_disease_detection.constants import SENSOR_COLS
+
+    photo = cv2.imencode(".jpg", np.full((480, 640, 3), 90, dtype=np.uint8))[1].tobytes()
+    zip_path = tmp_path / "prueba_batch_modelo_1.zip"
+    header = ",".join(["Path_Imagen", *SENSOR_COLS, "CO2_ppm", "VOC_ppb"])
+    values = ",".join(["1"] * (len(SENSOR_COLS) + 2))
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("prueba_batch_modelo_1/batch_modelo_1.csv",
+                    f"{header}\nimages/lobesia_botrana_169.jpg,{values}\n"
+                    f"images/image (554).JPG,{values}\nN/A,{values}\n")
+        zf.writestr("prueba_batch_modelo_1/images/lobesia_botrana_169.jpg", photo)
+        zf.writestr("prueba_batch_modelo_1/images/image (554).JPG", photo)
+
+    seen = []
+    monkeypatch.setattr(ml1_plugin.preprocessing, "yolo_crop_alignment",
+                        lambda img, model, device: img)
+    monkeypatch.setattr(
+        ml1_plugin.inference, "run_inference",
+        lambda bundle, img, sensors: seen.append(img.shape) or {
+            "enfermedad": "LOBESIA", "confianza": 0.9, "riesgo": 0.3, "metodo": "HIBRIDO_ENSAMBLE"},
+    )
+    monkeypatch.setattr(
+        ml1_plugin.inference, "run_inference_tabular_only",
+        lambda bundle, sensors: {"enfermedad": "IMAGEN_NO_DISPONIBLE", "confianza": 0.0,
+                                 "riesgo": 0.2, "metodo": "RIESGO_TABULAR_EXPERT"},
+    )
+    plugin = ml1_plugin.Ml1WinePestDiseaseDetectionPlugin()
+    plugin._bundle = {"rf_riesgo": object(), "yolo_model": None, "yolo_device": "cpu"}  # pylint: disable=protected-access
+
+    out = plugin.predict_batch(data_path=str(zip_path))
+
+    assert [p.Metodo for p in out.predictions] == [
+        "HIBRIDO_ENSAMBLE", "HIBRIDO_ENSAMBLE", "RIESGO_TABULAR_EXPERT"]
+    assert [p.Nombre_Imagen for p in out.predictions] == [
+        "lobesia_botrana_169.jpg", "image (554).JPG", "SIN_IMAGEN"]
+    assert len(seen) == 2
+    thumb = out.predictions[0].annotated_image
+    decoded = cv2.imdecode(np.frombuffer(base64.b64decode(thumb), np.uint8), cv2.IMREAD_COLOR)
+    assert max(decoded.shape[:2]) == 256
+    assert out.predictions[2].annotated_image is None

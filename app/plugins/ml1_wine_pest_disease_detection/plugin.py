@@ -19,6 +19,7 @@ import logging
 import os
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 import joblib
 import pandas as pd
@@ -30,6 +31,7 @@ from app.domain.services.exceptions import (
     InvalidImageError,
     ModelNotLoadedError,
 )
+from app.domain.services.image_thumbnail import encode_thumbnail_bgr
 from app.domain.services.mlflow_artifacts import (
     mlflow_run_summary,
     removing_dir,
@@ -174,10 +176,10 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
         rf_override, user_tmp = self._resolve_rf_riesgo(mlflow_run_id)
         extract_dir = tempfile.mkdtemp(prefix="ml1_batch_")
         with removing_dir(user_tmp), removing_dir(extract_dir):
-            df, search_dirs = _read_batch_zip(data_path, extract_dir)
+            df, images = _read_batch_zip(data_path, extract_dir)
 
             predictions = [
-                _predict_batch_row(bundle, rf_override, int(idx), row, search_dirs)
+                _predict_batch_row(bundle, rf_override, int(idx), row, images)
                 for idx, row in df.iterrows()
             ]
 
@@ -270,6 +272,10 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
                         description="Confianza de la clase ganadora en % [0,100]; 0 sin imagen."),
             OutputField(name="Riesgo", type="float",
                         description="Índice de riesgo epidemiológico [0,1]."),
+            OutputField(name="annotated_image", type="str | null",
+                        description=("Solo en batch: miniatura JPEG en base64 de la foto "
+                                     "analizada (null si la fila no tenía foto), para la vista "
+                                     "de resultados.")),
         ]
         return StatsResponse(
             model_name=MODEL_ID,
@@ -290,8 +296,21 @@ class Ml1WinePestDiseaseDetectionPlugin(PluginRuntimeMixin, ModelPluginPort):
         )
 
 
-def _read_batch_zip(data_path: str, extract_dir: str) -> tuple[pd.DataFrame, list[Path]]:
-    """Extract the batch ZIP and return its first CSV plus the folders to look images up in."""
+class _BatchImages(NamedTuple):
+    """Where predict_batch looks the photos of the CSV up (see resolve_image_path_for_batch)."""
+
+    search_dirs: list[Path]
+    name_index: dict[str, Path]
+
+
+def _read_batch_zip(data_path: str, extract_dir: str) -> tuple[pd.DataFrame, _BatchImages]:
+    """Extract the batch ZIP and return its first CSV plus where to look its images up.
+
+    Path_Imagen is relative to the CSV (``images/foo.jpg`` next to it), which is NOT the ZIP root
+    when the user zips the folder holding both — then every entry sits under a wrapper folder.
+    So the CSV's own folder (and its images/) is searched first, then the ZIP root (and its
+    images/), then any image of the ZIP with the same file name.
+    """
     with local_file_path(data_path) as local_path:
         try:
             safe_extract_zip(local_path, extract_dir)
@@ -308,15 +327,26 @@ def _read_batch_zip(data_path: str, extract_dir: str) -> tuple[pd.DataFrame, lis
             "El CSV debe traer una columna 'Path_Imagen' (N/A si no hay foto)."
         )
 
-    nested_images = root / "images"
-    search_dirs = [nested_images, root] if nested_images.is_dir() else [root]
-    return df, search_dirs
+    csv_dir = csv_candidates[0].parent
+    search_dirs: list[Path] = []
+    for directory in (csv_dir, csv_dir / "images", root, root / "images"):
+        if directory.is_dir() and directory not in search_dirs:
+            search_dirs.append(directory)
+    name_index: dict[str, Path] = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix.lower() != ".csv":
+            name_index.setdefault(path.name, path)
+    return df, _BatchImages(search_dirs, name_index)
 
 
 def _predict_batch_row(
-    bundle: dict, rf_override: dict, idx: int, row: pd.Series, search_dirs: list[Path]
+    bundle: dict, rf_override: dict, idx: int, row: pd.Series, images: _BatchImages
 ) -> BatchPrediction:
-    """Diagnose one batch row; a contract/image error becomes that row's ``error``."""
+    """Diagnose one batch row; a contract/image error becomes that row's ``error``.
+
+    A row whose photo was read also carries it as ``annotated_image`` (a small JPEG, see
+    image_thumbnail.py) for the platform's results grid — the extracted ZIP is gone afterwards.
+    """
     raw_name = row.get("Path_Imagen", "N/A")
     # predictor.py::predict_dataframe: the file name of Path_Imagen, or SIN_IMAGEN for N/A.
     nombre_imagen = (
@@ -331,19 +361,30 @@ def _predict_batch_row(
             if col in row.index
         }
         sensors_aligned = preprocessing.validate_and_align_sensors(sensors)
-        image_path = preprocessing.resolve_image_path_for_batch(raw_name, search_dirs)
+        image_path = preprocessing.resolve_image_path_for_batch(
+            raw_name, images.search_dirs, images.name_index,
+        )
 
+        thumbnail = None
         if image_path is not None:
             img_bgr = _read_image_bgr(image_path)
+            thumbnail = encode_thumbnail_bgr(img_bgr)
             img_rgb = preprocessing.yolo_crop_alignment(
                 img_bgr, bundle["yolo_model"], bundle["yolo_device"],
             )
             result = inference.run_inference(bundle, img_rgb, sensors_aligned)
         else:
+            if nombre_imagen != NO_IMAGE_NAME:
+                logger.warning(
+                    "ml1 predict_batch: fila %d — la imagen %r no está en el ZIP; se estima solo "
+                    "el riesgo con los sensores", idx, str(raw_name),
+                )
             result = inference.run_inference_tabular_only(
                 {**bundle, **rf_override}, sensors_aligned,
             )
-        return BatchPrediction(**_output_row(idx, nombre_imagen, result))
+        return BatchPrediction(
+            **_output_row(idx, nombre_imagen, result), annotated_image=thumbnail,
+        )
     except (DataContractError, InvalidImageError) as exc:
         return BatchPrediction(
             ID=idx, Nombre_Imagen=nombre_imagen,

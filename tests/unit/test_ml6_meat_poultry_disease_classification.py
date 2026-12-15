@@ -376,3 +376,30 @@ def test_train_response_keeps_per_class_support_as_int():
     dumped = resp.model_dump(mode="json")["per_class"]
     assert all(isinstance(v["support"], int) for v in dumped.values())
     assert all(isinstance(v["f1"], float) for v in dumped.values())
+
+
+def test_batch_rows_carry_a_thumbnail_only_when_the_image_was_classified(monkeypatch, tmp_path):
+    """Every classified image of a batch carries annotated_image (a <=256 px JPEG) for the
+    platform's results grid; an unreadable image keeps its error row without one."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from app.plugins.ml6_meat_poultry_disease_classification import plugin as ml6
+
+    (tmp_path / "sick").mkdir()
+    Image.new("RGB", (640, 480), (200, 40, 40)).save(tmp_path / "sick" / "bird.png")
+    (tmp_path / "sick" / "broken.jpg").write_bytes(b"not an image")
+    monkeypatch.setattr(ml6, "to_tensor", lambda image, task: __import__("torch").zeros(1))
+    monkeypatch.setattr(ml6, "run_ensemble", lambda models, tensor, task: {
+        "prediction": "sick", "predicted_class_index": 1, "confidence": 1.0,
+        "model_predictions": {}, "model_probabilities": {}, "features_used": []})
+
+    rows, y_true, _, _ = ml6._classify_images({}, None, "thermal", str(tmp_path))
+
+    by_name = {row["filename"]: row for row in rows}
+    assert "annotated_image" not in by_name["broken.jpg"] and by_name["broken.jpg"]["error"]
+    thumb = Image.open(io.BytesIO(base64.b64decode(by_name["bird.png"]["annotated_image"])))
+    assert thumb.format == "JPEG" and thumb.size == (256, 192)
+    assert by_name["bird.png"]["true_class"] == "sick" and y_true == [1]
