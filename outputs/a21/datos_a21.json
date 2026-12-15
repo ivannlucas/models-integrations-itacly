@@ -1,7 +1,7 @@
 {
   "model_id": "a21",
   "model_slug": "cereals-price-spatial",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml21-cereals-price-spatial",
   "version": "1.0",
   "descripcion": "Sistema de predicción de precios cerealísticos a nivel provincial español que combina regresión de retorno porcentual y clasificación direccional calibrada en una arquitectura de ensambles de árboles multi-horizonte (H1=30d, H2=60d, H3=90d). Integra una capa espacial y logística con variables de distancia a puertos, presión de combustible y análisis de vecindad provincial para identificar oportunidades de arbitraje geográfico.",
@@ -192,73 +192,73 @@
   "metricas": [
     {
       "nombre": "MAE H1 (regresión)",
-      "valor": "0.0508",
+      "valor": "0.0511",
       "descripcion": "Error absoluto medio en retorno porcentual para el horizonte de 30 días en test.",
-      "interpretacion": "El modelo se equivoca de media 5.08 puntos porcentuales en la estimación del retorno a 30 días."
+      "interpretacion": "El modelo se equivoca de media 5.11 puntos porcentuales en la estimación del retorno a 30 días."
     },
     {
       "nombre": "Pearson R H1",
-      "valor": "0.3785",
+      "valor": "0.3741",
       "descripcion": "Correlación de Pearson entre retorno predicho y real en test (H1).",
       "interpretacion": "Correlación moderada positiva: el modelo captura la tendencia directionally en el corto plazo."
     },
     {
       "nombre": "DA H1 (Direction Accuracy)",
-      "valor": "55.91%",
+      "valor": "56.34%",
       "descripcion": "Porcentaje de aciertos directionales en el horizonte de 30 días.",
       "interpretacion": "El modelo acierta la dirección del movimiento en más de la mitad de los casos en H1."
     },
     {
       "nombre": "AUC H1 (clasificación)",
-      "valor": "0.7116",
+      "valor": "0.7109",
       "descripcion": "Área bajo la curva ROC del clasificador calibrado para H1.",
-      "interpretacion": "Capacidad discriminativa buena: separa señales alcistas reales de ruido con 71.2% de capacidad."
+      "interpretacion": "Capacidad discriminativa buena: separa señales alcistas reales de ruido con 71.1% de capacidad."
     },
     {
       "nombre": "MAE H2 (regresión)",
-      "valor": "0.0674",
+      "valor": "0.0676",
       "descripcion": "Error absoluto medio en retorno porcentual para el horizonte de 60 días en test.",
-      "interpretacion": "El modelo se equivoca de media 6.74 puntos porcentuales en la estimación del retorno a 60 días."
+      "interpretacion": "El modelo se equivoca de media 6.76 puntos porcentuales en la estimación del retorno a 60 días."
     },
     {
       "nombre": "Pearson R H2",
-      "valor": "0.2653",
+      "valor": "0.2530",
       "descripcion": "Correlación de Pearson entre retorno predicho y real en test (H2).",
       "interpretacion": "Correlación moderada: el modelo mantiene capacidad predictiva en el medio plazo."
     },
     {
       "nombre": "DA H2 (Direction Accuracy)",
-      "valor": "56.56%",
+      "valor": "57.32%",
       "descripcion": "Porcentaje de aciertos directionales en el horizonte de 60 días.",
       "interpretacion": "H2 alcanza la mayor exactitud global (67.3%) y cobertura (54.7%) entre los horizontes."
     },
     {
       "nombre": "AUC H2 (clasificación)",
-      "valor": "0.7441",
+      "valor": "0.7308",
       "descripcion": "Área bajo la curva ROC del clasificador calibrado para H2.",
       "interpretacion": "Mejor capacidad discriminativa que H1: el horizonte medio es el más equilibrado."
     },
     {
       "nombre": "MAE H3 (regresión)",
-      "valor": "0.1012",
+      "valor": "0.1014",
       "descripcion": "Error absoluto medio en retorno porcentual para el horizonte de 90 días en test.",
       "interpretacion": "El error crece con el horizonte, esperado por la mayor incertidumbre a largo plazo."
     },
     {
       "nombre": "Pearson R H3",
-      "valor": "0.2093",
+      "valor": "0.1962",
       "descripcion": "Correlación de Pearson entre retorno predicho y real en test (H3).",
       "interpretacion": "Correlación menor pero aún significativa dado el protocolo de Blacklist Nuclear (sin lags de precio)."
     },
     {
       "nombre": "DA H3 (Direction Accuracy)",
-      "valor": "62.50%",
+      "valor": "62.83%",
       "descripcion": "Porcentaje de aciertos directionales en el horizonte de 90 días.",
       "interpretacion": "H3 tiene la mayor DA, coherente con su rol en planificación estratégica de largo plazo."
     },
     {
       "nombre": "AUC H3 (clasificación)",
-      "valor": "0.7523",
+      "valor": "0.7409",
       "descripcion": "Área bajo la curva ROC del clasificador calibrado para H3.",
       "interpretacion": "Mejor AUC del sistema: el horizonte largo discrimina mejor las señales alcistas reales."
     },
@@ -324,22 +324,22 @@
     "No gestiona inventarios ni automatiza compras; es una herramienta de soporte a la decisión.",
     "No reemplaza la monitorización continua de precios reales publicados por el MAPA."
   ],
-  "puede_equivocarse": "Sí, el modelo puede equivocarse. En el periodo de test (2021-2025, incluyendo la crisis de Ucrania 2022), el AUC oscila entre 0.71 y 0.75 y la dirección se acierta en el 56-63% de los casos. Esto significa que aproximadamente 1 de cada 3 señales directionales puede ser errónea. El modelo es una ayuda a la decisión, no una garantía de rentabilidad. Se recomienda aplicar un buffer prudencial del 1-2% sobre cualquier oportunidad de arbitraje.",
+  "puede_equivocarse": "Sí, el modelo puede equivocarse. En el periodo de test (2021-2025, incluyendo la crisis de Ucrania 2022), el AUC oscila entre 0.71 y 0.74 y la dirección se acierta en el 56-63% de los casos. Esto significa que aproximadamente 1 de cada 3 señales directionales puede ser errónea. El modelo es una ayuda a la decisión, no una garantía de rentabilidad. Se recomienda aplicar un buffer prudencial del 1-2% sobre cualquier oportunidad de arbitraje.",
   "kpis": [
     {
       "kpi": "AUC-ROC (Filtro de falsas alarmas)",
       "valor_umbral": "≥ 0.70",
-      "descripcion": "Capacidad del modelo para distinguir señales alcistas reales de fluctuaciones irrelevantes. Supera el umbral en los 3 horizontes (0.71-0.75)."
+      "descripcion": "Capacidad del modelo para distinguir señales alcistas reales de fluctuaciones irrelevantes. Supera el umbral en los 3 horizontes (0.71-0.74)."
     },
     {
       "kpi": "Pearson R (Captura de tendencia)",
       "valor_umbral": "≥ 0.30",
-      "descripcion": "Correlación entre retorno predicho y real. Cumple el umbral en H1 (0.38), está en el límite en H2 (0.27) y por debajo en H3 (0.21), aceptable dado el protocolo de Blacklist Nuclear."
+      "descripcion": "Correlación entre retorno predicho y real. Cumple el umbral en H1 (0.37) y queda por debajo en H2 (0.25) y H3 (0.20), aceptable dado el protocolo de Blacklist Nuclear."
     },
     {
       "kpi": "Direction Accuracy (DA)",
       "valor_umbral": "> 55%",
-      "descripcion": "Porcentaje de aciertos directionales. Supera el umbral en los 3 horizontes (55.9-62.5%), con H3 como el más preciso para planificación estratégica."
+      "descripcion": "Porcentaje de aciertos directionales. Supera el umbral en los 3 horizontes (56.3-62.8%), con H3 como el más preciso para planificación estratégica."
     },
     {
       "kpi": "Tiempo de inferencia",

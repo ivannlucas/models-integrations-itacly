@@ -113,3 +113,38 @@ Pendiente de acción humana antes de mergear:
    `.joblib` y `model_metadata.json` — sin él, `predict_inline` falla en `load()`.
 2. Revisión humana de este informe y de los 3 documentos institucionales
    (`outputs/a21/ml21_*`), pendientes de regenerar con la nomenclatura nueva (`docs-generation`).
+
+## Actualización 15/12/2026 — datos y memoria v6.2
+
+El equipo de IA entrega una versión nueva del ETL y de la memoria (v6.2). Los 6 `.joblib` y
+`model_metadata.json` son idénticos byte a byte a los servidos; solo cambia
+`dataset_entrenamiento_final.csv` (el panel del que `predict_inline` saca las ~90 columnas de
+cada provincia × cereal × mes). Detalle del cambio en `inbox/a21/manifest.yaml` → `known_issues`
+("ACTUALIZACIÓN DE DATOS 2026-12-15").
+
+| Comprobación | Resultado |
+|---|---|
+| Panel nuevo frente al servido (v0) | Mismas 7590 filas (2005-07..2026-07) y 75 columnas. Cambian 21 features en las filas 2026-02..2026-07 y los `TARGET_H1/2/3` de 2025-10..2026-02 |
+| Predicciones ≤ 2026-01 | Idénticas (diferencia 0 en las 60 filas de 2025-12 y 2026-01) |
+| Predicciones 2026-02..2026-06 | P(subida) H1 media +0,014..+0,082 por mes; ninguna señal cambia |
+| Predicción 2026-07 (fila de producción) | P(subida) H1 media 0,078 → 0,808 (los meses MAPA no publicados llegaban como 0). En H3 las 30 filas pasan de BAJISTA (P 0,23) a NEUTRAL/ESPERA (P 0,77 con retorno esperado −6 %) |
+| Golden dataset con el panel nuevo y la tolerancia nueva (2 × MAE v6.2: 0,1022 / 0,1352 / 0,2028) | 17/18 en magnitud y 32/54 en dirección, igual que antes; caso_009 sigue fuera, por el mismo motivo |
+
+Métricas: el manifest y las fichas pasan a las de la memoria v6.2
+(`full_report_clima_corregido.json`): AUC 0,7109 / 0,7308 / 0,7409 y Pearson 0,3741 / 0,2530 /
+0,1962. `/stats` sigue devolviendo las de `model_metadata.json` (AUC 0,7116 / 0,7441 / 0,7523),
+porque el equipo de IA conserva intacto ese artefacto y el informe validado `full_report.json`.
+
+Incoherencias que quedan en el texto de la memoria v6.2, para el equipo de IA:
+
+- Sigue diciendo "AUC entre 0.72 y 0.78" y "AUC de hasta 0.78 en el horizonte de 90 días
+  (H3=0.7409)", y que el AUC "supera con holgura" el umbral de 0,70, aunque H1 es 0,7109.
+- La DA de clasificación ("DA=0.62-0.67", "DA 67,30 %" en H2) no se ha actualizado: en
+  `full_report_clima_corregido.json` es 0,6140 / 0,6536 / 0,6194.
+
+Despliegue (15/12/2026): por decisión del usuario, ya que el modelo aún no se había usado, el
+panel nuevo sustituye al de la v0 en `s3://<STORAGE_BUCKET>/artifacts/fixed/ml21_cereals_price_spatial/`
+(sin `current.json` ni versiones; los modelos y `model_metadata.json` no se han tocado). Comprobado
+con md5 tras la subida y cargando el plugin desde un directorio vacío, descargando de S3:
+Valladolid/trigo/2026-07 → P(subida) 0,792 / 0,861 / 0,767. Los pods que ya estén arrancados
+siguen con el panel anterior en su caché hasta que se reinicien.

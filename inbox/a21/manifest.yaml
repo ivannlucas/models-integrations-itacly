@@ -155,29 +155,34 @@ constraints:
     - precio_nacional_base_vol6
   note: "Estas columnas se excluyen de features para evitar data leakage (contienen información del target)"
 
-# Métricas de test (model_metadata.json)
+# Métricas de test — memoria v6.2 (models/metrics/full_report_clima_corregido.json).
+# Los 6 modelos son los mismos; lo que cambia es el test: al quitar el salto de escala de la
+# precipitación de 2026 cambian 90 precios objetivo sintéticos (ene-mar 2026). Las métricas del
+# informe validado original (full_report.json y model_metadata.json, que siguen intactos y son
+# las que devuelve /stats) eran: MAE 0.0508/0.0674/0.1012, Pearson 0.3785/0.2653/0.2093,
+# DA reg 0.5591/0.5656/0.6250, DA clf 0.6172/0.6612/0.6261, AUC 0.7116/0.7441/0.7523.
 metrics_reported:
   H1_regression:
-    MAE: 0.0508
-    Pearson: 0.3785
-    DA: 0.5591
+    MAE: 0.0511
+    Pearson: 0.3741
+    DA: 0.5634
   H1_classification:
-    DA: 0.6172
-    AUC: 0.7116
+    DA: 0.6140
+    AUC: 0.7109
   H2_regression:
-    MAE: 0.0674
-    Pearson: 0.2653
-    DA: 0.5656
+    MAE: 0.0676
+    Pearson: 0.2530
+    DA: 0.5732
   H2_classification:
-    DA: 0.6612
-    AUC: 0.7441
+    DA: 0.6536
+    AUC: 0.7308
   H3_regression:
-    MAE: 0.1012
-    Pearson: 0.2093
-    DA: 0.6250
+    MAE: 0.1014
+    Pearson: 0.1962
+    DA: 0.6283
   H3_classification:
-    DA: 0.6261
-    AUC: 0.7523
+    DA: 0.6194
+    AUC: 0.7409
 
 # Golden cases — 18 filas de dataset_entrenamiento_final.csv con date >= CUT_DATE (2021-01-01),
 # estratificadas 6 por cereal (trigo/cebada/maiz), seed=42. `expected` es el retorno REAL
@@ -491,6 +496,23 @@ known_issues:
     random_state=42 (la semilla del original, config.py RANDOM_SEED). Dos reentrenos dan ahora
     resultados idénticos; mismos C/penalty elegidos que el entregado y AUC dentro del rango
     anterior (H1 0.7123, H2 0.7464, H3 0.7538). Diferencia deliberada respecto al original."
+  - "[ACTUALIZACIÓN DE DATOS 2026-12-15, memoria v6.2] El equipo de IA actualizó el ETL de datos
+    (modelos sin cambios, mismos .joblib y model_metadata.json): (1) MAPA tier ppagados4 fusionado
+    con el histórico acumulado (update_ppagados_from_mapa.py --download); los meses finales no
+    publicados que llegaban como 0 a la fila de producción 2026-07 se sustituyen por el último
+    valor publicado; (2) clima: merge_recent_climate.py agrega el fichero diario de GEE; la
+    precipitación histórica está doblada (x2, duplicado de los ficheros GEE) y NO se corrige
+    porque el modelo se entrenó con ella así, de modo que los meses nuevos entran también x2.
+    Efecto en dataset_entrenamiento_final.csv: mismas 7590 filas (2005-07..2026-07); cambian 21
+    features en las filas 2026-02..2026-07 (lags de clima, índices MAPA lag_3 de 2026-07) y los
+    TARGET_H1/2/3 de 2025-10..2026-02 (el precio provincial es sintético y depende del clima).
+    Efecto medido en el plugin: filas <= 2026-01 idénticas (golden cases intactos); 2026-02..06
+    P(subida) H1 media +0.01..+0.08; 2026-07 P(subida) H1 media 0.078 -> 0.808 y en H3 las 30
+    filas pasan de BAJISTA (P 0.23) a NEUTRAL/ESPERA (P 0.77 con retorno esperado -6%, señales
+    de regresión y clasificación en conflicto). Por decisión del usuario (15/12/2026: el modelo
+    aún no se había usado), el panel nuevo SUSTITUYE al de la v0 en
+    s3://<STORAGE_BUCKET>/artifacts/fixed/ml21_cereals_price_spatial/ en vez de publicarse como
+    v1; excepción única a la regla de no sobrescribir la base en el sitio."
   - "FEATURES CON ESPACIOS: prepag1_urea 46, prepag2_paja cereales, prepag2_torta de girasol
     contienen espacios. El encoding one-hot genera columnas con estos espacios — el plugin
     debe preservarlos exactamente."
