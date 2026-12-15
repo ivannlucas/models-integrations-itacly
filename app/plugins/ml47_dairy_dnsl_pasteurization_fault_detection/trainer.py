@@ -100,33 +100,70 @@ class TrainingResult:
 
 # ── Data ──────────────────────────────────────────────────────────────────────
 
+# Rows read per chunk of the training CSV. The bench's full raw export is 13.2 M rows at 100 Hz
+# (1.8-2 GB): read whole, pandas needs several GiB, more than the model pod has.
+TRAIN_CSV_CHUNK_ROWS = 500_000
+
+
+def _training_csv_columns(csv_path: str) -> tuple[str, list[str]]:
+    """Time column and target columns (original or legacy names) of the CSV, validated by header."""
+    header = set(pd.read_csv(csv_path, nrows=0).columns)
+    if set(TARGET_COLUMNS) <= header:
+        targets = TARGET_COLUMNS
+    elif set(LEGACY_TARGET_COLUMNS) <= header:
+        targets = LEGACY_TARGET_COLUMNS
+    else:
+        raise ValueError(
+            f"El CSV de entrenamiento debe traer las etiquetas {TARGET_COLUMNS} "
+            f"(0=Sano, 1=Warning, 2=Crítico por ciclo). Faltan: "
+            f"{[c for c in TARGET_COLUMNS if c not in header]}"
+        )
+    time_col = "Time" if "Time_Segundos" not in header and "Time" in header else "Time_Segundos"
+    missing = [c for c in ["Cycle_ID", time_col] + SENSOR_COLUMNS if c not in header]
+    if missing:
+        raise ValueError(f"El CSV de entrenamiento no trae las columnas obligatorias: {missing}")
+    return time_col, targets
+
+
 def load_training_frame(csv_path: str) -> pd.DataFrame:
-    """Read a labelled 10 Hz cycle CSV and keep the raw columns the procedures start from.
+    """Read a labelled cycle CSV and resample it to the 10 Hz the model works at.
 
     Targets: Target_Fouling/Valvula/Bomba/Acumulador (features.cols_targets) or the short names
     the previous plugin trainer required. Precomputed feature columns are ignored and recomputed,
     as fine_tuner.py does.
+
+    The resample is clean_and_resample() of preprocess.py — the step that turns the bench's
+    100 Hz export (data/raw/hydraulic_raw.csv) into data/processed/hydraulic_10hz_raw.csv:
+    Time_Segundos rounded to 0.1 s, the mean of each sensor per (Cycle_ID, Time_Segundos) and the
+    first label of each cycle. A 10 Hz CSV keeps its rows; without it a 100 Hz CSV trained on
+    the first 600 rows of each cycle (6 s instead of 60 s). The predict CSV path does the same.
+
+    The CSV is read by chunks with only the needed columns, adding sums and counts per bin, so
+    memory depends on the 10 Hz result, not on the file; the means are those of a single read.
     """
-    df = pd.read_csv(csv_path)
-    if "Time_Segundos" not in df.columns and "Time" in df.columns:
-        df = df.rename(columns={"Time": "Time_Segundos"})
-    if not set(TARGET_COLUMNS) <= set(df.columns):
-        if set(LEGACY_TARGET_COLUMNS) <= set(df.columns):
-            df = df.rename(columns=dict(zip(LEGACY_TARGET_COLUMNS, TARGET_COLUMNS)))
-        else:
-            raise ValueError(
-                f"El CSV de entrenamiento debe traer las etiquetas {TARGET_COLUMNS} "
-                f"(0=Sano, 1=Warning, 2=Crítico por ciclo). Faltan: "
-                f"{[c for c in TARGET_COLUMNS if c not in df.columns]}"
-            )
-    missing = [c for c in ID_COLUMNS + SENSOR_COLUMNS if c not in df.columns]
-    if missing:
-        raise ValueError(f"El CSV de entrenamiento no trae las columnas obligatorias: {missing}")
-    df = df[ID_COLUMNS + SENSOR_COLUMNS + TARGET_COLUMNS].copy()
-    if not df[TARGET_COLUMNS].isin([0, 1, 2]).all().all():
-        raise ValueError(f"Las etiquetas {TARGET_COLUMNS} solo pueden valer 0, 1 o 2")
-    df[TARGET_COLUMNS] = df[TARGET_COLUMNS].astype(int)
-    return df
+    time_col, targets = _training_csv_columns(csv_path)
+    rename = {time_col: "Time_Segundos", **dict(zip(targets, TARGET_COLUMNS))}
+    keys = ["Cycle_ID", "Time_Segundos"]
+    sums, counts, firsts = [], [], []
+    for chunk in pd.read_csv(
+        csv_path, usecols=["Cycle_ID", time_col] + SENSOR_COLUMNS + targets,
+        chunksize=TRAIN_CSV_CHUNK_ROWS,
+    ):
+        chunk = chunk.rename(columns=rename)
+        if not chunk[TARGET_COLUMNS].isin([0, 1, 2]).all().all():
+            raise ValueError(f"Las etiquetas {TARGET_COLUMNS} solo pueden valer 0, 1 o 2")
+        chunk["Time_Segundos"] = chunk["Time_Segundos"].round(1)
+        grouped = chunk.groupby(keys)[SENSOR_COLUMNS]
+        sums.append(grouped.sum())
+        counts.append(grouped.count())
+        firsts.append(chunk.groupby("Cycle_ID")[TARGET_COLUMNS].first())
+    if not sums:
+        raise ValueError("El CSV de entrenamiento no trae filas")
+    sensors = (
+        pd.concat(sums).groupby(level=keys).sum() / pd.concat(counts).groupby(level=keys).sum()
+    ).reset_index()
+    labels = pd.concat(firsts).groupby(level="Cycle_ID").first().astype(int).reset_index()
+    return sensors.merge(labels, on="Cycle_ID")[ID_COLUMNS + SENSOR_COLUMNS + TARGET_COLUMNS]
 
 
 def split_cycle_ids(cycle_ids) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
