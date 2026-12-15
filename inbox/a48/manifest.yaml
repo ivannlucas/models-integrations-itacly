@@ -316,3 +316,15 @@ known_issues:
 #   entrenamiento no es bit a bit reproducible (cuDNN): el trainer de ml47 en la misma maquina dio 0.9879 en
 #   106 epocas (el a47 registra 89); la diferencia es de 1 ciclo de test de 331.
 #   metrics_returned: [mode, exact_match, accuracy, precision_macro, recall_macro, f1_macro, n_train, n_val, n_test, epochs_run, training_time_s, mlflow_run_id]
+
+# ---------------------------------------------------------------------------
+# FUSION 2026-12-15 - PREVALECE sobre lo anterior en este fichero
+# ---------------------------------------------------------------------------
+# ml47 absorbe a ml48 (precedentes ml43 = 43 + 44, ml37 = 37 + 39): la XAI de este caso de uso vive ahora en
+# app/plugins/ml47_dairy_dnsl_pasteurization_fault_detection/ (xai.py, maintenance_actions.yaml) y se sirve con
+# MODEL / MODEL_ID = ml47-dairy-dnsl-pasteurization-fault-detection y ARTIFACT_FOLDER_NAME =
+# ml47_dairy_dnsl_pasteurization_fault_detection. El plugin ml48_dairy_dnsl_critical_point_detection se elimina, y
+# con el su carpeta de S3 (los 6 artefactos pasan a .../ml47_dairy_dnsl_pasteurization_fault_detection/ con los
+# mismos MD5). Las menciones a ml48 / m48 de arriba son historicas. Contrato de predict y /train sin cambios.
+# Golden repetidos con el plugin fusionado: 20/20 (batch e inline), ciclo 123 37/37 campos (con SHAP), y los
+# 15 golden del a47 (clases y confianzas). Las fichas a48_* siguen siendo las de modelo-47 (model_key = ml47).

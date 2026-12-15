@@ -4,8 +4,11 @@ Ports of the AI team's two procedures (inbox/a47/codigo):
 ``full`` = src/training/trainer.py + src/data_processing/preprocess.py (``main.py train``) and
 ``fine_tune`` = src/fine_tuning/fine_tuner.py (``main.py fine_tune``). The synthetic cycles below
 are small but shaped like the delivered CSVs (Cycle_ID, Time_Segundos, 7 sensors, Target_*).
+inbox/a48/codigo (the XAI of the same model) ships the same training code; on top of it, the
+retrained model carries its own SHAP background.
 """
 # pylint: disable=protected-access  # tests of the plugin/trainer internals
+import json
 import shutil
 from pathlib import Path
 
@@ -97,11 +100,22 @@ def test_training_csv_accepts_original_and_legacy_target_names(tmp_path, names):
     assert list(trainer.load_training_frame(str(path))[TARGETS].iloc[-1]) == [1, 1, 1, 1]
 
 
-def test_training_csv_without_targets_is_rejected(tmp_path):
-    """A training CSV without target columns raises ValueError."""
+@pytest.mark.parametrize(
+    "bad,match",
+    [("no_targets", "Target_Fouling"), ("no_sensor", "PS3"), ("label_3", "0, 1 o 2")],
+)
+def test_invalid_training_csv_is_a_clear_error(tmp_path, bad, match):
+    """Missing targets/sensors or out-of-range labels raise a clear ValueError."""
+    df = _cycles(n_cycles=2)
+    if bad == "no_targets":
+        df = df.drop(columns=TARGETS)
+    elif bad == "no_sensor":
+        df = df.drop(columns=["PS3"])
+    else:
+        df.loc[0, "Target_Bomba"] = 3
     path = tmp_path / "cycles.csv"
-    _cycles(n_cycles=2).drop(columns=TARGETS).to_csv(path, index=False)
-    with pytest.raises(ValueError, match="Target_Fouling"):
+    df.to_csv(path, index=False)
+    with pytest.raises(ValueError, match=match):
         trainer.load_training_frame(str(path))
 
 
@@ -137,6 +151,21 @@ def test_augmented_copies_keep_the_order_of_their_source_cycles():
         df, np.array([4, 1, 3])
     )
     assert list(ids[3:]) == [6, 7, 8]  # copies of 1, 3, 4 in that order
+
+
+def test_augmentation_noise_is_the_originals_global_numpy_stream():
+    """Augmentation noise comes from the global numpy RNG stream, as in the original."""
+    # preprocess.py draws np.random.normal per sensor after seed_everything(42);
+    # default_rng differs.
+    df = _cycles(n_cycles=6)
+    np.random.seed(42)
+    augmented, _ = trainer._augment_train_cycles(df, np.array([4, 1, 3]))
+    np.random.seed(42)
+    source = df[df["Cycle_ID"].isin([1, 3, 4])]
+    expected_ps1 = source["PS1"].to_numpy() + np.random.normal(
+        0, source["PS1"].std() * 0.2, size=len(source)
+    )
+    assert np.allclose(augmented[augmented["Cycle_ID"] >= 6]["PS1"].to_numpy(), expected_ps1)
 
 
 # ── Métricas: mismas fórmulas que la memoria (Tabla 6) ───────────────────────
@@ -212,7 +241,7 @@ def test_fine_tune_only_updates_the_four_heads(csv_path, monkeypatch):
 
 
 def test_full_training_returns_a_new_model_and_hold_out_metrics(csv_path, monkeypatch):
-    """Full training returns a new model with hold-out split metrics."""
+    """Full training returns a new model, hold-out metrics and a SHAP background of test cycles."""
     monkeypatch.setitem(constants.TRAIN_HYPERPARAMS, "epochs", 2)
     result = trainer.train_full(csv_path)
     assert result.feature_cols == trainer.feature_columns(
@@ -221,6 +250,20 @@ def test_full_training_returns_a_new_model_and_hold_out_metrics(csv_path, monkey
     split_sizes = (result.metrics["n_train"], result.metrics["n_val"], result.metrics["n_test"])
     assert split_sizes == (14, 3, 3)
     assert 0.0 <= result.metrics["exact_match"] <= 1.0
+    _, _, test_ids = trainer.split_cycle_ids(np.arange(20))
+    assert result.shap_background.shape == (3, 28, 600)
+    assert result.shap_background_cycle_ids == sorted(int(c) for c in test_ids)
+
+
+def test_digital_twin_follows_the_inference_switch(csv_path, monkeypatch):
+    """The digital-twin TS1 shift is applied in training only when requested."""
+    monkeypatch.setitem(constants.TRAIN_HYPERPARAMS, "epochs", 1)
+    monkeypatch.setattr(trainer, "_device", lambda: torch.device("cpu"))
+    off = trainer.train_full(csv_path, apply_twin=False)
+    on = trainer.train_full(csv_path, apply_twin=True)
+    ts1 = off.feature_cols.index("TS1")
+    assert off.scaler.mean_[ts1] == pytest.approx(off.ts1_mean_train, abs=1.0)  # real temperatures
+    assert on.scaler.mean_[ts1] == pytest.approx(65.0, abs=1.0)                 # shifted to 65 °C
 
 
 def test_full_training_is_reproducible(csv_path, monkeypatch):
@@ -324,6 +367,7 @@ def fixture_plugin_with_mlflow(monkeypatch, tmp_path):
     monkeypatch.setattr(mlflow_artifacts, "BaseMLflowTracker", FolderTracker)
     base, scaler, cols = _base_artifacts()
     monkeypatch.setattr(plugin, "load_artifacts_from_dir", lambda path: (base, scaler, cols, 45.0))
+    monkeypatch.setattr(plugin, "load_shap_background", lambda path: None)
     monkeypatch.delenv("STORAGE_BUCKET", raising=False)
     instance = plugin.Ml47DairyDnslPasteurizationFaultDetectionPlugin()
     instance.load()
@@ -334,7 +378,7 @@ def fixture_plugin_with_mlflow(monkeypatch, tmp_path):
 def test_train_registers_a_new_model_in_mlflow_and_predict_uses_it(
     plugin_with_mlflow, csv_path, monkeypatch, mode
 ):
-    """train() uploads a new model to MLflow and predict with that run uses it."""
+    """train() uploads the model and its SHAP background to MLflow; predict(run) uses them."""
     instance, base, store, _ = plugin_with_mlflow
     monkeypatch.setitem(constants.FINE_TUNE_HYPERPARAMS, "epochs", 2)
     monkeypatch.setitem(constants.TRAIN_HYPERPARAMS, "epochs", 2)
@@ -344,19 +388,28 @@ def test_train_registers_a_new_model_in_mlflow_and_predict_uses_it(
 
     assert response.mode == mode and response.mlflow_run_id == "run-ft"
     uploaded = sorted(p.name for p in (store / "run-ft" / "model").iterdir())
-    assert uploaded == sorted([constants.MODEL_FILENAME, constants.SCALER_FILENAME,
-                               constants.FEATURE_COLUMNS_FILENAME, constants.TS1_MEAN_FILENAME])
+    assert uploaded == sorted([
+        constants.MODEL_FILENAME, constants.SCALER_FILENAME,
+        constants.FEATURE_COLUMNS_FILENAME, constants.TS1_MEAN_FILENAME,
+        constants.SHAP_BACKGROUND_FILENAME, constants.SHAP_BACKGROUND_META_FILENAME,
+    ])
+    meta_path = store / "run-ft" / "model" / constants.SHAP_BACKGROUND_META_FILENAME
+    assert len(json.loads(meta_path.read_text())["cycle_ids"]) == response.n_test
 
-    # What predict(mlflow_run_id="run-ft") loads is the retrained model, not the served one…
-    ctx = instance._load_model_for_predict("run-ft")
-    registered = ctx["model"].state_dict()
-    assert any(
-        not torch.equal(registered[k].cpu(), base_before[k])
-        for k in base_before
-        if k.startswith("head_")
-    )
+    # What predict(mlflow_run_id="run-ft") loads is the retrained model and its SHAP background…
+    ctx = instance._context("run-ft")
+    try:
+        registered = ctx["model"].state_dict()
+        assert any(
+            not torch.equal(registered[k].cpu(), base_before[k])
+            for k in base_before
+            if k.startswith("head_")
+        )
+        assert ctx["shap_background"].shape == (response.n_test, 28, 600)
+    finally:
+        shutil.rmtree(ctx["temp_dir"], ignore_errors=True)
     # …while the served model, used without mlflow_run_id, is untouched.
-    assert instance._load_model_for_predict("") is None
+    assert instance._context("")["temp_dir"] is None
     served = instance._model.state_dict()
     assert all(torch.equal(served[k].cpu(), v) for k, v in base_before.items())
 

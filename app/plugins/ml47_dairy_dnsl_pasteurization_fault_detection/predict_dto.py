@@ -1,5 +1,5 @@
-"""Contrato de transporte de ml47 (batch por CSV o inline con series de sensores)."""
-from typing import Annotated, Literal, Union
+"""DTOs de predicción de ml47 (batch e inline), con la XAI del entregable 48."""
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import Field, model_validator
 
@@ -10,25 +10,72 @@ from app.application.dto.plugin_dto import (
     UserModelRunId,
 )
 
+_DT_DESC = (
+    "Desplaza TS1/TS2 al baseline de 65 °C (gemelo digital). Solo para datos del banco UCI "
+    "de laboratorio; "
+    "con datos reales de planta debe ser false. Si se omite se usa APPLY_DIGITAL_TWIN "
+    "(por defecto false)."
+)
+
 
 class PredictBatchRequest(BatchRequestBase):
-    """Petición batch: CSV con series de sensores (uno o varios ciclos)."""
+    """Petición batch: CSV con varios ciclos por Cycle_ID."""
 
-    data_path: str = Field(..., description="Path to CSV file with sensor time-series data")
+    data_path: str = Field(
+        ...,
+        description=(
+            "Path to CSV file with sensor time-series data (varios ciclos por Cycle_ID)"
+        ),
+    )
     mlflow_run_id: UserModelRunId = ""
+    apply_digital_twin: bool | None = Field(default=None, description=_DT_DESC)
+    include_xai: bool = Field(
+        default=True,
+        description=(
+            "XAI por ciclo (xai_result / xai_error en cada fila: Grad-CAM, riesgo y acciones). "
+            "Se genera siempre salvo que se desactive."
+        ),
+    )
+    include_shap: bool = Field(
+        default=False,
+        description=(
+            "Con include_xai, añade SHAP (sensor más relevante) a los primeros n_samples ciclos. "
+            "Coste alto en CPU (≈5-8 s por ciclo)."
+        ),
+    )
+    n_samples: int = Field(
+        default=50,
+        gt=0,
+        description=(
+            "Ciclos máximos con SHAP cuando include_shap=true (el resto lleva solo Grad-CAM)"
+        ),
+    )
+
+    @model_validator(mode="after")
+    def _shap_requires_xai(self):
+        if self.include_shap and not self.include_xai:
+            raise ValueError("'include_shap' requires 'include_xai'=true")
+        return self
 
 
 class PredictBatchResponse(BatchResponseBase):
-    """Respuesta batch: una fila de predicción por ciclo."""
+    """Respuesta batch: una fila por ciclo con predicción y XAI."""
+
+    predictions: list[dict[str, Any]] = Field(
+        ...,
+        description=(
+            "Una fila por ciclo: predicción + xai_result / xai_error "
+            "(XAI por ciclo, mismo contrato que ml43)"
+        ),
+    )
 
 
 class PredictInlineRequest(PluginDTO):
-    """Petición inline: ruta a CSV o series de los 7 sensores."""
+    """Petición inline: arrays de sensores de un ciclo o ruta a un CSV."""
 
     mode: Literal["inline"] = "inline"
     data_path: str | None = Field(
-        default=None,
-        description="Path to CSV file (alternative to sending sensor arrays)",
+        default=None, description="Path to CSV file (alternative to sending sensor arrays)"
     )
     PS1: list[float] | None = Field(default=None, description="Pressure sensor 1 time-series (bar)")
     PS3: list[float] | None = Field(default=None, description="Pressure sensor 3 time-series (bar)")
@@ -38,14 +85,33 @@ class PredictInlineRequest(PluginDTO):
     TS2: list[float] | None = Field(default=None, description="Temperature out time-series (°C)")
     VS1: list[float] | None = Field(default=None, description="Vibration time-series (mm/s)")
     Time_Segundos: list[float] | None = Field(
-        default=None,
-        description="Time in seconds for each observation",
+        default=None, description="Time in seconds for each observation"
     )
     Cycle_ID: int | None = Field(default=None, description="Cycle identifier")
     mlflow_run_id: UserModelRunId = ""
+    apply_digital_twin: bool | None = Field(default=None, description=_DT_DESC)
+    include_xai: bool = Field(
+        default=True,
+        description=(
+            "Informe local por componente: ventana crítica Grad-CAM, riesgo y acción prescriptiva."
+        ),
+    )
+    include_shap: bool = Field(
+        default=False,
+        description=(
+            "Con include_xai, añade SHAP (sensor más relevante) usando el fondo empaquetado. "
+            "Coste alto en CPU."
+        ),
+    )
+    include_cam: bool = Field(
+        default=False,
+        description="Devuelve además la curva Grad-CAM (600 valores) por componente",
+    )
 
     @model_validator(mode="after")
-    def _check_sensors_or_path(self):
+    def _check_request(self):
+        if self.include_shap and not self.include_xai:
+            raise ValueError("'include_shap' requires 'include_xai'=true")
         if self.data_path is not None:
             return self
         for s in ["PS1", "PS3", "EPS1", "FS1", "TS1", "TS2", "VS1"]:
@@ -55,7 +121,7 @@ class PredictInlineRequest(PluginDTO):
 
 
 class PredictInlineResponse(PluginDTO):
-    """Respuesta inline: estado y confianza de los 4 componentes."""
+    """Respuesta inline: clase y confianza por componente más XAI del ciclo."""
 
     model_id: str
     Enfriador_Fouling: int = Field(..., description="0=SANO, 1=WARNING, 2=CRÍTICO")
@@ -66,10 +132,21 @@ class PredictInlineResponse(PluginDTO):
     Confianza_Valvula: float = Field(..., description="Confidence for Valve prediction (0-1)")
     Confianza_Bomba: float = Field(..., description="Confidence for Pump prediction (0-1)")
     Confianza_Acumulador: float = Field(
-        ...,
-        description="Confidence for Accumulator prediction (0-1)",
+        ..., description="Confidence for Accumulator prediction (0-1)"
     )
     model_name: str
+    xai_result: dict[str, Any] | None = Field(
+        default=None,
+        description="XAI del ciclo con el mismo contrato que ml43: Estado_del_sistema, "
+                    "Bloques_principales, Variables_clave, "
+                    "Acciones_sugeridas / Mensaje_operativo y Detalle_componentes.",
+    )
+    xai_error: str | None = Field(
+        default=None,
+        description=(
+            "Motivo si la XAI del ciclo falló (xai_result es null); null si fue correcta."
+        ),
+    )
 
 
 PredictRequest = Annotated[

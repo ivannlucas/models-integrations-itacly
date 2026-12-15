@@ -1,4 +1,4 @@
-"""Generate ml48 test payloads from the AI team's data + manifest golden cases (no invented values).
+"""Generate a48 test payloads (XAI, served by ml47) from the AI team's data + manifest golden cases.
 
 The manifest cites codigo/golden/golden_cycles_10hz.csv, which is not in the delivery: the same cycles
 are taken from data/processed/hydraulic_10hz_raw.csv (raw UCI bench, ~35-45 °C), so every predict

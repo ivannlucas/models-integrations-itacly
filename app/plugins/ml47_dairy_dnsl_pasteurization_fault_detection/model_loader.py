@@ -1,10 +1,11 @@
-"""Arquitectura 1D-CNN del DNSL (ml47), pérdida física y carga de artefactos."""
+"""Arquitectura 1D-CNN del DNSL (ml47), pérdida física y carga de artefactos y fondo SHAP."""
 import logging
 import sys
 import types
 from pathlib import Path
 
 import joblib
+import numpy as np
 import torch
 from torch import nn
 
@@ -16,6 +17,7 @@ from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import
     MODEL_FILENAME,
     N_CLASSES,
     SCALER_FILENAME,
+    SHAP_BACKGROUND_FILENAME,
     TRAIN_HYPERPARAMS,
     TS1_MEAN_FILENAME,
 )
@@ -147,6 +149,20 @@ def load_artifacts_from_dir(artifact_dir: Path):
     model.eval()
     logger.info("Ml47 artifacts loaded from %s — n_sensors=%d", artifact_dir, n_sensors)
     return model, scaler, feature_cols, ts1_mean_train
+
+
+def load_shap_background(artifact_dir: Path) -> np.ndarray | None:
+    """Fondo de referencia SHAP empaquetado (50, n_features, 600), ya escalado.
+
+    None si no existe.
+    """
+    path = artifact_dir / SHAP_BACKGROUND_FILENAME
+    if not path.exists():
+        logger.warning(
+            "SHAP background not found at %s; SHAP will fall back to the request cycles", path
+        )
+        return None
+    return np.load(path)
 
 
 def load_artifacts():

@@ -1,6 +1,7 @@
 """ml47 /train — ports of the AI team's two training procedures.
 
-Source: inbox/a47/codigo (config/config.yaml, src/).
+Source: inbox/a47/codigo (config/config.yaml, src/). The training code of inbox/a48/codigo (the XAI
+deliverable of the same model) is the same, so this port serves both.
 
 * ``train_full`` = ``main.py train``: src/data_processing/preprocess.py (split by Cycle_ID,
   digital twin, noise augmentation, feature engineering, scaler) + src/training/trainer.py
@@ -21,10 +22,14 @@ Plugin adaptations, all deliberate:
   could collide with real plant cycle ids. The noise itself is identical.
 * Seeds are set per call (python, numpy, torch, DataLoader generator) instead of
   ``torch.use_deterministic_algorithms``, which is process-global and this is a shared server.
+* The retrained model travels with its own SHAP background (the XAI of entregable 48): the first
+  SHAP_N_BACKGROUND test cycles in Cycle_ID order, already scaled — the same recipe as the
+  packaged shap_background.npy.
 """
 from __future__ import annotations
 
 import copy
+import json
 import logging
 import random
 import time
@@ -55,6 +60,9 @@ from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import
     RANDOM_STATE,
     SCALER_FILENAME,
     SENSOR_COLUMNS,
+    SHAP_BACKGROUND_FILENAME,
+    SHAP_BACKGROUND_META_FILENAME,
+    SHAP_N_BACKGROUND,
     SPLIT_TEST_SIZE_1,
     SPLIT_TEST_SIZE_2,
     TARGET_COLUMNS,
@@ -86,6 +94,8 @@ class TrainingResult:
     feature_cols: list[str]
     ts1_mean_train: float
     metrics: dict
+    shap_background: np.ndarray
+    shap_background_cycle_ids: list[int]
 
 
 # ── Data ──────────────────────────────────────────────────────────────────────
@@ -113,6 +123,8 @@ def load_training_frame(csv_path: str) -> pd.DataFrame:
     if missing:
         raise ValueError(f"El CSV de entrenamiento no trae las columnas obligatorias: {missing}")
     df = df[ID_COLUMNS + SENSOR_COLUMNS + TARGET_COLUMNS].copy()
+    if not df[TARGET_COLUMNS].isin([0, 1, 2]).all().all():
+        raise ValueError(f"Las etiquetas {TARGET_COLUMNS} solo pueden valer 0, 1 o 2")
     df[TARGET_COLUMNS] = df[TARGET_COLUMNS].astype(int)
     return df
 
@@ -259,6 +271,12 @@ def _validation_loss(model, loader, device) -> float:
 
 # ── mode="full" ───────────────────────────────────────────────────────────────
 
+def _shap_background(x_test: torch.Tensor, test_ids) -> tuple[np.ndarray, list[int]]:
+    """First SHAP_N_BACKGROUND scaled test cycles (ascending Cycle_ID, as build_tensors orders)."""
+    n_bg = min(SHAP_N_BACKGROUND, x_test.shape[0])
+    return x_test[:n_bg].numpy(), [int(c) for c in np.sort(np.asarray(test_ids))[:n_bg]]
+
+
 def _augment_train_cycles(df: pd.DataFrame, train_ids: np.ndarray):
     """apply_digital_twin_and_augment(), noise part: a noisy copy of every train cycle."""
     noisy = df[df["Cycle_ID"].isin(train_ids)].copy()
@@ -297,8 +315,10 @@ def train_full(
         "training_time_s": round(time.time() - start, 1),
     })
     logger.info("ml47 full training done: %s", metrics)
+    background, background_ids = _shap_background(data["test"][0], data["ids"][2])
     return TrainingResult(
-        fit["model"].cpu(), data["scaler"], data["cols"], data["ts1_mean_train"], metrics
+        fit["model"].cpu(), data["scaler"], data["cols"], data["ts1_mean_train"], metrics,
+        background, background_ids,
     )
 
 
@@ -432,7 +452,11 @@ def fine_tune(
         "training_time_s": round(time.time() - start, 1), "learning_rate": fit["lr"],
     })
     logger.info("ml47 fine-tuning done: %s", metrics)
-    return TrainingResult(fit["model"].cpu(), scaler, feature_cols, ts1_mean_train, metrics)
+    background, background_ids = _shap_background(data["test"][0], data["ids"][2])
+    return TrainingResult(
+        fit["model"].cpu(), scaler, feature_cols, ts1_mean_train, metrics, background,
+        background_ids,
+    )
 
 
 def _prepare_fine_tune_data(csv_path: str, feature_cols: list[str], scaler: Any) -> dict:
@@ -504,9 +528,18 @@ def _fit_fine_tune(base_model: nn.Module, data: dict, device: torch.device) -> d
 # ── Artifacts ─────────────────────────────────────────────────────────────────
 
 def save_training_artifacts(artifact_dir: Path, result: TrainingResult) -> None:
-    """Write the 4 files mlflow_utils.download_user_model_from_mlflow reads back."""
+    """Write the 6 files mlflow_utils.download_user_model_from_mlflow reads back."""
     artifact_dir.mkdir(parents=True, exist_ok=True)
     torch.save(result.model.state_dict(), artifact_dir / MODEL_FILENAME)
     joblib.dump(result.scaler, artifact_dir / SCALER_FILENAME)
     joblib.dump(result.feature_cols, artifact_dir / FEATURE_COLUMNS_FILENAME)
     joblib.dump(result.ts1_mean_train, artifact_dir / TS1_MEAN_FILENAME)
+    np.save(artifact_dir / SHAP_BACKGROUND_FILENAME, result.shap_background)
+    (artifact_dir / SHAP_BACKGROUND_META_FILENAME).write_text(
+        json.dumps({"cycle_ids": result.shap_background_cycle_ids,
+                    "source": (
+                        f"first {len(result.shap_background_cycle_ids)} test cycles of the "
+                        "retraining CSV, scaled"
+                    )}),
+        encoding="utf-8",
+    )
