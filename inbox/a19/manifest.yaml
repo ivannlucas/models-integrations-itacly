@@ -131,7 +131,7 @@ training:
 constraints: {}   # no se han encontrado restricciones duras de negocio tipo "PU >= X" en el codigo
 
 metrics_reported:
-  # Tabla 38 + Tabla 39 de la memoria v6.1 -- "Resultados en el periodo de
+  # Tabla 38 + Tabla 39 de la memoria v6.1 (sin cambios en v6.2) -- "Resultados en el periodo de
   # prueba (Test Out-of-sample)", periodo walk-forward 2020-01..2025-09.
   # Coincide con models/artifacts/model_selection_audit.json (best_reg/best_clf
   # seleccionados por Sharpe maximo / AUC maximo respectivamente).
@@ -702,3 +702,27 @@ known_issues:
       UserModelUnavailableError (422) en vez de un 200 enganoso. Nota: ml18
       (ya en main) tiene el mismo patron `_ = mlflow_run_id` sin corregir --
       fuera del alcance de este PR, pendiente de que su autor lo revise.
+  - id: actualizacion_datos_v6_2
+    detail: >
+      (15/12/2026, memoria v6.2 -- solo cambios de codigo de datos; modelos,
+      training_meta.json y metricas sin cambios.) El equipo de IA anade la
+      actualizacion incremental de fuentes, que hasta ahora no existia (ver
+      arquitectura_dataset_congelado): (1) clima -- ingest_weather_gee.py guarda
+      tambien el fichero diario y src/data_processing/climate/merge_recent_climate.py
+      lo agrega a mensual y lo fusiona con el historico (el dato nuevo sobrescribe,
+      solo meses completos, nunca borra); corrige dos fallos de la ingesta (fechas
+      tipo 2025-04-99 y perdida del ultimo dia de cada mes); (2) MAPA --
+      src/data_processing/ppagados/update_ppagados_from_mapa.py --download descarga
+      el Excel y lo fusiona por mes y producto con el historico acumulado; los
+      ceros de meses no publicados se tratan como no publicados. Ademas corrige la
+      precipitacion historica, que estaba duplicada (x2: los ficheros GEE traian
+      cada dia en el anual y en los mensuales). Efecto en dataset_v7_fe.csv: mismas
+      238 filas (2006-04..2026-01) y 145 columnas; solo cambian precip_{trigo,
+      cebada,maiz} y precip_acc5m_{trigo,cebada,maiz}, ninguna de las 48 features
+      de training_meta.json, asi que las predicciones son identicas (comprobado con
+      el plugin: 2026-01 -> H1 SHORT, H2 FLAT, H3 FLAT; P(subida) 0.405/0.486/0.467,
+      igual con el dataset anterior y el nuevo). La memoria v6.2 retira el parrafo
+      que recomendaba un reentreno semestral bajo demanda. Por decision del usuario
+      (el modelo aun no se habia usado), el dataset nuevo SUSTITUYE al de la v0 en
+      s3://<STORAGE_BUCKET>/artifacts/fixed/ml19_cereals_cost_forecast/ en vez de
+      publicarse como v1.

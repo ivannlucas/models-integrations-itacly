@@ -180,3 +180,17 @@ los artefactos entregados es idéntica.
 
 Pendiente de acción humana: subir los artefactos a `s3://<STORAGE_BUCKET>/artifacts/fixed/ml19_cereals_cost_forecast/`
 (a 19/10/2026 el prefijo está vacío: el modelo da 503 al arrancar).
+
+## Actualización 15/12/2026 — datos y memoria v6.2
+
+El equipo de IA entrega la actualización incremental de clima (`merge_recent_climate.py`) y del
+MAPA (`update_ppagados_from_mapa.py --download`) y corrige la precipitación histórica, que estaba
+duplicada (detalle en `inbox/a19/manifest.yaml` → `known_issues.actualizacion_datos_v6_2`).
+
+| Comprobación | Resultado |
+|---|---|
+| Modelos (`training_meta.json` y los 6 `.pkl`) | Idénticos byte a byte a los servidos |
+| `dataset_v7_fe.csv` nuevo frente al servido | Mismas 238 filas (2006-04..2026-01) y 145 columnas; solo cambian `precip_*` y `precip_acc5m_*`, que no están entre las 48 features |
+| Predicción 2026-01 | H1 SHORT, H2 FLAT, H3 FLAT; P(subida) 0,405 / 0,486 / 0,467, igual con los dos datasets |
+| Memoria v6.2 | Sin cambios en métricas ni tablas; retira el párrafo de reentreno semestral bajo demanda. Las fichas no cambian |
+| Despliegue | Por decisión del usuario, el dataset nuevo sustituye al de la v0 en `s3://<STORAGE_BUCKET>/artifacts/fixed/ml19_cereals_cost_forecast/` (sin `current.json` ni versiones). Comprobado con md5 y cargando el plugin desde S3: 2026-01 igual que antes |
