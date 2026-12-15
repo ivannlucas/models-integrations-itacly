@@ -138,3 +138,40 @@ def test_training_child_trains_without_loading_the_bundle(tmp_path, monkeypatch)
 
     assert resp.n_train + resp.n_test == len(rows)
     assert written["files"] == [ml1.RF_RIESGO_MLFLOW_FILENAME]
+
+
+def test_resolve_image_path_for_batch_relative_path_under_the_csv_folder(tmp_path):
+    """QA 2026-12-15: the user zipped a folder holding the CSV and images/, so every entry sits
+    under a wrapper folder and Path_Imagen (``images/x.jpg``) is relative to the CSV, not to the
+    ZIP root. The photo must be found (it used to fall back to the sensors-only expert)."""
+    csv_dir = tmp_path / "prueba_batch_modelo_1"
+    (csv_dir / "images").mkdir(parents=True)
+    photo = csv_dir / "images" / "image (554).JPG"
+    photo.write_bytes(b"not-decoded")
+
+    result = preprocessing.resolve_image_path_for_batch(
+        "images/image (554).JPG", [csv_dir, csv_dir / "images", tmp_path],
+    )
+
+    assert result == photo
+
+
+def test_resolve_image_path_for_batch_falls_back_to_the_name_anywhere_in_the_zip(tmp_path):
+    """Photos grouped in other folders (or an absolute path from the machine that wrote the
+    CSV) are found by file name through the ZIP-wide index."""
+    nested = tmp_path / "fotos" / "mildiu" / "leaf_1.jpg"
+    nested.parent.mkdir(parents=True)
+    nested.write_bytes(b"not-decoded")
+    index = {"leaf_1.jpg": nested}
+
+    for raw in ("leaf_1.jpg", r"C:\Users\tecnico\fotos\leaf_1.jpg", "/home/x/leaf_1.jpg"):
+        assert preprocessing.resolve_image_path_for_batch(raw, [tmp_path], index) == nested
+
+
+def test_resolve_image_path_for_batch_never_joins_an_escaping_path(tmp_path):
+    """``../`` never leaves the extracted ZIP: only the file name is looked up."""
+    inside = tmp_path / "zip"
+    inside.mkdir()
+    (tmp_path / "secret.jpg").write_bytes(b"outside the zip")
+
+    assert preprocessing.resolve_image_path_for_batch("../secret.jpg", [inside], {}) is None

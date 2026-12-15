@@ -31,6 +31,7 @@ from app.domain.services.exceptions import (
     ModelPersistenceError,
     UserModelUnavailableError,
 )
+from app.domain.services.image_thumbnail import encode_thumbnail
 from app.domain.services.mlflow_artifacts import (
     add_mlflow_run_to_stats,
     removing_dir,
@@ -140,7 +141,11 @@ def _list_images(image_dir: str) -> list[str]:
 def _classify_one(
     models: dict, device: torch.device, task: str, image_dir: str, rel: str,
 ) -> tuple[dict, dict | None]:
-    """Batch row of one image and the ensemble result (``None`` when the image failed)."""
+    """Batch row of one image and the ensemble result (``None`` when the image failed).
+
+    The row also carries the photo as ``annotated_image`` (a small JPEG, see image_thumbnail.py)
+    for the platform's results grid: the extracted ZIP is deleted once predict_batch returns.
+    """
     try:
         image = load_image(os.path.join(image_dir, rel))
         result = run_ensemble(models, to_tensor(image, task).to(device), task)
@@ -150,6 +155,7 @@ def _classify_one(
     warnings = input_warnings(image, task)
     if warnings:
         row["warnings"] = warnings
+    row["annotated_image"] = encode_thumbnail(image)
     return row, result
 
 
@@ -476,6 +482,9 @@ class Ml6MeatPoultryDiseaseClassificationPlugin(PluginRuntimeMixin, ModelPluginP
                             description="Softmax de cada modelo base (informativo)"),
                 OutputField(name="warnings", type="list",
                             description="Avisos de entrada fuera de distribución"),
+                OutputField(name="annotated_image", type="str",
+                            description=("Solo en batch: miniatura JPEG en base64 de la imagen, "
+                                         "para la vista de resultados")),
             ],
             metrics={"reported_test": REPORTED_TEST_METRICS},
             runtime_stats=self._runtime_stats(),

@@ -92,6 +92,13 @@ class BatchPrediction(PredictionRow):
     """One row of a predict_batch result (error: why the row could not be diagnosed)."""
 
     error: str | None = None
+    annotated_image: str | None = Field(
+        default=None,
+        description=(
+            "Miniatura JPEG en base64 (lado mayor <= 256 px) de la foto analizada, para la vista "
+            "de resultados de la plataforma; null si la fila no tenia foto o no se pudo leer"
+        ),
+    )
 
 
 class PredictBatchResponse(PluginDTO):

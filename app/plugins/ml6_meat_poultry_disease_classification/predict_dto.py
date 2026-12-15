@@ -40,7 +40,15 @@ class PredictBatchResponse(PluginDTO):
     model_id: str
     task: str
     n_images: int
-    predictions: list[dict[str, Any]]
+    predictions: list[dict[str, Any]] = Field(
+        ...,
+        description=(
+            "Una fila por imagen: filename, path, la salida del ensemble (como en inline), "
+            "true_class si la carpeta indica la clase, warnings y annotated_image (miniatura JPEG "
+            "en base64, lado mayor <= 256 px, para la vista de resultados); o filename, path y "
+            "error si la imagen no se pudo clasificar"
+        ),
+    )
     evaluated_metrics: dict[str, Any] | None = Field(
         default=None,
         description=("Métricas por modelo y del ensemble si todas las imágenes traen su "

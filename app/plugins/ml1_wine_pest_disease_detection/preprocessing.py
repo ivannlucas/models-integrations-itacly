@@ -7,7 +7,7 @@ from __future__ import annotations
 import base64
 import binascii
 import logging
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import cv2
 import numpy as np
@@ -99,22 +99,38 @@ def validate_and_align_sensors(sensors: dict) -> np.ndarray:
     return aligned
 
 
-def resolve_image_path_for_batch(raw_value, search_dirs: list[Path]) -> Path | None:
-    """predictor.py's own link_image_path logic (src/main.py::predict): N/A / empty / a filename
-    not found under any of search_dirs all resolve to "no image" (tabular-only fallback), never
-    an error — a missing photo for one batch row must not fail the whole row.
+def resolve_image_path_for_batch(
+    raw_value, search_dirs: list[Path], name_index: dict[str, Path] | None = None,
+) -> Path | None:
+    """predictor.py's own link_image_path logic (src/main.py::predict): N/A / empty / a path
+    not found in the ZIP all resolve to "no image" (tabular-only fallback), never an error — a
+    missing photo for one batch row must not fail the whole row.
 
-    search_dirs is searched in order (ZIP root and an images/ subfolder, if present, are both
-    valid locations per predict_dto.py's documented contract — a photo at the root must not be
-    ignored just because the ZIP also happens to have an images/ subfolder for other rows)."""
+    Lookup order, first hit wins:
+    1. Path_Imagen as a relative path under each of search_dirs (the CSV's folder first), so
+       ``images/foo.jpg`` works when the user zipped a folder holding the CSV and images/ —
+       the ZIP then has a wrapper folder and the ZIP root is not where the CSV lives.
+    2. Its file name directly in each of search_dirs (ZIP root and an images/ subfolder are both
+       valid locations per predict_dto.py — a photo at the root must not be ignored just because
+       the ZIP also has an images/ subfolder for other rows).
+    3. Its file name anywhere in the ZIP (``name_index``), e.g. images grouped in class folders
+       or an absolute path from the machine that wrote the CSV.
+    """
     if raw_value is None:
         return None
     text = str(raw_value).strip()
     if not text or text.upper() == "N/A":
         return None
-    filename = Path(text).name
+    rel = PurePosixPath(text.replace("\\", "/"))
+    # A Windows drive ("C:/...") or an absolute/escaping path is never joined: name lookup only.
+    if rel.parts and not rel.is_absolute() and ".." not in rel.parts and ":" not in rel.parts[0]:
+        for directory in search_dirs:
+            candidate = directory.joinpath(*rel.parts)
+            if candidate.is_file():
+                return candidate
+    filename = rel.name
     for directory in search_dirs:
         candidate = directory / filename
-        if candidate.exists():
+        if candidate.is_file():
             return candidate
-    return None
+    return (name_index or {}).get(filename)
