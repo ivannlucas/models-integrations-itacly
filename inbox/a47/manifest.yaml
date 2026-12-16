@@ -1,3 +1,12 @@
+# [FUSION 2026-12-15] ml47 ABSORBE A ml48 (XAI del caso de uso 48), igual que ml43 (43 + 44) y ml37 (37 + 39):
+#   un solo plugin app/plugins/ml47_dairy_dnsl_pasteurization_fault_detection/ con la deteccion del 47 y, por
+#   ciclo, la XAI del 48 (xai.py + maintenance_actions.yaml: Grad-CAM, SHAP opcional, puntos criticos y acciones;
+#   xai_result / xai_error con el contrato de modelo-43). Se elimina el plugin ml48_dairy_dnsl_critical_point_detection.
+#   predict acepta include_xai (true), include_shap (false), include_cam (inline), n_samples (batch) y
+#   apply_digital_twin por peticion. /train guarda tambien el fondo SHAP del modelo reentrenado.
+#   Artefactos de ml47 = los que servia ml48 (mismos pesos 5b087a2c...; scaler regenerado con sklearn 1.5.2,
+#   MD5 1149dc17...; + shap_background.npy / shap_background_meta.json). Detalle de la XAI: inbox/a48/manifest.yaml.
+#   Fichas de modelo-47: las a48_* (cubren 47 + 48). Verificacion: outputs/a47/verification_report.md (final).
 # [RENOMBRADO 2026-10-06] Nomenclatura alineada con el estándar mlNN_<sector>_<desc>:
 #   m47_dnsl_fallas_maquinaria_pasteurizado / m47-dnsl-fallas-maquinaria-pasteurizado  ->  ml47_dairy_dnsl_pasteurization_fault_detection / ml47-dairy-dnsl-pasteurization-fault-detection
 #   Artefactos (local y S3): artifacts/a47_dnsl_fallas_maquinaria_pasteurizado/ -> artifacts/ml47_dairy_dnsl_pasteurization_fault_detection/

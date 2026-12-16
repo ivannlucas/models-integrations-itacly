@@ -106,3 +106,36 @@ Nota sobre el caso 211: el `expected` es `[2,2,2,1]` mientras la etiqueta verdad
 5. **BLOQUEANTE para producción (no para PR)**: métricas obtenidas sobre banco de laboratorio UCI (aceite, no leche). El modelo **requiere reentrenamiento/calibración con datos reales de planta** antes de cualquier despliegue. Advertido en manifest y en ambas fichas.
 
 _Este skill no abre PR ni hace merge — el gate humano es el último paso._
+
+---
+
+## Actualización 2026-12-15 — ml47 absorbe a ml48 (XAI del caso de uso 48)
+
+Igual que ml43 (43 + 44) y ml37 (37 + 39), modelo-47 pasa a ser **un solo plugin**:
+`app/plugins/ml47_dairy_dnsl_pasteurization_fault_detection/` con la detección del 47 y, por ciclo, la XAI
+del 48 (`xai.py`, `maintenance_actions.yaml`). El plugin `ml48_dairy_dnsl_critical_point_detection` se elimina.
+
+| Cambio | Detalle |
+|---|---|
+| Contrato de predict | El de ml48, sin cambios para la plataforma: detección + `xai_result` / `xai_error` por ciclo; `include_xai` (true), `include_shap` (false), `include_cam` (inline), `n_samples` (batch), `apply_digital_twin` por petición |
+| Base del código | ml47 (preprocesado con la columna `Time` del banco, alias de pickle `src.training.model`, trainer auditado) + XAI, fondo SHAP y validación de etiquetas 0/1/2 de ml48 |
+| `/train` | El run de MLflow guarda además `shap_background.npy` y su meta (6 ficheros); predict con ese run usa su propio fondo SHAP |
+| Artefactos | Los que servía ml48: mismos pesos (`5b087a2c…`), scaler regenerado con sklearn 1.5.2 (`1149dc17…`, mismos valores que el entregado `ddae8685…`), `shap_background.npy` (`21f4effe…`) y su meta |
+| `/stats` | Métricas de referencia por componente (las que daba ml48), `task_type` `multi_label_classification_xai` |
+
+Verificación con el plugin real y los artefactos reales (CPU):
+
+| Comprobación | Resultado |
+|---|---|
+| Golden a47 (15 ciclos, batch e inline) | **PASS** — 15/15 clases y 15/15 confianzas (4 decimales) idénticas a `golden_results.json`; todas las filas con `xai_result` |
+| Golden a48 (20 ciclos, `apply_digital_twin`) | **PASS** — 20/20 en batch e inline, `xai_result` en todas las filas |
+| XAI local ciclo 123 con SHAP | **PASS** — 37/37 campos idénticos a `outputs/a48/datos_prueba/expected_xai_local_cycle_123.json` |
+| Tests ml47 (`test_ml47_dairy_dnsl_pasteurization_fault_detection.py`, `test_ml47_training.py`, `test_ml47_xai.py`) | **PASS** — 57/57 (incluye los tests de XAI y entrenamiento que eran de ml48) |
+| Suite completa | **PASS** — 1777 passed |
+| pylint (plugin, tests, registry, conftest) | **PASS** — sin mensajes nuevos (quedan 4 `unused-argument` previos de los fakes de ml37 en conftest) |
+
+Fuera de este repo (ramas locales sin subir): orquestador 1.0.49 (`base_url` de modelo-47 →
+`dairy-dnsl-pasteurization-fault-detection-model-svc`), front 1.4.53 (alias `modelo-48` → `modelo-47`),
+overlays INT/PRO `dairy-dnsl-pasteurization-fault-detection-model` (sustituyen a `dnsl-fallas-maquinaria-model`)
+y S3 de INT (carpeta `ml48_…` eliminada, artefactos completos en `ml47_…`). Fichas de modelo-47: las `a48_*`
+(cubren 47 + 48), con la técnica regenerada para el nuevo `model_key`.

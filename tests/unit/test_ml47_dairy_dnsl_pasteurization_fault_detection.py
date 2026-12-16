@@ -1,4 +1,7 @@
-"""Endpoint tests for ``ml47-dairy-dnsl-pasteurization-fault-detection`` (FakePlugin wiring)."""
+"""Endpoint tests for ``ml47-dairy-dnsl-pasteurization-fault-detection`` (FakePlugin wiring).
+
+The per-cycle XAI of entregable 48 (xai_result / xai_error) is covered in test_ml47_xai.py.
+"""
 import inspect
 
 PREFIX = "/models/ml47-dairy-dnsl-pasteurization-fault-detection"
@@ -45,14 +48,14 @@ def test_predict_inline(client):
 
 
 def test_predict_batch(client):
-    """Batch prediction returns one prediction."""
+    """Batch prediction returns one row per cycle (the fake CSV has 3); XAI: test_ml47_xai.py."""
     resp = client.post(
         f"{PREFIX}/predict", json={"mode": "batch", "data_path": "/tmp/cycle_data.csv"}
     )
     assert resp.status_code == 200
     body = resp.json()
     assert body["model_id"] == "ml47-dairy-dnsl-pasteurization-fault-detection"
-    assert len(body["predictions"]) == 1
+    assert len(body["predictions"]) == 3
 
 
 def test_train_defaults_to_fine_tune(client, fake_plugins):

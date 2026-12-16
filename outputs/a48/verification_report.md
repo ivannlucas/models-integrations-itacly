@@ -298,3 +298,15 @@ Ahora `/train` es el port de ml47, con `mode` = `fine_tune` (por defecto) o `ful
 **Fuera de ml48:** `ml36_dairy_dnl_co2_emissions_optimizer` llegó al repo GitHub en el mismo merge sin los arreglos del contrato MLflow que tiene en Bitbucket. Esto rompe 5 tests transversales (`test_mlflow_persistence_contract`, `test_user_model_download_hygiene`). Además GitHub tiene un cambio que Bitbucket no tiene (`ThermalSafetyViolationError` → 422). Queda pendiente reconciliarlo; no se ha tocado aquí.
 
 **Pendiente:** `/train` contra un servidor MLflow real; PDF de las fichas (los `.docx` se han regenerado con la plantilla, sin conversor a PDF en este equipo).
+
+---
+
+## Actualización 2026-12-15 — la XAI del 48 pasa al plugin ml47
+
+ml47 absorbe a ml48 (precedentes ml43 = 43 + 44, ml37 = 37 + 39): el código de este informe vive ahora en
+`app/plugins/ml47_dairy_dnsl_pasteurization_fault_detection/` y se sirve con
+`MODEL=ml47-dairy-dnsl-pasteurization-fault-detection`. Las menciones a ml48 / m48 de arriba son históricas.
+Los golden de este caso de uso se repitieron con el plugin fusionado: 20/20 (batch e inline) y ciclo 123 37/37
+campos con SHAP. Los tests de ml48 pasan a `tests/unit/test_ml47_xai.py` y `tests/unit/test_ml47_training.py`.
+Detalle completo en `outputs/a47/verification_report.md`. Ficha técnica `a48_*` regenerada con
+`model_key = ml47-dairy-dnsl-pasteurization-fault-detection` y la ruta de S3 de ml47.

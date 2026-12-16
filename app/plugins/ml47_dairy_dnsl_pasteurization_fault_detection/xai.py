@@ -1,4 +1,4 @@
-"""XAI del entregable 48: Grad-CAM temporal, SHAP, puntos críticos de control y motor prescriptivo.
+"""XAI del entregable 48, la explicabilidad del 47: Grad-CAM, SHAP, puntos críticos y acciones.
 
 Port del paquete ``src/xai/`` del equipo de IA conservando su semántica:
 - Grad-CAM 1D sobre ``features.17``, CAM interpolado a 600 pasos y normalizado a [0, 1].
@@ -21,7 +21,7 @@ import torch
 import torch.nn.functional as F
 import yaml
 
-from app.plugins.ml48_dairy_dnsl_critical_point_detection.constants import (
+from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import (
     CLASS_NAMES,
     GRADCAM_LAYER,
     GRADCAM_PEAK_THRESHOLD,

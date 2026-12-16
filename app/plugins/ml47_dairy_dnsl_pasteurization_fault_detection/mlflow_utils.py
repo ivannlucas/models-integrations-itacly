@@ -4,10 +4,14 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+import numpy as np
+
 from app.domain.services.mlflow_artifacts import download_run_artifacts
 from app.domain.services.mlflow_tracker import BaseMLflowTracker, require_user_model
 from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import (
     ARTIFACT_FOLDER_NAME,
+    MODEL_ID,
+    SHAP_BACKGROUND_FILENAME,
 )
 
 logger = logging.getLogger(__name__)
@@ -17,9 +21,10 @@ logger = logging.getLogger(__name__)
 def download_user_model_from_mlflow(run_id: str):
     """Descarga el modelo reentrenado del run.
 
-    Devuelve (model, scaler, feature_cols, ts1_mean_train, temp_dir); el llamador borra temp_dir.
+    Devuelve (model, scaler, feature_cols, ts1_mean_train, shap_background, temp_dir); el llamador
+    borra temp_dir. shap_background es None si el run no lo trae (runs anteriores a la XAI).
     """
-    loaded = download_run_artifacts(run_id, _load, prefix="mlflow_m47_")
+    loaded = download_run_artifacts(run_id, _load, prefix="mlflow_ml47_")
     if loaded is None:
         return None
     bundle, tmp = loaded
@@ -27,14 +32,18 @@ def download_user_model_from_mlflow(run_id: str):
 
 
 def _load(local_path: str):
-    """Rebuild (model, scaler, feature_cols, ts1_mean_train) from a downloaded ``model`` folder."""
+    """Rebuild (model, scaler, feature_cols, ts1_mean_train, shap_background) from ``model``/."""
     # pylint: disable-next=import-outside-toplevel
     from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.model_loader import (
         load_artifacts_from_dir,
     )
 
     # Same loader as the base model: same dropout, weights_only=True on the user's state_dict.
-    return load_artifacts_from_dir(Path(local_path))
+    model, scaler, feature_cols, ts1_mean_train = load_artifacts_from_dir(Path(local_path))
+    # The retrained model travels with its own SHAP background (trainer.save_training_artifacts).
+    bg_path = Path(local_path) / SHAP_BACKGROUND_FILENAME
+    shap_background = np.load(bg_path) if bg_path.exists() else None
+    return model, scaler, feature_cols, ts1_mean_train, shap_background
 
 
 def upload_artifacts_to_mlflow(
@@ -45,7 +54,7 @@ def upload_artifacts_to_mlflow(
     """Upload training artifacts to MLflow and return the run_id.
 
     If mlflow_run_id is provided, logs to that existing run.
-    Otherwise starts a new run under the m47 experiment.
+    Otherwise starts a new run under the ml47 experiment.
     """
     return _upload_with_uri(BaseMLflowTracker.TRACKING_URI, artifact_dir, mlflow_run_id, metrics)
 
@@ -76,7 +85,7 @@ def _upload_with_uri(
 
     if metrics:
         tracker.log_metrics(metrics)
-        tracker.set_tags({"model_id": "ml47-dairy-dnsl-pasteurization-fault-detection"})
+        tracker.set_tags({"model_id": MODEL_ID})
 
     tracker.upload_artifacts(artifact_dir, artifact_path="model")
 

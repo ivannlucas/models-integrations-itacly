@@ -1,9 +1,10 @@
-"""Postprocesado de ml47: inferencia de la CNN y formato de las respuestas."""
+"""Postprocesado de ml47: inferencia de la CNN y formato de las respuestas (la XAI va aparte)."""
 import numpy as np
 import torch
 
 from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import (
     COMPONENT_NAMES,
+    MODEL_ID,
     STATE_LABELS,
 )
 from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing import pad_or_truncate
@@ -40,7 +41,13 @@ def run_inference(ctx: dict, x_df, device, label: str = "") -> dict | None:
         preds = [p.argmax(1).item() for p in probs]
         confidences = [p.max(1).values.item() for p in probs]
 
-    return {"predicciones": preds, "confianzas": confidences, "n_samples": n_samples}
+    # input_tensor (CPU) es la entrada que explica la XAI (Grad-CAM/SHAP) del mismo ciclo.
+    return {
+        "predicciones": preds,
+        "confianzas": confidences,
+        "n_samples": n_samples,
+        "input_tensor": cpu_tensor,
+    }
 
 
 def format_inline_response(model_id: str, resultados: dict) -> dict:
@@ -76,5 +83,5 @@ def format_batch_row(resultados: dict, cycle_id) -> dict:
     row["Confianza_Bomba"] = confs[2]
     row["Confianza_Acumulador"] = confs[3]
     row["n_samples"] = resultados.get("n_samples")
-    row["model_name"] = "ml47-dairy-dnsl-pasteurization-fault-detection"
+    row["model_name"] = MODEL_ID
     return row

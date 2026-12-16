@@ -1,9 +1,9 @@
-"""ml48 (ml48-dairy-dnsl-critical-point-detection): plugin que implementa modelo-47 con XAI
-integrada.
+"""XAI de ml47 (ml47-dairy-dnsl-pasteurization-fault-detection): el caso de uso 48 (explicabilidad
+del 47) integrado en el mismo plugin, igual que ml43 (43 + 44) y ml37 (37 + 39).
 
 Contrato (mismo patron que 43/44): cada ciclo/fila devuelve su propia XAI como ``xai_result``
 (claves del final_report de modelo-43) o ``xai_error``; inline y batch. La correctitud contra el
-golden dataset se valida en el skill verification (inbox/a48/manifest.yaml); aqui, wiring y
+golden dataset se valida en el skill verification (inbox/a47 y inbox/a48); aqui, wiring y
 comportamiento con un modelo sintetico.
 
 Los modulos del plugin que dependen de torch se importan dentro de cada prueba, despues del
@@ -18,10 +18,12 @@ import pandas as pd
 import pytest
 from pydantic import ValidationError
 
-from app.plugins.ml48_dairy_dnsl_critical_point_detection.predict_dto import PredictBatchRequest
+from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.predict_dto import (
+    PredictBatchRequest,
+)
 
-PREFIX = "/models/ml48-dairy-dnsl-critical-point-detection"
-MODEL_ID = "ml48-dairy-dnsl-critical-point-detection"
+PREFIX = "/models/ml47-dairy-dnsl-pasteurization-fault-detection"
+MODEL_ID = "ml47-dairy-dnsl-pasteurization-fault-detection"
 
 INLINE_PAYLOAD = {
     "mode": "inline",
@@ -121,7 +123,7 @@ torch = pytest.importorskip("torch")
 
 
 def _random_model():
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.model_loader import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.model_loader import (  # pylint: disable=import-outside-toplevel
         CNN_Pasteurizer,
     )
     torch.manual_seed(0)
@@ -130,14 +132,14 @@ def _random_model():
 
 def _rows(predictions, shap=None):
     """Filas del informe local (formato de build_local_report) para pruebas de build_xai_result."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection import xai  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection import xai  # pylint: disable=import-outside-toplevel
     cams = [{"cam": np.linspace(0, 1, 600)} for _ in range(4)]
     return xai.build_local_report(predictions, [0.9, 0.8, 0.7, 0.6], cams, shap, cycle_id=1)
 
 
 def test_find_temporal_peaks():
     """find_temporal_peaks agrupa los tramos contiguos por encima del umbral con su media."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         find_temporal_peaks,
     )
     cam = np.array([0.1, 0.8, 0.9, 0.2, 0.75, 0.75])
@@ -146,7 +148,7 @@ def test_find_temporal_peaks():
 
 def test_risk_scores_and_shap_bonus():
     """compute_risk_scores asigna score y nivel por componente y aplica el bonus de SHAP."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         compute_risk_scores,
     )
     risk = compute_risk_scores([2, 1, 0, 0], [0.9, 0.8, 1.0, 1.0])
@@ -160,7 +162,7 @@ def test_risk_scores_and_shap_bonus():
 
 def test_recommendations_sorted_by_urgency():
     """Las recomendaciones de mantenimiento salen ordenadas por urgencia."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         generate_maintenance_recommendations,
     )
     recs = generate_maintenance_recommendations([0, 2, 1, 0], [1.0, 0.9, 0.8, 1.0])
@@ -169,7 +171,7 @@ def test_recommendations_sorted_by_urgency():
 
 def test_xai_result_normal_has_mensaje_operativo_and_no_blocks():
     """En estado Normal hay Mensaje_operativo y no hay bloques, variables ni acciones."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         build_xai_result,
     )
     r = build_xai_result(_rows([0, 0, 0, 0]))
@@ -184,7 +186,7 @@ def test_xai_result_normal_has_mensaje_operativo_and_no_blocks():
 
 def test_xai_result_worst_state_blocks_variables_and_actions():
     """El peor estado fija bloques, variables clave (sin duplicados) y acciones por urgencia."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         build_xai_result,
     )
     r = build_xai_result(_rows([2, 0, 1, 0]))  # Fouling Crítico, Bomba Warning
@@ -203,7 +205,7 @@ def test_xai_result_worst_state_blocks_variables_and_actions():
 
 def test_xai_result_adds_shap_sensor_to_variables():
     """Sin regla fisica propia, el sensor mas relevante segun SHAP pasa a Variables_clave."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.xai import (  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.xai import (  # pylint: disable=import-outside-toplevel
         build_xai_result,
     )
     shap = {"Válvula": {"PS3": 0.7, "FS1": 0.3}, "Fouling": {"TS2": 1.0},
@@ -216,7 +218,7 @@ def test_xai_result_adds_shap_sensor_to_variables():
 
 def test_explain_cycle_ok_and_error_never_raises(monkeypatch):
     """explain_cycle devuelve (resultado, None) o (None, error), sin lanzar nunca."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection import xai  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection import xai  # pylint: disable=import-outside-toplevel
     model = _random_model()
     x = torch.randn(1, 28, 600)
     result, error = xai.explain_cycle(
@@ -237,25 +239,25 @@ def test_explain_cycle_ok_and_error_never_raises(monkeypatch):
 # ── Plugin real con modelo sintético: inline y batch por ciclo ───────────────
 
 def _synthetic_plugin(cuda_available: bool = False):
-    """ml48 plugin loaded through load() with fake artifacts (random model, no SHAP background).
+    """ml47 plugin loaded through load() with fake artifacts (random model, no SHAP background).
 
     ``cuda_available=True`` makes the GPU visible but unusable (every ``.cuda()`` fails).
     """
     # pylint: disable=import-outside-toplevel
     from sklearn.preprocessing import StandardScaler
 
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.constants import SENSOR_COLUMNS
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection.plugin import (
-        Ml48DairyDnslCriticalPointDetectionPlugin,
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.constants import SENSOR_COLUMNS
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.plugin import (
+        Ml47DairyDnslPasteurizationFaultDetectionPlugin,
     )
     # pylint: enable=import-outside-toplevel
     cols = SENSOR_COLUMNS + [f"{s}_rmean" for s in SENSOR_COLUMNS] \
         + [f"{s}_rstd" for s in SENSOR_COLUMNS] + [f"{s}_lag1" for s in SENSOR_COLUMNS]
-    p = Ml48DairyDnslCriticalPointDetectionPlugin()
+    p = Ml47DairyDnslPasteurizationFaultDetectionPlugin()
     model = _random_model()
     scaler = StandardScaler().fit(np.random.default_rng(0).normal(size=(200, 28)))
     # Public load() path with fake artifacts: random model on CPU, no SHAP background.
-    plugin_mod = "app.plugins.ml48_dairy_dnsl_critical_point_detection.plugin"
+    plugin_mod = "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.plugin"
     with patch(f"{plugin_mod}.ArtifactStore"), \
             patch("torch.cuda.is_available", return_value=cuda_available), \
             patch("torch.nn.Module.cuda", side_effect=RuntimeError("no kernel image")), \
@@ -312,7 +314,7 @@ def test_batch_partial_xai_error_does_not_break_other_cycles(  # pylint: disable
     tmp_path, monkeypatch,
 ):
     """Un fallo de XAI en un ciclo solo afecta a ese ciclo y conserva su prediccion."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection import xai  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection import xai  # pylint: disable=import-outside-toplevel
     plugin, _ = _synthetic_plugin()
     real = xai.compute_gradcam_all_heads
     calls = {"n": 0}
@@ -344,7 +346,7 @@ def test_batch_without_xai_leaves_columns_empty(tmp_path):
 
 def test_batch_shap_is_limited_to_n_samples(tmp_path, monkeypatch):
     """SHAP solo se calcula para los n_samples primeros ciclos y nunca si no se pide."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection import xai  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection import xai  # pylint: disable=import-outside-toplevel
     plugin, _ = _synthetic_plugin()
     calls = []
 
@@ -373,7 +375,7 @@ def test_batch_shap_is_limited_to_n_samples(tmp_path, monkeypatch):
 
 def test_inline_csv_returns_xai_result_and_optional_shap(tmp_path, monkeypatch):
     """Inline desde CSV devuelve xai_result, con SHAP solo si se pide y nada sin include_xai."""
-    from app.plugins.ml48_dairy_dnsl_critical_point_detection import xai  # pylint: disable=import-outside-toplevel
+    from app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection import xai  # pylint: disable=import-outside-toplevel
     plugin, _ = _synthetic_plugin()
     csv = _cycles_csv(tmp_path, 1)
     r = plugin.predict_inline(data_path=csv, features={})
