@@ -100,6 +100,63 @@ def test_training_csv_accepts_original_and_legacy_target_names(tmp_path, names):
     assert list(trainer.load_training_frame(str(path))[TARGETS].iloc[-1]) == [1, 1, 1, 1]
 
 
+def _bench_100hz(n_cycles=3, steps=250, time_col="Time_Segundos", target_names=None):
+    """Cycles sampled at 100 Hz like the bench's raw export (Time 0.00, 0.01, …)."""
+    df = _cycles(n_cycles=n_cycles, steps=steps, target_names=target_names)
+    # pylint: disable-next=unsupported-assignment-operation  # DataFrame, inference false positive
+    df["Time_Segundos"] = df.groupby("Cycle_ID").cumcount() * 0.01
+    return df.rename(columns={"Time_Segundos": time_col})
+
+
+def _clean_and_resample(df):
+    """preprocess.clean_and_resample() of inbox/a47/codigo, read in one go (the reference)."""
+    df = df.copy()
+    df["Time_Segundos"] = df["Time_Segundos"].round(1)
+    grouped = df.groupby(["Cycle_ID", "Time_Segundos"])[SENSOR_COLUMNS].mean().reset_index()
+    targets = df.groupby(["Cycle_ID"])[TARGETS].first().reset_index()
+    return pd.merge(grouped, targets, on="Cycle_ID")
+
+
+@pytest.mark.parametrize("chunk_rows", [7, 100_000])
+def test_100hz_training_csv_is_resampled_to_10hz_like_the_original(tmp_path, monkeypatch,
+                                                                    chunk_rows):
+    """A 100 Hz CSV trains on its whole cycles at 10 Hz, not on its first 600 rows.
+
+    Chunks of 7 rows split most 0.1 s bins and cycles between chunks: the means must still be
+    those of clean_and_resample over the whole file.
+    """
+    monkeypatch.setattr(trainer, "TRAIN_CSV_CHUNK_ROWS", chunk_rows)
+    raw = _bench_100hz()
+    path = tmp_path / "bench_100hz.csv"
+    raw.to_csv(path, index=False)
+    frame = trainer.load_training_frame(str(path))
+    expected = _clean_and_resample(raw)
+    assert len(frame) == len(expected) == 3 * 26  # 0.00–2.49 s → 0.0 … 2.5
+    pd.testing.assert_frame_equal(
+        frame, expected[frame.columns.tolist()], check_exact=False, rtol=1e-12
+    )
+
+
+def test_raw_bench_csv_with_time_column_and_legacy_targets_is_accepted(tmp_path):
+    """The bench export's 'Time' column and the legacy short target names are accepted."""
+    raw = _bench_100hz(n_cycles=2, time_col="Time",
+                       target_names=["Fouling", "Valvula", "Bomba", "Acumulador"])
+    path = tmp_path / "bench_raw.csv"
+    raw.to_csv(path, index=False)
+    frame = trainer.load_training_frame(str(path))
+    assert frame.groupby("Cycle_ID").size().tolist() == [26, 26]
+    assert frame.loc[frame["Cycle_ID"] == 1, TARGETS].iloc[0].tolist() == [1, 1, 1, 1]
+
+
+def test_10hz_training_csv_keeps_its_rows(tmp_path):
+    """A CSV already at 10 Hz (the delivered splits) comes out with the same rows and values."""
+    df = _cycles(n_cycles=3)
+    path = tmp_path / "cycles_10hz.csv"
+    df.to_csv(path, index=False)
+    frame = trainer.load_training_frame(str(path))
+    pd.testing.assert_frame_equal(frame, df[frame.columns.tolist()], check_dtype=False)
+
+
 @pytest.mark.parametrize(
     "bad,match",
     [("no_targets", "Target_Fouling"), ("no_sensor", "PS3"), ("label_3", "0, 1 o 2")],
