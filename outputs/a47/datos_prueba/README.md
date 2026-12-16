@@ -26,4 +26,4 @@ El modelo usa 600 pasos por ciclo; los ciclos traen 601 y el plugin avisa de que
 ## Repetido con el plugin fusionado ml47 + XAI del 48 (2026-12-15)
 
 - Inline y batch: 15/15 ciclos con los 4 componentes y las 4 confianzas idénticos a `golden_results.json`.
-- Cada ciclo trae además su `xai_result` (XAI del caso de uso 48; ver `outputs/a48/datos_prueba/`).
+- Cada ciclo trae además su `xai_result` (XAI del caso de uso 48; ver `xai_cu48/`).

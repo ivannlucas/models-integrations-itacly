@@ -310,3 +310,5 @@ Los golden de este caso de uso se repitieron con el plugin fusionado: 20/20 (bat
 campos con SHAP. Los tests de ml48 pasan a `tests/unit/test_ml47_xai.py` y `tests/unit/test_ml47_training.py`.
 Detalle completo en `outputs/a47/verification_report.md`. Ficha técnica `a48_*` regenerada con
 `model_key = ml47-dairy-dnsl-pasteurization-fault-detection` y la ruta de S3 de ml47.
+
+Desde el 2026-12-16 los outputs de 47 y 48 están unificados en `outputs/a47/`: fichas `a47_ficha_*` (antes `a48_ficha_*`, mismo contenido 47 + 48, datos en `datos_a47.json`), este informe como `verification_report_xai_cu48.md` y los datos de prueba de la XAI en `datos_prueba/xai_cu48/`.

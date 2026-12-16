@@ -12,7 +12,7 @@ import pandas as pd
 import yaml
 
 ROOT = Path(sys.argv[1])
-OUT = ROOT / "outputs/a48/datos_prueba"
+OUT = ROOT / "outputs/a47/datos_prueba/xai_cu48"
 OUT.mkdir(parents=True, exist_ok=True)
 CODE = ROOT / "inbox/a48/codigo"
 SENSORS = ["PS1", "PS3", "EPS1", "FS1", "TS1", "TS2", "VS1"]
