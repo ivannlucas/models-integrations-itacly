@@ -1,7 +1,7 @@
 {
   "model_id": "a17",
   "model_slug": "meat-market-price-analysis",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
 
   "descripcion": "Herramienta de apoyo a la decisión que estima cuál será el precio del cerdo (porcino clase E) en España el mes que viene, a partir de la situación del mercado del mes actual. Trabaja con datos mensuales oficiales de precios, sacrificio de animales y coste de la alimentación, y tiene en cuenta de forma automática la época del año, ya que el precio del cerdo sigue un patrón estacional. Devuelve un único valor: el precio estimado para el mes siguiente, en euros por cada 100 kilos.",
   "objetivo": "Ayudar a anticipar hacia dónde va el precio del cerdo el mes próximo para tomar mejores decisiones de compra, planificación de existencias y gestión comercial. El resultado clave que se le pide a la herramienta es acertar la dirección del mercado (si el precio sube o baja) al menos 8 de cada 10 veces; en las pruebas realizadas lo consigue en torno a 9 de cada 10.",

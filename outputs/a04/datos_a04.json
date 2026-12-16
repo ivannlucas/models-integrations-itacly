@@ -1,7 +1,7 @@
 {
   "model_id": "a04",
   "model_slug": "ml4-lactic-cnn-thermal-early-disease-detection",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml4-lactic-cnn-thermal-early-disease-detection",
   "version": "1.0.0",
 
@@ -11,7 +11,7 @@
   "artefacto": "baseline_efficientnet_final_model.pth (checkpoint EfficientNet-B0, ~16 MB)",
 
   "objetivo": "Apoyar el diagnóstico precoz de mastitis subclínica en ovino lechero mediante un cribado por imagen térmica de la ubre, no invasivo y de bajo coste, integrable en los protocolos rutinarios de manejo. Persigue reducir el coste y el tiempo del diagnóstico frente a los métodos de laboratorio (recuento de células somáticas) y limitar los falsos positivos para no saturar la explotación con pruebas de confirmación innecesarias.",
-  "caso_uso": "Servicio de inferencia sobre artefacto entrenado externamente (train() responde HTTP 501). Modo inline: se envía una imagen térmica de ubre (base64 o ruta en disco) y se obtiene la clase y las probabilidades. Modo batch: se envía un directorio o un .zip de imágenes y se obtiene una predicción por fichero. La imagen se redimensiona a 224x224 y se normaliza con estadísticas de ImageNet antes de la inferencia.",
+  "caso_uso": "Predicción por imagen o por lote. En modo inline se envía una imagen térmica de ubre y se devuelven la clase y sus probabilidades. En batch se envía un ZIP o directorio de imágenes y se devuelve una predicción por fichero. El entrenamiento se lanza con imágenes etiquetadas y conserva el modelo resultante aparte del artefacto base.",
 
   "inputs": [
     {"nombre": "mode", "tipo": "str", "descripcion": "Modo de inferencia: 'inline' (una imagen) o 'batch' (directorio o ZIP)", "obligatorio": "Sí", "valor_defecto": "inline"},
@@ -54,7 +54,7 @@
   "fichero_registros": "42 muestras (10% del dataset TIDS, aislado para evaluación ciega)",
   "fichero_resultado": "Métricas declaradas por el equipo de IA sobre ese hold-out: F1=0,6047, Recall=0,6190, Precision=0,5909, Accuracy=0,5952, AUC-ROC=0,6168. No reproducidas de forma independiente tras la integración.",
 
-  "observaciones_tecnicas": "Python 3.10. Stack: PyTorch + timm (instancia EfficientNet-B0 sin pesos ImageNet en carga; se cargan los del checkpoint), albumentations + PIL para preprocesado (Resize 224x224 + Normalize ImageNet), scikit-learn en experimentación. Preprocesado en inferencia: RGB, 224x224, media [0,485,0,456,0,406] y std [0,229,0,224,0,225]. Artefacto .pth ~16 MB. Entrenamiento recomienda GPU CUDA 12.1+ (~2 GB VRAM); inferencia viable en CPU con >=8 GB RAM. El loader usa CUDA solo si supera una prueba de conv2d, con fallback a CPU. Hiperparámetros de entrenamiento (memoria): Adam, LR 1e-4, batch 16, Focal Loss (alpha=0,25, gamma=2,0), ReduceLROnPlateau (factor 0,5, patience 5), dropout 0,3, ~15 épocas efectivas por early stopping. Monitorización sugerida: revisar 5% mensual de predicciones y vigilar concentración de probabilidades cerca de 0,5. Discrepancia código-memoria: el campo threshold no se aplica (decisión por argmax); train() no soportado (HTTP 501)."
+  "observaciones_tecnicas": "Python 3.10. Stack: PyTorch + timm (EfficientNet-B0 cargado desde checkpoint), albumentations + PIL para preprocesado (Resize 224x224 + Normalize ImageNet) y scikit-learn en experimentación. Preprocesado en inferencia: RGB, 224x224, media [0,485,0,456,0,406] y std [0,229,0,224,0,225]. Artefacto .pth de unos 16 MB. El entrenamiento recomienda GPU CUDA 12.1 o superior; la inferencia funciona en CPU con al menos 8 GB de RAM. El loader usa CUDA solo si supera una prueba de conv2d, con fallback a CPU. Hiperparámetros de entrenamiento: Adam, LR 1e-4, batch 16, Focal Loss, ReduceLROnPlateau, dropout 0,3 y early stopping. Monitorización sugerida: revisar el 5% mensual de predicciones y vigilar concentraciones cerca de 0,5. El campo threshold se acepta, pero no cambia la decisión por argmax. El entrenamiento está disponible con imágenes térmicas etiquetadas y conserva el modelo resultante aparte del artefacto base."
   ,
 
   "que_no_responde": "No te dice el nivel exacto de células somáticas ni el grado de gravedad de la mastitis: solo indica si la imagen de la ubre es compatible o no con mastitis subclínica.",
@@ -84,5 +84,27 @@
     {"kpi": "Recall (sensibilidad: enfermos detectados)", "valor_umbral": "Objetivo: >=70% de los casos SCM. Obtenido: 61,9% (no alcanzado)", "descripcion": "Proporción de animales realmente enfermos que el sistema consigue señalar."},
     {"kpi": "Precision (fiabilidad de la alerta)", "valor_umbral": "Objetivo: falsos positivos por debajo del 40% (precisión >=57%). Obtenido: 59,09% (alcanzado)", "descripcion": "De cada aviso de enfermedad, cuántos corresponden a animales realmente enfermos."},
     {"kpi": "Accuracy (aciertos globales)", "valor_umbral": "Obtenido: 59,52% (+1,55% frente a la referencia comparable)", "descripcion": "Porcentaje total de imágenes clasificadas correctamente."}
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "La plataforma conserva el modelo base y cualquier reentrenamiento como resultados separados. La predicción por lotes incorpora además un mapa de revisión de la imagen.",
+    "filas": [
+      {
+        "campo": "heatmap_url",
+        "tipo": "JPEG en base64",
+        "uso": "Mapa CAM devuelto en batch para revisar las zonas que han influido en la clasificación. No confirma por sí solo una enfermedad."
+      },
+      {
+        "campo": "Entrenamiento",
+        "tipo": "ZIP con imágenes térmicas etiquetadas",
+        "uso": "La plataforma acepta un ZIP con imágenes y etiquetas. En la prueba funcional se usaron 50 imágenes, repartidas en 40 para entrenamiento y 10 para validación."
+      },
+      {
+        "campo": "Modelo resultante",
+        "tipo": "Run de MLflow",
+        "uso": "El entrenamiento genera un modelo propio, no modifica el artefacto base. La evaluación de la prueba no demuestra rendimiento clínico."
+      }
+    ],
+    "nota": "El mapa no confirma mastitis y un modelo adaptado requiere una evaluación independiente antes de usarse en la explotación."
+  }
 }

@@ -58,6 +58,64 @@ def fix_ns_prefix(path):
     shutil.move(tmp, path)
 
 
+_TEXT_RE = re.compile(r"<w:t(?:\s[^>]*)?>[^<]*[^\s<]")
+
+
+def _top_level_elements(body):
+    """(inicio, fin) de cada w:p / w:tbl / w:sectPr de primer nivel de ``body``."""
+    spans, depth, start = [], 0, None
+    for m in re.finditer(r"<(/?)w:(?:p|tbl|sectPr)\b[^>]*?(/?)>", body):
+        closing, self_closing = m.group(1), m.group(2)
+        if self_closing:
+            if depth == 0:
+                spans.append((m.start(), m.end()))
+        elif not closing:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                spans.append((start, m.end()))
+    return spans
+
+
+def quitar_paginas_en_blanco(path):
+    """Las plantillas dejan, tras la portada, párrafos vacíos con 3 saltos de página
+    más antes de "1. ...", que producen 3 páginas en blanco. Se eliminan los párrafos
+    de primer nivel sin texto ni dibujo entre el párrafo de portada (salto de página +
+    dibujo) y el primer elemento con contenido."""
+    tmp = str(path) + ".tmp"
+    with zipfile.ZipFile(path, "r") as zin:
+        xml = zin.read("word/document.xml").decode("utf-8")
+        b0 = xml.find("<w:body>") + len("<w:body>")
+        body = xml[b0:]
+        spans = _top_level_elements(body)
+        cover = next(
+            (i for i, (s, e) in enumerate(spans)
+             if 'w:type="page"' in body[s:e] and "<w:drawing" in body[s:e]),
+            None,
+        )
+        if cover is None:
+            return
+        drop = []
+        for s, e in spans[cover + 1:]:
+            el = body[s:e]
+            if not el.startswith("<w:p") or _TEXT_RE.search(el) or "<w:drawing" in el:
+                break
+            drop.append((s, e))
+        if not drop:
+            return
+        body = body[:drop[0][0]] + body[drop[-1][1]:]
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for item in zin.infolist():
+                data = zin.read(item.filename)
+                if item.filename == "word/document.xml":
+                    data = (xml[:b0] + body).encode("utf-8")
+                zout.writestr(item, data)
+    shutil.move(tmp, path)
+
+
 def main():
     """Renderiza la plantilla elegida con los datos JSON y guarda el .docx de salida."""
     ap = argparse.ArgumentParser()
@@ -78,6 +136,7 @@ def main():
     tpl.render(ctx, autoescape=True)
     tpl.save(args.out)
     fix_ns_prefix(args.out)
+    quitar_paginas_en_blanco(args.out)
     print(f"OK: generado {args.out}")
 
 

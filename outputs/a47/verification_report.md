@@ -129,7 +129,7 @@ Verificación con el plugin real y los artefactos reales (CPU):
 |---|---|
 | Golden a47 (15 ciclos, batch e inline) | **PASS** — 15/15 clases y 15/15 confianzas (4 decimales) idénticas a `golden_results.json`; todas las filas con `xai_result` |
 | Golden a48 (20 ciclos, `apply_digital_twin`) | **PASS** — 20/20 en batch e inline, `xai_result` en todas las filas |
-| XAI local ciclo 123 con SHAP | **PASS** — 37/37 campos idénticos a `outputs/a48/datos_prueba/expected_xai_local_cycle_123.json` |
+| XAI local ciclo 123 con SHAP | **PASS** — 37/37 campos idénticos a `outputs/a47/datos_prueba/xai_cu48/expected_xai_local_cycle_123.json` |
 | Tests ml47 (`test_ml47_dairy_dnsl_pasteurization_fault_detection.py`, `test_ml47_training.py`, `test_ml47_xai.py`) | **PASS** — 57/57 (incluye los tests de XAI y entrenamiento que eran de ml48) |
 | Suite completa | **PASS** — 1777 passed |
 | pylint (plugin, tests, registry, conftest) | **PASS** — sin mensajes nuevos (quedan 4 `unused-argument` previos de los fakes de ml37 en conftest) |

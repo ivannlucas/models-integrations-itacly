@@ -1,7 +1,7 @@
 {
  "model_id": "a33",
  "model_slug": "cereals-reuse-strategy-optimizer",
- "fecha": "Agosto 2026",
+ "fecha": "Diciembre 2026",
  "model_key": "ml33-cereals-reuse-strategy-optimizer",
  "version": "2.0",
  "descripcion": "Optimizador determinista de asignación (Programación Lineal Entera Mixta, scipy.optimize.milp, backend HiGHS) que decide a qué estrategia de reutilización enviar cada lote de subproducto cerealista generado — Animal feed, Composting, Biochar o Biomass combustion — minimizando la emisión de CO2 simulada, bajo capacidades diarias de planta que se resetean cada 'lots_per_day' lotes. No es un modelo con pesos entrenados: resuelve un problema de asignación exacta por bloque a partir de una función de emisión determinista. La neuroevolución (NEAT) que trae el delivery original se mantiene por el equipo de IA únicamente como referencia comparativa (benchmark), no como motor desplegado.",
@@ -179,5 +179,17 @@
  "fichero_nombre": "Golden dataset del manifest (inbox/a33/manifest.yaml): 2 bloques de 15 lotes consecutivos de data/split/dataset_optimization_cereal_co2_test_raw.csv + data/predictions/inference_with_constraints.csv, y el split de test completo (10 000 filas) como verificación exhaustiva adicional.",
  "fichero_registros": "3 golden cases (2 bloques de 15 lotes + 1 caso agregado sobre 10 000 filas), más verificación exhaustiva fila a fila sobre las 10 000 filas completas del split de test original.",
  "fichero_resultado": "3/3 golden cases reproducidos exactos (asignación categórica sin margen de tolerancia) y 10 000/10 000 filas del split de test completo sin ninguna discrepancia frente a la salida auditada del delivery original (distribución 37.18/27.27/17.86/17.69% y emisión total 30 893 908.4 kg, ambas exactas). Ver outputs/a33/verification_report.md.",
- "observaciones_tecnicas": "Ejecutable en CPU, sin GPU ni dependencias pesadas de ML (única dependencia nueva: scipy>=1.11.0, ya transitiva vía scikit-learn en este repo, añadida explícitamente a requirements.txt por ser ahora importada directamente). Determinista y reproducible: sin semilla aleatoria, sin artefactos que cargar. Solve MILP del orden de milisegundos por bloque de 15 lotes; un batch de 10 000 filas (667 bloques) tarda del orden de minutos en un entorno de un solo worker por ser secuencial dentro de una petición síncrona. mlflow_utils.py presente por convención del repo (siempre devuelve None: no hay artefacto de usuario que descargar). train() → HTTP 501. Sin excepción de dominio nueva: la infactibilidad se resuelve con una guarda defensiva interna (ai_assignment_source=capacity_fallback), no con un error 422."
+ "observaciones_tecnicas": "Ejecutable en CPU, sin GPU ni dependencias pesadas de ML (única dependencia nueva: scipy>=1.11.0, ya transitiva vía scikit-learn en este repo, añadida explícitamente a requirements.txt por ser ahora importada directamente). Determinista y reproducible: sin semilla aleatoria, sin artefactos que cargar. Solve MILP del orden de milisegundos por bloque de 15 lotes; un batch de 10 000 filas (667 bloques) tarda del orden de minutos en un entorno de un solo worker por ser secuencial dentro de una petición síncrona. mlflow_utils.py presente por convención del repo (siempre devuelve None: no hay artefacto de usuario que descargar). train() → HTTP 501. Sin excepción de dominio nueva: la infactibilidad se resuelve con una guarda defensiva interna (ai_assignment_source=capacity_fallback), no con un error 422.",
+
+  "uso_plataforma": {
+    "intro": "La respuesta incluye una comparación de las estrategias disponibles, que permite entender qué alternativas se han considerado antes de asignar una al residuo.",
+    "filas": [
+      {
+        "campo": "candidates",
+        "tipo": "Comparación de alternativas",
+        "uso": "Emisiones estimadas para las cuatro estrategias. Es una comparación directa del cálculo del optimizador, no una atribución SHAP. El contrato la incluye en inline y para la primera fila del batch."
+      }
+    ],
+    "nota": "En batch, el contrato ofrece esta comparación para la primera fila. No se debe asumir que explica individualmente todas las filas del lote."
+  }
 }

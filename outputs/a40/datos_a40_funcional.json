@@ -9,7 +9,7 @@
   "framework": "scikit-learn (RandomForestClassifier, 200 árboles por subsistema) + capa neurosimbólica de reglas físicas + voto por ciclo; pandas/numpy/joblib/PyYAML",
   "artefacto": "refrigeracion_model.pkl (171 MB) + refrigeracion_scaler.pkl + refrigeracion_thresholds.yaml + refrigeracion_stats.yaml; aireado_model.pkl (11,6 MB) + aireado_thresholds.yaml + aireado_stats.yaml",
   "objetivo": "Detectar a tiempo los fallos de los equipos de frío y de secado para poder planificar el mantenimiento antes de que el problema estropee el producto: evitar mermas, proteger la cadena de frío y la calidad del curado, reducir el gasto energético y las paradas imprevistas.",
-  "caso_uso": "Al terminar cada ciclo de funcionamiento (o periódicamente), envías el histórico minuto a minuto de los sensores del equipo. El sistema identifica automáticamente si se trata de un equipo de refrigeración o de una cámara de aireado, analiza el ciclo completo y te devuelve un único diagnóstico por ciclo: el estado detectado (normal o tipo de fallo) y la confianza del diagnóstico. Con ese resultado, el responsable de mantenimiento decide si intervenir y con qué prioridad.",
+  "caso_uso": "En DatagIA, elige refrigeración o aireado y sube un CSV con uno o más ciclos completos del mismo subsistema. Incluye las lecturas de los sensores minuto a minuto. Para cada ciclo se muestra si el funcionamiento fue normal o qué fallo se detectó, junto con la confianza. El responsable de mantenimiento decide si intervenir y con qué prioridad.",
   "inputs": [
     {
       "nombre": "run_id, time_min",
@@ -58,30 +58,30 @@
     {
       "nombre": "run_id",
       "tipo": "int",
-      "descripcion": "Identificador del ciclo diagnosticado",
+      "descripcion": "Identificador del ciclo diagnosticado.",
       "rango": "según entrada",
-      "interpretacion": "un diagnóstico por ciclo, no por minuto"
+      "interpretacion": "Una fila de resultado por ciclo, no por minuto."
     },
     {
       "nombre": "prediction",
       "tipo": "str",
-      "descripcion": "Etiqueta del fallo detectado (Random Forest + reglas físicas + voto por ciclo)",
+      "descripcion": "Nombre del estado o del fallo detectado.",
       "rango": "refrigeración: 13 clases (NORMAL … UNDERCHARGE_AND_COND_FOUL); aireado: 4 clases (NORMAL, ENCOSTRAMIENTO, SATURACION_HIELO, FALLO_VENTILADOR)",
-      "interpretacion": "NORMAL = operación correcta; cualquier otra etiqueta identifica el tipo de fallo diagnosticado"
+      "interpretacion": "NORMAL indica un ciclo normal. En los demás casos aparece el nombre del fallo."
     },
     {
       "nombre": "confidence",
       "tipo": "float",
-      "descripcion": "Probabilidad media de acierto calculada por el modelo durante el ciclo",
+      "descripcion": "Confianza media del diagnóstico, de 0 a 1.",
       "rango": "0-1",
-      "interpretacion": "valores < 0,75 indican diagnóstico poco fiable; las clases COND_FOUL_SEVERE/NON_CONDENSABLES operan típicamente en 0,5-0,7"
+      "interpretacion": "Por debajo de 0,75 conviene revisar el ciclo."
     },
     {
       "nombre": "fault_id",
       "tipo": "int",
-      "descripcion": "(Opcional) Código del fallo real del ciclo: solo aparece si los datos de entrada estaban etiquetados",
+      "descripcion": "Etiqueta real del ciclo, si venía en el CSV.",
       "rango": "refrigeración 0-12; aireado 0-3",
-      "interpretacion": "permite auditar el rendimiento comparándolo con prediction"
+      "interpretacion": "Permite comparar el resultado con el fallo registrado. En resultados antiguos, el nombre del fallo puede aparecer en prediction_name. No es una columna adicional en los resultados nuevos."
     }
   ],
   "metricas": [

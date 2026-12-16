@@ -1,7 +1,7 @@
 {
   "model_id": "a30",
   "model_slug": "meat-traceability-detection",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
 
   "descripcion": "Herramienta de apoyo que revisa, uno a uno, los registros de paso de un lote por las distintas etapas de una planta cárnica (recepción, despiece, procesado, envasado, almacenamiento y expedición) y avisa cuando un registro parece tener una incidencia de trazabilidad, es decir, una inconsistencia en el seguimiento del producto. Para cada evento devuelve un aviso de 'con incidencia' o 'sin incidencia', junto con una puntuación de riesgo. Sirve para decidir qué registros conviene revisar primero.",
   "objetivo": "Ayudar al personal de calidad a localizar antes los registros de trazabilidad que pueden estar mal, para priorizar las revisiones y auditorías, aliviar la carga de inspección manual y reforzar la seguridad alimentaria y el cumplimiento normativo. Importante: la herramienta se ha desarrollado y medido sobre datos simulados por ordenador, no sobre datos reales de una planta concreta, por lo que sus resultados deben confirmarse con datos reales antes de usarla en producción.",

@@ -272,7 +272,7 @@ known_issues:
   - "Cycle_ID = indice 0-based de fila en profile.txt; cada ciclo tiene 601 filas (0.0-60.0 s) y el modelo trunca a 600."
   - "Datos pesados (data/raw/hydraulic_raw.csv 1.7 GB y processed 101 MB) viven en codigo/ (ignorado por git); no copiar al repo ni a artifacts."
   - "Los notebooks usan esquemas alternativos de sensores; la memoria indica que no forman parte de la ejecucion reproducible."
-  - "Artefactos v1.3 subidos a s3://xai/artifacts/fixed/a48_dnsl_fallas_maquinaria_pasteurizado/ el 2026-10-07 (6 ficheros, tamaños iguales a los locales; evidencia del usuario). Pendiente (acceso): carga real desde S3, /train con MLflow real, Docker real y entrenamiento completo: ver outputs/a48/verification_report.md."
+  - "Artefactos v1.3 subidos a s3://xai/artifacts/fixed/a48_dnsl_fallas_maquinaria_pasteurizado/ el 2026-10-07 (6 ficheros, tamaños iguales a los locales; evidencia del usuario). Pendiente (acceso): carga real desde S3, /train con MLflow real, Docker real y entrenamiento completo: ver outputs/a47/verification_report_xai_cu48.md."
 
 # ---------------------------------------------------------------------------
 # REWORK 2026-10-08 (patron 43/44) - PREVALECE sobre lo anterior en este fichero

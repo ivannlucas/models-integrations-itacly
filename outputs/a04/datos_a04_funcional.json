@@ -1,7 +1,7 @@
 {
  "model_id": "a04",
  "model_slug": "ml4-lactic-cnn-thermal-early-disease-detection",
- "fecha": "Julio 2026",
+ "fecha": "Diciembre 2026",
  "model_key": "ml4-lactic-cnn-thermal-early-disease-detection",
  "version": "1.0.0",
  "descripcion": "Sistema que analiza una fotografía térmica de la ubre de una oveja para detectar de forma temprana indicios de mastitis subclínica, una inflamación de la mama que no se aprecia a simple vista. Clasifica la imagen como 'sana' o 'sospecha de mastitis' e indica su grado de seguridad.",
@@ -147,5 +147,24 @@
    "valor_umbral": "Obtenido: 59,52% (+1,55% frente a la referencia comparable)",
    "descripcion": "Porcentaje total de imágenes clasificadas correctamente."
   }
- ]
+ ],
+
+  "uso_plataforma_funcional": {
+    "intro": "La plataforma permite reentrenar el modelo con imágenes térmicas etiquetadas y conserva el resultado aparte del modelo base. La predicción por lotes incluye además un mapa de revisión de la imagen.",
+    "filas": [
+      {
+        "resultado": "Mapa visual de la imagen",
+        "significado": "Ayuda a revisar las zonas que han influido en la clasificación. Debe contrastarse con la imagen y con los controles veterinarios habituales."
+      },
+      {
+        "resultado": "Entrenamiento con datos propios",
+        "significado": "Se puede lanzar con un ZIP de imágenes térmicas etiquetadas y conserva el modelo generado aparte del modelo base."
+      },
+      {
+        "resultado": "Validación del resultado",
+        "significado": "El modelo adaptado debe evaluarse con imágenes y casos de la explotación. La prueba funcional no equivale a una validación clínica."
+      }
+    ],
+    "nota": "El mapa no confirma mastitis y un modelo adaptado requiere una evaluación independiente antes de usarse en la explotación."
+  }
 }

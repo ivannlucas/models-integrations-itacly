@@ -1,7 +1,7 @@
 {
   "model_id": "a08",
   "model_slug": "cereals-img-anomaly-detector",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml8-cereals-img-anomaly-detector",
   "version": "1.0.0",
   "task_type": "image-classification (clasificación multitarea multi-clase: categoría sanitaria x tipo de cereal)",
@@ -92,5 +92,17 @@
     {"kpi": "Acierto del tipo de cereal", "valor_umbral": "Umbral ~95% — resultado declarado: 98,98%", "descripcion": "Con qué frecuencia identifica bien la especie. Evita mezclas de lotes y problemas de trazabilidad."},
     {"kpi": "Acierto conjunto (estado + cereal)", "valor_umbral": "Umbral ~85% — resultado declarado: 91,82%", "descripcion": "Porcentaje de imágenes en que acierta las dos cosas a la vez, es decir, da información completa y fiable."},
     {"kpi": "Tiempo de análisis por imagen", "valor_umbral": "< 40 ms — resultado declarado: 8 ms (GPU) / 34,5 ms (CPU)", "descripcion": "Rapidez de respuesta por foto, para poder analizar grandes volúmenes sin cuellos de botella."}
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "La respuesta batch incluye también la imagen procesada, además de las detecciones descritas en el apartado 3.",
+    "filas": [
+      {
+        "campo": "annotated_image",
+        "tipo": "JPEG en base64",
+        "uso": "Imagen redimensionada devuelta por el servicio en batch."
+      }
+    ],
+    "nota": "Su presencia no acredita una segmentación ni una explicación de la predicción."
+  }
 }

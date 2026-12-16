@@ -54,6 +54,18 @@ Claves de nivel superior:
 {"tipo": "Solo vino blanco", "descripcion": "El modelo fue entrenado exclusivamente con..."}
 ```
 
+`uso_plataforma` (opcional; sección **8. Uso en la plataforma**). Si la clave no
+existe, la sección no aparece. Recoge lo que la plataforma DatagIA añade o
+restringe respecto al contrato del modelo, como entrenamiento desde la
+plataforma, mapas CAM, SHAP/OOD, modo solo por lotes o campos de compatibilidad:
+```json
+{"uso_plataforma": {
+  "intro": "Párrafo introductorio",
+  "filas": [{"campo": "heatmap_url", "tipo": "JPEG en base64", "uso": "Mapa CAM devuelto en batch..."}],
+  "nota": "Advertencia o aclaración final"
+}}
+```
+
 ## Ficha funcional (`--tipo funcional`)
 
 | Clave | Tipo | Descripción |
@@ -73,6 +85,7 @@ Claves de nivel superior:
 | `puede_equivocarse` | string | Honestidad sobre el rendimiento: sí puede fallar, en qué medida, y que es una ayuda, no una garantía |
 | `kpis` | lista de objetos | `{"kpi": ..., "valor_umbral": ..., "descripcion": ...}` |
 | `limitaciones` | lista de objetos | igual formato que en la ficha técnica, pero puede repetirse con redacción más llana |
+| `uso_plataforma_funcional` | objeto (opcional) | Sección **10. Uso en la plataforma**: `{"intro": ..., "filas": [{"resultado": ..., "significado": ...}], "nota": ...}`. Si falta, la sección no aparece. Es una clave distinta de la técnica para que un único JSON pueda alimentar las dos fichas |
 
 ## Notas de implementación
 

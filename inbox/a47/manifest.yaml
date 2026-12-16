@@ -6,7 +6,7 @@
 #   apply_digital_twin por peticion. /train guarda tambien el fondo SHAP del modelo reentrenado.
 #   Artefactos de ml47 = los que servia ml48 (mismos pesos 5b087a2c...; scaler regenerado con sklearn 1.5.2,
 #   MD5 1149dc17...; + shap_background.npy / shap_background_meta.json). Detalle de la XAI: inbox/a48/manifest.yaml.
-#   Fichas de modelo-47: las a48_* (cubren 47 + 48). Verificacion: outputs/a47/verification_report.md (final).
+#   Fichas de modelo-47: outputs/a47/a47_ficha_* (cubren 47 + 48; antes a48_*). Verificacion: outputs/a47/verification_report.md (final).
 # [RENOMBRADO 2026-10-06] Nomenclatura alineada con el estándar mlNN_<sector>_<desc>:
 #   m47_dnsl_fallas_maquinaria_pasteurizado / m47-dnsl-fallas-maquinaria-pasteurizado  ->  ml47_dairy_dnsl_pasteurization_fault_detection / ml47-dairy-dnsl-pasteurization-fault-detection
 #   Artefactos (local y S3): artifacts/a47_dnsl_fallas_maquinaria_pasteurizado/ -> artifacts/ml47_dairy_dnsl_pasteurization_fault_detection/

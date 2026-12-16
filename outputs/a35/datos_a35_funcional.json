@@ -1,0 +1,159 @@
+{
+  "model_id": "a35",
+  "model_slug": "dairy-ann-cleaning-cost",
+  "fecha": "Diciembre 2026",
+  "model_key": "ml35-dairy-ann-cleaning-cost",
+  "version": "1.0.0",
+  "que_no_responde": "No te dice cuánta agua vas a gastar realmente ni te garantiza el ahorro: es una estimación calculada sobre un modelo entrenado con datos simulados, y la decisión de aplicar o no las consignas propuestas es siempre del responsable de planta.",
+  "entradas_contexto": "Los datos proceden de la instrumentación que ya tiene la planta: sondas de temperatura de leche y de sala, caudalímetro, transmisor de presión diferencial del intercambiador y el registro de limpiezas del sistema de control (SCADA/PLC). En modo recomendación solo hacen falta las cuatro primeras.",
+  "kpis": [
+    {
+      "kpi": "Reducción del consumo de agua",
+      "valor_umbral": "≥ 15 % de ahorro — resultado: 34,45 % de media (mínimo 33,09 %, máximo 36,11 %)",
+      "descripcion": "Cuánta menos agua de refrigeración se gasta por ciclo frente a la operación estándar de referencia. Es el indicador principal de rentabilidad y de huella hídrica. Validado en 20 escenarios simulados; pendiente de validación con datos reales y a igualdad de producción."
+    },
+    {
+      "kpi": "Cumplimiento de la seguridad alimentaria",
+      "valor_umbral": "Nivel de tratamiento térmico (PU) ≥ 13 en el 100 % de las propuestas — resultado: mínimo 22,95",
+      "descripcion": "Ninguna configuración recomendada puede quedar por debajo del tratamiento térmico exigido. Es la condición innegociable: las soluciones que no la cumplen se descartan automáticamente."
+    },
+    {
+      "kpi": "Precisión de la estimación de consumo",
+      "valor_umbral": "error medio < 5 % — resultado: 1,39 %",
+      "descripcion": "El sistema debe estimar el gasto de agua con precisión suficiente para que la comparación entre configuraciones sea fiable y el ahorro propuesto no quede enmascarado por el error."
+    },
+    {
+      "kpi": "Estabilidad de la estimación",
+      "valor_umbral": "sin fallos graves puntuales (ratio RMSE/MAE < 1,3) — resultado: 1,22",
+      "descripcion": "Garantiza que el sistema no se equivoca estrepitosamente en situaciones extremas, como picos de suciedad o anomalías de los sensores."
+    },
+    {
+      "kpi": "Capacidad de explicar el consumo",
+      "valor_umbral": "≥ 90 % de la variabilidad explicada — resultado: 99,3 %",
+      "descripcion": "Mide hasta qué punto el sistema ha aprendido de verdad la física del proceso (temperaturas, caudal y suciedad) en lugar de limitarse a repetir medias históricas."
+    }
+  ],
+  "ejemplo_interpretacion": "Ejemplo: son las tres de la tarde, el equipo lleva 19,6 horas sin limpiarse, la presión diferencial ha subido a 1,98 bar, la leche entra a 4,9 °C y en la sala hay 22,9 °C. El sistema calcula que operando como siempre gastarías unos 29.040 litros de agua, y te propone bajar la consigna de leche a 72,1 °C, poner el agua de servicio a 86,3 °C y trabajar a 2.510 L/h: con esa configuración estima 18.907 litros, es decir unos 10.100 litros menos (un 35 %), con un nivel de tratamiento térmico de 23,6 — muy por encima del mínimo de 13. La lectura correcta es: hay margen real de ahorro, pero como la propuesta baja el caudal, conviene comprobar que el plan de producción del turno admite ese ritmo.",
+  "margen_error": "En las pruebas, la estimación de consumo se desvía de media unos 342 litros sobre ciclos de en torno a 24.600 litros, es decir alrededor de un 1,4 %. En la práctica: diferencias de menos de 350-400 litros entre dos configuraciones no son significativas, y solo merece la pena cambiar de consignas cuando la mejora estimada es claramente mayor que ese margen.",
+  "revisar_manualmente": [
+    "Si el equipo está muy sucio y la presión diferencial supera 1,6 bar, la estimación es una extrapolación fuera de lo que el sistema ha aprendido: contrasta el resultado con el caudalímetro real antes de fiarte de la cifra.",
+    "Si las condiciones se salen de lo habitual (leche por debajo de 3 °C o por encima de 7 °C, sala por debajo de 12 °C o por encima de 32 °C, más de 24 horas sin limpiar), revisa la recomendación con criterio propio.",
+    "Si la propuesta implica bajar el caudal de forma apreciable, comprueba antes que el plan de producción del turno admite procesar menos litros por hora.",
+    "Si el cambio de consignas respecto a la operación actual es brusco, aplícalo de forma gradual y supervisada para no forzar bombas, válvulas ni la inercia térmica del equipo.",
+    "Durante las fases de limpieza CIP y después de cualquier intervención mecánica en el intercambiador (cambio de placas, juntas o bomba), no te apoyes en las recomendaciones hasta recalibrar el sistema.",
+    "En los primeros meses de uso, compara sistemáticamente el consumo real medido con el estimado: si la desviación se mantiene por encima del 5-8 % varios ciclos seguidos, hay que reentrenar."
+  ],
+  "que_no_hace": [
+    "No actúa sobre la planta: propone consignas, no las aplica. El control sigue estando en el PLC y en el operario.",
+    "No garantiza el ahorro en tu planta real: las cifras proceden de un entorno simulado y están pendientes de validación con datos reales.",
+    "No compara a igualdad de producción: la recomendación suele reducir el caudal, así que parte del ahorro viene de procesar menos leche por ciclo y no solo de gastar menos agua por litro.",
+    "No sustituye a los sistemas físicos de seguridad alimentaria: la válvula de desvío por baja temperatura y el resto de barreras deben seguir siendo independientes del software.",
+    "No tiene en cuenta la dureza del agua de red, la composición de la leche, el coste energético por franjas horarias ni el desgaste mecánico de bombas y válvulas.",
+    "No predice cuándo hará falta la próxima limpieza ni diagnostica averías del equipo."
+  ],
+  "puede_equivocarse": "Sí. El sistema se entrenó con datos generados por simulación, no con el histórico real de una planta: aunque en las pruebas estimó el consumo con un error medio del 1,4 % y propuso ahorros superiores al 33 % en todos los escenarios evaluados, cumpliendo siempre el mínimo de seguridad alimentaria, esos resultados están pendientes de validación con datos reales — advertencia que mantiene el propio equipo que lo desarrolló. Se equivoca más cuanto más se alejan las condiciones reales de las simuladas, especialmente con el equipo muy ensuciado. Es una herramienta de ayuda a la decisión y de alerta de desperdicio, no una garantía de ahorro ni un sustituto del criterio del responsable de planta.",
+  "descripcion": "Sistema de apoyo a la decisión que estima cuánta agua de refrigeración va a gastar un ciclo de pasteurización de leche y, a partir de las condiciones de la planta en ese momento, propone la combinación de consignas (temperatura de la leche, temperatura del agua de servicio y caudal) que consigue el menor gasto de agua sin bajar nunca del nivel de tratamiento térmico exigido por la seguridad alimentaria.",
+  "objetivo": "Reducir el consumo de agua y el coste asociado al proceso de pasteurización, y con ello la huella hídrica de la planta, manteniendo intacta la garantía sanitaria del producto. El objetivo fijado en el proyecto era conseguir al menos un 15 % de reducción frente a la forma de operar estándar; en las pruebas realizadas sobre escenarios simulados se alcanzó una media del 34 %.",
+  "caso_uso": "Antes de arrancar un ciclo, introduces las condiciones que no puedes cambiar: a qué temperatura entra la leche, qué temperatura hace en la sala, cuántas horas lleva el equipo sin limpiarse y cuánta presión diferencial marca el intercambiador. El sistema explora automáticamente cientos de combinaciones de consignas y te devuelve la más eficiente, junto con el agua que gastarías operando como hasta ahora, la que gastarías con la propuesta, el ahorro en litros y en porcentaje, y la comprobación de que el tratamiento térmico sigue siendo seguro. Si en lugar de una recomendación quieres simplemente saber qué gastaría una configuración concreta, puedes introducir las consignas tú mismo y obtener solo la estimación de consumo.",
+  "inputs": [
+    {
+      "nombre": "Temperatura de entrada de la leche",
+      "descripcion": "A qué temperatura llega la leche cruda al pasteurizador. Habitualmente entre 3 y 7 °C."
+    },
+    {
+      "nombre": "Temperatura ambiente",
+      "descripcion": "Temperatura de la sala de proceso, que condiciona cuánto cuesta enfriar. Habitualmente entre 12 y 32 °C."
+    },
+    {
+      "nombre": "Horas desde la última limpieza",
+      "descripcion": "Cuánto tiempo lleva el equipo funcionando desde el último ciclo de limpieza. Es el indicador de cuánta suciedad se ha acumulado en las placas."
+    },
+    {
+      "nombre": "Presión diferencial del intercambiador",
+      "descripcion": "Cuánta presión pierde el fluido al atravesar el intercambiador. Sube a medida que el equipo se ensucia, y es la señal más directa del estado del activo."
+    },
+    {
+      "nombre": "Temperatura de consigna de la leche",
+      "descripcion": "La consigna de calentamiento con la que quieres trabajar. Solo se introduce si pides una estimación de un escenario concreto; si pides una recomendación, la propone el propio sistema."
+    },
+    {
+      "nombre": "Temperatura del agua de servicio",
+      "descripcion": "Temperatura del agua del circuito de refrigeración. Igual que la anterior: se introduce solo para estimar un escenario concreto. Si no la aportas, el sistema asume 10 °C por encima de la temperatura de proceso."
+    },
+    {
+      "nombre": "Caudal de leche",
+      "descripcion": "Litros de leche por hora que procesa la línea. Se introduce para estimar un escenario concreto; en modo recomendación lo propone el sistema."
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "Consumo de agua estimado",
+      "descripcion": "Litros de agua de refrigeración que se prevé gastar en el ciclo con las condiciones indicadas.",
+      "interpretacion": "Sirve para comparar escenarios entre sí: cuanto menor es la cifra, más eficiente es esa forma de operar."
+    },
+    {
+      "nombre": "Nivel de tratamiento térmico alcanzado (PU)",
+      "descripcion": "Indicador de seguridad alimentaria que resume si la leche ha recibido suficiente calor durante suficiente tiempo.",
+      "interpretacion": "Debe ser siempre igual o superior a 13. Si una configuración no llega a ese valor, el sistema la rechaza y no la propone."
+    },
+    {
+      "nombre": "Consignas recomendadas",
+      "descripcion": "Los tres valores que el sistema propone ajustar: temperatura de la leche, temperatura del agua de servicio y caudal.",
+      "interpretacion": "Son valores accionables sobre el panel de control, dentro de rangos de operación seguros; conviene aplicarlos de forma progresiva."
+    },
+    {
+      "nombre": "Consumo con la operación estándar",
+      "descripcion": "Agua que se gastaría operando con las consignas de referencia habituales (80 °C de leche, 88 °C de agua, 3.500 L/h).",
+      "interpretacion": "Es la referencia de comparación. No es tu histórico real de planta, sino un modo de operar estándar de referencia."
+    },
+    {
+      "nombre": "Ahorro estimado (litros y porcentaje)",
+      "descripcion": "Diferencia entre el consumo de referencia y el consumo con las consignas recomendadas.",
+      "interpretacion": "Cifra orientativa de la mejora potencial. Al comparar, ten en cuenta que la propuesta suele implicar procesar menos litros por hora: mira siempre el ahorro por litro de leche, no solo el total del ciclo."
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Aprendió con datos simulados, no reales",
+      "descripcion": "Todo lo que sabe el sistema procede de una simulación del pasteurizador. No ha visto paradas de emergencia, caídas de presión de vapor de caldera ni cambios en la composición de la leche. Antes de usarlo para decidir en firme hay que calibrarlo con datos reales de la planta."
+    },
+    {
+      "tipo": "El ahorro no está medido a igualdad de producción",
+      "descripcion": "La recomendación tiende a bajar el caudal al mínimo del rango, así que una parte del 34 % de ahorro viene de procesar menos leche por ciclo. Para valorar el beneficio económico real hay que mirar el agua gastada por litro de leche, no solo el total del ciclo."
+    },
+    {
+      "tipo": "Menos fiable con el equipo muy sucio",
+      "descripcion": "Con presiones diferenciales por encima de 1,6 bar el sistema está estimando fuera de lo que aprendió. En esas situaciones puede ser optimista y conviene contrastar con la medición real."
+    },
+    {
+      "tipo": "Pensado para un pasteurizador HTST de placas",
+      "descripcion": "No sirve tal cual para esterilizadores UHT, evaporadores de vacío u otros equipos: para esos casos habría que volver a entrenarlo con su propio histórico."
+    },
+    {
+      "tipo": "No conoce los límites físicos de tu planta",
+      "descripcion": "Propone consignas dentro de rangos seguros de temperatura y caudal, pero no sabe a qué velocidad pueden moverse tus válvulas y bombas ni cuánta inercia térmica tiene tu equipo. Aplicar los cambios de golpe puede ser inviable o perjudicial."
+    },
+    {
+      "tipo": "El indicador de seguridad depende de la geometría del equipo",
+      "descripcion": "El nivel de tratamiento térmico se calcula asumiendo un tubo de mantenimiento de 16 litros. Si tu instalación es distinta, ese valor hay que recalcularlo antes de usar el sistema."
+    },
+    {
+      "tipo": "Requiere mantenimiento del modelo",
+      "descripcion": "Hay que reentrenarlo si el consumo real se desvía sistemáticamente del estimado, al completar el primer año con las cuatro estaciones, y siempre después de un mantenimiento mayor del intercambiador."
+    }
+  ],
+  "uso_plataforma_funcional": {
+    "intro": "En batch, la validez se comunica por fila. Puede haber filas válidas y filas rechazadas dentro del mismo resultado.",
+    "filas": [
+      {
+        "resultado": "Fila rechazada por seguridad",
+        "significado": "Indica que no se debe utilizar la recomendación de esa fila. El resto de filas del lote puede conservar resultados válidos."
+      },
+      {
+        "resultado": "Motivo del rechazo",
+        "significado": "Se muestra junto al resultado para distinguir un problema de datos o de seguridad de una predicción válida."
+      }
+    ],
+    "nota": "Una fila sin predicción válida no representa un consumo de agua igual a cero. Las restricciones se aplican sobre las estimaciones del modelo y no sustituyen los controles de seguridad de planta."
+  }
+}

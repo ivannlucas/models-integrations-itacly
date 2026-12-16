@@ -53,6 +53,24 @@ general, Fichero de prueba de referencia) tienen un número fijo de filas
 conocido de antemano: ahí simplemente se sustituye el texto de la celda
 por `{{ campo }}`, sin bucles.
 
+## Sección opcional "Uso en la plataforma" (`{%p if %}`)
+
+La técnica (§8, tras "Fichero de prueba") y la funcional (§10, tras
+"Limitaciones") tienen un bloque envuelto en `{%p if uso_plataforma %}` /
+`{%p if uso_plataforma_funcional %}` … `{%p endif %}`. Contiene un título, el
+párrafo `intro`, una tabla en bucle `filas` con el patrón de 3 filas y su pie
+`SEQ Tabla`, y el párrafo `nota`. Se añadió el 2026-12-16 clonando por script los
+nodos de la tabla "Limitaciones conocidas", con sus mismos estilos, bordes y
+sombreados. Sin la clave, el documento sale idéntico al de antes.
+
+## Páginas en blanco tras la portada
+
+Las plantillas tienen, tras la portada, párrafos vacíos con 3 saltos de página
+más que generaban 3 páginas en blanco. `generar_ficha.py` los elimina tras cada
+render (`quitar_paginas_en_blanco`): borra los párrafos de primer nivel sin
+texto ni dibujo que hay entre la portada y "1. ...". El documento resultante
+tiene un solo `w:type="page"`.
+
 ## Si necesitas añadir una columna o cambiar el orden
 
 1. Edita la plantilla en Word (no toques el XML a mano).

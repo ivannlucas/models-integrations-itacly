@@ -1,7 +1,7 @@
 {
  "model_id": "a31",
  "model_slug": "cereals-residue-optimizer",
- "fecha": "Julio 2026",
+ "fecha": "Diciembre 2026",
  "model_key": "ml31-cereals-residue-optimizer",
  "version": "2.0",
  "descripcion": "Optimizador determinista de Programación Lineal (PuLP/CBC, método Simplex) que reasigna la superficie de cultivos cerealistas en secano y regadío para minimizar el residuo vegetal disponible en suelo manteniendo un umbral mínimo de beneficio económico (Modo A), o maximizar el beneficio bajo un residuo máximo (Modo B). No es un modelo con pesos entrenados: resuelve un problema de optimización con restricciones a partir de un modelo económico por cultivo. Sustituye al surrogate MLPRegressor v1.x, retirado en la memoria v2.0.",
@@ -194,5 +194,27 @@
  "fichero_nombre": "Golden dataset del manifest (inbox/a31/manifest.yaml): 12 casos auditados de optimization_metrics.json, pareto_metrics.json y la tabla multiaño de la memoria.",
  "fichero_registros": "12 casos: 1 escenario de referencia 2023, 2 multiaño (2021/2022), 2 cotas de Pareto y 7 puntos de la frontera (incl. knee).",
  "fichero_resultado": "12/12 reproducidos por el plugin integrado dentro de tolerancia 0.5 %: 2023 residuo 4 481 067.28 t y reducción 31.18 % exactos; cotas y knee de Pareto exactos. Ver outputs/a31/verification_report.md.",
- "observaciones_tecnicas": "Ejecutable en CPU (solver CBC incluido con PuLP==3.3.2); sin GPU, sin dependencias pesadas de ML. Resolución del LP ~0.014 s por escenario. Determinista y reproducible (sin semillas aleatorias). Artefactos de configuración (crop_economics.json, harvest_index.json, config JSON) en artifacts/ml31_cereals_residue_optimizer/ local o en S3 artifacts/fixed/. train() → HTTP 501 (optimizador, no se reentrena). Excepción de dominio InfeasibleOptimizationError → HTTP 422. mlflow_utils.py presente por convención del repo."
+ "observaciones_tecnicas": "Ejecutable en CPU (solver CBC incluido con PuLP==3.3.2); sin GPU, sin dependencias pesadas de ML. Resolución del LP ~0.014 s por escenario. Determinista y reproducible (sin semillas aleatorias). Artefactos de configuración (crop_economics.json, harvest_index.json, config JSON) en artifacts/ml31_cereals_residue_optimizer/ local o en S3 artifacts/fixed/. train() → HTTP 501 (optimizador, no se reentrena). Excepción de dominio InfeasibleOptimizationError → HTTP 422. mlflow_utils.py presente por convención del repo.",
+
+  "uso_plataforma": {
+    "intro": "La frontera de alternativas permite comparar soluciones con distintos objetivos. Estos parámetros completan las entradas y salidas del optimizador descrito en los apartados 2 y 3.",
+    "filas": [
+      {
+        "campo": "num_points",
+        "tipo": "Entero, por defecto 20",
+        "uso": "Número de puntos solicitados para construir la frontera de alternativas."
+      },
+      {
+        "campo": "benefit_range_pct_of_max",
+        "tipo": "Opcional",
+        "uso": "Acota el intervalo de beneficio, expresado respecto al máximo, que se explora al construir la frontera."
+      },
+      {
+        "campo": "verdict",
+        "tipo": "PASADO / FALLADO",
+        "uso": "Resultado de la validación de la solución devuelta por el servicio. Debe revisarse junto con las restricciones y los valores de la solución."
+      }
+    ],
+    "nota": ""
+  }
 }

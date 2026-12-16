@@ -1,16 +1,16 @@
 {
   "model_id": "a25",
   "model_slug": "wine-sulphites",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml25-wine-sulphites",
-  "version": "3.2",
+  "version": "1.3.0",
 
-  "descripcion": "Sistema dual de simulación prescriptiva para la dosificación de sulfitos (SO2) durante la elaboración de vino blanco. Dos regresores Random Forest independientes (RandomForestRegressor, n_estimators=300, random_state=42) predicen, respectivamente, la calidad sensorial (escala 0-10) y el SO2 ligado resultante (transformación log1p/expm1) a partir de los 11 parámetros fisicoquímicos de la muestra. Un optimizador explora un barrido de dosis candidatas de SO2 libre, aplica restricciones duras de negocio y recomienda la dosis que maximiza la calidad esperada dentro del tramo válido.",
-  "task_type": "regression_prescriptive (dos regresores Random Forest + simulación/optimización de dosis sobre su salida)",
+  "descripcion": "Sistema dual de simulación prescriptiva para el ajuste de SO2 libre en vino blanco. Dos regresores Random Forest independientes predicen la calidad sensorial y el SO2 ligado a partir de los parámetros fisicoquímicos. El optimizador explora niveles objetivo de SO2 libre, aplica restricciones y propone el nivel que maximiza la calidad esperada dentro del tramo válido.",
+  "task_type": "regression_prescriptive (dos regresores Random Forest + simulación y optimización de niveles objetivo)",
   "framework": "scikit-learn (RandomForestRegressor ×2); xgboost solo en artefactos legacy de comparativa, no usados en producción",
   "artefacto": "quality_rf.pkl (modelo de calidad), bound_rf.pkl (modelo de SO2 ligado, escala log1p), metadata.json (métricas, hiperparámetros, percentiles de simulación)",
-  "objetivo": "Asistir al enólogo en la decisión de cuánta dosis de SO2 libre añadir a un vino durante la vinificación, maximizando la calidad sensorial esperada del producto final dentro de las restricciones químicas (SO2 molecular mínimo) y legales (SO2 total máximo) aplicables. El modelo de calidad captura la relación entre los 11 parámetros fisicoquímicos y la puntuación sensorial; el modelo de SO2 ligado, un problema químicamente más determinista, estima cómo evolucionará el equilibrio libre/ligado ante una dosis candidata, sirviendo de paso intermedio para la simulación.",
-  "caso_uso": "Modo predict inline: se envían los 11 parámetros fisicoquímicos de una muestra de vino (y opcionalmente los parámetros de control min_molecular/max_total/delta_max); el sistema simula un barrido de dosis de SO2 libre, descarta las que violan restricciones duras y devuelve la dosis recomendada, la calidad predicha en ese punto, la calidad baseline (sin intervención) y la trayectoria completa simulada. Modo predict batch: mismo cálculo fila a fila sobre un CSV. Modo train: reentrena ambos Random Forest sobre un CSV de usuario con el protocolo oficial (CV 5-fold + ajuste final sobre el 100% de los datos limpios), opcionalmente registrando el resultado en un run de MLflow (mlflow_run_id) sin sobrescribir nunca el artefacto base.",
+  "objetivo": "Asistir al enólogo en la decisión de qué nivel de SO2 libre mantener durante la vinificación, maximizando la calidad sensorial esperada dentro de las restricciones químicas y legales aplicables. El modelo de SO2 ligado estima cómo evoluciona el equilibrio libre y ligado para cada nivel candidato.",
+  "caso_uso": "Modo predict inline: se envían los 11 parámetros fisicoquímicos y, opcionalmente, min_molecular, max_total y delta_max. El servicio simula niveles objetivo de SO2 libre, descarta los que incumplen las restricciones y devuelve recommended_free_so2 como nivel final que se propone alcanzar. Modo predict batch: el mismo cálculo se aplica fila a fila sobre un CSV. Modo train: reentrena ambos Random Forest sobre un CSV de usuario con el protocolo oficial (CV 5-fold + ajuste final sobre el 100% de los datos limpios), opcionalmente registrando el resultado en un run de MLflow (mlflow_run_id) sin sobrescribir nunca el artefacto base.",
 
   "inputs": [
     {"nombre": "Parámetros fisicoquímicos (11 numéricas)", "tipo": "float", "descripcion": "fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, density, pH, sulphates, alcohol, free sulfur dioxide, total sulfur dioxide — análisis de laboratorio de la muestra de vino", "obligatorio": "Sí", "valor_defecto": "-"},
@@ -20,12 +20,12 @@
     {"nombre": "mlflow_run_id", "tipo": "str", "descripcion": "Si se indica, carga un par de modelos reentrenados por el usuario desde MLflow en lugar de los artefactos fijos", "obligatorio": "No", "valor_defecto": "\"\""}
   ],
   "outputs": [
-    {"nombre": "recommended_free_so2", "tipo": "float (mg/L)", "descripcion": "Dosis de SO2 libre recomendada", "rango": "positivo continuo, acotado por delta_max y el percentil 99 de entrenamiento", "interpretacion": "dosis a añadir sobre el valor actual de SO2 libre de la muestra"},
+    {"nombre": "recommended_free_so2", "tipo": "float (mg/L)", "descripcion": "Nivel de SO2 libre objetivo", "rango": "positivo continuo, acotado por delta_max y el percentil 99 de entrenamiento", "interpretacion": "nivel final de SO2 libre que se propone alcanzar; no es el incremento ni una dosis comercial"},
     {"nombre": "recommended_bound_so2 / recommended_total_so2 / recommended_molecular_so2", "tipo": "float (mg/L)", "descripcion": "SO2 ligado, total y molecular estimados en el punto recomendado", "rango": "positivo continuo", "interpretacion": "permiten comprobar que la recomendación respeta las restricciones químicas y legales"},
-    {"nombre": "predicted_quality / baseline_predicted_quality", "tipo": "float", "descripcion": "Calidad sensorial predicha en el punto recomendado y en la dosis actual (sin intervención)", "rango": "0-10", "interpretacion": "la diferencia entre ambas es la mejora de calidad que justifica (o no) la intervención"},
-    {"nombre": "intervention_recommended", "tipo": "bool", "descripcion": "True si la mejora esperada supera 1x el MAE de calidad (umbral de intervención)", "rango": "true | false", "interpretacion": "false no significa que la dosis actual sea perfecta, sino que la mejora esperada es demasiado pequeña para justificar el cambio"},
-    {"nombre": "recommendation_reason", "tipo": "string", "descripcion": "Explicación textual de la decisión (mejora significativa vs. mínima intervención segura)", "rango": "texto libre", "interpretacion": "contexto legible de por qué se recomienda esa dosis concreta"},
-    {"nombre": "simulation_trajectory", "tipo": "list", "descripcion": "Trayectoria completa simulada: free/bound/total/molecular SO2 y calidad predicha para cada dosis candidata del barrido", "rango": "lista de puntos", "interpretacion": "base de la gráfica de optimización que se muestra al enólogo"}
+    {"nombre": "predicted_quality / baseline_predicted_quality", "tipo": "float", "descripcion": "Calidad sensorial predicha en el nivel objetivo y en el nivel actual de SO2 libre (sin intervención)", "rango": "0-10", "interpretacion": "la diferencia entre ambas es la mejora de calidad que justifica (o no) la intervención"},
+    {"nombre": "intervention_recommended", "tipo": "bool", "descripcion": "True si la mejora esperada supera 1x el MAE de calidad (umbral de intervención)", "rango": "true o false", "interpretacion": "false indica que la mejora esperada no justifica cambiar el nivel actual; no significa que el nivel actual sea óptimo."},
+    {"nombre": "recommendation_reason", "tipo": "string", "descripcion": "Explicación textual de la decisión (mejora significativa vs. mínima intervención segura)", "rango": "texto libre", "interpretacion": "contexto legible de por qué se propone ese nivel objetivo"},
+    {"nombre": "simulation_trajectory", "tipo": "list", "descripcion": "Trayectoria completa simulada: free/bound/total/molecular SO2 y calidad predicha para cada nivel candidato del barrido", "rango": "lista de puntos", "interpretacion": "base de la gráfica de optimización que se muestra al enólogo"}
   ],
   "metricas": [
     {"nombre": "MAE calidad (CV 5-fold)", "valor": "0.427 ± 0.015", "descripcion": "Error absoluto medio del modelo de calidad en validación cruzada 5-fold sobre las 4.898 muestras (memoria, Tabla 7)", "interpretacion": "el modelo se equivoca en media menos de medio punto en la escala de cata 0-10; mejora del 36.4% sobre el baseline DummyMean (0.671)"},
@@ -44,5 +44,22 @@
   "fichero_nombre": "14 filas reales de white_wine.csv (el mismo CSV usado para entrenar y evaluar los artefactos), seleccionadas para cubrir todo el rango de calidad (3-9)",
   "fichero_registros": "14 muestras (golden dataset de verificación); dataset de entrenamiento completo: 4.898 registros de vino blanco",
   "fichero_resultado": "10/14 casos dentro de tolerancia (2×MAE=0.854) en calidad, 14/14 dentro de tolerancia (2×MAE=29.02 mg/L) en SO2 ligado — ver verification_report.md para el detalle caso a caso y la investigación de los 4 fallos",
-  "observaciones_tecnicas": "Ejecutable en CPU estándar, sin necesidad de GPU/CUDA — modelos tabulares Random Forest sobre ~5.000 registros. RAM de uso general suficiente. Artefactos ligeros (~22 MB en total según la memoria). Librerías: pandas, numpy, scikit-learn (RandomForest, CV, métricas), joblib (serialización). Python 3.8+. Nota de integración: los .pkl entregados se serializaron con scikit-learn 1.8.0; el entorno de despliegue usa 1.5.2 — joblib.load() los carga correctamente (atributos y feature_names_in_ verificados) con un aviso cosmético (InconsistentVersionWarning), sin impacto en la inferencia. El plugin incluye mlflow_utils.py y soporta reentrenamiento por usuario con seguimiento MLflow opcional, sin sobrescribir nunca el artefacto base servido por defecto."
+  "observaciones_tecnicas": "Ejecutable en CPU estándar, sin necesidad de GPU/CUDA — modelos tabulares Random Forest sobre ~5.000 registros. RAM de uso general suficiente. Artefactos ligeros (~22 MB en total según la memoria). Librerías: pandas, numpy, scikit-learn (RandomForest, CV, métricas), joblib (serialización). Python 3.8+. Nota de integración: los .pkl entregados se serializaron con scikit-learn 1.8.0; el entorno de despliegue usa 1.5.2 — joblib.load() los carga correctamente (atributos y feature_names_in_ verificados) con un aviso cosmético (InconsistentVersionWarning), sin impacto en la inferencia. El plugin incluye mlflow_utils.py y soporta reentrenamiento por usuario con seguimiento MLflow opcional, sin sobrescribir nunca el artefacto base servido por defecto.",
+
+  "uso_plataforma": {
+    "intro": "El campo recommended_free_so2 representa el nivel final de SO2 libre que se propone alcanzar. No es el incremento que debe añadirse ni una cantidad de producto comercial.",
+    "filas": [
+      {
+        "campo": "recommended_free_so2",
+        "tipo": "Nivel final",
+        "uso": "Debe compararse con el SO2 libre actual. La diferencia entre ambos valores solo indica cuánto tendría que cambiar el vino, no la cantidad de producto que debe aplicarse."
+      },
+      {
+        "campo": "Trayectoria simulada",
+        "tipo": "Niveles candidatos",
+        "uso": "Muestra qué calidad y qué equilibrio de SO2 se estiman para cada nivel explorado."
+      }
+    ],
+    "nota": "Las versiones del servicio y del artefacto deben interpretarse según el contrato desplegado. La ficha no identifica por sí sola una dosis comercial ni sustituye la decisión del enólogo."
+  }
 }

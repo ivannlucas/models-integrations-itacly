@@ -1,7 +1,7 @@
 {
   "model_id": "a26",
   "model_slug": "wine-sulfite-gru-pso-forecast",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml26-wine-sulfite-gru-pso-forecast",
   "version": "1.0.0 (memoria v2.5)",
   "que_no_responde": "No te dice qué dosis de sulfuroso añadir ni calcula costes: estima cuánto SO₂ libre tendrá cada depósito dentro de 3 días y lo prioriza por riesgo.",
@@ -106,5 +106,20 @@
       "tipo": "Reentrenamiento limitado",
       "descripcion": "Se puede volver a entrenar el modelo con datos nuevos, pero esos datos tienen que llevar el sulfuroso libre medido de forma continua, como en el simulador, algo que una bodega normalmente no tiene. El modelo reentrenado no sustituye al original."
     }
-  ]
+  ],
+
+  "uso_plataforma_funcional": {
+    "intro": "La plataforma presenta las predicciones por lote y ofrece servicios adicionales para revisar su interpretación y el ajuste de los datos al entorno de referencia. Estas funciones no cambian las salidas nativas del modelo descritas en el apartado 3.",
+    "filas": [
+      {
+        "resultado": "Qué ha influido en el resultado",
+        "significado": "La vista permite revisar la contribución de las variables cuando hay una explicación disponible."
+      },
+      {
+        "resultado": "Datos poco habituales",
+        "significado": "Se avisa cuando los datos se apartan de la referencia utilizada por la plataforma, para que se revisen antes de tomar una decisión."
+      }
+    ],
+    "nota": "La disponibilidad de estos paneles depende de la respuesta de los servicios de interpretación y monitorización. No debe confundirse el riesgo de desprotección del vino con la fiabilidad del modelo."
+  }
 }

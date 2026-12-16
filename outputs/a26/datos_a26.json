@@ -1,7 +1,7 @@
 {
   "model_id": "a26",
   "model_slug": "wine-sulfite-gru-pso-forecast",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml26-wine-sulfite-gru-pso-forecast",
   "version": "1.0.0 (memoria v2.5)",
   "descripcion": "GRU bidireccional multitarea (2 capas, hidden_dim 96, AttentionPooling y cabeza MLP) cuyos hiperparámetros se optimizaron con PSO. Predice, para cada depósito, el SO₂ libre y un score de riesgo de infraprotección a 72 h vista a partir de las últimas 24 lecturas (48 h). Herramienta de apoyo para priorizar revisiones y correcciones de sulfuroso en bodega.",
@@ -208,5 +208,22 @@
     "No da predicción para un depósito con menos de 48 horas de lecturas ni si falta el avance de la etapa.",
     "No sustituye automáticamente el modelo base al reentrenar: el modelo reentrenado solo se usa si se indica su ejecución de MLflow."
   ],
-  "puede_equivocarse": "Sí. Todas las cifras de acierto se han medido con datos simulados, no con datos reales de bodega, y requieren validación con datos reales antes de usar el modelo en producción. En ese entorno detecta 9 de cada 10 depósitos de riesgo alto y se equivoca de media 1,5 mg/L en el sulfuroso libre, pero puede fallar en situaciones que el simulador no recoge. Úsalo para decidir qué depósitos revisar primero, nunca como única base para dosificar."
+  "puede_equivocarse": "Sí. Todas las cifras de acierto se han medido con datos simulados, no con datos reales de bodega, y requieren validación con datos reales antes de usar el modelo en producción. En ese entorno detecta 9 de cada 10 depósitos de riesgo alto y se equivoca de media 1,5 mg/L en el sulfuroso libre, pero puede fallar en situaciones que el simulador no recoge. Úsalo para decidir qué depósitos revisar primero, nunca como única base para dosificar.",
+
+  "uso_plataforma": {
+    "intro": "La plataforma presenta las predicciones por lote y ofrece servicios adicionales para revisar su interpretación y el ajuste de los datos al entorno de referencia. Estas funciones no cambian las salidas nativas del modelo descritas en el apartado 3.",
+    "filas": [
+      {
+        "campo": "Interpretación de la predicción",
+        "tipo": "Servicio de plataforma",
+        "uso": "La vista permite revisar atribuciones SHAP cuando el servicio de explicabilidad las devuelve. No forman parte de la salida nativa de la red de predicción."
+      },
+      {
+        "campo": "Datos fuera de distribución",
+        "tipo": "Servicio de plataforma",
+        "uso": "El análisis OOD compara los datos con una referencia. Una desviación exige revisar la entrada y no demuestra por sí sola que la predicción sea incorrecta."
+      }
+    ],
+    "nota": "La disponibilidad de estos paneles depende de la respuesta de los servicios de interpretación y monitorización. No debe confundirse el riesgo de desprotección del vino con la fiabilidad del modelo."
+  }
 }

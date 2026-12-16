@@ -1,7 +1,7 @@
 {
   "model_id": "a39",
   "model_slug": "wine-predictive-maintenance-xai",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml39-wine-predictive-maintenance-xai",
   "version": "1.5 (entrega IA) · plugin 1.0.0",
   "descripcion": "Capa de explicabilidad (XAI) del modelo de mantenimiento predictivo a37: para cada ciclo que a37 diagnostica, calcula qué sensores pesaron más en esa predicción mediante Integrated Gradients (siempre) y, opcionalmente, SHAP. No es un modelo de predicción nuevo: opera sobre el mismo modelo LSTM, el mismo dataset y la misma configuración que a37.",

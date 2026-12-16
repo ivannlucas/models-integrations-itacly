@@ -1,7 +1,7 @@
 {
   "model_id": "a41",
   "model_slug": "meat-curing-machinery-acoustic-anomaly",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml41-meat-curing-machinery-acoustic-anomaly",
   "version": "1.0.0 (memoria v1.4)",
   "que_no_responde": "No te dice qué pieza falla ni por qué: indica si el sonido de la máquina se aleja de su funcionamiento normal.",
@@ -97,5 +97,24 @@
       "tipo": "Reentrenar lleva tiempo",
       "descripcion": "Volver a entrenar un equipo con grabaciones nuevas tarda unos 10 minutos con tarjeta gráfica y más de una hora sin ella. El modelo reentrenado no sustituye al original."
     }
-  ]
+  ],
+
+  "uso_plataforma_funcional": {
+    "intro": "Además de la puntuación de anomalía y el umbral, la plataforma permite revisar explicaciones del audio y comprobaciones externas de los datos. Son servicios complementarios a las salidas nativas de AudioMAE.",
+    "filas": [
+      {
+        "resultado": "Zonas relevantes del audio",
+        "significado": "Permiten revisar en qué momentos y frecuencias se concentra la evidencia que acompaña al resultado."
+      },
+      {
+        "resultado": "Mapa de revisión del audio",
+        "significado": "Muestra qué regiones influyen al ocultarlas y volver a evaluar. No identifica por sí solo la avería ni la pieza afectada."
+      },
+      {
+        "resultado": "Datos poco habituales",
+        "significado": "Avisa si el audio se aparta de las condiciones de referencia utilizadas por la plataforma."
+      }
+    ],
+    "nota": "Estas ayudas no sustituyen la inspección técnica. Su disponibilidad depende de los servicios de interpretación y monitorización y no cambia el alcance de máquinas y unidades admitidas por el modelo."
+  }
 }

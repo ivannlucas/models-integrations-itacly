@@ -5,7 +5,7 @@ el 44): estos ficheros se envían a `/models/ml47-dairy-dnsl-pasteurization-faul
 
 Extraídos de la entrega del equipo de IA (`inbox/a48/codigo/data/processed/hydraulic_10hz_raw.csv`,
 `golden_cases` y `golden_cases_xai` del manifest), sin valores inventados. Regenerar:
-`.venv/bin/python outputs/a48/datos_prueba/generar_datos_prueba.py "$PWD"`. El manifest cita
+`.venv/bin/python outputs/a47/datos_prueba/xai_cu48/generar_datos_prueba.py "$PWD"`. El manifest cita
 `codigo/golden/golden_cycles_10hz.csv`, que no viene en la entrega: los mismos ciclos se toman del CSV a 10 Hz.
 
 Datos del banco hidráulico UCI (aceite, TS1 ≈ 35-45 °C). **Los ficheros de predicción están en bruto y

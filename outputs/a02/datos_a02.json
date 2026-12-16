@@ -1,7 +1,7 @@
 {
   "model_id": "a02",
   "model_slug": "fungal-cnn-disease-detection",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml2-fungal-cnn-disease-detection",
   "version": "1.0.0",
   "task_type": "image-classification (clasificación multiclase de imágenes, 5 clases)",
@@ -14,13 +14,13 @@
 
   "objetivo": "Automatizar la detección temprana de enfermedades fúngicas en hoja de vid mediante análisis de imagen, orientado al viñedo de Castilla y León, para apoyar decisiones de tratamiento fitosanitario. La memoria fija como criterio de éxito un Índice de Eficiencia en la Intervención Fitosanitaria (IEIF) > 95%, operativamente equivalente a una accuracy global > 0,95.",
 
-  "caso_uso": "Servido vía POST /predict con dos modos discriminados por el campo 'mode'. Modo inline: recibe una imagen en base64 (image_base64) y devuelve la clase predicha, la confianza (probabilidad softmax de la clase ganadora) y el vector de probabilidades por clase. Modo batch: recibe data_path apuntando a un ZIP de imágenes (ruta local o URI s3://); el plugin extrae el ZIP, clasifica cada fichero con extensión .jpg/.jpeg/.png/.bmp y devuelve una lista de predicciones (o error por imagen inválida). El reentrenamiento por usuario no está soportado: /train devuelve HTTP 501 (artefacto entrenado externamente). El endpoint /stats expone metadatos y contadores de ejecución. La memoria describe además un uso CLI on-premise (scripts/predict.py) con visualización Grad-CAM, no expuesta en el plugin integrado.",
+  "caso_uso": "POST /predict admite modo inline con image_base64 y modo batch con data_path a un ZIP de imágenes. Devuelve la clase, la confianza y las probabilidades; en batch incluye el mapa visual descrito en el apartado 8. El servicio de entrenamiento genera un modelo y un run de MLflow. La plataforma conserva su evaluación por separado de la evaluación de referencia del modelo base. El mapa CAM ayuda a revisar las zonas de la imagen que han influido en el resultado.",
 
   "inputs": [
     {"nombre": "mode", "tipo": "str (\"inline\" | \"batch\")", "descripcion": "Discriminador de modo de la petición /predict", "obligatorio": "Sí", "valor_defecto": "\"inline\""},
     {"nombre": "image_base64", "tipo": "str (base64)", "descripcion": "Imagen de hoja de vid codificada en base64 (JPEG, PNG o BMP). Se decodifica a RGB, se redimensiona a 224×224 y se normaliza con media y desviación 0,5 por canal. Solo modo inline", "obligatorio": "Sí (inline)", "valor_defecto": "-"},
     {"nombre": "data_path", "tipo": "str (ruta o s3://)", "descripcion": "Ruta a un fichero ZIP con imágenes dentro del contenedor, o URI s3://bucket/key. Se procesan los ficheros con extensión .jpg/.jpeg/.png/.bmp. Solo modo batch", "obligatorio": "Sí (batch)", "valor_defecto": "-"},
-    {"nombre": "mlflow_run_id", "tipo": "str", "descripcion": "Identificador de run MLflow. Aceptado por compatibilidad de contrato pero ignorado: el modelo no soporta modelos entrenados por usuario (se registra un warning y se usa el modelo estándar)", "obligatorio": "No", "valor_defecto": "\"\""}
+    {"nombre": "mlflow_run_id", "tipo": "str", "descripcion": "Identificador del run de entrenamiento seleccionado. La plataforma lo envía al ejecutar un modelo entrenado. Sin selección de un modelo entrenado se utiliza el modelo base.", "obligatorio": "No", "valor_defecto": "\"\""}
   ],
 
   "outputs": [
@@ -46,8 +46,8 @@
     {"tipo": "Sensibilidad a las condiciones de captura", "descripcion": "El rendimiento puede degradarse con imágenes tomadas en condiciones de iluminación, fondo o adquisición distintas a las del entrenamiento (imágenes tipo laboratorio, fondo controlado). Comportamiento esperado por diferencia de dominio, no un fallo del modelo."},
     {"tipo": "Sin rechazo de fuera de distribución", "descripcion": "El modelo asigna siempre una de las 5 clases conocidas: ante una patología no contemplada o una imagen que no sea una hoja de vid, la clasificará forzosamente en una categoría conocida, con confianza potencialmente alta pero incorrecta."},
     {"tipo": "Validación de campo solo cualitativa", "descripcion": "Las pruebas sobre imágenes reales de campo (recopiladas manualmente de Internet) son cualitativas; no se dispone de métricas cuantitativas sobre datos de campo por ausencia de datasets estandarizados y bien etiquetados. Las cifras de accuracy/F1 provienen de test hold-out de datasets curados de laboratorio."},
-    {"tipo": "Sin detección automática de degradación", "descripcion": "No se implementa monitorización automática de concept drift en producción; la supervisión prevista es cualitativa (Grad-CAM en la versión CLI de la memoria, no expuesto en el plugin integrado)."},
-    {"tipo": "Reentrenamiento no soportado en el servicio", "descripcion": "El plugin usa un artefacto entrenado externamente; /train devuelve HTTP 501. Para un uso fiable en una zona concreta la memoria recomienda reentrenar sobre imágenes representativas de ese viñedo, tarea fuera del alcance del servicio de inferencia."}
+    {"tipo": "Sin detección automática de degradación", "descripcion": "El mapa CAM ayuda a revisar las zonas de la imagen que influyen en la clasificación, pero no detecta por sí solo cambios en los datos ni degradación del modelo. Se requiere seguimiento con imágenes representativas."},
+    {"tipo": "Entrenamiento con datos locales", "descripcion": "El entrenamiento está disponible con imágenes etiquetadas. Un modelo adaptado debe evaluarse con imágenes representativas del viñedo antes de utilizarlo. Sus métricas no sustituyen las cifras de referencia del modelo base."}
   ],
 
   "fichero_nombre": "Split de test del dataset combinado (data/splits, ~10% del total), generado con semilla fija 42 de forma estratificada por clase",
@@ -95,5 +95,17 @@
   "kpis": [
     {"kpi": "Índice de Eficiencia en la Intervención Fitosanitaria (acierto global)", "valor_umbral": "> 95% de aciertos — resultado declarado: ≈ 98%", "descripcion": "Porcentaje de hojas en las que el sistema identifica correctamente la enfermedad o el estado sano. Es el indicador principal: cuanto más alto, más fiables son las decisiones de tratamiento basadas en él. Cifra declarada por el equipo de IA, aún no validada con datos reales de campo."},
     {"kpi": "Estabilidad del rendimiento", "valor_umbral": "acierto consistente entre distintas particiones de datos — resultado: media 99,2% en validación cruzada, con variación mínima", "descripcion": "Mide que el acierto no dependa de qué imágenes concretas se usen para evaluar; un valor estable indica que el sistema generaliza bien."}
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "El servicio permite entrenar con imágenes etiquetadas y conserva el modelo resultante junto con sus métricas. La evaluación de referencia de esta ficha corresponde al modelo base; no describe automáticamente un entrenamiento realizado por un usuario.",
+    "filas": [
+      {
+        "campo": "heatmap_url",
+        "tipo": "JPEG en base64",
+        "uso": "Mapa CAM devuelto en batch para revisar las zonas que han influido en la clasificación. El nombre del campo no implica que contenga una URL navegable."
+      }
+    ],
+    "nota": "Para usar un entrenamiento concreto se selecciona el modelo generado en la plataforma. Entrenar no reemplaza automáticamente el modelo base."
+  }
 }
