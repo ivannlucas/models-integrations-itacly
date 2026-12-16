@@ -93,7 +93,8 @@ def validate_history(df: pd.DataFrame, system: str) -> None:
 
 def extract_refrigeration_features(df: pd.DataFrame) -> pd.DataFrame:
     """Thermodynamic indicators for the refrigeration system."""
-    df = df.copy()
+    # sort_values already returns a new frame: the caller's is never modified (the original's
+    # extra df.copy() before it only doubled the memory of large training CSVs).
     df = df.sort_values(["run_id", "time_min"])
     df["T_error"] = df["T_cab"] - df["T_set"]
     df["T_lift"] = df["T_cond_sat"] - df["T_evap_sat"]
@@ -130,7 +131,7 @@ def extract_refrigeration_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def create_refrigeration_lags(df: pd.DataFrame) -> pd.DataFrame:
     """Lags, deltas and rolling statistics for refrigeration (drops warm-up rows)."""
-    df = df.copy().sort_values(["run_id", "time_min"])
+    df = df.sort_values(["run_id", "time_min"])  # a new frame, as df.copy().sort_values
 
     lag_features = ["P_dis_bar", "T_cond_sat"]
     lags = [5, 15, 45]
@@ -175,7 +176,9 @@ def create_refrigeration_lags(df: pd.DataFrame) -> pd.DataFrame:
 
 def physics_indicators_refrigeration(df: pd.DataFrame) -> pd.DataFrame:
     """Per-run early/mean physics summaries used by the neurosymbolic rules."""
-    df = df.copy()
+    # Only new columns are added, so a shallow copy leaves the caller's frame untouched just
+    # like the original's deep copy, without duplicating ~1 GiB of training features.
+    df = df.copy(deep=False)
     df["early_P_dis_error"] = df.groupby("run_id")["P_dis_error"].transform(
         lambda x: x.iloc[:100].mean()
     )

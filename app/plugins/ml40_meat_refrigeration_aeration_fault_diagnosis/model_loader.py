@@ -46,3 +46,15 @@ def load_system_artifacts(system: str) -> dict:
 def load_artifacts() -> dict[str, dict]:
     """Load both subsystems. The refrigeration RandomForest is ~171 MB on disk."""
     return {system: load_system_artifacts(system) for system in SYSTEMS}
+
+
+def load_training_artifacts() -> dict[str, dict]:
+    """What train() needs from the base bundle: each subsystem's rule thresholds only.
+
+    A retrain builds a fresh model and scaler; loading the served RandomForests too would
+    only add their ~0.3 GiB to the training child, on top of the serving process's copy.
+    """
+    return {
+        system: {"thresholds": _load_yaml(_store.path(THRESHOLDS_FILENAMES[system]))}
+        for system in SYSTEMS
+    }
