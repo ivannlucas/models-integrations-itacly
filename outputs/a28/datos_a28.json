@@ -1,7 +1,7 @@
 {
   "model_id": "a28",
   "model_slug": "meat-neuroevolutionary-raw-materials-prediction",
-  "fecha": "Agosto 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml28-meat-neuroevolutionary-raw-materials-prediction",
   "version": "1.0.0",
   "descripcion": "Sistema de soporte a la decisión para el aprovisionamiento de materia prima cárnica (CU28/NEUROCARN-OPT). El motor servido es un motor de reglas deterministas fila a fila: activación de compra (sigmoide sobre la brecha de cobertura), optimización de cantidad (brecha de reposición / tasa de suministro efectiva), gating final y comparación frente a una política base. Pese al nombre del paquete, no carga ningún artefacto entrenado — ni la comparativa neuroevolutiva del equipo de IA ni el baseline oficial LinearRegression/Ridge de la ruta mixed_context están conectados a este servicio; ambos son líneas experimentales offline documentadas por el propio equipo de IA como no promovidas a producción.",
@@ -77,5 +77,46 @@
     {"kpi": "Reducción de excedente frente a política base", "valor_umbral": "~21,7% (medido en simulación, 175 periodos)", "descripcion": "En la evaluación oficial del equipo de IA, la política recomendada compró en torno a un 21,7% menos de excedente que una política base sencilla, en un entorno de simulación con datos sintéticos — pendiente de confirmar con datos reales del cliente."},
     {"kpi": "Cumplimiento del guardrail de stockout", "valor_umbral": "Cumplido (stockout = 0 t en la evaluación oficial)", "descripcion": "La reducción de excedente no se logró a costa de aumentar las roturas de stock, en el escenario evaluado — aunque la propia memoria matiza que ese escenario ya partía de stockout nulo en la política base, por lo que el guardrail se preserva más que se pone a prueba."},
     {"kpi": "Reproducibilidad de la decisión", "valor_umbral": "100% (5/5 casos exactos tras la integración)", "descripcion": "Verificado que, para los mismos datos de entrada, el sistema integrado da exactamente el mismo resultado que el código original del equipo de IA — no hay margen de duda ni de tolerancia numérica, es una decisión completamente trazable y reproducible."}
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "El motor nativo mantiene las reglas y las salidas descritas en esta ficha. La plataforma añade vistas de resultados, una explicación SHAP de la cantidad recomendada y comprobaciones externas de los datos, separadas del cálculo de la recomendación de compra.",
+    "filas": [
+      {
+        "campo": "Interpretación de la decisión",
+        "tipo": "Reglas y resultados",
+        "uso": "Se revisan los motivos de la recomendación, las existencias y las alternativas calculadas. No convierte el motor de reglas en un clasificador aprendido."
+      },
+      {
+        "campo": "Explicación de la cantidad",
+        "tipo": "Servicio de explicabilidad (SHAP)",
+        "uso": "Atribuye order_quantity_tons a las seis entradas que lee el motor (current_inventory_tons, expected_requirement_tons, lead_time_days, safety_coverage_days, expected_yield_rate y expected_waste_rate), reproduciendo el mismo cálculo de reglas. unit_purchase_cost y shelf_life_days no intervienen en la cantidad y no se explican. No es una salida nativa del motor."
+      },
+      {
+        "campo": "Monitorización de datos",
+        "tipo": "Servicio de plataforma",
+        "uso": "Las comprobaciones externas pueden detectar diferencias respecto a una referencia. No son una capacidad nativa de detección de deriva del motor de reglas."
+      }
+    ],
+    "nota": "La señal purchase_trigger_proba procede de las reglas del motor. No se debe presentar como una probabilidad calibrada de un clasificador aprendido."
+  },
+
+  "uso_plataforma_funcional": {
+    "intro": "El motor nativo mantiene las reglas y las salidas descritas en esta ficha. La plataforma añade vistas de resultados, una explicación de la cantidad recomendada y comprobaciones externas de los datos, separadas del cálculo de la recomendación de compra.",
+    "filas": [
+      {
+        "resultado": "Motivo de la recomendación",
+        "significado": "Las existencias, la cobertura y las alternativas ayudan a entender por qué se recomienda comprar o esperar."
+      },
+      {
+        "resultado": "Qué ha influido en la cantidad",
+        "significado": "Muestra cuánto ha pesado cada dato (existencias, necesidad prevista, plazo de entrega, días de cobertura, rendimiento y merma) en la cantidad de compra recomendada. Ayuda a entender la recomendación; no es una predicción adicional."
+      },
+      {
+        "resultado": "Revisión de los datos",
+        "significado": "La plataforma puede mostrar avisos externos sobre datos que se apartan de una referencia. El responsable de compras sigue revisando la recomendación."
+      }
+    ],
+    "nota": "La señal de compra procede de las reglas del motor. No representa una probabilidad de acierto medida sobre compras reales."
+  }
 }

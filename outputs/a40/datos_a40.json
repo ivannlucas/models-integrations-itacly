@@ -9,7 +9,7 @@
   "framework": "scikit-learn (RandomForestClassifier, 200 árboles por subsistema) + capa neurosimbólica de reglas físicas + voto por ciclo; pandas/numpy/joblib/PyYAML",
   "artefacto": "refrigeracion_model.pkl (171 MB) + refrigeracion_scaler.pkl + refrigeracion_thresholds.yaml + refrigeracion_stats.yaml; aireado_model.pkl (11,6 MB) + aireado_thresholds.yaml + aireado_stats.yaml",
   "objetivo": "Anticipar fallas inminentes en los sistemas de refrigeración (fugas de refrigerante, suciedad del condensador, fallos de ventilador, derivas de sensor, gases incondensables...) y de aireado de embutidos (encostramiento, saturación/hielo, fallo de ventilador) para planificar mantenimiento proactivo, evitar mermas de producto y proteger la cadena de frío y la calidad del curado.",
-  "caso_uso": "Modo predict batch: CSV con uno o más ciclos completos de un subsistema (crudo de sensores o ya procesado); el sistema detecta el subsistema por columnas, aplica la ingeniería de variables si procede y devuelve un diagnóstico consolidado por ciclo (run_id, etiqueta del fallo y confianza; fault_id si la entrada venía etiquetada). Modo train: reentrena el Random Forest del subsistema con un CSV crudo etiquetado (fault_id), replicando el procedimiento original del equipo de IA, sin sobrescribir los artefactos fijos.",
+  "caso_uso": "En DatagIA solo se ejecuta la predicción por lotes. Selecciona el subsistema y sube un CSV con uno o más ciclos completos. La salida contiene una fila por ciclo, con la etiqueta del fallo y la confianza media. El campo fault_id solo se incluye si la entrada está etiquetada. Para entrenar, se usa un CSV etiquetado del subsistema. El reentrenamiento se conserva por separado de los artefactos fijos.",
   "inputs": [
     {
       "nombre": "run_id, time_min",
@@ -57,31 +57,31 @@
   "outputs": [
     {
       "nombre": "run_id",
-      "tipo": "int",
-      "descripcion": "Identificador del ciclo diagnosticado",
+      "tipo": "entero",
+      "descripcion": "Identificador del ciclo operativo.",
       "rango": "según entrada",
-      "interpretacion": "un diagnóstico por ciclo, no por minuto"
+      "interpretacion": "Una fila de resultado por ciclo."
     },
     {
       "nombre": "prediction",
-      "tipo": "str",
-      "descripcion": "Etiqueta del fallo detectado (Random Forest + reglas físicas + voto por ciclo)",
+      "tipo": "texto",
+      "descripcion": "Etiqueta del estado o fallo por ciclo.",
       "rango": "refrigeración: 13 clases (NORMAL … UNDERCHARGE_AND_COND_FOUL); aireado: 4 clases (NORMAL, ENCOSTRAMIENTO, SATURACION_HIELO, FALLO_VENTILADOR)",
-      "interpretacion": "NORMAL = operación correcta; cualquier otra etiqueta identifica el tipo de fallo diagnosticado"
+      "interpretacion": "NORMAL indica un ciclo normal. Las demás etiquetas nombran el fallo."
     },
     {
       "nombre": "confidence",
-      "tipo": "float",
-      "descripcion": "Probabilidad media de acierto calculada por el modelo durante el ciclo",
+      "tipo": "decimal",
+      "descripcion": "Confianza media del ciclo, entre 0 y 1.",
       "rango": "0-1",
-      "interpretacion": "valores < 0,75 indican diagnóstico poco fiable; las clases COND_FOUL_SEVERE/NON_CONDENSABLES operan típicamente en 0,5-0,7"
+      "interpretacion": "Una confianza inferior a 0,75 requiere revisión."
     },
     {
       "nombre": "fault_id",
-      "tipo": "int",
-      "descripcion": "(Opcional) Código del fallo real del ciclo: solo aparece si los datos de entrada estaban etiquetados",
+      "tipo": "entero",
+      "descripcion": "Etiqueta real del ciclo, solo si el CSV está etiquetado.",
       "rango": "refrigeración 0-12; aireado 0-3",
-      "interpretacion": "permite auditar el rendimiento comparándolo con prediction"
+      "interpretacion": "Referencia para evaluar el diagnóstico."
     }
   ],
   "metricas": [
@@ -145,7 +145,7 @@
   "fichero_nombre": "data/splits/refrigeracion_test.csv y data/splits/aireado_test.csv",
   "fichero_registros": "370.500 filas / 260 ciclos (refrigeración) + 6.000 filas / 30 ciclos (aireado)",
   "fichero_resultado": "predict batch sobre ambos ficheros reproduce los 23 golden_cases del manifest (predicción exacta por ciclo, confianza con Δ máx. ≈ 5e-07) y las accuracies por ciclo 0,9462 / 1,0000",
-  "observaciones_tecnicas": "Solo CPU (sin GPU). refrigeracion_model.pkl pesa 171 MB en disco (distribución vía blob/S3, nunca commiteado a git); RAM recomendada ≥ 8 GB. Inferencia batch del split completo de refrigeración (370.500 filas) ≈ 2-3 min en CPU local; aireado < 10 s; reentrenamiento aireado < 1 min. Los artefactos están serializados con scikit-learn 1.8/1.9 y los Random Forest predicen con valores NaN en las filas de calentamiento (warm-up) de cada ciclo, lo que exige scikit-learn ≥ 1.4 (recomendado fijar ≥ 1.8 en despliegue). Salud del modelo monitorizable vía confianza media por petición (model_health ESTABLE/DEGRADADO, umbral 75%), que la respuesta devuelve aparte de las filas. La plataforma solo ofrece predicción por CSV: un ciclo son al menos 100 (refrigeración) o 60 (aireado) lecturas por sensor.",
+  "observaciones_tecnicas": "Solo CPU (sin GPU). refrigeracion_model.pkl pesa 171 MB en disco (distribución vía blob/S3, nunca commiteado a git); RAM recomendada ≥ 8 GB. Inferencia batch del split completo de refrigeración (370.500 filas) ≈ 2-3 min en CPU local; aireado < 10 s; reentrenamiento aireado < 1 min. Los artefactos están serializados con scikit-learn 1.8/1.9 y los Random Forest predicen con valores NaN en las filas de calentamiento (warm-up) de cada ciclo, lo que exige scikit-learn ≥ 1.4 (recomendado fijar ≥ 1.8 en despliegue). Salud del modelo monitorizable vía confianza media por petición (umbral 75%).",
   "que_no_responde": "El sistema no predice cuándo ocurrirá una avería futura ni su causa raíz exacta: diagnostica el estado actual de cada ciclo de funcionamiento ya registrado y lo clasifica en un catálogo cerrado de fallos conocidos.",
   "entradas_contexto": "Los datos provienen de los sensores ya instalados en el equipo: sondas de temperatura, presión y consumo del circuito frigorífico en el caso de la refrigeración, y sondas de temperatura, humedad y ventilación de la cámara de secado en el caso del aireado. Solo hay que aportarlos como un histórico por ciclo de funcionamiento, minuto a minuto.",
   "ejemplo_interpretacion": "Si envías el último ciclo completo de una cámara de secado y el sistema devuelve ENCOSTRAMIENTO con confianza 0,97, significa que durante ese ciclo el aire ha estado secando la superficie del embutido demasiado rápido (mucha ventilación con humedad baja) y conviene actuar sobre la humedad/ventilación antes de que el defecto se consolide. Si devuelve NORMAL con confianza 0,95, el ciclo se ha comportado según lo esperado.",
@@ -181,5 +181,21 @@
       "valor_umbral": "≥ 0,85",
       "descripcion": "Minimizar avisos de mantenimiento innecesarios (falsos positivos). Resultado en test: 0,94 (refrigeración) y 1,00 (aireado) — cumplido sobre datos simulados/sintéticos; validación con datos reales pendiente."
     }
-  ]
+  ],
+  "uso_plataforma": {
+    "intro": "La petición distingue el subsistema analizado. Este parámetro pertenece al objeto de la solicitud y no es una columna adicional del histórico de sensores.",
+    "filas": [
+      {
+        "campo": "system",
+        "tipo": "refrigeracion / aireado",
+        "uso": "Las columnas requeridas siguen siendo las correspondientes al subsistema elegido, tal como se describen en el apartado 2."
+      },
+      {
+        "campo": "prediction_name",
+        "tipo": "Solo en resultados antiguos",
+        "uso": "Compatibilidad con resultados antiguos. En ellos, prediction puede contener un código numérico y prediction_name, el nombre del fallo. En las predicciones nuevas, la etiqueta se lee de prediction."
+      }
+    ],
+    "nota": "En la plataforma, selecciona refrigeración o aireado antes de subir el CSV. El servicio también puede inferir el subsistema a partir de las columnas."
+  }
 }

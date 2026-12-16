@@ -1,0 +1,252 @@
+{
+  "model_id": "a35",
+  "model_slug": "dairy-ann-cleaning-cost",
+  "fecha": "Diciembre 2026",
+  "model_key": "ml35-dairy-ann-cleaning-cost",
+  "version": "1.0.0",
+  "descripcion": "Sistema híbrido de gemelo digital y optimizador evolutivo para la pasteurización HTST de leche. Una ANN (MLP de 3 capas ocultas 128-64-32 con ReLU y Dropout 0,2) predice el consumo de agua de refrigeración por ciclo (consumo_agua_l) a partir de 8 variables de proceso y estado del activo; sobre ese surrogate, un GA (pygad, 50 generaciones × 20 individuos) busca los setpoints de temperatura de leche, temperatura de agua de servicio y caudal que minimizan el consumo predicho, penalizando con fitness=1e-8 toda solución con PU < 13 o temperatura de proceso < 72 °C.",
+  "task_type": "regression_prescriptive (regresión de consumo hídrico + optimización evolutiva de setpoints)",
+  "framework": "PyTorch (PasteurizationANN: MLP 8→128→64→32→1, ReLU, Dropout 0,2) + pygad 3.5.0 (GA mono-objetivo, random_seed=42) + scikit-learn (StandardScaler)",
+  "artefacto": "model_ann.pt (pesos ANN) + scaler_X.pkl + scaler_y.pkl (~52 KB en total)",
+  "objetivo": "Reducir el consumo de agua de refrigeración del proceso de pasteurización HTST sin comprometer la letalidad térmica exigida por ISO 22000/HTST (PU ≥ 13). El KPI de proyecto fija una reducción ≥ 15 % respecto al baseline de operación estándar (80 °C leche, 88 °C agua de servicio, 3.500 L/h); en la validación masiva auditada sobre 20 escenarios operativos el sistema alcanza una reducción media del 34,45 % (rango 33,09-36,11 %) con PU mínimo de 22,95. Todas las cifras proceden de un dataset sintético y requieren validación con datos reales antes del despliegue.",
+  "caso_uso": "Tres modos vía POST /predict. Modo inline: dadas las 8 features, devuelve consumo_agua_l predicho por la ANN y pu_logrado calculado de forma determinista; temp_proceso_leche y temp_agua_servicio se derivan si el cliente no los aporta (= temp_setpoint_leche y temp_proceso_leche + 10 °C respectivamente). Modo optimize: dadas las 4 variables de contexto no controlables (temp_entrada_leche, temp_ambiente, horas_desde_limpieza, presion_diferencial_bar), ejecuta el GA y devuelve los setpoints recomendados con el consumo estándar, el optimizado, el ahorro absoluto y porcentual y el PU resultante. Modo batch: inferencia inline sobre cada fila de un CSV. Expone además /train (fine-tuning de la ANN, Adam lr=1e-3, 100 épocas, artefactos a MLflow) y /stats.",
+  "inputs": [
+    {
+      "nombre": "temp_entrada_leche",
+      "tipo": "float (°C)",
+      "descripcion": "Temperatura de entrada de la leche cruda al pasteurizador. Rango de entrenamiento: 3,3-6,5 °C",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "temp_ambiente",
+      "tipo": "float (°C)",
+      "descripcion": "Temperatura ambiente de la sala de proceso. Rango de entrenamiento: 12,4-31,8 °C",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "temp_setpoint_leche",
+      "tipo": "float (°C)",
+      "descripcion": "Setpoint de temperatura de leche en la zona de calentamiento. Variable de control; rango del GA: 72-82 °C",
+      "obligatorio": "Sí (inline) / lo resuelve el GA (optimize)",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "temp_proceso_leche",
+      "tipo": "float (°C)",
+      "descripcion": "Temperatura de proceso real medida por sensor; entra en el cálculo determinista de PU. Rango del GA: 72-82 °C",
+      "obligatorio": "No",
+      "valor_defecto": "= temp_setpoint_leche"
+    },
+    {
+      "nombre": "temp_agua_servicio",
+      "tipo": "float (°C)",
+      "descripcion": "Temperatura del agua de servicio del circuito de refrigeración. Variable de control; rango del GA: 75-92 °C",
+      "obligatorio": "No",
+      "valor_defecto": "= temp_proceso_leche + 10,0 °C"
+    },
+    {
+      "nombre": "flujo_leche_lh",
+      "tipo": "float (L/h)",
+      "descripcion": "Caudal de leche procesada. Variable de control; rango del GA: 2.500-4.500 L/h",
+      "obligatorio": "Sí (inline) / lo resuelve el GA (optimize)",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "horas_desde_limpieza",
+      "tipo": "float (h)",
+      "descripcion": "Horas de operación acumuladas desde el último ciclo CIP — proxy de fouling. Rango de entrenamiento: 0,1-24,0 h",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    },
+    {
+      "nombre": "presion_diferencial_bar",
+      "tipo": "float (bar)",
+      "descripcion": "Caída de presión diferencial en el intercambiador de placas — proxy indirecto de ensuciamiento. Rango de entrenamiento: 0,3-2,4 bar (dataset efectivo hasta 1,57 bar)",
+      "obligatorio": "Sí",
+      "valor_defecto": "-"
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "consumo_agua_l",
+      "tipo": "float (L)",
+      "descripcion": "[inline/batch] Consumo de agua de refrigeración predicho por la ANN para el ciclo",
+      "rango": "~12.000-36.000 L (rango del split de test)",
+      "interpretacion": "MAE 341,58 L (1,39 % relativo); permite comparar el coste hídrico de configuraciones operativas alternativas"
+    },
+    {
+      "nombre": "pu_logrado",
+      "tipo": "float (adimensional)",
+      "descripcion": "[inline/optimize] Unidades de pasteurización calculadas de forma determinista: (16 / flujo_leche_lh) · 3600 · 10^((temp_proceso_leche − 72)/7)",
+      "rango": "≥ 13,0 exigido; 22,95-23,88 en los 20 escenarios optimizados",
+      "interpretacion": "No es una predicción de la ANN sino una fórmula física; si PU < 13 el plugin lanza PuConstraintViolationError y no devuelve recomendación"
+    },
+    {
+      "nombre": "opt_temp_leche",
+      "tipo": "float (°C)",
+      "descripcion": "[optimize] Setpoint de temperatura de leche recomendado por el GA",
+      "rango": "72-82 °C (converge a ~72,01-72,12 °C)",
+      "interpretacion": "Consigna accionable para la zona de calentamiento; el GA tiende al mínimo legal compatible con PU ≥ 13"
+    },
+    {
+      "nombre": "opt_temp_agua",
+      "tipo": "float (°C)",
+      "descripcion": "[optimize] Temperatura de agua de servicio recomendada por el GA",
+      "rango": "75-92 °C (media 89,25 °C en los 20 escenarios)",
+      "interpretacion": "Consigna accionable para el circuito de servicio"
+    },
+    {
+      "nombre": "opt_flujo",
+      "tipo": "float (L/h)",
+      "descripcion": "[optimize] Caudal de leche recomendado por el GA",
+      "rango": "2.500-4.500 L/h (converge a ~2.510-2.518 L/h)",
+      "interpretacion": "El GA converge sistemáticamente al límite inferior del caudal: parte del ahorro procede de procesar menos litros por ciclo, no solo de mayor eficiencia"
+    },
+    {
+      "nombre": "consumo_estandar",
+      "tipo": "float (L)",
+      "descripcion": "[optimize] Consumo predicho con los setpoints de referencia (80 °C leche, 88 °C agua, 3.500 L/h)",
+      "rango": "19.043-29.797 L en los 20 escenarios",
+      "interpretacion": "Baseline fijo contra el que se calcula el ahorro; no es la operación histórica real de una planta"
+    },
+    {
+      "nombre": "consumo_optimizado",
+      "tipo": "float (L)",
+      "descripcion": "[optimize] Consumo predicho con los setpoints propuestos por el GA",
+      "rango": "12.167-19.325 L en los 20 escenarios",
+      "interpretacion": "Valor mínimo alcanzable dentro del espacio de búsqueda respetando PU ≥ 13"
+    },
+    {
+      "nombre": "ahorro_l",
+      "tipo": "float (L)",
+      "descripcion": "[optimize] Ahorro absoluto de agua: consumo_estandar − consumo_optimizado",
+      "rango": "6.876-10.683 L por ciclo en los 20 escenarios",
+      "interpretacion": "Ahorro medio 8.913 L/ciclo bajo simulación"
+    },
+    {
+      "nombre": "ahorro_pct",
+      "tipo": "float (%)",
+      "descripcion": "[optimize] Reducción porcentual respecto al baseline estándar",
+      "rango": "33,09-36,11 % en los 20 escenarios",
+      "interpretacion": "Media 34,45 %, frente al KPI objetivo del 15 %; cifra sobre datos sintéticos y a caudal no equiparado, requiere validación con datos reales"
+    }
+  ],
+  "metricas": [
+    {
+      "nombre": "R² (test hold-out, IA)",
+      "valor": "0,9932",
+      "descripcion": "Coeficiente de determinación de la ANN sobre el 15 % de test (750 muestras, split 70/15/15, seed 42), declarado en models/metrics/test_metrics.txt",
+      "interpretacion": "Explica el 99,3 % de la varianza del consumo hídrico; supera el umbral de aceptación de 0,90 y valida su uso como función de fitness del GA"
+    },
+    {
+      "nombre": "MAE (test hold-out, IA)",
+      "valor": "341,58 L",
+      "descripcion": "Error absoluto medio del consumo de agua predicho en test",
+      "interpretacion": "El gemelo digital se desvía de media ~342 L por ciclo sobre consumos típicos de ~24.600 L"
+    },
+    {
+      "nombre": "RMSE (test hold-out, IA)",
+      "valor": "417,75 L",
+      "descripcion": "Raíz del error cuadrático medio en test",
+      "interpretacion": "Las desviaciones puntuales grandes se mantienen contenidas; no hay outliers dominantes"
+    },
+    {
+      "nombre": "MAE relativo (test hold-out, IA)",
+      "valor": "1,39 %",
+      "descripcion": "Error porcentual medio respecto al consumo real; KPI técnico principal del gemelo digital (umbral < 5 %)",
+      "interpretacion": "Cumple con holgura: el error de predicción queda muy por debajo del margen de optimización objetivo (15 %). Veredicto KPI: APTO"
+    },
+    {
+      "nombre": "Ratio RMSE/MAE (test hold-out, IA)",
+      "valor": "1,22",
+      "descripcion": "Guardarraíl de estabilidad frente a valores atípicos (umbral < 1,3)",
+      "interpretacion": "Error homogéneo entre muestras; el GA no optimiza sobre predicciones erráticas"
+    },
+    {
+      "nombre": "Consistencia validación vs. test (IA)",
+      "valor": "R² 0,9935 → 0,9932",
+      "descripcion": "Comparación de las métricas en el conjunto de validación (15 %) y el de test (15 %)",
+      "interpretacion": "Diferencia prácticamente nula: no hay overfitting ni fuga entre particiones"
+    },
+    {
+      "nombre": "Reducción media de consumo hídrico (GA, massive_mode)",
+      "valor": "-34,45 % (rango 33,09-36,11 %)",
+      "descripcion": "Media de ahorro_pct sobre los 20 escenarios operativos de config/config.yaml, auditados en data/predictions/optimization_results_massive_mode.csv",
+      "interpretacion": "KPI de negocio: supera x2,3 el umbral objetivo del 15 %. Obtenido en simulación y contra un baseline de caudal fijo (3.500 L/h) mientras el GA converge a ~2.510 L/h — requiere validación con datos reales y a throughput equiparado"
+    },
+    {
+      "nombre": "PU mínimo alcanzado (GA, massive_mode)",
+      "valor": "22,95 (umbral 13,0)",
+      "descripcion": "Valor mínimo de unidades de pasteurización en los 20 escenarios optimizados",
+      "interpretacion": "Todas las soluciones propuestas cumplen la restricción de seguridad microbiológica con un margen de 1,8×"
+    },
+    {
+      "nombre": "Verificación post-integración (golden dataset)",
+      "valor": "15/15 casos OK",
+      "descripcion": "15 casos del split de test ejecutados contra el endpoint real del plugin integrado, tolerancia 2 % sobre consumo_agua_l (2026-07-03)",
+      "interpretacion": "Reproducción exacta del pipeline original: diferencia máxima 0,01 L (< 0,001 %), atribuible a redondeo float32→float64. Ver outputs/a35/verification_report.md"
+    },
+    {
+      "nombre": "Suite de tests del plugin",
+      "valor": "22/22 pasados",
+      "descripcion": "tests/unit/test_ml35_dairy_ann_cleaning_cost.py, test_ml35_optimize.py y test_ml35_plugin_unit.py — health, stats, predict inline, campos derivados, campo obligatorio ausente (422), optimize (incluida la reproducción de los escenarios del código original), batch con rechazo por PU < 13 y train",
+      "interpretacion": "Contrato de API verificado en los tres modos y en el rechazo por fila de la regla de seguridad"
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Dataset 100 % sintético (Sim2Real gap)",
+      "descripcion": "La ANN se entrenó con datos generados por simulación física del pasteurizador, no con datos reales de planta. Ni las métricas (R² 0,9932, MAE relativo 1,39 %) ni el ahorro del 34,45 % constituyen validación industrial: requieren calibración y validación con datos reales antes de cualquier despliegue productivo."
+    },
+    {
+      "tipo": "Ahorro no equiparado a throughput",
+      "descripcion": "El GA converge sistemáticamente al límite inferior del caudal (~2.510 L/h) frente al baseline fijo de 3.500 L/h, por lo que parte del 34,45 % de reducción procede de procesar menos leche por ciclo y no solo de mayor eficiencia hídrica. Cualquier lectura económica del ahorro debe normalizarse por litro procesado."
+    },
+    {
+      "tipo": "Extrapolación en fouling elevado",
+      "descripcion": "El dataset de entrenamiento cubre presiones diferenciales hasta 1,57 bar, mientras que varios escenarios de optimización alcanzan 2,31 bar. Las predicciones en fouling severo son extrapolaciones del gemelo digital, no evidencia empírica; lo mismo aplica a horas_desde_limpieza y temp_entrada_leche fuera de sus rangos de entrenamiento."
+    },
+    {
+      "tipo": "Rango de validez acotado",
+      "descripcion": "Usar solo con entradas dentro del dominio de entrenamiento (temp_entrada_leche 3,3-6,5 °C, temp_ambiente 12,4-31,8 °C, horas_desde_limpieza 0,1-24 h, presion_diferencial_bar 0,3-1,57 bar efectivos). Fuera de él, la ANN puede asignar consumos optimistas en regiones poco soportadas por datos."
+    },
+    {
+      "tipo": "Solo pasteurización HTST de leche",
+      "descripcion": "El modelo y el simulador están parametrizados para un pasteurizador HTST de placas estándar. Para esterilizadores UHT, evaporadores de vacío u otras geometrías de intercambiador el sistema es un demostrador metodológico, no un modelo transferible sin reentrenar."
+    },
+    {
+      "tipo": "Sin modelado de inercia térmica ni desgaste",
+      "descripcion": "El GA solo restringe rangos operativos y PU: no modela la velocidad máxima de cambio de setpoints, la inercia de actuadores, ni el desgaste de bombas y válvulas. Soluciones matemáticamente óptimas pueden ser inalcanzables o agresivas para la planta física."
+    },
+    {
+      "tipo": "Determinismo ligado a la versión de pygad",
+      "descripcion": "Las soluciones del GA son deterministas con random_seed=42 dentro de una misma versión de pygad (3.5.0 verificada); otras versiones pueden devolver setpoints distintos, aunque de objetivo equivalente. El modo optimize queda por ello fuera del golden dataset numérico."
+    },
+    {
+      "tipo": "PU es una fórmula, no una predicción",
+      "descripcion": "pu_logrado se calcula de forma determinista a partir de temp_proceso_leche y flujo_leche_lh con un volumen de retención fijo de 16 L. Si la geometría real del tubo de mantenimiento difiere, el valor de PU deja de ser válido y debe recalibrarse."
+    }
+  ],
+  "fichero_nombre": "data/splits/X_test.csv + y_test.csv (split hold-out) contrastado con data/predictions/test_predictions.csv",
+  "fichero_registros": "750 registros (15 % del dataset sintético de 5.000 ciclos, split 70/15/15 con seed 42); 15 casos extraídos como golden dataset",
+  "fichero_resultado": "En modo inline, el caso_001 (temp_entrada_leche=4,396; temp_ambiente=19,612; temp_setpoint_leche=72,022; temp_proceso_leche=72,125; temp_agua_servicio=80,459; flujo_leche_lh=2.687,36; horas_desde_limpieza=0,367; presion_diferencial_bar=0,388) debe devolver consumo_agua_l = 13.617,42 L. Los 15 casos del golden dataset se reprodujeron dentro de la tolerancia del 2 % con una diferencia máxima de 0,01 L (verificación 2026-07-03).",
+  "observaciones_tecnicas": "CPU x86-64 (mínimo 4 vCPU recomendado; el GA ejecuta 50 generaciones × 20 individuos con una inferencia ANN por individuo), 8 GB de RAM, sin GPU obligatoria en inferencia (CUDA solo acelera el entrenamiento). Librerías núcleo: torch 2.10.0, pygad 3.5.0, scikit-learn 1.8.0, joblib 1.5.3, numpy 2.4.1, pandas 3.0.0; entorno de desarrollo original Python 3.13.3. Artefactos ligeros (~52 KB): model_ann.pt, scaler_X.pkl y scaler_y.pkl, servidos desde artifacts/ml35_dairy_ann_cleaning_cost/ (local) o S3. Dos incidencias registradas en el manifest: el requirements.txt entregado está codificado en UTF-16LE con BOM y CRLF (normalizar a UTF-8/LF antes de pip install o pip-audit), y los scalers se serializaron con scikit-learn 1.8.0 (InconsistentVersionWarning benigna en entornos con 1.7.x; impacto nulo en los 15 golden cases). Soporta fine-tuning vía /train (Adam lr=1e-3, 100 épocas, MSELoss) con registro de artefactos y métricas en MLflow. Monitorizar drift respecto a los rangos de entrenamiento y disparar reentrenamiento si el MAE real supera el 8 % durante 5 ciclos consecutivos, tras cambio estacional completo o tras intervención mecánica mayor en el intercambiador.",
+  "uso_plataforma": {
+    "intro": "En batch, la validez se comunica por fila. Puede haber filas válidas y filas rechazadas dentro del mismo resultado.",
+    "filas": [
+      {
+        "campo": "rejected_by_safety_rule",
+        "tipo": "0 / 1",
+        "uso": "Un valor 1 indica rechazo por la regla de seguridad, por PU inferior a 13 o consigna de temperatura inferior a 72 °C. Un valor 0 indica que esa regla no ha rechazado la fila."
+      },
+      {
+        "campo": "error",
+        "tipo": "Texto, si procede",
+        "uso": "Motivo del error o rechazo de la fila. Se debe consultar antes de interpretar las salidas numéricas."
+      }
+    ],
+    "nota": "Una fila sin predicción válida no representa un consumo de agua igual a cero. Las restricciones se aplican sobre las estimaciones del modelo y no sustituyen los controles de seguridad de planta."
+  }
+}

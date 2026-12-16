@@ -1,7 +1,7 @@
 {
  "model_id": "a31",
  "model_slug": "cereals-residue-optimizer",
- "fecha": "Julio 2026",
+ "fecha": "Diciembre 2026",
  "descripcion": "Herramienta de apoyo a la decisión que propone cómo repartir la superficie de cultivos cerealistas (entre secano y regadío) para reducir la cantidad de residuo vegetal que queda en el suelo, sin perder beneficio económico. A partir de la situación de un año, calcula un plan alternativo de siembra y te dice cuánto residuo ahorrarías y qué beneficio mantendrías.",
  "objetivo": "Ayudar a planificar la distribución de cultivos de forma que se genere menos biomasa residual manteniendo la rentabilidad de la explotación. Busca un mejor equilibrio entre sostenibilidad (menos residuo) y economía (mismo beneficio), respetando límites realistas de cuánto se puede cambiar la superficie de cada cultivo.",
  "caso_uso": "Indicas el año de referencia y, si quieres, ajustes como la lluvia esperada o cuánto beneficio quieres preservar como mínimo. La herramienta te devuelve un plan de reparto de superficies por cultivo, cuánto residuo se reduce y qué pasa con el beneficio y la producción. También puede dibujar el abanico de opciones posibles (desde 'máximo ahorro de residuo' hasta 'máximo beneficio') para que elijas el punto de equilibrio que prefieras, o analizar varios escenarios de golpe. No aprende de tus datos: es un cálculo de optimización, no una predicción.",

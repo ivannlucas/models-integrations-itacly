@@ -1,7 +1,7 @@
 {
   "model_id": "a45",
   "model_slug": "cereals-dnsl-critical-point-detection",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml45-cereals-dnsl-critical-point-detection",
   "version": "1.0.0",
   "descripcion": "Modelo híbrido Deep Neuro-Fuzzy (rama LSTM con atención temporal + rama neuro-difusa de reglas TSK) para la detección de anomalías en secadoras de grano de flujo mixto. A partir de ventanas de 240 lecturas consecutivas de 11 sensores IIoT, clasifica cada ventana como Fallo/No Fallo y añade, mediante una capa de explicabilidad propia (SHAP + reglas fuzzy), un estado interpretativo de Punto Crítico de Control (Normal, Vigilancia o Criticidad detectada) con la evidencia y recomendación asociadas.",
@@ -255,5 +255,31 @@
   "fichero_nombre": "data/input/datos_cliente.csv (fichero de ejemplo incluido en el repositorio del modelo)",
   "fichero_registros": "30.000 registros (50 ciclos de 600 lecturas) → 200 ventanas de 240 lecturas",
   "fichero_resultado": "Con el modelo entregado y el umbral 0,73: 28 ventanas Fallo y 172 No Fallo. Cada ventana incluye además su estado interpretativo PCC, la evidencia y la recomendación asociadas.",
-  "observaciones_tecnicas": "El modelo está desplegado como microservicio de inferencia independiente. Solo admite predicción por CSV (una fila por lectura de sensor, ordenada por marca de tiempo), ya que como modelo de series temporales necesita un mínimo de 240 registros consecutivos para analizar la evolución temporal de las variables. El entrenamiento requiere un CSV etiquetado con las mismas 11 columnas de sensores más fault_name (NORMAL, FILTER_CLOGGED, BURNER_DEGRADED, DISCHARGE_JAM, HUMIDITY_SENSOR_DRIFT, PLENUM_THERMAL_LEAK). CPU estándar x86-64 (mínimo 2 vCPU) suficiente para inferencia; GPU CUDA con 4–8 GB de VRAM recomendable para reentrenamiento; RAM 8 GB mínimo, 16 GB recomendado. Librerías núcleo: torch, numpy, pandas, scikit-learn y shap. Artefactos: checkpoint ~147 KB, scaler ~3,5 KB, background SHAP ~2 MB. La inferencia ejecuta siempre predicción, explicación XAI y monitor PCC para cada ventana. Tras un reentrenamiento, el background SHAP se re-escala con el nuevo escalador y el catálogo PCC y la política del monitor deben revisarse con XAI.ipynb."
+  "observaciones_tecnicas": "El modelo está desplegado como microservicio de inferencia independiente. Solo admite predicción por CSV (una fila por lectura de sensor, ordenada por marca de tiempo), ya que como modelo de series temporales necesita un mínimo de 240 registros consecutivos para analizar la evolución temporal de las variables. El entrenamiento requiere un CSV etiquetado con las mismas 11 columnas de sensores más fault_name (NORMAL, FILTER_CLOGGED, BURNER_DEGRADED, DISCHARGE_JAM, HUMIDITY_SENSOR_DRIFT, PLENUM_THERMAL_LEAK). CPU estándar x86-64 (mínimo 2 vCPU) suficiente para inferencia; GPU CUDA con 4–8 GB de VRAM recomendable para reentrenamiento; RAM 8 GB mínimo, 16 GB recomendado. Librerías núcleo: torch, numpy, pandas, scikit-learn y shap. Artefactos: checkpoint ~147 KB, scaler ~3,5 KB, background SHAP ~2 MB. La inferencia ejecuta siempre predicción, explicación XAI y monitor PCC para cada ventana. Tras un reentrenamiento, el background SHAP se re-escala con el nuevo escalador y el catálogo PCC y la política del monitor deben revisarse con XAI.ipynb.",
+  "uso_plataforma": {
+    "intro": "El resultado identifica la ventana analizada y devuelve su etiqueta de fallo junto con la probabilidad y la interpretación operativa.",
+    "filas": [
+      {
+        "campo": "predicted_anomaly_label",
+        "tipo": "Texto",
+        "uso": "Fallo o No Fallo. Es el campo de clasificación de la ventana."
+      },
+      {
+        "campo": "window_index / cycle_id",
+        "tipo": "Identificadores",
+        "uso": "Permiten localizar la ventana y el ciclo al revisar los resultados por lotes."
+      },
+      {
+        "campo": "timestamp_init / timestamp_end",
+        "tipo": "Fechas y horas",
+        "uso": "Delimitan el intervalo de datos analizado en cada ventana."
+      },
+      {
+        "campo": "decision_threshold",
+        "tipo": "Número",
+        "uso": "Umbral aplicado a la probabilidad para clasificar la ventana. En el modelo base es 0,73."
+      }
+    ],
+    "nota": "Un resultado No Fallo no garantiza ausencia de problemas. Se mantienen las limitaciones de detección explicadas en esta ficha."
+  }
 }

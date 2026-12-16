@@ -1,7 +1,7 @@
 {
   "model_id": "a09",
   "model_slug": "cereals-infestation-sequence-classifier",
-  "fecha": "Agosto 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml9-cereals-infestation-sequence-classifier",
   "version": "1.0.0",
   "descripcion": "Clasificador secuencial recurrente (GRU, 1 capa de 96 unidades) que asigna a cada ventana temporal de 48 horas de una serie de cereal almacenado uno de tres estados: sano, insectos o moho crítico. Consume cuatro señales horarias (CO2, temperatura, humedad ambiental y humedad del grano) y construye sobre ellas 65 variables derivadas de comportamiento temporal —diferencias, pendientes a 24 h y 48 h, medias y desviaciones móviles, aceleraciones, ratios de subida, interacciones entre sensores y variables cíclicas de hora/día—. La unidad de decisión es la ventana, no la observación aislada ni la serie completa. El entregable se titula formalmente \"Ensemble learning\" por continuidad administrativa, pero la solución implementada y validada entrena dos arquitecturas candidatas (LSTM y GRU) y sirve únicamente la ganadora por f1_macro de validación, que es la GRU.",
@@ -14,8 +14,8 @@
   "inputs": [
     {"nombre": "sample_id", "tipo": "string", "descripcion": "Identificador de la serie temporal monitorizada (silo o lote). Agrupa las observaciones; nunca se mezclan ventanas de series distintas", "obligatorio": "Sí", "valor_defecto": "-"},
     {"nombre": "timestamp", "tipo": "datetime", "descripcion": "Marca temporal de la observación, frecuencia horaria. Debe parsear correctamente y no admite nulos", "obligatorio": "Sí", "valor_defecto": "-"},
-    {"nombre": "co2_ppm", "tipo": "float (ppm)", "descripcion": "Concentración de CO2 en el aire intersticial del grano. Rango observado en el dataset: 350–2.543", "obligatorio": "Sí", "valor_defecto": "-"},
-    {"nombre": "temp_c", "tipo": "float (°C)", "descripcion": "Temperatura del grano/ambiente de almacenamiento. Rango observado: 7,8–37,2", "obligatorio": "Sí", "valor_defecto": "-"},
+    {"nombre": "co2_ppm", "tipo": "float (ppm)", "descripcion": "Concentración de CO2 medida por el sistema de sensorización, expresada en partes por millón.", "obligatorio": "Sí", "valor_defecto": "-"},
+    {"nombre": "temp_c", "tipo": "float (°C)", "descripcion": "Temperatura del grano/ambiente de almacenamiento, expresada en grados Celsius. Rango observado: 7,8–37,2", "obligatorio": "Sí", "valor_defecto": "-"},
     {"nombre": "ambient_rh_pct", "tipo": "float (%)", "descripcion": "Humedad relativa ambiental. Rango observado: 24,6–89,4", "obligatorio": "Sí", "valor_defecto": "-"},
     {"nombre": "humidity_grain_pct", "tipo": "float (%)", "descripcion": "Humedad del grano. Rango observado: 11,3–17,2", "obligatorio": "Sí", "valor_defecto": "-"},
     {"nombre": "target", "tipo": "int (0/1/2)", "descripcion": "Etiqueta temporal por observación (0=sano, 1=insectos, 2=moho crítico). Obligatoria en /train; en /predict es opcional y, si viene, se devuelve como y_true junto con las métricas de la evaluación", "obligatorio": "Solo en /train", "valor_defecto": "-"},
@@ -28,7 +28,6 @@
     {"nombre": "proba_sano", "tipo": "float", "descripcion": "Probabilidad softmax de la clase sano", "rango": "0–1", "interpretacion": "valores altos indican ausencia de indicios de actividad biológica en las últimas 48 h"},
     {"nombre": "proba_insectos", "tipo": "float", "descripcion": "Probabilidad softmax de la clase insectos", "rango": "0–1", "interpretacion": "el patrón de subida de CO2 y temperatura es compatible con actividad de insectos"},
     {"nombre": "proba_moho_critico", "tipo": "float", "descripcion": "Probabilidad softmax de la clase moho crítico", "rango": "0–1", "interpretacion": "clase de mayor severidad; es la que el pipeline exige detectar con recall ≥ 0,95"},
-    {"nombre": "confidence", "tipo": "float", "descripcion": "Probabilidad de la clase finalmente predicha", "rango": "0,34–1", "interpretacion": "por debajo de ~0,6 la ventana está en zona de frontera entre dos estados y conviene revisarla"},
     {"nombre": "window_index / timestamp_start / timestamp_end", "tipo": "int / datetime / datetime", "descripcion": "Trazabilidad de la ventana puntuada dentro de la serie", "rango": "0–36 en una serie de 20 días", "interpretacion": "timestamp_end es el instante al que se refiere la clase (label_mode=last)"},
     {"nombre": "class_distribution", "tipo": "dict (solo en batch)", "descripcion": "Recuento de ventanas predichas por clase en la petición", "rango": "enteros que suman n_windows", "interpretacion": "sirve de señal de deriva: desviaciones sostenidas superiores al 20 % respecto al escenario de referencia obligan a revisar el modelo"}
   ],
@@ -55,7 +54,7 @@
   "fichero_nombre": "data/raw/dataset_infestacion_cereales_sintetico.csv, filtrado por los 60 sample_id de test registrados en model_bundle_metadata.json",
   "fichero_registros": "28.800 observaciones horarias (60 series × 480 filas) que producen 2.220 ventanas de 48 h con stride 12",
   "fichero_resultado": "predict_batch() sobre ese fichero devuelve 2.220 ventanas y reproduce exactamente las seis métricas hold-out declaradas (F1 macro 0,943587; accuracy 0,941441; log loss 0,183020), con 0 discrepancias de clase frente a la ejecución del código entregado y una diferencia máxima de probabilidad de 1,19e-07",
-  "observaciones_tecnicas": "Ejecutable en CPU estándar; no requiere GPU (el entrenamiento original la usa si está disponible, con fallback automático a CPU). Inferencia de una ventana en pocos milisegundos; el hold-out completo de 2.220 ventanas se procesa en segundos; el reajuste del modelo con 666 ventanas de entrenamiento tarda unos pocos minutos con parada temprana. Artefactos: checkpoint 188 KB, escalador 2 KB, bundle de metadatos 11 KB. Dependencias: PyTorch, pandas, numpy, scikit-learn y PyYAML, todas ya presentes en el runtime del repositorio (el modelo no añade ninguna dependencia nueva). El escalador se serializó con scikit-learn 1.8.0, por lo que conviene fijar el rango de esa librería en el despliegue. Monitorización recomendada: distribución de clases predichas por ventana (revisar ante desviaciones sostenidas superiores al 20 %) y, cuando se disponga de verdad terreno, caídas de más de 5 puntos de F1 macro respecto al hold-out de referencia.",
+  "observaciones_tecnicas": "Los rangos de valores indicados en la tabla de campos de entrada corresponden a los observados en el conjunto de datos de referencia utilizado para el entrenamiento y la validación del modelo. No constituyen límites universales de funcionamiento ni garantizan el rendimiento del modelo ante valores fuera de dichos rangos. Ejecutable en CPU estándar; no requiere GPU (el entrenamiento original la usa si está disponible, con fallback automático a CPU). Inferencia de una ventana en pocos milisegundos; el hold-out completo de 2.220 ventanas se procesa en segundos; el reajuste del modelo con 666 ventanas de entrenamiento tarda unos pocos minutos con parada temprana. Artefactos: checkpoint 188 KB, escalador 2 KB, bundle de metadatos 11 KB. Dependencias: PyTorch, pandas, numpy, scikit-learn y PyYAML, todas ya presentes en el runtime del repositorio (el modelo no añade ninguna dependencia nueva). El escalador se serializó con scikit-learn 1.8.0, por lo que conviene fijar el rango de esa librería en el despliegue. Monitorización recomendada: distribución de clases predichas por ventana (revisar ante desviaciones sostenidas superiores al 20 %) y, cuando se disponga de verdad terreno, caídas de más de 5 puntos de F1 macro respecto al hold-out de referencia.",
 
   "que_no_responde": "No dice el día ni la hora en que el grano empezará a deteriorarse, ni sustituye a una inspección física: dice en qué estado apuntan las últimas 48 horas de sensorización de ese silo, para que decidas dónde mirar primero.",
   "entradas_contexto": "Los datos llegan de la sensorización instalada en el propio almacén: un registro por hora con el CO2 del aire entre el grano, la temperatura, la humedad del ambiente y la humedad del grano. No hace falta introducir nada a mano ni esperar resultados de laboratorio.",
@@ -83,5 +82,17 @@
     "No decide por ti ninguna intervención (aireación, tratamiento, traslado del lote): ordena la atención, no prescribe la actuación.",
     "No garantiza el mismo rendimiento en una instalación real, porque todavía no se ha validado con datos reales de operación."
   ],
-  "puede_equivocarse": "Sí. En las pruebas técnicas acierta alrededor del 94 % de las ventanas y detecta el 98,9 % de los casos de moho crítico, pero esas cifras se han obtenido sobre un escenario de datos sintéticos generado internamente, no sobre cereal real, y en un escenario sintético las diferencias entre estados son más limpias que en un almacén de verdad. Todas las cifras de este documento —incluidos los KPI— requieren validación con datos reales de operación antes de usarse como compromiso. Trátalo como una ayuda para decidir dónde mirar primero, no como un diagnóstico garantizado."
+  "puede_equivocarse": "Sí. En las pruebas técnicas acierta alrededor del 94 % de las ventanas y detecta el 98,9 % de los casos de moho crítico, pero esas cifras se han obtenido sobre un escenario de datos sintéticos generado internamente, no sobre cereal real, y en un escenario sintético las diferencias entre estados son más limpias que en un almacén de verdad. Todas las cifras de este documento —incluidos los KPI— requieren validación con datos reales de operación antes de usarse como compromiso. Trátalo como una ayuda para decidir dónde mirar primero, no como un diagnóstico garantizado.",
+
+  "uso_plataforma": {
+    "intro": "El contrato de salida incluye la confianza de la clase predicha, además del reparto de probabilidades ya descrito.",
+    "filas": [
+      {
+        "campo": "confidence",
+        "tipo": "Número entre 0 y 1",
+        "uso": "Confianza correspondiente a la clase seleccionada. Se interpreta junto con las probabilidades y las limitaciones de evaluación del modelo."
+      }
+    ],
+    "nota": "La confianza no equivale a una garantía de acierto para una muestra concreta."
+  }
 }

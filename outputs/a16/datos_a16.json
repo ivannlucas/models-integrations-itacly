@@ -1,7 +1,7 @@
 {
   "model_id": "a16",
   "model_slug": "meat-raw-material-price-alert",
-  "fecha": "Agosto 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml16-meat-raw-material-price-alert",
   "version": "1.0.0",
   "descripcion": "Sistema de alerta temprana de precios para el sector cárnico, compuesto por dos clasificadores binarios independientes que comparten el mismo bloque de ingeniería de características sobre una serie mensual: XGBoost para el índice de precios de animales (ganado) y Regresión Logística para el índice de precios de insumos (cereales de pienso). Cada mes, el sistema evalúa el histórico reciente (ventana de 3 meses) y predice si el índice correspondiente subirá un 2,5% o más dentro de 4 meses, permitiendo anticipar encarecimientos en la compra de materias primas.",

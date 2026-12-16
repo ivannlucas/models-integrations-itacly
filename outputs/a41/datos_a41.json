@@ -1,7 +1,7 @@
 {
   "model_id": "a41",
   "model_slug": "meat-curing-machinery-acoustic-anomaly",
-  "fecha": "Octubre 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml41-meat-curing-machinery-acoustic-anomaly",
   "version": "1.0.0 (memoria v1.4)",
   "descripcion": "Detección no supervisada de anomalías acústicas en maquinaria del secadero de curado (ventilador, bomba, corredera y válvula) con un Audio Masked Autoencoder ViT-Tiny. Hay un modelo por combinación de máquina, unidad y nivel de ruido (48 en total). La decisión se toma con la distancia de Mahalanobis del token CLS respecto a la distribución de audios normales y un umbral calibrado para FNR ≤ 10 %.",
@@ -179,5 +179,27 @@
       "valor_umbral": "que no saturen al equipo de mantenimiento",
       "descripcion": "Alrededor de una alerta por cada dos grabaciones normales: apto como triaje, no para funcionamiento autónomo."
     }
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "Además de la puntuación de anomalía y el umbral, la plataforma permite revisar explicaciones del audio y comprobaciones externas de los datos. Son servicios complementarios a las salidas nativas de AudioMAE.",
+    "filas": [
+      {
+        "campo": "Regiones de tiempo y frecuencia",
+        "tipo": "Servicio de explicabilidad",
+        "uso": "Ayudan a localizar partes del audio relevantes para el resultado cuando la explicación está disponible."
+      },
+      {
+        "campo": "Mapa por oclusión",
+        "tipo": "Servicio de explicabilidad",
+        "uso": "Muestra cómo cambia el resultado al ocultar regiones del audio. No es un mapa Grad-CAM ni identifica por sí solo una pieza averiada."
+      },
+      {
+        "campo": "Datos fuera de distribución",
+        "tipo": "Servicio de plataforma",
+        "uso": "Compara las características de entrada con una referencia. Un aviso requiere revisar el audio y sus condiciones de captura."
+      }
+    ],
+    "nota": "Estas ayudas no sustituyen la inspección técnica. Su disponibilidad depende de los servicios de interpretación y monitorización y no cambia el alcance de máquinas y unidades admitidas por el modelo."
+  }
 }

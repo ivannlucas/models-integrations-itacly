@@ -1,0 +1,155 @@
+{
+  "model_id": "a46",
+  "model_slug": "dairy-fouling-clog-detection",
+  "fecha": "Diciembre 2026",
+  "descripcion": "Red convolucional temporal (TCN) causal multitarea que procesa ventanas de 120 minutos de telemetría de proceso de un intercambiador de calor de placas lácteo. Combina una cabeza de regresión de severidad, una de clasificación de estado (3 clases) y seis cabezas auxiliares (horizontes binarios de ensuciamiento/obstrucción y tiempos a evento) sobre una representación temporal compartida de 5 bloques causales dilatados.",
+  "objetivo": "Anticipar la degradación por ensuciamiento (fouling) y el riesgo de obstrucción (clogging) de un intercambiador de calor de placas con antelación suficiente para programar una limpieza (CIP) en el momento óptimo, evitando tanto limpiezas prematuras como paradas no planificadas.",
+  "caso_uso": "En DatagIA, la predicción se hace por lotes con un CSV del historial de uno o varios intercambiadores. El modelo analiza ventanas de 120 minutos y agrupa los avisos en episodios. Para entrenarlo, el histórico debe incluir la severidad de incrustación etiquetada.",
+  "que_no_responde": "El modelo no da una fecha ni hora exacta de fallo garantizada: da una probabilidad y una estimación de tiempo orientativa para ordenar el riesgo, no una cuenta atrás precisa.",
+  "entradas_contexto": "Los datos provienen de los sensores de proceso instalados en el propio intercambiador de calor (caudal, presiones, temperaturas, vibración) y de la composición nominal del producto que se está procesando en cada momento.",
+  "inputs": [
+    {
+      "nombre": "timestamp",
+      "descripcion": "Marca temporal de cada muestra, 1 fila por minuto"
+    },
+    {
+      "nombre": "asset_id",
+      "descripcion": "Identificador del activo/intercambiador"
+    },
+    {
+      "nombre": "flow_kg_s, pressure_in_kPa, pressure_out_kPa, dP_kPa",
+      "descripcion": "Caudal, presiones y pérdida de carga"
+    },
+    {
+      "nombre": "Th_in_C, Tc_in_C, Th_out_C, Tc_out_C, Twall_C",
+      "descripcion": "Temperaturas de entrada/salida de los lados caliente/frío y de pared"
+    },
+    {
+      "nombre": "vibration_mm_s, flow_sp_kg_s, Th_sp_C, Tc_sp_C",
+      "descripcion": "Vibración y consignas de caudal/temperatura"
+    },
+    {
+      "nombre": "protein_g_L_nominal, fat_g_L_nominal, solids_g_L_nominal, Ca_mM_nominal, PO4_mM_nominal, pH_nominal",
+      "descripcion": "Composición nominal del producto"
+    },
+    {
+      "nombre": "phase, maintenance_active",
+      "descripcion": "Fase operativa y mantenimiento activo"
+    },
+    {
+      "nombre": "last_maintenance_type",
+      "descripcion": "Tipo del último mantenimiento completado del activo"
+    },
+    {
+      "nombre": "asset_family, milk_type, maintenance_type, ambient_T_C, ambient_RH_pct, batch_thermal_history_factor",
+      "descripcion": "Contexto adicional del activo y producto"
+    }
+  ],
+  "outputs": [
+    {
+      "nombre": "pred_severity",
+      "descripcion": "Severidad física de ensuciamiento (Rf_m2K_W)",
+      "interpretacion": "valores más altos indican mayor depósito acumulado"
+    },
+    {
+      "nombre": "pred_stage / pred_stage_name",
+      "descripcion": "Estado físico discreto",
+      "interpretacion": "traduce la severidad continua a una categoría operativa"
+    },
+    {
+      "nombre": "p_foul_h",
+      "descripcion": "Probabilidad de inicio de ensuciamiento en 30 min",
+      "interpretacion": "valores altos anticipan transición a estado incipiente"
+    },
+    {
+      "nombre": "p_actionable_foul_h",
+      "descripcion": "Probabilidad de ensuciamiento no planificado en 120 min",
+      "interpretacion": "señal de apoyo a la decisión de intervención"
+    },
+    {
+      "nombre": "p_clog_h",
+      "descripcion": "Probabilidad de inicio de obstrucción en 15 min",
+      "interpretacion": "señal específica y de mayor urgencia que el ensuciamiento"
+    },
+    {
+      "nombre": "pred_tte_foul_min / pred_tte_clog_min",
+      "descripcion": "Tiempo estimado hasta el próximo evento",
+      "interpretacion": "ordena el riesgo temporalmente, no es una cuenta atrás exacta"
+    },
+    {
+      "nombre": "pred_ttu_min",
+      "descripcion": "Tiempo estimado hasta la próxima intervención no planificada",
+      "interpretacion": "variable transversal de urgencia usada por la política de alertas"
+    }
+  ],
+  "ejemplo_interpretacion": "Si el sistema devuelve pred_stage_name=\"incipient\" con p_foul_h=0.85 y pred_tte_foul_min=20, significa que el activo ya muestra señales de ensuciamiento incipiente y que es muy probable que en unos 20 minutos se confirme el inicio del episodio de ensuciamiento — es el momento de planificar una limpieza antes de que progrese a un estado avanzado.",
+  "margen_error": "En la evaluación sintética del modelo desplegado, el estado físico se acierta en el 97,75% de las ventanas. El error medio de los tiempos estimados es de 32,62 minutos para ensuciamiento y 11,79 minutos para obstrucción. Son estimaciones para priorizar la vigilancia y la intervención, no una cuenta atrás exacta.",
+  "revisar_manualmente": [
+    "Activos nuevos o recién puestos en marcha, de los que aún no se dispone de varias horas de historial reciente.",
+    "Alertas de obstrucción o ensuciamiento accionable que no coincidan con ninguna otra señal de planta (caudal, presión) — revisar antes de programar una parada.",
+    "Cualquier predicción que se aparte mucho del comportamiento habitual del activo, especialmente en los primeros días de uso del sistema con datos reales."
+  ],
+  "que_no_hace": [
+    "No sustituye los protocolos de limpieza (CIP) ni los controles de calidad obligatorios de la planta.",
+    "No ha sido validado todavía con telemetría real de planta — su entrenamiento es 100% sobre datos sintéticos.",
+    "No garantiza detectar el instante exacto de una obstrucción o ensuciamiento no planificado; su fiabilidad como vigilancia temprana de estado es mayor que como alarma de evento puntual."
+  ],
+  "puede_equivocarse": "En la evaluación sintética del modelo desplegado, el acierto del estado físico es del 97,75%. No se ha validado todavía con telemetría real de planta, por lo que esa cifra no garantiza el mismo rendimiento en producción. Las alertas apoyan la vigilancia y la planificación de la limpieza; las decisiones críticas requieren comprobaciones de planta.",
+  "kpis": [
+    {
+      "kpi": "Acierto del estado del activo (estable/incipiente/avanzado)",
+      "valor_umbral": "≥ 90%",
+      "descripcion": "En la evaluación sintética del modelo desplegado se alcanza el 97,75% de acierto del estado físico."
+    },
+    {
+      "kpi": "Capacidad de discriminar alertas tempranas de ensuciamiento y obstrucción",
+      "valor_umbral": "Alta separación entre activos sanos y en riesgo",
+      "descripcion": "AUC de 0,9865 para ensuciamiento y 0,9392 para obstrucción en la evaluación sintética."
+    },
+    {
+      "kpi": "Reproducibilidad del servicio frente al modelo entrenado",
+      "valor_umbral": "14 casos de referencia",
+      "descripcion": "El servicio reproduce los 14 casos de referencia del conjunto de test actual. Comprueba la reproducibilidad; no equivale a una medida de acierto."
+    }
+  ],
+  "limitaciones": [
+    {
+      "tipo": "Datos exclusivamente sintéticos",
+      "descripcion": "El modelo desplegado se ha entrenado y evaluado con un generador sintético de 100 activos y 2.288.800 filas de telemetría. No hay validación con datos reales de planta; estas cifras describen una evaluación interna controlada."
+    },
+    {
+      "tipo": "Evaluación del modelo desplegado",
+      "descripcion": "La referencia vigente es la evaluación del artefacto de 100 activos, confirmada para el despliegue actual. Las métricas del conjunto anterior de menor tamaño no se deben mezclar con esta evaluación."
+    },
+    {
+      "tipo": "Generalización a planta",
+      "descripcion": "El conjunto incluye 100 activos, con 60 destinados a entrenamiento. La diversidad sintética no acredita el rendimiento sobre equipos, productos y condiciones reales de una planta."
+    },
+    {
+      "tipo": "Dependencia del historial para activos nuevos",
+      "descripcion": "En activos no vistos en entrenamiento, los residuos dependen del historial previo utilizado para estimar la línea base. Una ventana aislada de 120 minutos no garantiza reproducir el resultado del histórico completo. Las pruebas de referencia usan el historial del activo, no solo la última ventana."
+    },
+    {
+      "tipo": "Detección de episodios de ensuciamiento",
+      "descripcion": "En la evaluación de episodios se detectaron 0 de 41 eventos de ensuciamiento. El buen resultado por ventanas no garantiza detectar los episodios completos. No debe utilizarse como alarma autónoma de ensuciamiento."
+    }
+  ],
+  "uso_plataforma_funcional": {
+    "intro": "La salida combina estimaciones físicas con una política operativa de alertas. El estado físico del equipo y la acción que se propone al operador son conceptos distintos.",
+    "filas": [
+      {
+        "resultado": "Estado para el operador",
+        "significado": "Distingue funcionamiento normal, vigilancia de ensuciamiento, ensuciamiento accionable y posible obstrucción."
+      },
+      {
+        "resultado": "Prioridad y recomendación",
+        "significado": "Indican qué conviene revisar y con qué urgencia, junto con el motivo de la alerta."
+      },
+      {
+        "resultado": "Estado físico",
+        "significado": "La severidad y la etapa física se conservan por separado. Una etapa incipiente no equivale por sí sola a una orden de parar o limpiar."
+      }
+    ],
+    "nota": "La evaluación vigente utiliza datos sintéticos de 100 activos y 2.288.800 filas. El error medio de la estimación del tiempo hasta una intervención no planificada es de 45,04 minutos. Estas cifras no acreditan rendimiento con telemetría real de planta."
+  }
+}

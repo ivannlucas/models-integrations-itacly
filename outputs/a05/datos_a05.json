@@ -1,7 +1,7 @@
 {
   "model_id": "a05",
   "model_slug": "meat-cow-behaviour",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml5-meat-cow-behaviour",
   "version": "1.0.0",
 
@@ -11,14 +11,14 @@
   "artefacto": "detector_model.pth (Faster R-CNN R-101 FPN) y classifier_model.pth (SlowFast R50 + mapeo behavior_to_idx), en artifacts/ml5_meat_cow_behaviour/ o S3",
 
   "objetivo": "Monitorizar de forma automática ganado vacuno en vídeo de vigilancia para detectar, seguir y clasificar el comportamiento de cada animal (la memoria declara 12 clases, p. ej. grazing, drinking, walking, running, resting), y señalar anomalías comportamentales — predicciones de baja confianza — como indicador temprano indirecto de problemas de salud o bienestar. Sustituye la observación manual continua en rebaños grandes. KPIs declarados: AP de detección > 85%, Macro F1 de clasificación > 75%, FPR de alertas < 8%, precisión/recall end-to-end > 65% / > 72%.",
-  "caso_uso": "Dos modos de inferencia expuestos en /models/ml5-meat-cow-behaviour/predict. Modo batch: se pasa data_path a un vídeo (MP4, AVI, MOV, MKV; ruta local o s3://) y el pipeline completo (detección + tracking + clasificación) devuelve, por frame, cada animal con track_id, bbox, score, comportamiento, confianza y flag de anomalía. Modo inline: se pasa frames_base64, un clip ya recortado (ROI de una sola vaca) de mínimo 32 frames JPEG/PNG en base64; solo se ejecuta el clasificador SlowFast sobre los últimos 32 frames y se devuelve el comportamiento, la confianza, el flag de anomalía y las probabilidades por clase (XAI). El reentrenamiento vía API no está soportado (train → HTTP 501): sirve artefactos entrenados externamente.",
+  "caso_uso": "Dos modos de inferencia expuestos en /models/ml5-meat-cow-behaviour/predict. Modo batch: se pasa data_path a un vídeo (MP4, AVI, MOV, MKV; ruta local o s3://) y el pipeline completo (detección + tracking + clasificación) devuelve, por frame, cada animal con track_id, bbox, score, comportamiento, confianza y flag de anomalía. Modo inline: se pasa frames_base64, un clip ya recortado (ROI de una sola vaca) de mínimo 32 frames JPEG/PNG en base64; solo se ejecuta el clasificador SlowFast sobre los últimos 32 frames y se devuelve el comportamiento, la confianza, el flag de anomalía y las probabilidades por clase (XAI). Modo train: reentrena el clasificador SlowFast con clips anotados. El modelo y su run de MLflow se conservan aparte; el detector y el seguimiento no se reentrenan.",
 
   "inputs": [
     {"nombre": "mode", "tipo": "string", "descripcion": "Selector de modo de inferencia: \"inline\" (clip de una vaca) o \"batch\" (vídeo completo)", "obligatorio": "Sí", "valor_defecto": "-"},
     {"nombre": "frames_base64", "tipo": "array[string]", "descripcion": "Modo inline. Mínimo 32 frames JPEG/PNG codificados en base64; cada frame debe ser el ROI recortado de una sola vaca (224×224 px recomendado; se redimensiona internamente). SlowFast usa los últimos 32 frames: 8 para la vía lenta y 32 para la rápida (alpha=4)", "obligatorio": "Sí (en inline)", "valor_defecto": "-"},
     {"nombre": "threshold", "tipo": "float", "descripcion": "Modo inline. Umbral de anomalía: predicciones con confianza softmax por debajo se marcan is_anomaly=true", "obligatorio": "No", "valor_defecto": "0.5"},
     {"nombre": "data_path", "tipo": "string", "descripcion": "Modo batch. Ruta absoluta local o URI s3:// a un vídeo (.mp4, .avi, .mov, .mkv). El detector aplica umbral de score 0.5 y ByteTrack usa track_thresh=0.5, track_buffer=30, match_thresh=0.8", "obligatorio": "Sí (en batch)", "valor_defecto": "-"},
-    {"nombre": "mlflow_run_id", "tipo": "string", "descripcion": "Aceptado por contrato pero ignorado: el modelo no soporta reentrenamiento por usuario y siempre usa los artefactos estándar", "obligatorio": "No", "valor_defecto": "\"\" (vacío)"}
+    {"nombre": "mlflow_run_id", "tipo": "string", "descripcion": "Run de MLflow del clasificador reentrenado. Vacío usa el clasificador base. La plataforma usa este run al predecir. Debe pertenecer al mismo modelo.", "obligatorio": "No", "valor_defecto": "\"\" (vacío)"}
   ],
 
   "outputs": [
@@ -48,7 +48,7 @@
     {"tipo": "Alcance reducido respecto a la especificación inicial", "descripcion": "El alcance original contemplaba detección directa de sintomatología visible (lesiones) en aves. Por inexistencia de datasets públicos adecuados se unificó en un único modelo de comportamiento anómalo en vídeo de vacuno: los problemas de salud se infieren de forma indirecta por alteración de patrones de movimiento, no por signos físicos."},
     {"tipo": "Lista de clases dependiente del artefacto", "descripcion": "El plugin lee el mapeo de comportamientos (behavior_to_idx) dinámicamente del checkpoint classifier_model.pth; la memoria declara 12 clases pero no enumera la lista completa. La enumeración exacta no está documentada en la entrega."},
     {"tipo": "Requisito de GPU", "descripcion": "Para inferencia en tiempo real se recomienda GPU con ≥ 12 GB VRAM (10-15 FPS en NVIDIA L40/RTX 4090, ~70-90 ms/frame). En CPU la inferencia es funcional pero muy lenta; no apta para flujo de vídeo en directo."},
-    {"tipo": "Sin reentrenamiento por usuario", "descripcion": "El endpoint de entrenamiento devuelve HTTP 501: el modelo sirve exclusivamente artefactos entrenados externamente por el equipo de IA."}
+    {"tipo": "Entrenamiento disponible", "descripcion": "La plataforma permite reentrenar el clasificador SlowFast con clips anotados y guarda el resultado en un run propio. El detector y el seguimiento no se reentrenan en línea."}
   ],
 
   "fichero_nombre": "test_video.mp4 — vídeo generado con scripts/data/create_test_video.py a partir del split de test del dataset CSIRO (frames nunca vistos en entrenamiento)",
@@ -89,5 +89,27 @@
     {"kpi": "Acierto en el reconocimiento de comportamientos", "valor_umbral": "Objetivo: > 75% de acierto equilibrado entre comportamientos — declarado alcanzado: ~76%", "descripcion": "Asegura que el sistema no solo acierta con lo más común (pastar) sino también con conductas menos frecuentes."},
     {"kpi": "Falsas alarmas", "valor_umbral": "Objetivo: menos de 8 de cada 100 avisos falsos — declarado alcanzado: ~4 de cada 100", "descripcion": "Evita la fatiga de alertas: si el sistema avisara sin motivo constantemente, el personal dejaría de hacerle caso."},
     {"kpi": "Eficacia global de la alerta temprana", "valor_umbral": "Objetivo: captar más del 72% de los incidentes con más del 65% de avisos certeros — declarado alcanzado: 72% / 65%", "descripcion": "Mide el ciclo completo: detectar al animal, seguirlo y avisar correctamente cuando su comportamiento es anómalo. Cifras declaradas por el equipo de desarrollo, pendientes de verificación independiente."}
-  ]
+  ],
+
+  "uso_plataforma": {
+    "intro": "La plataforma puede reentrenar el clasificador SlowFast con clips anotados. El modelo original permanece disponible y cada ejecución queda asociada a su propio run de MLflow.",
+    "filas": [
+      {
+        "campo": "ZIP de clips anotados",
+        "tipo": "Formato admitido por el servicio",
+        "uso": "Contiene los clips y sus anotaciones. La plataforma crea una fuente de tipo imagen por lotes antes de lanzar el entrenamiento."
+      },
+      {
+        "campo": "mlflow_run_id",
+        "tipo": "Cadena opcional",
+        "uso": "Selecciona el clasificador reentrenado que se quiere usar en la predicción. Si está vacío, se utiliza el clasificador base."
+      },
+      {
+        "campo": "Alcance",
+        "tipo": "Solo clasificador",
+        "uso": "El detector Faster R-CNN y ByteTrack no se reentrenan en esta modalidad. El modelo resultante debe evaluarse con clips representativos de la explotación."
+      }
+    ],
+    "nota": "La prueba funcional confirma que el entrenamiento completa y genera estadísticas. No demuestra por sí sola que un modelo adaptado mejore el modelo base."
+  }
 }

@@ -1,7 +1,7 @@
 {
   "model_id": "a45",
   "model_slug": "cereals-dnsl-critical-point-detection",
-  "fecha": "Noviembre 2026",
+  "fecha": "Diciembre 2026",
   "descripcion": "Sistema de monitorización inteligente de la secadora de grano de flujo mixto. Analiza de forma continua las lecturas de sus sensores, detecta comportamientos anómalos del proceso y de la maquinaria y los traduce en un estado de atención (Normal, Vigilancia o Criticidad detectada), acompañado de la evidencia que lo respalda y de una recomendación para el operador.",
   "objetivo": "Anticipar fallos del proceso de secado y de la maquinaria (filtro obstruido, quemador degradado, atasco de la descarga, deriva del sensor de humedad, pérdidas térmicas en el plenum) antes de que afecten a la calidad del grano o provoquen una parada no planificada, explicando además qué parte de la secadora está implicada en lugar de dar solo una puntuación.",
   "caso_uso": "El operador o el sistema de monitorización sube un fichero CSV con las lecturas de uno o varios ciclos de secado. El sistema analiza cada ventana de 240 lecturas consecutivas y devuelve, para cada una, si detecta un fallo y con qué probabilidad, el estado de atención correspondiente, la evidencia y la recomendación, para decidir si el ciclo requiere revisión.",
@@ -186,5 +186,19 @@
       "valor_umbral": "≥ 0,600",
       "descripcion": "Detectar una fracción significativa de los fallos reales: detecta 2 de cada 3 (65,6 %, cumple). Requiere validación con datos reales antes de fijar objetivos de negocio."
     }
-  ]
+  ],
+  "uso_plataforma_funcional": {
+    "intro": "El resultado identifica la ventana analizada y devuelve su etiqueta de fallo junto con la probabilidad y la interpretación operativa.",
+    "filas": [
+      {
+        "resultado": "Etiqueta de fallo",
+        "significado": "La ventana se clasifica como Fallo o No Fallo. La probabilidad y el estado interpretativo aportan contexto para decidir qué revisar."
+      },
+      {
+        "resultado": "Ventana y ciclo",
+        "significado": "Los resultados permiten localizar el ciclo y el intervalo temporal al que corresponde cada aviso."
+      }
+    ],
+    "nota": "Un resultado No Fallo no garantiza ausencia de problemas. Se mantienen las limitaciones de detección explicadas en esta ficha."
+  }
 }

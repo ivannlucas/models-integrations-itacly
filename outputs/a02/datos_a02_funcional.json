@@ -1,7 +1,7 @@
 {
  "model_id": "a02",
  "model_slug": "fungal-cnn-disease-detection",
- "fecha": "Julio 2026",
+ "fecha": "Diciembre 2026",
  "model_key": "ml2-fungal-cnn-disease-detection",
  "version": "1.0.0",
  "task_type": "image-classification (clasificación multiclase de imágenes, 5 clases)",
@@ -9,7 +9,7 @@
  "artefacto": "leafcnn_best.pth (checkpoint state_dict de LeafCNN, ~600 KB)",
  "descripcion": "Sistema de análisis de imágenes que, a partir de la fotografía de una hoja de vid, determina si la hoja está sana o afectada por una de cuatro enfermedades fúngicas (podredumbre negra, mildiu, oídio o yesca). Devuelve la enfermedad más probable y el grado de seguridad de esa conclusión.",
  "objetivo": "Automatizar la detección temprana de enfermedades fúngicas en hoja de vid mediante análisis de imagen, orientado al viñedo de Castilla y León, para apoyar decisiones de tratamiento fitosanitario. La memoria fija como criterio de éxito un Índice de Eficiencia en la Intervención Fitosanitaria (IEIF) > 95%, operativamente equivalente a una accuracy global > 0,95.",
- "caso_uso": "Le envías la foto de una hoja de vid y el sistema te devuelve la enfermedad (o el estado sano) más probable, junto con su nivel de confianza y el reparto de probabilidad entre las distintas enfermedades. Puedes analizar una imagen suelta o un lote de fotos de una vez. El modelo se sirve ya entrenado; no se reentrena desde la propia herramienta.",
+ "caso_uso": "Analiza una imagen o un lote de hojas de vid y devuelve la clase más probable, su confianza y las probabilidades por clase. La plataforma permite entrenar con imágenes etiquetadas y conserva el modelo resultante y sus métricas por separado del modelo base.",
  "inputs": [
   {
    "nombre": "Fotografía de la hoja",
@@ -92,11 +92,11 @@
   },
   {
    "tipo": "Sin detección automática de degradación",
-   "descripcion": "No se implementa monitorización automática de concept drift en producción; la supervisión prevista es cualitativa (Grad-CAM en la versión CLI de la memoria, no expuesto en el plugin integrado)."
+   "descripcion": "El mapa CAM ayuda a revisar las zonas de la imagen que influyen en la clasificación, pero no detecta por sí solo cambios en los datos ni degradación del modelo. Se requiere seguimiento con imágenes representativas."
   },
   {
-   "tipo": "Reentrenamiento no soportado en el servicio",
-   "descripcion": "El plugin usa un artefacto entrenado externamente; /train devuelve HTTP 501. Para un uso fiable en una zona concreta la memoria recomienda reentrenar sobre imágenes representativas de ese viñedo, tarea fuera del alcance del servicio de inferencia."
+   "tipo": "Entrenamiento con datos locales",
+   "descripcion": "El entrenamiento está disponible con imágenes etiquetadas. Un modelo adaptado debe evaluarse con imágenes representativas del viñedo antes de utilizarlo. Sus métricas no sustituyen las cifras de referencia del modelo base."
   }
  ],
  "fichero_nombre": "Split de test del dataset combinado (data/splits, ~10% del total), generado con semilla fija 42 de forma estratificada por clase",
@@ -136,7 +136,7 @@
   "No detecta enfermedades fuera de su catálogo de cinco categorías; ante una patología desconocida, dará igualmente una de las respuestas conocidas.",
   "No analiza racimos ni raíces: solo trabaja con fotos de hoja.",
   "No garantiza el mismo acierto con fotos de campo en malas condiciones que con imágenes de laboratorio bien controladas.",
-  "No aprende ni se actualiza solo con tus fotos: el modelo es fijo y su reentrenamiento no está disponible en el servicio."
+  "No aprende automáticamente con cada foto. El entrenamiento requiere una acción expresa y datos etiquetados adecuados."
  ],
  "puede_equivocarse": "Sí. Aunque en las pruebas del equipo de desarrollo acierta alrededor del 98% de las veces, esas cifras se midieron sobre imágenes de buena calidad y de otras regiones (no de Castilla y León), y no se han validado con métricas sobre fotos reales de campo. Puede fallar sobre todo distinguiendo oídio de mildiu, con síntomas leves, o con fotos de fondo o iluminación distintos a los del entrenamiento. Es una herramienta de apoyo a la decisión fitosanitaria, no una garantía ni un sustituto del criterio del técnico.",
  "kpis": [
@@ -150,5 +150,16 @@
    "valor_umbral": "acierto consistente entre distintas particiones de datos — resultado: media 99,2% en validación cruzada, con variación mínima",
    "descripcion": "Mide que el acierto no dependa de qué imágenes concretas se usen para evaluar; un valor estable indica que el sistema generaliza bien."
   }
- ]
+ ],
+
+  "uso_plataforma_funcional": {
+    "intro": "El servicio permite entrenar con imágenes etiquetadas y conserva el modelo resultante junto con sus métricas. La evaluación de referencia de esta ficha corresponde al modelo base; no describe automáticamente un entrenamiento realizado por un usuario.",
+    "filas": [
+      {
+        "resultado": "Mapa visual de la imagen",
+        "significado": "En el análisis por lotes se puede consultar un mapa que ayuda a revisar qué zonas han influido en la clasificación. No confirma por sí solo una enfermedad."
+      }
+    ],
+    "nota": "Para usar un entrenamiento concreto se selecciona el modelo generado en la plataforma. Entrenar no reemplaza automáticamente el modelo base."
+  }
 }

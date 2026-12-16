@@ -1,7 +1,7 @@
 {
   "model_id": "a34",
   "model_slug": "dairy-pasteurization-energy-ga",
-  "fecha": "Julio 2026",
+  "fecha": "Diciembre 2026",
   "model_key": "ml34-dairy-pasteurization-energy-ga",
   "version": "1.0.0",
   "task_type": "regression_prescriptive (regresión multi-salida + optimización evolutiva)",

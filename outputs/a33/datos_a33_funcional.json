@@ -1,7 +1,7 @@
 {
  "model_id": "a33",
  "model_slug": "cereals-reuse-strategy-optimizer",
- "fecha": "Agosto 2026",
+ "fecha": "Diciembre 2026",
  "descripcion": "Herramienta que, para cada lote de subproducto de cereal que se genera (cascarilla, paja, polvo de silo, salvado), decide a qué vía de reutilización enviarlo — pienso animal, compostaje, biochar o combustión de biomasa — para que el conjunto de la planta emita la menor cantidad de CO2 posible ese día, sin sobrepasar la capacidad de cada vía.",
  "objetivo": "Reducir la huella de carbono asociada a la gestión de subproductos cerealistas, proponiendo automáticamente el mejor reparto posible de cada lote entre las vías de reutilización disponibles, respetando cuánto puede procesar cada una en un día.",
  "caso_uso": "Introduces los lotes generados (volumen, humedad, tipo de subproducto) de un día o de una tanda, y la herramienta te devuelve, para cada lote, la vía de reutilización recomendada y la emisión estimada. También puedes procesar un fichero con muchos lotes de una vez. No aprende de tus datos ni necesita entrenamiento: calcula, para las capacidades que le indiques, el reparto que menos emite.",
@@ -109,5 +109,16 @@
    "tipo": "Se apoya en supuestos teóricos",
    "descripcion": "Los datos con los que se diseñó parten de reglas teóricas sobre cómo emite cada destino, no de mediciones reales. Si en tu planta las emisiones reales se comportan de otra forma, la recomendación puede dejar de ser la mejor."
   }
- ]
+ ],
+
+  "uso_plataforma_funcional": {
+    "intro": "La respuesta incluye una comparación de las estrategias disponibles, que permite entender qué alternativas se han considerado antes de asignar una al residuo.",
+    "filas": [
+      {
+        "resultado": "Comparación de estrategias",
+        "significado": "Permite consultar las emisiones estimadas de las cuatro alternativas y entender la elección realizada. La capacidad disponible también condiciona la asignación final."
+      }
+    ],
+    "nota": "En el análisis por lotes, esta comparación se ofrece para la primera fila. No explica individualmente todas las filas del lote."
+  }
 }

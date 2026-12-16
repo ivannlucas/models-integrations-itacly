@@ -1,7 +1,7 @@
 {
  "model_id": "a05",
  "model_slug": "meat-cow-behaviour",
- "fecha": "Julio 2026",
+ "fecha": "Diciembre 2026",
  "model_key": "ml5-meat-cow-behaviour",
  "version": "1.0.0",
  "descripcion": "Sistema de análisis de vídeo que, sobre grabaciones de ganado vacuno, detecta y sigue a cada animal y reconoce qué está haciendo (pastando, bebiendo, caminando, descansando, etc.). Señala como 'comportamiento a revisar' las situaciones en las que no está seguro, como posible indicio temprano de un problema de salud o bienestar.",
@@ -118,8 +118,8 @@
    "descripcion": "Para inferencia en tiempo real se recomienda GPU con ≥ 12 GB VRAM (10-15 FPS en NVIDIA L40/RTX 4090, ~70-90 ms/frame). En CPU la inferencia es funcional pero muy lenta; no apta para flujo de vídeo en directo."
   },
   {
-   "tipo": "Sin reentrenamiento por usuario",
-   "descripcion": "El endpoint de entrenamiento devuelve HTTP 501: el modelo sirve exclusivamente artefactos entrenados externamente por el equipo de IA."
+   "tipo": "Entrenamiento con datos locales",
+   "descripcion": "La plataforma permite reentrenar el clasificador con clips anotados. El modelo resultante se conserva por separado y no sustituye el modelo base."
   }
  ],
  "fichero_nombre": "test_video.mp4 — vídeo generado con scripts/data/create_test_video.py a partir del split de test del dataset CSIRO (frames nunca vistos en entrenamiento)",
@@ -168,5 +168,24 @@
    "valor_umbral": "Objetivo: captar más del 72% de los incidentes con más del 65% de avisos certeros — declarado alcanzado: 72% / 65%",
    "descripcion": "Mide el ciclo completo: detectar al animal, seguirlo y avisar correctamente cuando su comportamiento es anómalo. Cifras declaradas por el equipo de desarrollo, pendientes de verificación independiente."
   }
- ]
+ ],
+
+  "uso_plataforma_funcional": {
+    "intro": "La plataforma permite entrenar el clasificador SlowFast con clips anotados y conserva cada ejecución como un modelo separado.",
+    "filas": [
+      {
+        "resultado": "Entrenamiento con clips propios",
+        "significado": "El ZIP debe contener clips anotados en el formato admitido por el servicio. La plataforma crea una tarea de entrenamiento y guarda un modelo nuevo."
+      },
+      {
+        "resultado": "Modelo resultante",
+        "significado": "Se conserva con su propio run de MLflow y se puede seleccionar sin modificar el modelo base."
+      },
+      {
+        "resultado": "Validación",
+        "significado": "El resultado debe evaluarse con clips representativos de la explotación. La prueba funcional acredita el flujo, no la calidad del modelo adaptado."
+      }
+    ],
+    "nota": "La prueba funcional confirma que el entrenamiento completa y genera estadísticas. No demuestra por sí sola que un modelo adaptado mejore el modelo base."
+  }
 }

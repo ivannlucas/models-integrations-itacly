@@ -1,7 +1,7 @@
 {
   "model_id": "a09",
   "model_slug": "cereals-infestation-sequence-classifier",
-  "fecha": "Agosto 2026",
+  "fecha": "Diciembre 2026",
 
   "descripcion": "Sistema de vigilancia del cereal almacenado que revisa la evolución de las últimas 48 horas de sensorización de cada silo y dice en qué estado apunta: sano, con indicio de insectos o con indicio de moho crítico. No mira valores aislados, sino la trayectoria reciente del CO2, la temperatura y las humedades, que es lo que permite anticipar un problema antes de que sea visible. Junto al estado devuelve un nivel de confianza, para que puedas ordenar por dónde empezar cuando hay varios silos que revisar.",
   "objetivo": "Detectar antes el deterioro y la infestación del grano almacenado, para reducir la pérdida de materia prima y el coste de intervenir tarde. La idea es sencilla: en vez de esperar a que el problema sea evidente en una inspección, aprovechar los sensores que ya están instalados para que digan cada hora qué silos merecen atención.",
