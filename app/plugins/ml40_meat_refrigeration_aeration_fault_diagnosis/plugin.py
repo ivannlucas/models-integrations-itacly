@@ -101,6 +101,15 @@ class Ml40MeatRefrigerationAerationFaultDiagnosisPlugin(PluginRuntimeMixin, Mode
         self._bundles = model_loader.load_artifacts()
         logger.info("Ml40 plugin loaded: %s (systems=%s)", MODEL_ID, sorted(self._bundles))
 
+    def load_for_training(self, **train_kwargs) -> None:
+        """Load only the rule thresholds: train() builds a fresh model and scaler.
+
+        The serving process in the same pod already holds both RandomForests; this plugin
+        instance only lives for one train() call (process_executor's training child).
+        """
+        self._bundles = model_loader.load_training_artifacts()
+        logger.info("ml40 training child loaded the rule thresholds only")
+
     def is_loaded(self) -> bool:
         """Return True once both subsystem bundles are loaded."""
         return self._bundles is not None
@@ -253,20 +262,25 @@ class Ml40MeatRefrigerationAerationFaultDiagnosisPlugin(PluginRuntimeMixin, Mode
         tracker = require_train_tracker(mlflow_run_id)
         self._require_loaded()
         with local_file_path(data_path) as local_path:
-            raw_df = pd.read_csv(local_path)
-        system = preprocessing.detect_system(raw_df.columns, system)
-
-        required = CYCLE_COLUMNS + [TARGET_COLUMN] + RAW_INPUT_COLUMNS[system]
-        missing = [c for c in required if c not in raw_df.columns]
-        if missing:
-            raise ValueError(
-                f"CSV de entrenamiento ({system}) — faltan columnas requeridas: {missing}"
-            )
+            # The header alone decides the subsystem and the columns to read: a CSV with both
+            # subsystems is rejected before loading it, and only the raw columns the original
+            # pipeline engineers are read (features are engineered from them, exactly the
+            # served model's; any other column of the file would only cost memory).
+            header = pd.read_csv(local_path, nrows=0).columns
+            system = preprocessing.detect_system(header, system)
+            required = CYCLE_COLUMNS + [TARGET_COLUMN] + RAW_INPUT_COLUMNS[system]
+            missing = [c for c in required if c not in header]
+            if missing:
+                raise ValueError(
+                    f"CSV de entrenamiento ({system}) — faltan columnas requeridas: {missing}"
+                )
+            raw_df = pd.read_csv(local_path, usecols=required)  # keeps the file's column order
 
         preprocessing.validate_history(raw_df, system)
         engineered = preprocessing.apply_feature_engineering(
             raw_df.sort_values(["run_id", "time_min"]), system
         ).reset_index(drop=True)
+        del raw_df
         if engineered.empty:
             raise ValueError(
                 "Tras la ingeniería de variables no queda ninguna fila de entrenamiento: "
