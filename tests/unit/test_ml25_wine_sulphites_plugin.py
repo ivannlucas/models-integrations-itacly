@@ -2,6 +2,7 @@
 from unittest.mock import MagicMock, patch
 
 import numpy as np
+import pytest
 
 from app.plugins.ml25_wine_sulphites.plugin import Ml25WineSulphitesPlugin
 
@@ -193,3 +194,16 @@ def test_predict_batch_ignores_extra_tank_column(tmp_path):
     ).predictions
     assert all("error" not in p for p in with_tank)
     assert with_tank == plain
+
+
+def test_predict_batch_missing_columns_fails_whole_batch(tmp_path):
+    """A CSV without required wine columns fails the batch, not each row with an
+    AttributeError of SimpleNamespace (the task must end in error, like ml26)."""
+    plugin = _plugin_with_fake_models()
+    columns = _WINE_COLUMNS.replace("fixed_acidity,volatile_acidity,", "")
+    row = _WINE_ROW.format(free=20).split(",", 2)[2]
+    csv = tmp_path / "wine_missing.csv"
+    csv.write_text(columns + "\n" + row + "\n")
+    with pytest.raises(ValueError, match=r"faltan columnas obligatorias "
+                                         r"\['fixed_acidity', 'volatile_acidity'\]"):
+        plugin.predict_batch(data_path=str(csv))

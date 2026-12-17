@@ -52,6 +52,7 @@ from app.plugins.ml25_wine_sulphites.preprocessing import (
     build_simulation_grid,
     map_request_to_wine_dict,
     normalize_training_columns,
+    require_batch_columns,
     require_training_columns,
 )
 
@@ -351,6 +352,7 @@ class Ml25WineSulphitesPlugin(PluginRuntimeMixin, ModelPluginPort):
         with removing_dir(user_temp_dir), local_file_path(data_path) as local_data_path:
             df = pd.read_csv(local_data_path, sep=None, engine="python")
             df.columns = [c.strip().replace(" ", "_") for c in df.columns]
+            require_batch_columns(list(df.columns))
 
             predictions = []
             trajectory_on_every_row = len(df) <= BATCH_TRAJECTORY_MAX_ROWS
