@@ -68,6 +68,23 @@ def require_training_columns(df: pd.DataFrame) -> None:
         )
 
 
+def require_batch_columns(columns: list[str]) -> None:
+    """Fallar todo el batch si a la cabecera le falta una columna de análisis del vino.
+
+    *columns* ya normalizadas a guiones bajos (las del CSV con espacios también valen). Sin
+    esta comprobación cada fila fallaba por separado dentro del bucle y la tarea terminaba
+    "bien" con un AttributeError de SimpleNamespace en cada fila del resultado.
+    """
+    missing = [
+        c.replace(" ", "_") for c in FEATURES_QUAL if c.replace(" ", "_") not in columns
+    ]
+    if missing:
+        raise ValueError(
+            f"CSV batch: faltan columnas obligatorias {missing}. "
+            "Se aceptan los nombres con espacios o con guiones bajos."
+        )
+
+
 def map_request_to_wine_dict(request: Any) -> dict:
     """Map snake_case API fields to the space-separated column names used at training time.
 
