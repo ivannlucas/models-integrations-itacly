@@ -7,6 +7,98 @@
 completos) pero nunca se había generado este informe — gap detectado en una auditoría
 repo-wide del estado de `inbox/`/`outputs/` de los 25 plugins registrados.
 
+## Revisión 2026-12-17 — modelos finales del CU42 v1.5 (baseline en fan/slider/valve, ViT-Tiny en pump)
+
+> **Estado: LISTO PARA PR** (rama `feat/ml41-modelos-finales-cu42`). `baseline/` (96 ficheros,
+> `artifacts_md5.txt`) ya está en el S3 de INT (subido el 2026-11-12; contenido idéntico al local,
+> comprobado descargándolo el 2026-12-18). Pendiente: copiarlo al S3 de PRO antes de desplegar allí.
+
+**Motivo.** La memoria del Entregable 42 v1.5 (26/10/2026, sección 8.5) indica que, entre los modelos
+finales entregados con el 41, fan, slider y valve usan el autoencoder baseline y pump un Audio-MAE.
+No hay una v1.5 de la memoria del 41, así que la v1.5 del 42 es la fuente de verdad (decisión del
+usuario, 2026-12-17). Hasta ahora ml41 servía ViT-Tiny en las 4 máquinas.
+
+**Cambios en el plugin.**
+- `MODEL_BY_MACHINE`: `baseline_autoencoder` para fan, slider y valve (36 combinaciones);
+  `audio_mae_vit_tiny` para pump (12). Los pesos son los entregados con el 41
+  (`models/artifacts/baseline/baseline_{machine}_{snr}_{id}.pth`). Para fan/id_00/0_dB se mantiene el
+  checkpoint del 41 y no el del 42, que es otro entrenamiento y rinde menos (AUC 0,640 frente a 0,684;
+  decisión del usuario). Los estadísticos de normalización no venían entregados y se reconstruyen con el
+  código del 41 (primer 90 % de las tramas de train). El 42 los reconstruye igual: son idénticos.
+- Extracción de características del baseline portada a `torch.stft` + banco Mel htk, porque torchaudio
+  no está en la imagen. Es **bit-idéntica** al código original (diferencia 0 en 30 audios; test
+  `test_baseline_matches_the_original_code`).
+- Umbrales `audit_fnr` (FNR ≤ 10 %) de `reports/table_auc_por_caso.csv`: fila `baseline` en fan,
+  slider y valve, y `vit_tiny_pump` en pump (las 12 de pump no cambian).
+- Contrato nuevo: `model_type`, `score_type` (`reconstruction_mse` | `mahalanobis`), `anomaly_score`,
+  `predicted_label`, `threshold_used`. Desaparecen `maha_score` y `mse_score`. En pump ya no se
+  calcula el MSE estocástico, que era solo informativo.
+- `/train` reentrena el baseline en fan, slider y valve con el protocolo del 41: primer 90 % de
+  ficheros normales para train, último 10 % más las anómalas para el umbral, Adam 1e-3, lote 512,
+  50 épocas y paciencia 5. Se conserva el comportamiento original de guardar los pesos de la última
+  época. Pump sigue con el ViT-Tiny. El resultado vive solo en MLflow. Un run antiguo de ViT-Tiny
+  para fan, slider o valve se rechaza con `UserModelUnavailableError`.
+
+**Golden nuevo — 22/22 ✅.** Audio real de MIMII `0_dB_fan/id_00`: abnormal/00000000-10 y
+normal/00000909-919 (estas, del 10 % final de ficheros: test del baseline, no train). Los valores
+esperados salen del código original del 41 con el checkpoint entregado. Diferencia relativa máxima del
+plugin: 1,7e-6 (tolerancia 0,5 %). Umbral 0,2844.
+
+| Caso | Fichero | Etiqueta real | anomaly_score esperado | obtenido | Δ rel. | Etiqueta | ¿OK? |
+|---|---|---|---|---|---|---|---|
+| caso_001 | abnormal/00000000.wav | 1 | 0.553404 | 0.553404 | 4.8e-07 | 1 | ✅ |
+| caso_002 | abnormal/00000001.wav | 1 | 0.523335 | 0.523335 | 8.7e-07 | 1 | ✅ |
+| caso_003 | abnormal/00000002.wav | 1 | 0.513593 | 0.513593 | 2.7e-07 | 1 | ✅ |
+| caso_004 | abnormal/00000003.wav | 1 | 0.472068 | 0.472068 | 3.5e-07 | 1 | ✅ |
+| caso_005 | abnormal/00000004.wav | 1 | 0.291074 | 0.291074 | 1.0e-06 | 1 | ✅ |
+| caso_006 | abnormal/00000005.wav | 1 | 0.376075 | 0.376075 | 3.2e-07 | 1 | ✅ |
+| caso_007 | abnormal/00000006.wav | 1 | 0.343652 | 0.343652 | 2.3e-07 | 1 | ✅ |
+| caso_008 | abnormal/00000007.wav | 1 | 0.350062 | 0.350062 | 9.7e-07 | 1 | ✅ |
+| caso_009 | abnormal/00000008.wav | 1 | 0.382562 | 0.382562 | 9.0e-07 | 1 | ✅ |
+| caso_010 | abnormal/00000009.wav | 1 | 0.313889 | 0.313889 | 2.0e-07 | 1 | ✅ |
+| caso_011 | abnormal/00000010.wav | 1 | 0.397136 | 0.397136 | 1.1e-06 | 1 | ✅ |
+| caso_012 | normal/00000909.wav | 0 | 0.288952 | 0.288952 | 2.3e-07 | 1 (FP esperado) | ✅ |
+| caso_013 | normal/00000910.wav | 0 | 0.283364 | 0.283364 | 1.5e-06 | 0 | ✅ |
+| caso_014 | normal/00000911.wav | 0 | 0.297246 | 0.297246 | 1.7e-06 | 1 (FP esperado) | ✅ |
+| caso_015 | normal/00000912.wav | 0 | 0.322006 | 0.322006 | 1.2e-06 | 1 (FP esperado) | ✅ |
+| caso_016 | normal/00000913.wav | 0 | 0.342736 | 0.342736 | 2.8e-07 | 1 (FP esperado) | ✅ |
+| caso_017 | normal/00000914.wav | 0 | 0.357887 | 0.357887 | 6.7e-07 | 1 (FP esperado) | ✅ |
+| caso_018 | normal/00000915.wav | 0 | 0.276809 | 0.276809 | 1.4e-06 | 0 | ✅ |
+| caso_019 | normal/00000916.wav | 0 | 0.261752 | 0.261752 | 1.3e-06 | 0 | ✅ |
+| caso_020 | normal/00000917.wav | 0 | 0.293234 | 0.293234 | 5.8e-07 | 1 (FP esperado) | ✅ |
+| caso_021 | normal/00000918.wav | 0 | 0.381070 | 0.381070 | 1.0e-06 | 1 (FP esperado) | ✅ |
+| caso_022 | normal/00000919.wav | 0 | 0.310152 | 0.310152 | 8.5e-07 | 1 (FP esperado) | ✅ |
+
+11/11 anomalías detectadas y 8 de 11 normales marcadas como anómalas (FPR 0,727). Es el punto de
+operación esperado de esta combinación: FPR 0,7255 al umbral FNR ≤ 10 %, el caso más difícil de fan.
+caso_013 queda un 0,37 % por debajo del umbral.
+
+**Métricas del sistema servido** (48 combinaciones, del CSV del 41): AUC medio 0,8165; FNR medio
+0,0827; FPR medio 0,4093; 48/48 con FNR ≤ 10 %. AUC por máquina: fan 0,839, pump 0,875,
+slider 0,869, valve 0,683. FPR por máquina: fan 0,398, pump 0,298, slider 0,317, valve 0,624.
+
+**Reentrenamiento real del baseline** (fan/id_00/0_dB completo, CPU con 2 hilos): 127 s, pico de RSS
+1,0 GB (con `malloc_trim` cada 25 audios; sin él, 1,98 GB por fragmentación del heap de glibc).
+AUC 0,6864, umbral 0,2843, FNR 0,0958, FPR 0,7157. Coincide con el CSV del 41 (0,6841 / 0,2844).
+
+**Checklist.** `pytest -k ml41`: 45 passed. flake8 limpio; pylint 10,00 en el plugin. Suite completa
+(antes de `malloc_trim`): 1794 passed y 2 failed, en `test_user_model_isolation[ml25-predict_batch]`.
+Esos 2 también fallan en `origin/main` y no tienen relación con ml41.
+
+**Artefactos.** `outputs/a41/artifacts_md5.txt` regenerado con 120 entradas: `baseline/*` (96) y
+`vit_tiny_pump/*` (24); verificado con `md5sum -c`. `vit_tiny_{fan,slider,valve}` ya no se usan.
+
+**XAI (servicio de explicabilidad, 1.1.35).** El baseline se explica con el mismo método del 42:
+oclusión a 0 tras normalizar y Δ = ocluido − original, en una rejilla de 8 bandas Mel × 10 tramas
+(0,32 s), 256 parches para 10 s. Coincide con los mapas `fig_v14_baseline_*` entregados con el 42:
+máx. |Δ| 2,4e-7, correlación 1,000000, score de abnormal/00000002 1,63. Ver
+`verification_report_xai_cu42.md`.
+
+> Las secciones siguientes (2026-10) describen el sistema anterior, con ViT-Tiny en las 4 máquinas.
+> Se conservan como histórico; su golden es ahora `golden_cases_vit_tiny_historico` del manifest.
+
+---
+
 > **[CERRADO 2026-10-10] Verificación con el dataset MIMII completo.** Ya están en `inbox/a41/codigo/data/`
 > los 54.057 WAV crudos y los `.npy` procesados de train/val/test.
 >
