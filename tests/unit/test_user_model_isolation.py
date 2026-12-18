@@ -388,7 +388,9 @@ def ml25(monkeypatch, tmp_path):
                         lambda wine, delta_max, **kw: (np.zeros(1), pd.DataFrame(), pd.DataFrame()))
     instance = plugin.Ml25WineSulphitesPlugin()
     instance.load()
-    csv = _csv_with(tmp_path, ["pH"])
+    # Every wine-analysis column: predict_batch rejects a CSV whose header lacks one before
+    # reaching the model (require_batch_columns, PR #65).
+    csv = _csv_with(tmp_path, [c.replace(" ", "_") for c in plugin.FEATURES_QUAL])
     return probe, {
         "predict_inline": lambda run_id: instance.predict_inline(
             features={"delta_max": 40.0, "min_molecular": 0.6, "max_total": 200.0},
