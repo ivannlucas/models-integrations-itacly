@@ -1,4 +1,4 @@
-"""Constants for the ml41 acoustic anomaly detection plugin (AudioMAE, MIMII)."""
+"""Constants of the ml41 acoustic anomaly plugin (MIMII; baseline autoencoder + Audio-MAE)."""
 MODEL_ID = "ml41-meat-curing-machinery-acoustic-anomaly"
 VERSION = "1.0.0"
 ARTIFACT_FOLDER_NAME = "ml41_meat_curing_machinery_acoustic_anomaly"
@@ -10,6 +10,28 @@ MACHINES = ("fan", "pump", "slider", "valve")
 MACHINE_IDS = ("id_00", "id_02", "id_04", "id_06")
 SNRS = ("-6_dB", "0_dB", "6_dB")
 
+# Final detection model per machine type. Source of truth: memoria of Entregable 42 v1.5
+# (26/10/2026), section 2 and 8.5: "entre los modelos finales entregados con el 41, fan, slider y
+# valve usan el baseline y pump un Audio-MAE" (also inbox/a42/codigo/scripts/xai_baseline.py and
+# README). The 41's memoria v1.4 recommends the same ("el Baseline como modelo recomendado en la
+# mayoría de casos y MAE-Small o MAE-Tiny como alternativa preferente para pump"); pump keeps the
+# ViT-Tiny (MAE-Tiny), its best Audio-MAE (AUC 0.875). Decided 2026-12-17; it replaces the
+# 2026-09-15 decision of serving the ViT-Tiny for every machine (see manifest.yaml).
+MODEL_BASELINE = "baseline_autoencoder"
+MODEL_VIT_TINY = "audio_mae_vit_tiny"
+MODEL_BY_MACHINE: dict[str, str] = {
+    "fan": MODEL_BASELINE,
+    "pump": MODEL_VIT_TINY,
+    "slider": MODEL_BASELINE,
+    "valve": MODEL_BASELINE,
+}
+# What anomaly_score is for each model: the baseline's mean reconstruction MSE, the
+# Audio-MAE's Mahalanobis distance of the CLS embedding (the 41's main metric for it).
+SCORE_TYPE_BY_MODEL: dict[str, str] = {
+    MODEL_BASELINE: "reconstruction_mse",
+    MODEL_VIT_TINY: "mahalanobis",
+}
+
 # Checkpoint layout:
 #   models/artifacts/vit_tiny_{machine}/{machine}/{machine_id}/{snr}/{best.pth,maha_stats.npz}
 # NOTE: config_vit_tiny_{machine}.yaml (delivered by the AI team) declares
@@ -18,6 +40,27 @@ SNRS = ("-6_dB", "0_dB", "6_dB")
 # real on-disk path, not the one in those YAML files (see manifest.yaml known_issues).
 CHECKPOINT_FILENAME = "best.pth"
 MAHA_STATS_FILENAME = "maha_stats.npz"
+
+# Baseline layout, as delivered with the 41 (inbox/a41/codigo/models/artifacts/baseline/, flat):
+#   baseline/baseline_{machine}_{snr}_{machine_id}.pth        (plain state_dict)
+#   baseline/baseline_{machine}_{snr}_{machine_id}_stats.npz  (mean/std per mel band, n_train/n_val)
+# A retrained baseline lives only in its MLflow run, under {machine}/{machine_id}/{snr}/ with
+# BASELINE_CHECKPOINT_FILENAME ({"model_state_dict", "threshold"}) + BASELINE_STATS_FILENAME.
+BASELINE_DIR = "baseline"
+BASELINE_CHECKPOINT_FILENAME = "baseline.pth"
+BASELINE_STATS_FILENAME = "baseline_stats.npz"
+
+# Baseline preprocessing (inbox/a41/codigo/src/data_processing/preprocess_baseline.py, "según el
+# paper original MIMII") and model (src/training/baseline_ae.py).
+BASELINE_SR = 16000
+BASELINE_N_FFT = 1024
+BASELINE_HOP_LENGTH = 512
+BASELINE_N_MELS = 64
+BASELINE_FRAMES = 5                     # sliding window of 5 frames -> 320-D input vector
+BASELINE_TRAIN_FILE_RATIO = 0.9         # first 90 % of the sorted normal clips train, the rest test
+BASELINE_TRAIN_FRAME_RATIO = 0.9        # train_baseline: first 90 % of the stacked train frames fit
+# config/config_baseline.yaml (baseline:)
+BASELINE_TRAINING = {"epochs": 50, "batch_size": 512, "lr": 1.0e-3, "patience": 5}
 
 # Audio-MAE preprocessing parameters (inbox/a41/codigo/src/data_processing/preprocess.py)
 AUDIO_SR = 16000
@@ -100,21 +143,21 @@ TRAINING_HYPERPARAMS_BY_MACHINE: dict[str, dict] = {
 # since a deployment typically monitors a handful of physical machines.
 CHECKPOINT_CACHE_SIZE = 8
 
-# metrics_reported from manifest.yaml (source: metrics.json packaged with each
-# checkpoint + memoria sección 5.4/6) — used verbatim in stats().
+# Metrics of the served system (baseline for fan/slider/valve, ViT-Tiny for pump), from
+# inbox/a41/codigo/reports/table_auc_por_caso.csv: "baseline" rows (auc_mse) for fan/slider/valve
+# and "vit_tiny_pump" rows (auc_maha) for pump; fnr/fpr at each combination's audit_fnr threshold.
+# Used verbatim in stats().
 METRICS_REPORTED = {
-    "auc_maha_mean": 0.7720,
-    "fnr_mean": 0.0909,
-    "fpr_mean": 0.4684,
+    "auc_mean": 0.8165,
+    "fnr_mean": 0.0827,
+    "fpr_mean": 0.4093,
     "pct_cumple_fnr_objetivo": 1.0,
     "fnr_objetivo_negocio": 0.10,
-    "auc_maha_range_por_maquina": {
-        # ViT-Tiny, reports/table_auc_por_caso.csv (vit_tiny_* rows). The previous values
-        # (fan 0.68-0.97, pump/slider 0.58-0.99, valve 0.45-0.61) were the memoria's
-        # MAE-Base ranges.
-        "fan": [0.59, 0.99],
+    "modelo_por_maquina": dict(MODEL_BY_MACHINE),
+    "auc_range_por_maquina": {
+        "fan": [0.57, 0.99],
         "pump": [0.60, 0.99],
-        "slider": [0.62, 0.98],
-        "valve": [0.46, 0.60],
+        "slider": [0.58, 1.00],
+        "valve": [0.51, 0.86],
     },
 }

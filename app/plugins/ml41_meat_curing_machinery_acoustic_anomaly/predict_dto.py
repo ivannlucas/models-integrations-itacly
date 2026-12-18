@@ -25,7 +25,7 @@ class PredictInlineRequest(PluginDTO):
     )
     threshold: float | None = Field(
         default=None,
-        description="Override the trained decision threshold for maha_score (advanced use)",
+        description="Override the trained decision threshold for anomaly_score (advanced use)",
     )
     mlflow_run_id: str = Field(
         default="", description="MLflow run ID for a user-trained checkpoint"
@@ -33,16 +33,24 @@ class PredictInlineRequest(PluginDTO):
 
 
 class PredictInlineResponse(PluginDTO):
-    """Inline response: anomaly scores and predicted label for one WAV."""
+    """Inline response: anomaly score and predicted label for one WAV."""
     model_id: str
     machine: str
     machine_id: str
     snr: str
-    mse_score: float = Field(
-        ..., description="Reconstruction MSE — stochastic across runs (~5-6%), informational only"
+    model_type: Literal["baseline_autoencoder", "audio_mae_vit_tiny"] = Field(
+        ...,
+        description="Final model of the machine: baseline for fan/slider/valve, ViT-Tiny for pump",
     )
-    maha_score: float = Field(
-        ..., description="Mahalanobis distance in PCA latent space (deterministic)"
+    score_type: Literal["reconstruction_mse", "mahalanobis"] = Field(
+        ...,
+        description=(
+            "What anomaly_score is: the baseline's mean reconstruction MSE or the Audio-MAE's "
+            "Mahalanobis distance in its PCA latent space"
+        ),
+    )
+    anomaly_score: float = Field(
+        ..., description="Decision score (deterministic); anomalous when >= threshold_used"
     )
     predicted_label: int = Field(..., description="0 = normal, 1 = anomalous")
     threshold_used: float

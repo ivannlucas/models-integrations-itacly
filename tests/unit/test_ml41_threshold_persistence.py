@@ -26,11 +26,14 @@ from app.domain.services import mlflow_artifacts
 from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly import (
     mlflow_utils, model_loader, plugin,
 )
-from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.thresholds import THRESHOLDS
+from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.thresholds import (
+    VIT_TINY_THRESHOLDS as THRESHOLDS,
+)
 from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.predict_dto import PredictBatchRequest
 
-COMBINATION = ("fan", "id_00", "0_dB")
-FEATURES = {"machine": "fan", "machine_id": "id_00", "snr": "0_dB", "audio_base64": "test-audio"}
+# pump: the machine still served by the ViT-Tiny (the baseline machines: test_ml41_baseline.py).
+COMBINATION = ("pump", "id_00", "0_dB")
+FEATURES = {"machine": "pump", "machine_id": "id_00", "snr": "0_dB", "audio_base64": "test-audio"}
 
 
 @pytest.fixture(name="runtime")
@@ -40,8 +43,8 @@ def fixture_runtime(tmp_path, monkeypatch):
     store = SimpleNamespace(local_dir=artifact_root, path=lambda name: artifact_root / name)
     monkeypatch.setattr(model_loader, "_store", store)
     # 5 synthetic clips per combination: a batch of 2 keeps the original drop_last split usable.
-    monkeypatch.setitem(plugin.TRAINING_HYPERPARAMS_BY_MACHINE, "fan",
-                        {**plugin.TRAINING_HYPERPARAMS_BY_MACHINE["fan"], "batch_size": 2})
+    monkeypatch.setitem(plugin.TRAINING_HYPERPARAMS_BY_MACHINE, "pump",
+                        {**plugin.TRAINING_HYPERPARAMS_BY_MACHINE["pump"], "batch_size": 2})
     for module in (plugin, model_loader, mlflow_utils):
         monkeypatch.setattr(
             module, "build_model", lambda machine, device: torch.nn.Linear(2, 2).to(device)
@@ -70,8 +73,8 @@ def fixture_runtime(tmp_path, monkeypatch):
         plugin, "fit_mahalanobis", lambda *args, **kwargs: (np.zeros(2), np.eye(2), None)
     )
     monkeypatch.setattr(plugin, "run_inference_single", lambda *args: 0.2)
-    monkeypatch.setattr(plugin.Ml41MeatCuringMachineryAcousticAnomalyPlugin, "_score_spectrogram",
-                        lambda *args: (0.2, 12.0))
+    monkeypatch.setattr(plugin.Ml41MeatCuringMachineryAcousticAnomalyPlugin, "_score_features",
+                        staticmethod(lambda ctx, features: 12.0))
 
     remote = tmp_path / "mlflow-model"
 
@@ -106,7 +109,7 @@ def fixture_runtime(tmp_path, monkeypatch):
     downloads.clear()
     batch = tmp_path / "batch.zip"
     with zipfile.ZipFile(batch, "w") as archive:
-        archive.writestr("manifest.csv", "filename,machine,machine_id,snr\na.wav,fan,id_00,0_dB\n")
+        archive.writestr("manifest.csv", "filename,machine,machine_id,snr\na.wav,pump,id_00,0_dB\n")
         archive.writestr("a.wav", b"test audio")
     return SimpleNamespace(instance=instance, combo_dir=combo_dir, remote=remote,
                            downloads=downloads, batch=batch, checkpoint=checkpoint)
@@ -117,9 +120,9 @@ def training_zip(tmp_path, with_anomalies):
     path = tmp_path / "train.zip"
     with zipfile.ZipFile(path, "w") as archive:
         for i in range(5):
-            archive.writestr(f"0_dB_fan/id_00/normal/{i}.wav", b"normal")
+            archive.writestr(f"0_dB_pump/id_00/normal/{i}.wav", b"normal")
         if with_anomalies:
-            archive.writestr("0_dB_fan/id_00/abnormal/0.wav", b"abnormal")
+            archive.writestr("0_dB_pump/id_00/abnormal/0.wav", b"abnormal")
     return path
 
 
@@ -145,7 +148,7 @@ def test_train_persists_calibration_only_in_mlflow(runtime, tmp_path):
     # The fixed base checkpoint is untouched, on disk and in the served cache.
     assert [_md5(path) for path in base_files] == base_md5
     assert instance.predict_inline(features=FEATURES).threshold_used == THRESHOLDS[COMBINATION]
-    remote_checkpoint = torch.load(runtime.remote / "fan/id_00/0_dB/best.pth", weights_only=False)
+    remote_checkpoint = torch.load(runtime.remote / "pump/id_00/0_dB/best.pth", weights_only=False)
     assert remote_checkpoint["threshold"] == learned
 
     # A separate plugin instance recovers the calibration from the MLflow run only.
@@ -181,7 +184,7 @@ def test_training_never_reads_the_base_checkpoint_and_normalizes_with_user_data(
     )
     runtime.instance.train(data_path=str(training_zip(tmp_path, True)), mlflow_run_id="run-1")
     assert not any(p.endswith("best.pth") and str(runtime.combo_dir) in p for p in loaded)
-    retrained = real_load(runtime.remote / "fan/id_00/0_dB/best.pth", weights_only=False)
+    retrained = real_load(runtime.remote / "pump/id_00/0_dB/best.pth", weights_only=False)
     # the synthetic normal clips are all 1.0
     assert retrained["norm_mean"] == pytest.approx(1.0)
     assert retrained["norm_mean"] != runtime.checkpoint["norm_mean"]
@@ -189,8 +192,8 @@ def test_training_never_reads_the_base_checkpoint_and_normalizes_with_user_data(
 
 def test_too_few_clips_for_the_original_split_is_a_clear_error(runtime, tmp_path, monkeypatch):
     """Too few clips for the original batch split raise a clear ValueError."""
-    monkeypatch.setitem(plugin.TRAINING_HYPERPARAMS_BY_MACHINE, "fan",
-                        {**plugin.TRAINING_HYPERPARAMS_BY_MACHINE["fan"], "batch_size": 32})
+    monkeypatch.setitem(plugin.TRAINING_HYPERPARAMS_BY_MACHINE, "pump",
+                        {**plugin.TRAINING_HYPERPARAMS_BY_MACHINE["pump"], "batch_size": 32})
     with pytest.raises(ValueError, match="no bastan"):
         runtime.instance.train(data_path=str(training_zip(tmp_path, True)), mlflow_run_id="run-1")
 
@@ -220,16 +223,16 @@ def test_train_fails_when_mlflow_upload_fails(runtime, tmp_path, monkeypatch):
 
 def test_predict_with_run_missing_the_combination_fails_instead_of_serving_base(runtime):
     """A run without the requested combination fails rather than serving the base model."""
-    other = runtime.remote / "fan/id_02/0_dB"
+    other = runtime.remote / "pump/id_02/0_dB"
     other.mkdir(parents=True)
     shutil.copy(runtime.combo_dir / "best.pth", other / "best.pth")
     shutil.copy(runtime.combo_dir / "maha_stats.npz", other / "maha_stats.npz")
-    with pytest.raises(UserModelUnavailableError, match="fan/id_00/0_dB"):
+    with pytest.raises(UserModelUnavailableError, match="pump/id_00/0_dB"):
         runtime.instance.predict_inline(features=FEATURES, mlflow_run_id="run-1")
     batch = runtime.instance.predict_batch(data_path=str(runtime.batch), mlflow_run_id="run-1")
-    assert "fan/id_00/0_dB" in batch.predictions[0]["error"]
+    assert "pump/id_00/0_dB" in batch.predictions[0]["error"]
     # The message names what the run does hold, so the user can fix the manifest.
-    assert "solo incluye: fan/id_02/0_dB" in batch.predictions[0]["error"]
+    assert "solo incluye: pump/id_02/0_dB" in batch.predictions[0]["error"]
     assert "predicted_label" not in batch.predictions[0]
 
 
@@ -277,7 +280,7 @@ def test_checkpoint_loader_compatibility(runtime, source, calibration):
         loaded = model_loader.load_checkpoint(*COMBINATION, torch.device("cpu"))
         assert loaded.threshold == expected
     else:
-        shutil.copytree(runtime.combo_dir, runtime.remote / "fan/id_00/0_dB")
+        shutil.copytree(runtime.combo_dir, runtime.remote / "pump/id_00/0_dB")
         combinations, temporary_dir = mlflow_utils.download_user_model_from_mlflow("run-1")
         try:
             assert combinations[COMBINATION]["threshold"] == expected
