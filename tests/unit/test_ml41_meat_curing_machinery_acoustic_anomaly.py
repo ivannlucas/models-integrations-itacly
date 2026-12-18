@@ -40,9 +40,11 @@ def test_predict_inline(client):
     assert body["machine_id"] == "id_00"
     assert body["snr"] == "0_dB"
     assert body["predicted_label"] in (0, 1)
-    assert isinstance(body["maha_score"], float)
-    assert isinstance(body["mse_score"], float)
+    assert body["model_type"] == "baseline_autoencoder"
+    assert body["score_type"] == "reconstruction_mse"
+    assert isinstance(body["anomaly_score"], float)
     assert isinstance(body["threshold_used"], float)
+    assert "maha_score" not in body and "mse_score" not in body
 
 
 def test_predict_inline_missing_field(client):

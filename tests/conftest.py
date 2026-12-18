@@ -1001,10 +1001,11 @@ def _ml41_inline(plugin: FakePlugin, *, features: dict, model_key, threshold) ->
         machine=features.get("machine", "fan"),
         machine_id=features.get("machine_id", "id_00"),
         snr=features.get("snr", "0_dB"),
-        mse_score=0.7368,
-        maha_score=6.1289,
+        model_type="baseline_autoencoder",
+        score_type="reconstruction_mse",
+        anomaly_score=0.276809,
         predicted_label=0,
-        threshold_used=threshold if threshold is not None else 6.6067,
+        threshold_used=threshold if threshold is not None else 0.2844,
     )
 
 
@@ -1017,8 +1018,8 @@ def _ml41_batch(plugin: FakePlugin, *, data_path: str) -> Ml41BatchResp:
             {
                 "filename": "00000000.wav",
                 "machine": "fan", "machine_id": "id_00", "snr": "0_dB",
-                "mse_score": 0.6699, "maha_score": 15.2161,
-                "predicted_label": 1, "threshold_used": 6.6067,
+                "model_type": "baseline_autoencoder", "score_type": "reconstruction_mse",
+                "anomaly_score": 0.553404, "predicted_label": 1, "threshold_used": 0.2844,
             }
         ],
         output_path=None,
@@ -1033,6 +1034,7 @@ def _ml41_train(plugin: FakePlugin, *, data_path: str) -> Ml41TrainResp:
         per_combination=[
             {
                 "machine": "fan", "machine_id": "id_00", "snr": "0_dB",
+                "model_type": "baseline_autoencoder",
                 "best_val_loss": 0.74, "n_train": 40, "n_val": 10,
             }
         ],

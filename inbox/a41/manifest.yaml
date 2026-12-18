@@ -21,16 +21,35 @@ framework:
 #   - bearing_metro_preliminar/metro_preliminar     (MetroPT-3)
 # No se integran, no se documentan en las fichas, no forman parte de a41.
 #
-# Arquitectura de producción: Audio-MAE ViT-Tiny (decisión humana confirmada
-# 2026-09-15). El Baseline (autoencoder FC clásico) tiene mejor AUC medio
-# global (0.800 vs 0.772) y también está entregado con pesos completos para
-# las 48 combinaciones, pero la memoria declara explícitamente "el modelo
-# Audio-MAE se mantiene como modelo final del sistema" (sección Conclusiones).
-# El plugin NO implementa el Baseline; queda documentado como alternativa no
-# implementada en known_issues.
+# [CAMBIO 2026-12-17] Arquitectura de producción: el MODELO FINAL DE CADA MÁQUINA según la memoria del
+# Entregable 42 v1.5 (26/10/2026), que el usuario fija como fuente de verdad (no hay una versión del 41
+# posterior a la v1.4): "entre los modelos finales entregados con el 41, fan, slider y valve usan el
+# baseline y pump un Audio-MAE". Es también la recomendación de la memoria del 41 v1.4 (Especificaciones
+# y Criterios de Éxito: Baseline en la mayoría de casos, MAE-Small/MAE-Tiny para pump).
+#   - fan, slider, valve (36 combinaciones): autoencoder FC baseline (artefactos baseline/ entregados con
+#     el 41); score = error medio de reconstrucción (MSE) sobre ventanas de 5 frames de un log-Mel de 64 bandas.
+#   - pump (12 combinaciones): Audio-MAE ViT-Tiny (vit_tiny_pump/); score = distancia de Mahalanobis.
+# Pesos: los entregados con el 41 en las 48 combinaciones (decisión del usuario 2026-12-17). El 42 versiona
+# otro baseline de fan/id_00/0_dB (AUC 0,640 frente a 0,684; mismos estadísticos, pesos de otro
+# entrenamiento): no se usa (ver known_issues).
+# Sustituye a la decisión del 2026-09-15 (ViT-Tiny en las 48), que se conserva abajo como histórico.
 # ---------------------------------------------------------------------------
 
 artifacts:
+  # [CAMBIO 2026-12-17] Modelo por máquina: baseline (fan/slider/valve) y ViT-Tiny (pump).
+  model_by_machine: {fan: baseline_autoencoder, pump: audio_mae_vit_tiny, slider: baseline_autoencoder, valve: baseline_autoencoder}
+  baseline:
+    path_pattern: "models/artifacts/baseline/baseline_{machine}_{snr}_{machine_id}{.pth,_stats.npz}"
+    files_per_combination:
+      - "baseline_*.pth        # state_dict plano del BaselineAutoencoder (320-128-128-8-128-128-320, BatchNorm); guardado en GPU: cargar con map_location"
+      - "baseline_*_stats.npz  # mean/std por banda mel (64) del 90 % inicial de los frames de train; n_train/n_val (ventanas)"
+    preprocessing: "src/data_processing/preprocess_baseline.py: sr 16000, n_fft 1024, hop 512, 64 mel (htk, sin norma), power 2, log10 relativo al máximo, suelo -80 dB; ventanas de 5 frames (320-D)"
+    score: "src/training/baseline_ae.py::score_files: media sobre las ventanas del MSE de reconstrucción"
+    nota: >
+      El plugin calcula el log-Mel con torch.stft y el banco de filtros htk de torchaudio portado (la imagen
+      no lleva torchaudio). Verificado: features y score idénticos bit a bit al código original sobre clips
+      reales de MIMII 0_dB_fan/id_00 (test test_ml41_baseline_matches_the_original_code).
+  # ViT-Tiny (solo pump desde 2026-12-17; vit_tiny_{fan,slider,valve} ya no se sirven):
   folder: models/artifacts/
   # Estructura real (NO la que declara paths.artifacts en los config_vit_tiny_*.yaml
   # entregados — ver known_issues): un checkpoint independiente por cada una de las
@@ -96,6 +115,16 @@ inputs:
   derived_if_missing: null  # no aplica: sin selectors completos no hay forma de determinar qué checkpoint cargar
 
 outputs:
+  # [CAMBIO 2026-12-17] Contrato nuevo: model_type, score_type, anomaly_score, predicted_label, threshold_used.
+  # mse_score y maha_score desaparecen: anomaly_score es el score de decisión del modelo de la máquina
+  # (MSE de reconstrucción del baseline, determinista; o Mahalanobis del ViT-Tiny). El MSE estocástico del
+  # Audio-MAE ya no se devuelve (solo lo reporta /train como auc_mse). Texto anterior conservado debajo.
+  predict_inline_actual:
+    - {name: model_type, type: str, description: "baseline_autoencoder (fan/slider/valve) | audio_mae_vit_tiny (pump)"}
+    - {name: score_type, type: str, description: "reconstruction_mse | mahalanobis"}
+    - {name: anomaly_score, type: float, description: "Score de decisión, determinista. predicted_label = int(anomaly_score >= threshold_used)."}
+    - {name: predicted_label, type: int, description: "0 = normal, 1 = anómalo."}
+    - {name: threshold_used, type: float, description: "Umbral audit_fnr (FNR <= 10 %) de reports/table_auc_por_caso.csv: filas baseline (fan/slider/valve) o vit_tiny_pump."}
   predict_inline:
     - name: mse_score
       type: float
@@ -207,7 +236,19 @@ training:
   source: codigo_entrenamiento
 
 metrics_reported:
-  # Modelo de producción: Audio-MAE ViT-Tiny, 48 combinaciones machine×machine_id×snr.
+  # [CAMBIO 2026-12-17] Sistema servido (baseline fan/slider/valve + ViT-Tiny pump), recalculado desde
+  # reports/table_auc_por_caso.csv: filas "baseline" (auc_mse) de fan/slider/valve y "vit_tiny_pump"
+  # (auc_maha); fnr/fpr en el umbral audit_fnr de cada combinación. Lo de debajo es el ViT-Tiny en las 48
+  # (histórico, decisión 2026-09-15).
+  sistema_servido:
+    auc_mean: 0.8165
+    fnr_mean: 0.0827
+    fpr_mean: 0.4093
+    pct_cumple_fnr_objetivo: 1.0
+    auc_range_por_maquina: {fan: [0.57, 0.99], pump: [0.60, 0.99], slider: [0.58, 1.00], valve: [0.51, 0.86]}
+    fpr_mean_por_maquina: {fan: 0.398, pump: 0.298, slider: 0.317, valve: 0.624}
+    source: "inbox/a41/codigo/reports/table_auc_por_caso.csv"
+  # Modelo de producción hasta 2026-12-17: Audio-MAE ViT-Tiny, 48 combinaciones machine×machine_id×snr.
   # Fuente primaria: metrics.json empaquetado 1:1 con cada checkpoint entregado
   # (ver known_issues sobre por qué NO se usa reports/table_auc_por_caso.csv como fuente
   # principal para el Baseline, aunque para vit_tiny ambas fuentes coinciden).
@@ -277,6 +318,106 @@ metrics_reported:
 #     usarlo como aserción exacta.
 # ---------------------------------------------------------------------------
 golden_cases:
+  # [CAMBIO 2026-12-17] Golden nuevo, del modelo servido para fan (baseline fan/id_00/0_dB). Audio REAL de la
+  # misma combinación: MIMII "0_dB_fan/id_00" (copia del equipo de IA en inbox/a42/codigo/data/raw; dataset
+  # público, Zenodo 3384388). 11 anómalos (abnormal/00000000-00000010) y 11 normales del 10 % final de los
+  # normales ordenados (normal/00000909-00000919), el lado normal de la evaluación original del baseline, no
+  # vistos en su entrenamiento. Esperados calculados con el código ORIGINAL del 41 sin modificar
+  # (preprocess_baseline.extract_features con torchaudio + baseline_ae.score_files) sobre los mismos WAV mono
+  # float32 que van en predict_batch_golden.zip; con los WAV originales de 8 canales da lo mismo bit a bit.
+  # Umbral servido 0.2844 (CSV). Resultado: 11/11 anómalos detectados y 8/11 normales marcados (FPR 0,727,
+  # coherente con el 0,7255 del 41 para esta combinación). caso_013 (normal/00000910, 0.283364) queda a un
+  # 0,37 % por debajo del umbral.
+  # El golden anterior (audio de -6 dB puntuado con el ViT-Tiny de fan/id_00/0_dB, apaño de cuando no había
+  # audio de 0 dB) se conserva en golden_cases_vit_tiny_historico como regresión del scorer ViT-Tiny de pump.
+  model_key: fan_id_00_0_dB
+  model_type: baseline_autoencoder
+  source: original_code_inference_on_real_mimii
+  audio_source_real: "inbox/a42/codigo/data/raw/MIMII Dataset/0_dB_fan/id_00/{abnormal/0000000{0..10},normal/00000909..00000919}.wav"
+  threshold_used: 0.2844
+  tolerance:
+    predicted_label: exact
+    anomaly_score_pct: 0.5   # el plugin reproduce el original bit a bit en CPU
+  cases:
+    - id: caso_001
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000000.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.5534037351608276, predicted_label: 1}
+    - id: caso_002
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000001.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.5233354568481445, predicted_label: 1}
+    - id: caso_003
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000002.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.5135931372642517, predicted_label: 1}
+    - id: caso_004
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000003.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.47206783294677734, predicted_label: 1}
+    - id: caso_005
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000004.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.2910737097263336, predicted_label: 1}
+    - id: caso_006
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000005.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.3760751187801361, predicted_label: 1}
+    - id: caso_007
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000006.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.3436519205570221, predicted_label: 1}
+    - id: caso_008
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000007.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.3500623404979706, predicted_label: 1}
+    - id: caso_009
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000008.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.38256165385246277, predicted_label: 1}
+    - id: caso_010
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000009.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.31388893723487854, predicted_label: 1}
+    - id: caso_011
+      input: {audio_path: "0_dB_fan/id_00/abnormal/00000010.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 1, anomaly_score: 0.39713555574417114, predicted_label: 1}
+    - id: caso_012
+      input: {audio_path: "0_dB_fan/id_00/normal/00000909.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.28895193338394165, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_013
+      input: {audio_path: "0_dB_fan/id_00/normal/00000910.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.2833644151687622, predicted_label: 0}
+      note: "Normal correcto, a un 0,37 % por debajo del umbral 0.2844."
+    - id: caso_014
+      input: {audio_path: "0_dB_fan/id_00/normal/00000911.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.29724550247192383, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_015
+      input: {audio_path: "0_dB_fan/id_00/normal/00000912.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.32200559973716736, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_016
+      input: {audio_path: "0_dB_fan/id_00/normal/00000913.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.3427360951900482, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_017
+      input: {audio_path: "0_dB_fan/id_00/normal/00000914.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.35788676142692566, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_018
+      input: {audio_path: "0_dB_fan/id_00/normal/00000915.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.27680861949920654, predicted_label: 0}
+    - id: caso_019
+      input: {audio_path: "0_dB_fan/id_00/normal/00000916.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.26175233721733093, predicted_label: 0}
+    - id: caso_020
+      input: {audio_path: "0_dB_fan/id_00/normal/00000917.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.2932341694831848, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_021
+      input: {audio_path: "0_dB_fan/id_00/normal/00000918.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.3810696005821228, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    - id: caso_022
+      input: {audio_path: "0_dB_fan/id_00/normal/00000919.wav", machine: fan, machine_id: id_00, snr: "0_dB"}
+      expected: {true_label: 0, anomaly_score: 0.3101522624492645, predicted_label: 1}
+      note: "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+
+golden_cases_vit_tiny_historico:
+  # [2026-12-17] Golden del ViT-Tiny en fan/id_00/0_dB (servido hasta esa fecha). fan ya no usa el ViT-Tiny:
+  # se mantiene como prueba de regresión del scorer ViT-Tiny/Mahalanobis, que sigue sirviendo pump.
   model_key: fan_id_00_0_dB
   source: sample_data_original_inference
   # [CORREGIDO 2026-10-10] ORIGEN REAL DEL AUDIO. Con el dataset MIMII completo ya en inbox/a41/codigo/data/raw,
@@ -370,6 +511,39 @@ golden_cases:
       note: "Falso positivo esperado — ver caso_013."
 
 known_issues:
+  - "[NUEVO 2026-12-17] MODELO FINAL POR MÁQUINA (ver nota de alcance): la memoria del 42 v1.5 (fuente de verdad
+     por decisión del usuario) dice que fan, slider y valve usan el baseline y pump un Audio-MAE. El plugin sirve
+     ahora así las 48 combinaciones. La decisión del 2026-09-15 (ViT-Tiny en las 48) y los known_issues que la
+     justifican quedan como histórico. Sistema servido (CSV): AUC medio 0,8165, FNR 0,0827, FPR 0,4093, 48/48
+     cumplen FNR <= 10 % (el ViT-Tiny en las 48 daba 0,7720 / 0,0909 / 0,4684)."
+  - "[NUEVO 2026-12-17] CHECKPOINT DEL BASELINE DEL 42 DISTINTO DEL ENTREGADO CON EL 41: inbox/a42/codigo/models/
+     artifacts/baseline/baseline_fan_0_dB_id_00.pth (md5 51e6a6ca…) no es el del 41 (88a16a02…). Medido sobre el
+     audio real de fan/id_00/0_dB (102 normales de test, 407 anómalos): el del 41 da AUC 0,6841, umbral audit_fnr
+     0,28439, FNR 0,0811, FPR 0,7255 (exactamente la fila del CSV y la Tabla 26 del 41); el del 42, AUC 0,6400,
+     umbral 0,4448, FPR 0,7647 (la Tabla 7 del 42). La memoria del 42 atribuye su AUC 0,64 a haber reconstruido
+     los estadísticos de normalización, pero sus estadísticos reconstruidos son idénticos a los del 41: lo que
+     cambia son los pesos (otro entrenamiento). Decisión del usuario: se sirven los pesos del 41 en las 48; las
+     cifras de la Tabla 7 del 42 para el baseline (umbral 0,445, score 1,63 de abnormal/00000002) no se
+     reproducen en la plataforma (con los pesos servidos: 0,2844 y 0,5136)."
+  - "[NUEVO 2026-12-17] UMBRALES DEL BASELINE REDONDEADOS: reports/table_auc_por_caso.csv guarda los umbrales a 4
+     decimales. Con scores del orden de 0,2-0,7 eso puede mover alguna muestra frontera: en fan/id_00/0_dB el
+     umbral exacto del código original es 0,28439 (FNR 0,0811, la cifra del CSV) y el redondeado 0,2844 deja un
+     falso negativo más (FNR 0,0835). Se sirven los valores del CSV, como con el ViT-Tiny (no hay fuente con más
+     decimales: los metrics.json del baseline se sobrescribieron después, ver la discrepancia CSV/metrics.json)."
+  - "[NUEVO 2026-12-17] S3: artifacts/fixed/ml41_meat_curing_machinery_acoustic_anomaly/baseline/ (96 ficheros,
+     23 MB; md5 en outputs/a41/artifacts_md5.txt) es obligatorio: sin él fan/slider/valve fallan al cargar. En INT
+     está desde 2026-11-12 y su contenido es idéntico al local (comprobado el 2026-12-18; los ETag de ese S3 no
+     son md5). En PRO hay que copiarlo antes de desplegar.
+     vit_tiny_{fan,slider,valve} (1,5 GB) ya no se usan: se pueden retirar de S3 (decisión del usuario) para
+     que el pod descargue ~590 MB en vez de ~2 GB."
+  - "[NUEVO 2026-12-17] /train DEL BASELINE: port de baseline_ae.py::train_baseline (Adam 1e-3, lote 512, 50
+     épocas, paciencia 5; config_baseline.yaml) con el protocolo de preprocess_baseline.py (90 % inicial de los
+     normales ordenados a train, el resto al lado normal de la evaluación). Fiel también en que guarda los pesos
+     de la ÚLTIMA época (best_weights = model.state_dict() son referencias vivas, igual que el original y los
+     checkpoints entregados). Diferencias que no cambian lo aprendido: ventanas tomadas por lote de un tensor
+     en vez de una lista de 280 k arrays, y semilla 42 (el original no fija semilla). Un run de MLflow
+     entrenado antes de este cambio para fan/slider/valve guarda un ViT-Tiny: ya no se sirve (la combinación
+     se trata como ausente del run)."
   - "ALCANCE: inbox/a41/codigo/bearing_metro_preliminar/{bearings_preliminar,metro_preliminar}
      son datasets exploratorios descartados (memoria sección 3.4: 'concluimos este análisis
      con la elección del Dataset MIMII'). No se integran ni documentan como parte de a41."

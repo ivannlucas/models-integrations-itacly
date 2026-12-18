@@ -1,27 +1,27 @@
 {
-  "model_id": "a41",
-  "model_slug": "meat-curing-machinery-acoustic-anomaly",
+  "model_id": "a41 + a42",
+  "model_slug": "meat-curing-machinery-acoustic-anomaly-xai",
   "fecha": "Diciembre 2026",
   "model_key": "ml41-meat-curing-machinery-acoustic-anomaly",
-  "version": "1.0.0 (memoria v1.4)",
-  "descripcion": "Detección no supervisada de anomalías acústicas en maquinaria del secadero de curado (ventilador, bomba, corredera y válvula) con un Audio Masked Autoencoder ViT-Tiny. Hay un modelo por combinación de máquina, unidad y nivel de ruido (48 en total). La decisión se toma con la distancia de Mahalanobis del token CLS respecto a la distribución de audios normales y un umbral calibrado para FNR ≤ 10 %.",
-  "task_type": "Detección de anomalías no supervisada sobre audio (entrenamiento solo con muestras normales)",
-  "framework": "PyTorch (AudioMAE: ViT-Tiny, embed_dim 192, profundidad y cabezas por máquina: fan 9/6, pump 7/4, slider 4/4, valve 5/8; decoder 4 capas de 128); librosa para el espectrograma log-Mel; numpy para Mahalanobis con PCA (30-90 componentes según la máquina)",
-  "artefacto": "48 directorios vit_tiny_{machine}/{machine}/{machine_id}/{snr}/ con best.pth (pesos, media y desviación de normalización) y maha_stats.npz (media, covarianza inversa y PCA de los embeddings normales). Umbral audit_fnr por combinación tomado de reports/table_auc_por_caso.csv",
-  "objetivo": "Detectar a tiempo averías en los equipos que regulan temperatura y humedad del secadero de embutidos, donde un fallo no detectado puede arruinar lotes enteros. Por esa asimetría de costes, el criterio de éxito prioriza la sensibilidad: tasa de falsos negativos (FNR) ≤ 10 % por combinación, aceptando un número elevado de falsas alarmas. El modelo se entrena solo con funcionamiento normal, porque en planta es muy difícil reunir grabaciones de fallos.",
-  "caso_uso": "Modo inline: se envía una grabación WAV (base64; cualquier frecuencia y número de canales, se convierte a mono 16 kHz) y se elige la máquina, la unidad y el nivel de ruido de la combinación entrenada más parecida a la instalación. El servicio calcula el espectrograma log-Mel (128 × 1024, unos 10,24 s; recorta o rellena por reflexión), lo normaliza con las estadísticas de esa combinación y devuelve el error de reconstrucción (informativo), la distancia de Mahalanobis y la etiqueta normal/anómalo según el umbral calibrado. Modo batch: ZIP con un manifest.csv (filename, machine, machine_id, snr) y los WAV. Reentrenamiento (/train): ZIP con {snr}_{machine}/{machine_id}/normal/*.wav (y opcionalmente abnormal/ para calcular AUC y el umbral); repite el entrenamiento original desde cero y guarda el resultado solo en MLflow.",
+  "version": "1.4 (entrega IA, caso de uso 41) · 1.5 (entrega IA, caso de uso 42) · plugin 1.0.0",
+  "descripcion": "Detección no supervisada de anomalías acústicas en la maquinaria del secadero de curado (caso de uso 41) con la capa de explicabilidad del caso de uso 42. Sirve los modelos finales por máquina: un autoencoder totalmente conectado (baseline) en ventilador, corredera y válvula, y un Audio Masked Autoencoder ViT-Tiny en bomba. Hay un modelo por combinación de máquina, unidad y nivel de ruido (48 en total). La decisión compara la puntuación de anomalía (error de reconstrucción del autoencoder o distancia de Mahalanobis del ViT-Tiny) con un umbral calibrado para FNR ≤ 10 %. La explicabilidad indica, por oclusión de parches del espectrograma, en qué zonas de tiempo y frecuencia se apoya la puntuación.",
+  "task_type": "Detección de anomalías no supervisada sobre audio (entrenamiento solo con muestras normales) con explicabilidad local por oclusión",
+  "framework": "PyTorch. Autoencoder baseline: log-Mel de 64 bandas (n_fft 1024, hop 512, 16 kHz), ventanas de 5 tramas (320 valores), capas 320-128-128-8-128-128-320 con BatchNorm; puntuación = error cuadrático medio de reconstrucción. Audio-MAE ViT-Tiny (bomba): log-Mel 128 × 1024, embed_dim 192, 7 capas y 4 cabezas, distancia de Mahalanobis del token CLS con PCA. Espectrograma calculado con torch.stft (idéntico al de torchaudio del código original); librosa solo para remuestrear y numpy para Mahalanobis",
+  "artefacto": "36 autoencoders baseline (baseline/baseline_{machine}_{snr}_{id}.pth con sus estadísticos de normalización baseline_..._stats.npz) para ventilador, corredera y válvula, y 12 directorios vit_tiny_pump/pump/{id}/{snr}/ con best.pth y maha_stats.npz. Pesos de la entrega del caso de uso 41. Umbral audit_fnr por combinación de la tabla de resultados por caso del 41",
+  "objetivo": "Detectar a tiempo averías en los equipos que regulan temperatura y humedad del secadero de embutidos, donde un fallo no detectado puede arruinar lotes enteros, y explicar en qué parte del sonido se apoya cada alerta. Por la asimetría de costes, el criterio de éxito prioriza la sensibilidad: tasa de falsos negativos (FNR) ≤ 10 % por combinación, aceptando un número elevado de falsas alarmas. El modelo se entrena solo con funcionamiento normal, porque en planta es muy difícil reunir grabaciones de fallos. La explicabilidad del caso de uso 42 adopta la misma métrica, el mismo umbral y el mismo protocolo de evaluación, sin criterios de detección propios.",
+  "caso_uso": "Modo inline: se envía una grabación WAV (base64; cualquier frecuencia y número de canales, se convierte a mono 16 kHz) y se elige la máquina, la unidad y el nivel de ruido de la combinación entrenada más parecida a la instalación. El servicio aplica el modelo de esa máquina y devuelve el modelo usado, la puntuación de anomalía, el umbral y la etiqueta normal/anómalo. Modo batch: ZIP con un manifest.csv (filename, machine, machine_id, snr) y los WAV. La plataforma pide después la explicación de la grabación (en batch, de la primera sin error): un mapa del espectrograma con el cambio de la puntuación al ocultar cada parche. Reentrenamiento (/train): ZIP con {snr}_{machine}/{machine_id}/normal/*.wav (y opcionalmente abnormal/ para calcular AUC y el umbral); repite el entrenamiento original del modelo de cada máquina desde cero y guarda el resultado solo en MLflow.",
   "inputs": [
     {
       "nombre": "audio_base64",
       "tipo": "string (WAV en base64)",
-      "descripcion": "Grabación de la máquina; se recomiendan 10 s a 16 kHz. Se convierte a mono y a log-Mel de 128 bandas × 1024 tramas (n_fft 1024, win 400, hop 160)",
+      "descripcion": "Grabación de la máquina; se recomiendan 10 s a 16 kHz. Se convierte a mono y a log-Mel: 64 bandas en ventilador, corredera y válvula; 128 bandas × 1024 tramas en bomba",
       "obligatorio": "Sí",
       "valor_defecto": "-"
     },
     {
       "nombre": "machine",
       "tipo": "categórica (fan, pump, slider, valve)",
-      "descripcion": "Tipo de máquina; selecciona la arquitectura y el modelo",
+      "descripcion": "Tipo de máquina; selecciona el modelo (autoencoder en ventilador, corredera y válvula; ViT-Tiny en bomba)",
       "obligatorio": "Sí",
       "valor_defecto": "-"
     },
@@ -42,7 +42,7 @@
     {
       "nombre": "threshold",
       "tipo": "float",
-      "descripcion": "Umbral de Mahalanobis alternativo al calibrado (uso avanzado, p. ej. tras validar en planta)",
+      "descripcion": "Umbral alternativo al calibrado, en la escala de la puntuación de esa máquina (uso avanzado, p. ej. tras validar en planta)",
       "obligatorio": "No",
       "valor_defecto": "umbral audit_fnr de la combinación"
     },
@@ -56,16 +56,30 @@
   ],
   "outputs": [
     {
-      "nombre": "maha_score",
+      "nombre": "model_type",
+      "tipo": "string",
+      "descripcion": "Modelo que ha puntuado la grabación: baseline_autoencoder (ventilador, corredera, válvula) o audio_mae_vit_tiny (bomba)",
+      "rango": "baseline_autoencoder | audio_mae_vit_tiny",
+      "interpretacion": "indica en qué escala está la puntuación"
+    },
+    {
+      "nombre": "score_type",
+      "tipo": "string",
+      "descripcion": "Qué mide la puntuación: reconstruction_mse (error medio de reconstrucción del autoencoder) o mahalanobis (distancia del token CLS a la distribución normal)",
+      "rango": "reconstruction_mse | mahalanobis",
+      "interpretacion": "las dos escalas no son comparables entre sí"
+    },
+    {
+      "nombre": "anomaly_score",
       "tipo": "float",
-      "descripcion": "Distancia de Mahalanobis del token CLS (proyectado con PCA) a la distribución de audios normales de entrenamiento. Señal de decisión",
-      "rango": "≥ 0; los umbrales calibrados van de 2,6 a 14,9 según la combinación",
+      "descripcion": "Puntuación de anomalía de la grabación. Señal de decisión",
+      "rango": "≥ 0; umbrales calibrados de 0,17 a 0,67 (autoencoder) y de 7,6 a 14,9 (ViT-Tiny de bomba)",
       "interpretacion": "cuanto mayor, más se aleja del funcionamiento normal"
     },
     {
       "nombre": "predicted_label",
       "tipo": "int (0/1)",
-      "descripcion": "1 si maha_score ≥ threshold_used",
+      "descripcion": "1 si anomaly_score ≥ threshold_used",
       "rango": "0 = normal, 1 = anómalo",
       "interpretacion": "1 = revisar la máquina"
     },
@@ -77,43 +91,49 @@
       "interpretacion": "punto de corte de la decisión"
     },
     {
-      "nombre": "mse_score",
-      "tipo": "float",
-      "descripcion": "Error de reconstrucción del autoencoder con el 75 % de parches enmascarados al azar",
-      "rango": "≥ 0",
-      "interpretacion": "solo informativo: varía un 5-6 % entre ejecuciones por el enmascaramiento aleatorio"
+      "nombre": "Mapa de oclusión (servicio de explicabilidad)",
+      "tipo": "lista de parches + imagen",
+      "descripcion": "Δ = puntuación con el parche ocultado − puntuación original, por parche del espectrograma normalizado (ocultar = poner a la media del entrenamiento). Autoencoder: parches de 8 bandas × 0,32 s (256 en 10 s); ViT-Tiny: los 512 parches del modelo (16 × 16, 0,16 s)",
+      "rango": "Δ con signo",
+      "interpretacion": "en una alerta, Δ < 0 (azul) marca las zonas en que se apoya la anomalía y Δ > 0 (rojo) las que protegen la normalidad; describe la sensibilidad de la puntuación, no la causa física"
     }
   ],
   "metricas": [
     {
-      "nombre": "AUC Mahalanobis medio (48 combinaciones, test MIMII)",
-      "valor": "0,772 (fan 0,856; pump 0,875; slider 0,826; valve 0,531)",
-      "descripcion": "reports/table_auc_por_caso.csv y metrics.json de cada checkpoint",
-      "interpretacion": "buena separación en fan, pump y slider; en valve apenas mejor que el azar"
+      "nombre": "AUC medio del sistema servido (48 combinaciones, test MIMII)",
+      "valor": "0,817 (ventilador 0,839; bomba 0,875; corredera 0,869; válvula 0,683)",
+      "descripcion": "Autoencoder en ventilador, corredera y válvula; ViT-Tiny (Mahalanobis) en bomba. Tabla de resultados por caso del 41",
+      "interpretacion": "buena separación en ventilador, bomba y corredera; débil en válvula"
     },
     {
       "nombre": "Criterio de éxito FNR ≤ 10 %",
-      "valor": "48/48 combinaciones; FNR medio 0,091",
+      "valor": "48/48 combinaciones; FNR medio 0,083",
       "descripcion": "Umbral audit_fnr: el más alto que garantiza TPR ≥ 90 % en el test de cada combinación",
       "interpretacion": "se detectan al menos 9 de cada 10 anomalías en todas las combinaciones"
     },
     {
       "nombre": "Falsas alarmas al umbral de FNR ≤ 10 %",
-      "valor": "FPR medio 0,468 (valve 0,842, rango 0,74-0,93)",
+      "valor": "FPR medio 0,409 (ventilador 0,398; bomba 0,298; corredera 0,317; válvula 0,624)",
       "descripcion": "Coste operativo de priorizar la sensibilidad",
-      "interpretacion": "aproximadamente una de cada dos grabaciones normales genera alerta: sirve como triaje, no como sistema autónomo"
+      "interpretacion": "cerca de 4 de cada 10 grabaciones normales generan alerta (6 en válvula): sirve como triaje, no como sistema autónomo"
     },
     {
-      "nombre": "Referencia no desplegada: baseline (autoencoder FC)",
-      "valor": "AUC medio 0,800",
-      "descripcion": "Memoria v1.4: mejor media global; Audio-MAE se mantiene como modelo final por su ventaja en pump (0,875 frente a 0,811) y su escalabilidad",
-      "interpretacion": "para combinaciones de AUC bajo la memoria recomienda el baseline como alternativa"
+      "nombre": "Fidelidad de las explicaciones (caso de referencia del 42: ventilador id_00, 0 dB)",
+      "valor": "Autoencoder: fiel en los 4 cuadrantes TP/TN/FP/FN (p = 0,048). ViT-Tiny con Mahalanobis: fiel en TP, TN y FP (p = 0,048); FN no concluyente (p = 0,143)",
+      "descripcion": "Test Deletion/Insertion (AOPC) frente a 20 órdenes aleatorios, memoria del 42 v1.5, sección 8.5",
+      "interpretacion": "los mapas describen fielmente la puntuación que explican; no implican causalidad física"
     },
     {
-      "nombre": "Verificación tras la integración (2026-10-10)",
-      "valor": "22/22 golden cases; métricas de las 48 combinaciones recalculadas con el servicio sobre el test real (AUC medio 0,7720 idéntico, 48/48 con FNR ≤ 10 %); reentrenamiento real igual al original a 4 decimales",
-      "descripcion": "outputs/a41/verification_report.md, con el dataset MIMII completo y contra el endpoint HTTP real",
+      "nombre": "Verificación tras la integración (2026-12-17)",
+      "valor": "22/22 grabaciones de referencia (diferencia relativa ≤ 1,7e-6, etiquetas idénticas); características del autoencoder idénticas al código original; reentrenamiento real del autoencoder igual al original (AUC 0,686 frente a 0,684)",
+      "descripcion": "Contra el código entregado del 41, con audio real de MIMII",
       "interpretacion": "el servicio reproduce el código entregado"
+    },
+    {
+      "nombre": "Verificación de la explicabilidad tras la integración",
+      "valor": "Mapas idénticos a los entregados con el 42: autoencoder diferencia máx. 2,4e-7, ViT-Tiny 1,6e-5; correlación 1,000000",
+      "descripcion": "Mismos pesos y audios que las figuras de la memoria del 42",
+      "interpretacion": "el servicio aplica el método del 42"
     }
   ],
   "limitaciones": [
@@ -123,11 +143,11 @@
     },
     {
       "tipo": "Válvulas",
-      "descripcion": "AUC 0,46-0,60 y FPR 0,74-0,93 (sigue alto a +6 dB, con menos ruido). No se recomienda su uso autónomo para válvulas sin una segunda validación."
+      "descripcion": "AUC 0,51-0,86 y FPR medio 0,62 (0,28-0,86 según la combinación). No se recomienda su uso autónomo para válvulas sin una segunda validación."
     },
     {
       "tipo": "Muchas falsas alarmas",
-      "descripcion": "Para garantizar FNR ≤ 10 %, alrededor de la mitad de las grabaciones normales generan alerta. Es un sistema de triaje para concentrar las inspecciones."
+      "descripcion": "Para garantizar FNR ≤ 10 %, cerca del 41 % de las grabaciones normales generan alerta (62 % en válvula). Es un sistema de triaje para concentrar las inspecciones."
     },
     {
       "tipo": "Umbral heredado del benchmark",
@@ -138,20 +158,24 @@
       "descripcion": "El modelo asume que todo el audio de entrenamiento es normal; un fallo incipiente en esos datos invierte la detección sin aviso."
     },
     {
-      "tipo": "Reentrenamiento costoso",
-      "descripcion": "Repite el entrenamiento original desde cero: unos 10 minutos por combinación en GPU (9-10 min medidos en una RTX 2070 SUPER) y 1-1,5 h en CPU. No implementa la recalibración Mahalanobis sin reentrenar (subcomando calibrate) que la memoria recomienda para adaptar el modelo a planta."
+      "tipo": "Reentrenamiento",
+      "descripcion": "Repite el entrenamiento original desde cero. Autoencoder: unos 2 minutos por combinación en CPU (medido: 127 s y 1 GB de memoria). ViT-Tiny de bomba: unos 10 minutos por combinación en GPU y 1-1,5 h en CPU. No implementa la recalibración sin reentrenar (subcomando calibrate) que la memoria del 41 recomienda para adaptar el modelo a planta."
+    },
+    {
+      "tipo": "Explicabilidad post-hoc, no causal",
+      "descripcion": "El mapa de oclusión indica a qué zonas del espectrograma es sensible la puntuación, no que esa frecuencia proceda de una pieza averiada. Cada mapa explica una sola puntuación: un mapa del autoencoder no se traslada al ViT-Tiny ni al revés. El ViT-Tiny necesita 513 pasadas del modelo por explicación (20-60 s en CPU); el autoencoder, menos de 1 s."
     }
   ],
-  "fichero_nombre": "22 grabaciones WAV de MIMII (data/raw/MIMII Dataset/-6_dB_fan/id_00/{normal,abnormal}/00000000-00000010.wav), puntuadas con el modelo fan/id_00/0_dB",
-  "fichero_registros": "22 grabaciones de unos 10 s (11 normales y 11 anómalas); valores esperados en inbox/a41/manifest.yaml (golden_cases)",
-  "fichero_resultado": "22/22 dentro de tolerancia contra el endpoint real (maha_score con diferencia ≤ 2,8e-4, etiquetas idénticas): recall 1,0 y FPR 0,818 con el umbral 6,6067 (9 falsas alarmas esperadas en 11 normales)",
-  "observaciones_tecnicas": "Inferencia en CPU o GPU (en GPU, maha_score difiere hasta 1,7e-4 relativo de CPU). En GPU el reentrenamiento usa autocast bf16, como el original. Carga perezosa con caché LRU de combinaciones (las 48 ocupan unos 2 GB). Entorno del equipo de IA: torch 2.4.1, librosa 0.11.0, soundfile 0.13.1, numpy 1.24.4. maha_score varía ≤ 6e-7 entre ejecuciones porque el encoder baraja parches incluso sin enmascarar; mse_score varía un 5-6 %. Monitorización recomendada por la memoria: recalibrar y valorar reentrenamiento si la mediana o el percentil 95 de los scores sobre periodos normales se desplaza de forma sostenida, o si la tasa de alertas en periodos nominales se duplica.",
+  "fichero_nombre": "22 grabaciones WAV de MIMII (ventilador id_00, 0 dB: abnormal/00000000-00000010 y normal/00000909-00000919), puntuadas con el autoencoder de ventilador id_00 0 dB",
+  "fichero_registros": "22 grabaciones de unos 10 s (11 anómalas y 11 normales del conjunto de test)",
+  "fichero_resultado": "22/22 dentro de tolerancia (puntuación con diferencia relativa ≤ 1,7e-6, etiquetas idénticas): las 11 anomalías detectadas y 8 de las 11 normales marcadas con el umbral 0,2844, el punto de operación esperado de esta combinación (FPR 0,73 en test, la más difícil de ventilador)",
+  "observaciones_tecnicas": "Inferencia en CPU o GPU; el autoencoder no necesita GPU. Carga perezosa con caché LRU de combinaciones. Un único servicio (MODEL=ml41-meat-curing-machinery-acoustic-anomaly) sirve el modelo de cada máquina del caso de uso 41, y el servicio de explicabilidad aplica el método del caso de uso 42 a esos mismos pesos. Los estadísticos de normalización del autoencoder no venían en la entrega y se reconstruyen con el código del 41, igual que hace el 42 (resultan idénticos). Para ventilador id_00 0 dB se sirven los pesos entregados con el 41 (AUC 0,684), no los del 42 (0,640). Entorno del equipo de IA: torch 2.4.1, librosa 0.11.0, soundfile 0.13.1, numpy 1.24.4. Monitorización recomendada: recalibrar y valorar reentrenamiento si la mediana o el percentil 95 de las puntuaciones en periodos normales se desplaza de forma sostenida, o si la tasa de alertas en periodos nominales se duplica.",
   "que_no_responde": "No te dice qué pieza falla ni por qué: indica si el sonido de la máquina se aleja de su funcionamiento normal.",
   "entradas_contexto": "Necesitas una grabación de unos 10 segundos del sonido de la máquina y saber qué equipo es: tipo, unidad y en qué nivel de ruido de fondo trabaja.",
-  "ejemplo_interpretacion": "Si para el ventilador id_00 en la configuración de 0 dB el servicio devuelve una distancia de 8,2 con umbral 6,61 y etiqueta 1, el sonido se ha alejado de lo normal y conviene programar una inspección. Con una distancia de 4,0 la etiqueta sería 0 y la máquina suena como en funcionamiento normal.",
-  "margen_error": "Está calibrado para no dejar pasar más de 1 de cada 10 averías en las pruebas de laboratorio. El precio es que alrededor de la mitad de las grabaciones de máquinas sanas también dan alerta, y en las válvulas muchas más. Una alerta significa revisar, no avería confirmada.",
+  "ejemplo_interpretacion": "Si para el ventilador id_00 en la configuración de 0 dB el servicio devuelve una puntuación de 0,553 con umbral 0,284 y etiqueta 1, el sonido se ha alejado de lo normal y conviene programar una inspección; el mapa de oclusión muestra en qué momentos y frecuencias se apoya la alerta. Con una puntuación de 0,277 la etiqueta sería 0 y la máquina suena como en funcionamiento normal.",
+  "margen_error": "Está calibrado para no dejar pasar más de 1 de cada 10 averías en las pruebas de laboratorio. El precio es que cerca de 4 de cada 10 grabaciones de máquinas sanas también dan alerta, y en las válvulas unas 6. Una alerta significa revisar, no avería confirmada.",
   "revisar_manualmente": [
-    "Cualquier alerta en una válvula: el modelo apenas distingue sus fallos.",
+    "Cualquier alerta en una válvula: el modelo distingue mal sus fallos y da muchas falsas alarmas.",
     "Equipos nuevos, recién reparados o con cambios de carga: su sonido normal puede haber cambiado.",
     "Grabaciones mucho más cortas o largas de 10 segundos, o hechas desde otra posición del micrófono.",
     "Un aumento sostenido de alertas en periodos en que la máquina funciona bien: puede ser deriva y conviene recalibrar."
@@ -172,27 +196,36 @@
     {
       "kpi": "Distinguir sonido normal de anómalo",
       "valor_umbral": "AUC claramente por encima de 0,5",
-      "descripcion": "CUMPLE en ventilador, bomba y corredera (0,83-0,88 de media); NO en válvula (0,53)."
+      "descripcion": "CUMPLE en ventilador, bomba y corredera (0,84-0,88 de media); débil en válvula (0,68)."
     },
     {
       "kpi": "Falsas alarmas asumibles",
       "valor_umbral": "que no saturen al equipo de mantenimiento",
-      "descripcion": "Alrededor de una alerta por cada dos grabaciones normales: apto como triaje, no para funcionamiento autónomo."
+      "descripcion": "Cerca de 4 alertas por cada 10 grabaciones normales: apto como triaje, no para funcionamiento autónomo."
+    },
+    {
+      "kpi": "Explicaciones fieles",
+      "valor_umbral": "mapas fieles a la puntuación (p < 0,05)",
+      "descripcion": "CUMPLE en el caso de referencia: autoencoder en los 4 cuadrantes; ViT-Tiny en TP, TN y FP."
     }
   ],
-
   "uso_plataforma": {
-    "intro": "Además de la puntuación de anomalía y el umbral, la plataforma permite revisar explicaciones del audio y comprobaciones externas de los datos. Son servicios complementarios a las salidas nativas de AudioMAE.",
+    "intro": "Un único servicio (modelo 41) devuelve el resultado de cada grabación, y la plataforma añade la explicabilidad del caso de uso 42 y una comprobación de datos fuera de distribución.",
     "filas": [
       {
-        "campo": "Regiones de tiempo y frecuencia",
-        "tipo": "Servicio de explicabilidad",
-        "uso": "Ayudan a localizar partes del audio relevantes para el resultado cuando la explicación está disponible."
+        "campo": "model_type / score_type",
+        "tipo": "Texto",
+        "uso": "Modelo que ha puntuado la grabación (autoencoder o ViT-Tiny) y escala de anomaly_score. La vista de resultados escala cada combinación por separado."
       },
       {
-        "campo": "Mapa por oclusión",
+        "campo": "anomaly_score / threshold_used / predicted_label",
+        "tipo": "Número / número / 0-1",
+        "uso": "Puntuación frente al umbral de la combinación y resultado Normal/Anómalo. En batch, las grabaciones se ordenan por puntuación dentro de cada combinación."
+      },
+      {
+        "campo": "Mapa de oclusión",
         "tipo": "Servicio de explicabilidad",
-        "uso": "Muestra cómo cambia el resultado al ocultar regiones del audio. No es un mapa Grad-CAM ni identifica por sí solo una pieza averiada."
+        "uso": "Espectrograma con el Δ de cada parche (azul: la anomalía se apoya en él; rojo: protege la normalidad) y la lista de parches más influyentes. En batch se explica la primera grabación sin error."
       },
       {
         "campo": "Datos fuera de distribución",
@@ -200,6 +233,6 @@
         "uso": "Compara las características de entrada con una referencia. Un aviso requiere revisar el audio y sus condiciones de captura."
       }
     ],
-    "nota": "Estas ayudas no sustituyen la inspección técnica. Su disponibilidad depende de los servicios de interpretación y monitorización y no cambia el alcance de máquinas y unidades admitidas por el modelo."
+    "nota": "La explicabilidad describe en qué se apoya la puntuación; no cambia el resultado ni identifica por sí sola la pieza averiada, y no sustituye la inspección técnica."
   }
 }

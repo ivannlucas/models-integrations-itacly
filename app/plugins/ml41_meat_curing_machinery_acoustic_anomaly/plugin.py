@@ -1,8 +1,11 @@
-"""Ml41MeatCuringMachineryAcousticAnomalyPlugin — Audio-MAE (ViT-Tiny) acoustic anomaly
-detection for curing-chamber machinery (fan/pump/slider/valve), MIMII-based.
+"""Ml41MeatCuringMachineryAcousticAnomalyPlugin — acoustic anomaly detection for
+curing-chamber machinery (fan/pump/slider/valve), MIMII-based.
 
-See inbox/a41/manifest.yaml for the full provenance of every design decision referenced
-in comments below (architecture per machine, thresholds, golden cases, known_issues).
+Each machine is served by its final model (Entregable 42 v1.5, see constants.MODEL_BY_MACHINE):
+the baseline autoencoder (mean reconstruction MSE) for fan, slider and valve, and the Audio-MAE
+ViT-Tiny (Mahalanobis distance of its CLS embedding) for pump. See inbox/a41/manifest.yaml for
+the full provenance of every design decision referenced in comments below (architecture per
+machine, thresholds, golden cases, known_issues).
 """
 from __future__ import annotations
 
@@ -35,15 +38,29 @@ from app.domain.services.mlflow_artifacts import (
 from app.domain.services.plugin_runtime import PluginRuntimeMixin
 from app.infrastructure.archive import safe_extract_zip
 from app.infrastructure.artifact_store import local_file_path
+from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.baseline import (
+    audio_base64_to_baseline_logmel,
+    baseline_features,
+    baseline_logmel,
+    baseline_score,
+    train_baseline,
+)
 from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.constants import (
     ARTIFACT_FOLDER_NAME,
     ARCHITECTURE_BY_MACHINE,
+    BASELINE_CHECKPOINT_FILENAME,
+    BASELINE_STATS_FILENAME,
+    BASELINE_TRAIN_FILE_RATIO,
+    BASELINE_TRAINING,
     CHECKPOINT_FILENAME,
     MACHINE_IDS,
     MACHINES,
     MAHA_STATS_FILENAME,
     METRICS_REPORTED,
+    MODEL_BASELINE,
+    MODEL_BY_MACHINE,
     MODEL_ID,
+    MODEL_VIT_TINY,
     SNRS,
     TRAINING_COMMON,
     TRAINING_HYPERPARAMS_BY_MACHINE,
@@ -62,7 +79,6 @@ from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.mlflow_utils import
 )
 from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.model_loader import (
     CheckpointCache,
-    LoadedCombination,
     artifacts_available,
     build_model,
     ensure_artifacts_downloaded,
@@ -85,6 +101,8 @@ from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.train_dto import (
     TrainResponse,
 )
 from app.plugins.ml41_meat_curing_machinery_acoustic_anomaly.trainer import (
+    compute_threshold_audit_fnr,
+    error_rates,
     evaluate_against_abnormal,
     fine_tune,
 )
@@ -209,7 +227,7 @@ def _score_abnormal(fitted: _FittedCombination, combo_root: Path) -> tuple[dict,
 def _stage_combination(
     combo_upload_dir: Path, combo: tuple, fitted: _FittedCombination, threshold: float | None
 ) -> None:
-    """Write best.pth + maha_stats.npz of a retrained combination for the MLflow upload."""
+    """Write best.pth + maha_stats.npz of a retrained ViT-Tiny combination for the MLflow upload."""
     machine, machine_id, snr, _combo_root = combo
     combo_upload_dir.mkdir(parents=True, exist_ok=True)
     norm_mean, norm_std = fitted.norm
@@ -232,8 +250,49 @@ def _stage_combination(
     )
 
 
+def _evaluate_baseline(fitted: dict, test_normal: list[Path], combo_root: Path,
+                       device) -> dict | None:
+    """evaluate_baseline + the audit_fnr metrics of the original, if abnormal clips were given.
+
+    As in the original evaluation (and in reports/table_auc_por_caso.csv), the normal side is the
+    last 10 % of the sorted normal clips, never seen in training. None without abnormal clips.
+    """
+    abnormal_wavs = sorted((combo_root / "abnormal").glob("*.wav")) if (
+        combo_root / "abnormal").is_dir() else []
+    if not abnormal_wavs:
+        return None
+
+    def scores(wavs: list[Path]) -> np.ndarray:
+        return np.array([baseline_score(fitted["model"], feats, fitted["mean"], fitted["std"],
+                                        device) for feats in baseline_features(wavs)])
+
+    from sklearn.metrics import roc_auc_score  # pylint: disable=import-outside-toplevel
+
+    normal_scores, abnormal_scores = scores(test_normal), scores(abnormal_wavs)
+    y_true = np.r_[np.zeros(len(normal_scores)), np.ones(len(abnormal_scores))]
+    all_scores = np.r_[normal_scores, abnormal_scores]
+    threshold = compute_threshold_audit_fnr(normal_scores, abnormal_scores)
+    fnr, fpr, recall = error_rates(y_true, all_scores >= threshold)
+    return {
+        "auc_mse": float(roc_auc_score(y_true, all_scores)), "threshold": threshold,
+        "fnr": fnr, "fpr": fpr, "recall": recall, "n_abnormal_samples": len(abnormal_wavs),
+    }
+
+
+def _stage_baseline(combo_upload_dir: Path, fitted: dict, threshold: float | None) -> None:
+    """Write baseline.pth + baseline_stats.npz of a retrained baseline for the MLflow upload."""
+    combo_upload_dir.mkdir(parents=True, exist_ok=True)
+    torch.save(
+        # Explicit None means retrained but uncalibrated (see _stage_combination).
+        {"model_state_dict": fitted["model"].state_dict(), "threshold": threshold},
+        combo_upload_dir / BASELINE_CHECKPOINT_FILENAME,
+    )
+    np.savez(combo_upload_dir / BASELINE_STATS_FILENAME, mean=fitted["mean"], std=fitted["std"],
+             n_train=fitted["n_train"], n_val=fitted["n_val"])
+
+
 class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPluginPort):
-    """Acoustic anomaly detection on curing machinery (AudioMAE + Mahalanobis score)."""
+    """Acoustic anomaly detection on curing machinery (baseline autoencoder / Audio-MAE)."""
 
     def __init__(self) -> None:
         self._device: torch.device | None = None
@@ -266,15 +325,9 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
 
     @staticmethod
     def _as_dict(loaded) -> dict:
-        """Normalize a LoadedCombination (local/cached) or plain dict (from MLflow) to a dict."""
-        if isinstance(loaded, LoadedCombination):
-            return {
-                "model": loaded.model, "norm_mean": loaded.norm_mean, "norm_std": loaded.norm_std,
-                "maha_mean": loaded.maha_mean, "maha_inv_cov": loaded.maha_inv_cov,
-                "maha_pca": loaded.maha_pca, "device": loaded.device,
-                "threshold": loaded.threshold,
-            }
-        return loaded
+        """Normalize a LoadedCombination/LoadedBaseline (local/cached) or a plain dict (from
+        MLflow) to a dict; "model_type" says which of the two models it holds."""
+        return loaded if isinstance(loaded, dict) else dict(vars(loaded))
 
     def _prediction_threshold(self, loaded, override: float | None = None) -> float:
         """Use the selected model's calibration, or an explicit inline override."""
@@ -290,20 +343,43 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
             )
         return float(value)
 
-    def _score_spectrogram(self, loaded, spec_raw: np.ndarray) -> tuple[float, float]:
-        """Given a raw (unnormalized) log-Mel spectrogram, return (mse_score, maha_score)."""
-        ctx = self._as_dict(loaded)
-        spec_norm = normalize_logmel(spec_raw, ctx["norm_mean"], ctx["norm_std"])
+    @staticmethod
+    def _score_features(ctx: dict, features: np.ndarray) -> float:
+        """anomaly_score of one clip from its model's raw features (see _features)."""
+        if ctx["model_type"] == MODEL_BASELINE:
+            return baseline_score(ctx["model"], features, ctx["mean"], ctx["std"], ctx["device"])
+        spec_norm = normalize_logmel(features, ctx["norm_mean"], ctx["norm_std"])
         tensor = torch.from_numpy(spec_norm).float().unsqueeze(0)  # (1, 1, n_mels, target_frames)
-
-        mse_score = run_inference_single(ctx["model"], tensor, ctx["device"])
         embedding = get_cls_embedding_single(ctx["model"], tensor, ctx["device"])
-        maha = mahalanobis_score(embedding, ctx["maha_mean"], ctx["maha_inv_cov"], ctx["maha_pca"])
-        return mse_score, maha
+        return mahalanobis_score(
+            embedding, ctx["maha_mean"], ctx["maha_inv_cov"], ctx["maha_pca"]
+        )
+
+    @staticmethod
+    def _features(model_type: str, *, wav_path: str | None = None,
+                  audio_base64: str | None = None) -> np.ndarray:
+        """Each model's own preprocessing: the baseline's (T, 64) log-Mel frames or the
+        Audio-MAE's (1, 128, 1024) log-Mel spectrogram (both unnormalized)."""
+        if model_type == MODEL_BASELINE:
+            if audio_base64 is not None:
+                return audio_base64_to_baseline_logmel(audio_base64)
+            return baseline_logmel(wav_path)
+        if audio_base64 is not None:
+            return audio_base64_to_logmel(audio_base64)
+        return wav_to_logmel(wav_path)
+
+    def _result(self, combo: tuple[str, str, str], ctx: dict, anomaly_score: float,
+                threshold: float) -> dict:
+        """The response dict of one scored clip."""
+        machine, machine_id, snr = combo
+        return build_inline_result(
+            model_id=MODEL_ID, machine=machine, machine_id=machine_id, snr=snr,
+            model_type=ctx["model_type"], anomaly_score=anomaly_score, threshold=threshold,
+        )
 
     def _resolve_combination(self, machine: str, machine_id: str, snr: str, mlflow_run_id: str):
         """Return (loaded_combination, temp_dir_or_None). loaded_combination is either a
-        LoadedCombination (local/cached) or a plain dict (from MLflow)."""
+        LoadedCombination/LoadedBaseline (local/cached) or a plain dict (from MLflow)."""
         if mlflow_run_id:
             downloaded = download_user_model_from_mlflow(mlflow_run_id)
             if downloaded:
@@ -340,15 +416,15 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
         machine, machine_id, snr = features["machine"], features["machine_id"], features["snr"]
         loaded, temp_dir = self._resolve_combination(machine, machine_id, snr, mlflow_run_id)
         with removing_dir(temp_dir):
-            threshold_used = self._prediction_threshold(loaded, threshold)
-            spec_raw = audio_base64_to_logmel(features["audio_base64"])
-            mse_score, maha = self._score_spectrogram(loaded, spec_raw)
+            ctx = self._as_dict(loaded)
+            threshold_used = self._prediction_threshold(ctx, threshold)
+            clip = self._features(ctx["model_type"], audio_base64=features["audio_base64"])
+            score = self._score_features(ctx, clip)
 
             self._record()
-            return PredictInlineResponse(**build_inline_result(
-                model_id=MODEL_ID, machine=machine, machine_id=machine_id, snr=snr,
-                mse_score=mse_score, maha_score=maha, threshold=threshold_used,
-            ))
+            return PredictInlineResponse(
+                **self._result((machine, machine_id, snr), ctx, score, threshold_used)
+            )
 
     # ── predict_batch ────────────────────────────────────────────────────────
 
@@ -390,13 +466,12 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
             raise InvalidAudioError(f"Referenced WAV not found in ZIP: {filename}")
         loaded, temp_dir = self._resolve_combination(machine, machine_id, snr, mlflow_run_id)
         with removing_dir(temp_dir):
-            threshold_used = self._prediction_threshold(loaded, threshold)
-            mse_score, maha = self._score_spectrogram(loaded, wav_to_logmel(str(wav_path)))
+            ctx = self._as_dict(loaded)
+            threshold_used = self._prediction_threshold(ctx, threshold)
+            score = self._score_features(ctx, self._features(ctx["model_type"],
+                                                             wav_path=str(wav_path)))
             return {
-                **build_inline_result(
-                    model_id=MODEL_ID, machine=machine, machine_id=machine_id, snr=snr,
-                    mse_score=mse_score, maha_score=maha, threshold=threshold_used,
-                ),
+                **self._result((machine, machine_id, snr), ctx, score, threshold_used),
                 "filename": filename,
             }
 
@@ -410,8 +485,9 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
         full auc/fnr/fpr/recall/threshold metrics are computed for that combination — see
         train_dto.py).
 
-        Each combination is trained from scratch with the AI team's procedure
-        (trainer.py::run_training, see _train_one_combination), and the retrained
+        Each combination is trained from scratch with the AI team's procedure for its machine's
+        final model: train_baseline (baseline_ae.py) for fan/slider/valve, trainer.py::run_training
+        for the pump's ViT-Tiny (see _train_one_combination). The retrained
         combinations live only in their own MLflow run (artifact_path="model", laid out as
         {machine}/{machine_id}/{snr}/ so mlflow_utils can rebuild them with that
         mlflow_run_id). The served base checkpoints, their local copy and the in-memory
@@ -472,8 +548,10 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
         self, combo: tuple, tracker: BaseMLflowTracker, staging_dir: Path
     ) -> CombinationTrainMetrics:
         """Train, evaluate and stage one ``(machine, machine_id, snr, combo_root)`` combination
-        (mirrors trainer.py::run_training)."""
+        (mirrors trainer.py::run_training, or train_baseline for a baseline machine)."""
         machine, machine_id, snr, combo_root = combo
+        if MODEL_BY_MACHINE[machine] == MODEL_BASELINE:
+            return self._train_baseline_combination(combo, tracker, staging_dir)
         fitted = self._fit_new_model(combo, tracker)
 
         metrics_kwargs = {
@@ -498,7 +576,50 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
             staging_dir / machine / machine_id / snr, combo, fitted,
             metrics_kwargs.get("threshold"),
         )
-        return CombinationTrainMetrics(**metrics_kwargs)
+        return CombinationTrainMetrics(model_type=MODEL_VIT_TINY, **metrics_kwargs)
+
+    def _train_baseline_combination(
+        self, combo: tuple, tracker: BaseMLflowTracker, staging_dir: Path
+    ) -> CombinationTrainMetrics:
+        """train_baseline + evaluate_baseline of the original on one combination's clips.
+
+        Protocol of preprocess_baseline.py: the sorted normal clips are split by file, the first
+        90 % to train (train_baseline splits their frames again 90/10 to fit/validate) and the
+        last 10 % to the evaluation's normal side.
+        """
+        machine, machine_id, snr, combo_root = combo
+        normal_wavs = sorted((combo_root / "normal").glob("*.wav"))
+        n_train_files = int(len(normal_wavs) * BASELINE_TRAIN_FILE_RATIO)
+        if n_train_files < 1:
+            raise ValueError(
+                f"{machine}/{machine_id}/{snr}: {len(normal_wavs)} clip(s) normal(es) no bastan. "
+                "El baseline entrena con el 90 % inicial de los clips normales y evalúa con el "
+                "10 % restante: hacen falta al menos 2."
+            )
+        device = self._device or _safe_device()
+        logger.info("Training baseline %s/%s/%s from scratch (original procedure)",
+                    machine, machine_id, snr)
+        tracker.log_params({f"{machine}_{machine_id}_{snr}_{k}": v
+                            for k, v in BASELINE_TRAINING.items()})
+        fitted = train_baseline(baseline_features(normal_wavs[:n_train_files]), device,
+                                TRAINING_COMMON["seed"])
+
+        metrics_kwargs = {
+            "machine": machine, "machine_id": machine_id, "snr": snr,
+            "best_val_loss": round(fitted["best_val_loss"], 6),
+            "n_train": fitted["n_train"], "n_val": fitted["n_val"],
+        }
+        evaluation = _evaluate_baseline(fitted, normal_wavs[n_train_files:], combo_root, device)
+        if evaluation is not None:
+            metrics_kwargs.update(evaluation)
+            tracker.log_metrics({f"{machine}_{machine_id}_{snr}_{k}": v
+                                 for k, v in evaluation.items() if k != "n_abnormal_samples"})
+        tracker.log_metrics(
+            {f"{machine}_{machine_id}_{snr}_best_val_loss": fitted["best_val_loss"]}
+        )
+        _stage_baseline(staging_dir / machine / machine_id / snr, fitted,
+                        metrics_kwargs.get("threshold"))
+        return CombinationTrainMetrics(model_type=MODEL_BASELINE, **metrics_kwargs)
 
     def _fit_new_model(self, combo: tuple, tracker: BaseMLflowTracker) -> _FittedCombination:
         """Train a NEW model for ``combo`` with the original procedure.
@@ -537,10 +658,12 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
             model_name=MODEL_ID,
             version=VERSION,
             description=(
-                "Detección de anomalías acústicas (Audio-MAE ViT-Tiny) en maquinaria de "
-                "curado de embutidos: 48 combinaciones fan/pump/slider/valve × 4 unidades × "
-                "3 niveles de ruido (dataset MIMII). Score de decisión: distancia de "
-                "Mahalanobis en el espacio latente CLS proyectado por PCA."
+                "Detección de anomalías acústicas en maquinaria de curado de embutidos: 48 "
+                "combinaciones fan/pump/slider/valve × 4 unidades × 3 niveles de ruido (dataset "
+                "MIMII), cada una con el modelo final de su máquina (Entregable 42 v1.5). "
+                "Ventilador, deslizador y válvula: autoencoder baseline, score = error medio de "
+                "reconstrucción. Bomba: Audio-MAE ViT-Tiny, score = distancia de Mahalanobis "
+                "en su espacio latente CLS proyectado por PCA."
             ),
             task_type="anomaly_detection_audio",
             framework="pytorch",
@@ -561,14 +684,21 @@ class Ml41MeatCuringMachineryAcousticAnomalyPlugin(PluginRuntimeMixin, ModelPlug
             ],
             outputs=[
                 OutputField(
-                    name="mse_score",
-                    type="float",
-                    description="Error de reconstrucción (informativo, no determinista)",
+                    name="model_type",
+                    type="str",
+                    description=(
+                        "baseline_autoencoder (fan/slider/valve) | audio_mae_vit_tiny (pump)"
+                    ),
                 ),
                 OutputField(
-                    name="maha_score",
+                    name="score_type",
+                    type="str",
+                    description="reconstruction_mse (baseline) | mahalanobis (ViT-Tiny)",
+                ),
+                OutputField(
+                    name="anomaly_score",
                     type="float",
-                    description="Distancia de Mahalanobis (señal de decisión, determinista)",
+                    description="Score de anomalía (señal de decisión, determinista)",
                 ),
                 OutputField(name="predicted_label", type="int", description="0=normal, 1=anómalo"),
                 OutputField(

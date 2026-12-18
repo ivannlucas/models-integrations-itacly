@@ -1,11 +1,11 @@
-"""Inference on a loaded AudioMAE checkpoint: MSE reconstruction score + Mahalanobis
-distance in the (PCA-projected) CLS-embedding latent space.
+"""Inference on a loaded AudioMAE (ViT-Tiny, the pump's model) checkpoint: MSE reconstruction
+score + Mahalanobis distance in the (PCA-projected) CLS-embedding latent space.
 
 Ported from inbox/a41/codigo/src/predict/predictor.py. run_inference() intentionally
 does NOT fix a random seed for the masking used in the MSE score — this matches the
 original code exactly and is documented in manifest.yaml as a known, expected source of
-run-to-run variance (~5-6%) in mse_score. maha_score is deterministic and is the actual
-production decision signal (see manifest.yaml outputs.predict_inline).
+run-to-run variance (~5-6%) in the MSE. Only training reports it (auc_mse): predictions return
+the deterministic Mahalanobis distance, the production decision signal, as anomaly_score.
 """
 from __future__ import annotations
 

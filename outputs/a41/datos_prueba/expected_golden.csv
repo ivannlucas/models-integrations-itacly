@@ -1,23 +1,23 @@
-id,filename,machine,machine_id,snr,true_label,esperado_maha_score,esperado_predicted_label,esperado_threshold_used,nota
-caso_001,abnormal/00000000.wav,fan,id_00,0_dB,1,15.216082572937012,1,6.6067,
-caso_002,abnormal/00000001.wav,fan,id_00,0_dB,1,12.205583572387695,1,6.6067,
-caso_003,abnormal/00000002.wav,fan,id_00,0_dB,1,9.35803508758545,1,6.6067,
-caso_004,abnormal/00000003.wav,fan,id_00,0_dB,1,8.290242195129395,1,6.6067,
-caso_005,abnormal/00000004.wav,fan,id_00,0_dB,1,16.240764617919922,1,6.6067,
-caso_006,abnormal/00000005.wav,fan,id_00,0_dB,1,10.30270767211914,1,6.6067,
-caso_007,abnormal/00000006.wav,fan,id_00,0_dB,1,6.784762382507324,1,6.6067,
-caso_008,abnormal/00000007.wav,fan,id_00,0_dB,1,9.726583480834961,1,6.6067,
-caso_009,abnormal/00000008.wav,fan,id_00,0_dB,1,6.891941070556641,1,6.6067,
-caso_010,abnormal/00000009.wav,fan,id_00,0_dB,1,13.687139511108398,1,6.6067,
-caso_011,abnormal/00000010.wav,fan,id_00,0_dB,1,13.250008583068848,1,6.6067,
-caso_012,normal/00000000.wav,fan,id_00,0_dB,0,6.128852844238281,0,6.6067,
-caso_013,normal/00000001.wav,fan,id_00,0_dB,0,12.849665641784668,1,6.6067,"Falso positivo esperado — coherente con FPR=0.6798 documentado para esta combinación, no es un bug del plugin."
-caso_014,normal/00000002.wav,fan,id_00,0_dB,0,5.972254753112793,0,6.6067,
-caso_015,normal/00000003.wav,fan,id_00,0_dB,0,12.309003829956055,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_016,normal/00000004.wav,fan,id_00,0_dB,0,10.719429016113281,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_017,normal/00000005.wav,fan,id_00,0_dB,0,11.65042495727539,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_018,normal/00000006.wav,fan,id_00,0_dB,0,8.38780403137207,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_019,normal/00000007.wav,fan,id_00,0_dB,0,8.50153923034668,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_020,normal/00000008.wav,fan,id_00,0_dB,0,17.239173889160156,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_021,normal/00000009.wav,fan,id_00,0_dB,0,11.004780769348145,1,6.6067,Falso positivo esperado — ver caso_013.
-caso_022,normal/00000010.wav,fan,id_00,0_dB,0,10.049200057983398,1,6.6067,Falso positivo esperado — ver caso_013.
+id,filename,machine,machine_id,snr,true_label,esperado_model_type,esperado_anomaly_score,esperado_predicted_label,esperado_threshold_used,nota
+caso_001,abnormal/00000000.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.5534037351608276,1,0.2844,
+caso_002,abnormal/00000001.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.5233354568481445,1,0.2844,
+caso_003,abnormal/00000002.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.5135931372642517,1,0.2844,
+caso_004,abnormal/00000003.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.47206783294677734,1,0.2844,
+caso_005,abnormal/00000004.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.2910737097263336,1,0.2844,
+caso_006,abnormal/00000005.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.3760751187801361,1,0.2844,
+caso_007,abnormal/00000006.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.3436519205570221,1,0.2844,
+caso_008,abnormal/00000007.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.3500623404979706,1,0.2844,
+caso_009,abnormal/00000008.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.38256165385246277,1,0.2844,
+caso_010,abnormal/00000009.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.31388893723487854,1,0.2844,
+caso_011,abnormal/00000010.wav,fan,id_00,0_dB,1,baseline_autoencoder,0.39713555574417114,1,0.2844,
+caso_012,normal/00000909.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.28895193338394165,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_013,normal/00000910.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.2833644151687622,0,0.2844,"Normal correcto, a un 0,37 % por debajo del umbral 0.2844."
+caso_014,normal/00000911.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.29724550247192383,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_015,normal/00000912.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.32200559973716736,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_016,normal/00000913.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.3427360951900482,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_017,normal/00000914.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.35788676142692566,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_018,normal/00000915.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.27680861949920654,0,0.2844,
+caso_019,normal/00000916.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.26175233721733093,0,0.2844,
+caso_020,normal/00000917.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.2932341694831848,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_021,normal/00000918.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.3810696005821228,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+caso_022,normal/00000919.wav,fan,id_00,0_dB,0,baseline_autoencoder,0.3101522624492645,1,0.2844,"Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."

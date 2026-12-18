@@ -201,8 +201,12 @@ def compute_threshold_audit_fnr(
     return float(thresholds[valid[0]])
 
 
-def _error_rates(tn, fp, fn, tp) -> tuple[float, float, float]:
-    """(fnr, fpr, recall) from the binary confusion matrix counts (1 = anomalous)."""
+def error_rates(y_true: np.ndarray, predicted: np.ndarray) -> tuple[float, float, float]:
+    """(fnr, fpr, recall) of binary predictions (1 = anomalous)."""
+    from sklearn.metrics import confusion_matrix  # pylint: disable=import-outside-toplevel
+
+    tn, fp, fn, tp = confusion_matrix(y_true, np.asarray(predicted).astype(int),
+                                      labels=[0, 1]).ravel()
     fnr = float(fn / (fn + tp)) if (fn + tp) else 0.0
     fpr = float(fp / (fp + tn)) if (fp + tn) else 0.0
     recall = float(tp / (tp + fn)) if (tp + fn) else 0.0
@@ -217,8 +221,7 @@ def evaluate_against_abnormal(
 ) -> dict:
     """Compute auc_mse, auc_maha, threshold, fnr, fpr, recall — only called when abnormal
     audio was provided for a combination (see train_dto.py docstring)."""
-    # pylint: disable-next=import-outside-toplevel
-    from sklearn.metrics import confusion_matrix, roc_auc_score
+    from sklearn.metrics import roc_auc_score  # pylint: disable=import-outside-toplevel
 
     y_true = np.concatenate([np.zeros(len(normal_maha)), np.ones(len(abnormal_maha))])
     maha_scores = np.concatenate([normal_maha, abnormal_maha])
@@ -228,9 +231,7 @@ def evaluate_against_abnormal(
     auc_mse = float(roc_auc_score(y_true, mse_scores))
     threshold = compute_threshold_audit_fnr(normal_maha, abnormal_maha)
 
-    fnr, fpr, recall = _error_rates(
-        *confusion_matrix(y_true, (maha_scores >= threshold).astype(int)).ravel()
-    )
+    fnr, fpr, recall = error_rates(y_true, maha_scores >= threshold)
 
     return {
         "auc_mse": auc_mse, "auc_maha": auc_maha, "threshold": threshold,

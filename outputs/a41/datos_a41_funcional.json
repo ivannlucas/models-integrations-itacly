@@ -1,9 +1,9 @@
 {
-  "model_id": "a41",
-  "model_slug": "meat-curing-machinery-acoustic-anomaly",
+  "model_id": "a41 + a42",
+  "model_slug": "meat-curing-machinery-acoustic-anomaly-xai",
   "fecha": "Diciembre 2026",
   "model_key": "ml41-meat-curing-machinery-acoustic-anomaly",
-  "version": "1.0.0 (memoria v1.4)",
+  "version": "1.4 (entrega IA, caso de uso 41) · 1.5 (entrega IA, caso de uso 42) · plugin 1.0.0",
   "que_no_responde": "No te dice qué pieza falla ni por qué: indica si el sonido de la máquina se aleja de su funcionamiento normal.",
   "entradas_contexto": "Necesitas una grabación de unos 10 segundos del sonido de la máquina y saber qué equipo es: tipo, unidad y en qué nivel de ruido de fondo trabaja.",
   "kpis": [
@@ -15,32 +15,37 @@
     {
       "kpi": "Distinguir sonido normal de anómalo",
       "valor_umbral": "AUC claramente por encima de 0,5",
-      "descripcion": "CUMPLE en ventilador, bomba y corredera (0,83-0,88 de media); NO en válvula (0,53)."
+      "descripcion": "CUMPLE en ventilador, bomba y corredera (0,84-0,88 de media); débil en válvula (0,68)."
     },
     {
       "kpi": "Falsas alarmas asumibles",
       "valor_umbral": "que no saturen al equipo de mantenimiento",
-      "descripcion": "Alrededor de una alerta por cada dos grabaciones normales: apto como triaje, no para funcionamiento autónomo."
+      "descripcion": "Cerca de 4 alertas por cada 10 grabaciones normales: apto como triaje, no para funcionamiento autónomo."
+    },
+    {
+      "kpi": "Explicaciones fiables",
+      "valor_umbral": "el mapa refleja de verdad en qué se apoya la puntuación",
+      "descripcion": "CUMPLE en las pruebas de referencia."
     }
   ],
-  "ejemplo_interpretacion": "Si para el ventilador id_00 en la configuración de 0 dB el servicio devuelve una distancia de 8,2 con umbral 6,61 y etiqueta 1, el sonido se ha alejado de lo normal y conviene programar una inspección. Con una distancia de 4,0 la etiqueta sería 0 y la máquina suena como en funcionamiento normal.",
-  "margen_error": "Está calibrado para no dejar pasar más de 1 de cada 10 averías en las pruebas de laboratorio. El precio es que alrededor de la mitad de las grabaciones de máquinas sanas también dan alerta, y en las válvulas muchas más. Una alerta significa revisar, no avería confirmada.",
+  "ejemplo_interpretacion": "Si para el ventilador id_00 en la configuración de 0 dB el servicio devuelve una puntuación de 0,553 con umbral 0,284 y resultado «revisar», el sonido se ha alejado de lo normal y conviene programar una inspección; el mapa muestra en azul los momentos y frecuencias en los que se apoya el aviso. Con una puntuación de 0,277 el resultado sería «normal».",
+  "margen_error": "Está calibrado para no dejar pasar más de 1 de cada 10 averías en las pruebas de laboratorio. El precio es que cerca de 4 de cada 10 grabaciones de máquinas sanas también dan alerta, y en las válvulas unas 6. Una alerta significa revisar, no avería confirmada.",
   "revisar_manualmente": [
-    "Cualquier alerta en una válvula: el modelo apenas distingue sus fallos.",
+    "Cualquier alerta en una válvula: el modelo distingue mal sus fallos y da muchas falsas alarmas.",
     "Equipos nuevos, recién reparados o con cambios de carga: su sonido normal puede haber cambiado.",
     "Grabaciones mucho más cortas o largas de 10 segundos, o hechas desde otra posición del micrófono.",
     "Un aumento sostenido de alertas en periodos en que la máquina funciona bien: puede ser deriva y conviene recalibrar."
   ],
   "que_no_hace": [
-    "No diagnostica el tipo de avería ni la pieza afectada.",
+    "No diagnostica el tipo de avería ni la pieza afectada: el mapa señala zonas del sonido, no piezas.",
     "No sustituye el mantenimiento preventivo ni la inspección del técnico.",
     "No funciona con máquinas distintas de las 4 tipologías y 16 unidades entrenadas.",
     "No sustituye automáticamente el modelo base al reentrenar: el modelo reentrenado solo se usa si se indica su ejecución de MLflow."
   ],
   "puede_equivocarse": "Sí. Las cifras de acierto se obtuvieron con grabaciones de laboratorio y ruido añadido artificialmente; su traslado al secadero real no está validado y requiere recalibrar con audio de la propia máquina antes de usarlo en producción. Aun en laboratorio genera muchas falsas alarmas y en válvulas es poco fiable. Úsalo como primer filtro para decidir qué equipos inspeccionar, nunca como única garantía.",
-  "descripcion": "Herramienta que escucha una grabación del sonido de una máquina del secadero (ventilador, bomba, corredera o válvula) y avisa si suena distinto de cuando funciona bien. Sirve para detectar a tiempo averías que pueden estropear lotes de embutido en curación.",
-  "objetivo": "Que el equipo de mantenimiento se entere pronto de que un equipo empieza a fallar, antes de que la avería afecte a la temperatura o la humedad del secadero. Está ajustado para no dejar pasar averías, aunque a cambio da bastantes avisos de más: es preferible inspeccionar una máquina sana que perder un lote.",
-  "caso_uso": "Grabas unos 10 segundos del sonido de la máquina y lo envías indicando qué equipo es (tipo, unidad) y en qué condiciones de ruido de fondo trabaja. Recibes una puntuación de cuánto se aleja su sonido del funcionamiento normal y una indicación clara: normal o revisar. También puedes enviar varias grabaciones a la vez en un archivo comprimido con una lista que indique a qué equipo corresponde cada una.",
+  "descripcion": "Herramienta que escucha una grabación del sonido de una máquina del secadero (ventilador, bomba, corredera o válvula), avisa si suena distinto de cuando funciona bien y muestra en qué parte del sonido se apoya el aviso. Sirve para detectar a tiempo averías que pueden estropear lotes de embutido en curación.",
+  "objetivo": "Que el equipo de mantenimiento se entere pronto de que un equipo empieza a fallar, antes de que la avería afecte a la temperatura o la humedad del secadero, y pueda ver qué momentos y tonos del sonido han llevado al aviso. Está ajustado para no dejar pasar averías, aunque a cambio da bastantes avisos de más: es preferible inspeccionar una máquina sana que perder un lote.",
+  "caso_uso": "Grabas unos 10 segundos del sonido de la máquina y lo envías indicando qué equipo es (tipo, unidad) y en qué condiciones de ruido de fondo trabaja. Recibes una puntuación de cuánto se aleja su sonido del funcionamiento normal, una indicación clara (normal o revisar) y un mapa del sonido que señala las zonas en que se apoya el resultado. También puedes enviar varias grabaciones a la vez en un archivo comprimido con una lista que indique a qué equipo corresponde cada una.",
   "inputs": [
     {
       "nombre": "Grabación del sonido",
@@ -62,7 +67,7 @@
   "outputs": [
     {
       "nombre": "Puntuación de anomalía",
-      "descripcion": "Cuánto se aleja el sonido del funcionamiento normal de esa máquina.",
+      "descripcion": "Cuánto se aleja el sonido del funcionamiento normal de esa máquina. Su escala depende del modelo de cada tipo de máquina, que la plataforma indica.",
       "interpretacion": "Cuanto más alta, más distinto suena; se compara con el umbral."
     },
     {
@@ -74,6 +79,11 @@
       "nombre": "Resultado",
       "descripcion": "Normal (0) o revisar (1).",
       "interpretacion": "Revisar significa programar una inspección, no que la avería esté confirmada."
+    },
+    {
+      "nombre": "Mapa del sonido",
+      "descripcion": "Imagen del sonido (tiempo × frecuencia) dividida en pequeñas zonas, coloreadas según cuánto cambia la puntuación al ocultar cada una.",
+      "interpretacion": "Azul: el aviso se apoya en esa zona. Rojo: esa zona se parece al funcionamiento normal."
     }
   ],
   "limitaciones": [
@@ -83,11 +93,11 @@
     },
     {
       "tipo": "Válvulas",
-      "descripcion": "Con las válvulas el modelo casi no distingue lo normal de lo anómalo y da muchas alertas falsas. No lo uses solo para válvulas."
+      "descripcion": "Con las válvulas el modelo distingue mal lo normal de lo anómalo y da muchas alertas falsas. No lo uses solo para válvulas."
     },
     {
       "tipo": "Muchas alertas",
-      "descripcion": "Para no dejar pasar averías, alrededor de la mitad de las grabaciones de máquinas sanas también dan alerta. Úsalo para decidir qué revisar primero."
+      "descripcion": "Para no dejar pasar averías, cerca de 4 de cada 10 grabaciones de máquinas sanas también dan alerta (unas 6 en válvulas). Úsalo para decidir qué revisar primero."
     },
     {
       "tipo": "Necesita grabaciones limpias de referencia",
@@ -95,26 +105,29 @@
     },
     {
       "tipo": "Reentrenar lleva tiempo",
-      "descripcion": "Volver a entrenar un equipo con grabaciones nuevas tarda unos 10 minutos con tarjeta gráfica y más de una hora sin ella. El modelo reentrenado no sustituye al original."
+      "descripcion": "Volver a entrenar un equipo con grabaciones nuevas tarda unos minutos en ventilador, corredera y válvula; en bomba, unos 10 minutos con tarjeta gráfica y más de una hora sin ella. El modelo reentrenado no sustituye al original."
+    },
+    {
+      "tipo": "El mapa no es un diagnóstico",
+      "descripcion": "El mapa muestra a qué partes del sonido reacciona el modelo, no qué pieza falla. Interprétalo siempre junto con la puntuación y el estado de la máquina."
     }
   ],
-
   "uso_plataforma_funcional": {
-    "intro": "Además de la puntuación de anomalía y el umbral, la plataforma permite revisar explicaciones del audio y comprobaciones externas de los datos. Son servicios complementarios a las salidas nativas de AudioMAE.",
+    "intro": "Un único servicio (modelo 41) devuelve el resultado de cada grabación, y la plataforma añade la explicación del caso de uso 42 y una comprobación de datos poco habituales.",
     "filas": [
       {
-        "resultado": "Zonas relevantes del audio",
-        "significado": "Permiten revisar en qué momentos y frecuencias se concentra la evidencia que acompaña al resultado."
+        "resultado": "Resultado por grabación",
+        "significado": "Normal o anómalo, con la puntuación frente al umbral del equipo y el modelo que la ha calculado. En un lote, las grabaciones se agrupan por equipo y se ordenan de más a menos anómala."
       },
       {
-        "resultado": "Mapa de revisión del audio",
-        "significado": "Muestra qué regiones influyen al ocultarlas y volver a evaluar. No identifica por sí solo la avería ni la pieza afectada."
+        "resultado": "Mapa del sonido",
+        "significado": "Muestra en azul las zonas de tiempo y frecuencia en que se apoya el aviso y en rojo las que suenan a funcionamiento normal. En un lote se explica la primera grabación analizada."
       },
       {
         "resultado": "Datos poco habituales",
         "significado": "Avisa si el audio se aparta de las condiciones de referencia utilizadas por la plataforma."
       }
     ],
-    "nota": "Estas ayudas no sustituyen la inspección técnica. Su disponibilidad depende de los servicios de interpretación y monitorización y no cambia el alcance de máquinas y unidades admitidas por el modelo."
+    "nota": "Estas ayudas no sustituyen la inspección técnica ni cambian el resultado: indican en qué se apoya, no la pieza averiada."
   }
 }
