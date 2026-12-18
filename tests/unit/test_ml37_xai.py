@@ -226,6 +226,18 @@ def test_predict_batch_shap_only_for_the_first_n_samples_cycles(batch_plugin, tm
     assert all(p.ig_importance == _IG for p in resp.predictions)
 
 
+def test_predict_batch_rows_keep_probabilities_and_rule_evidence(batch_plugin, tmp_path):
+    """Each batch row carries the class probabilities and the full rule evidence, like inline:
+    the response model used to drop both silently (BatchCyclePrediction did not declare them)."""
+    instance, _ = batch_plugin
+    resp = instance.predict_batch(data_path=_batch_csv(tmp_path, 2), include_xai=False)
+    for row in resp.predictions:
+        assert row.probabilities == {t: {0: 1.0} for t in TARGET_NAMES}
+        assert row.rule_evidence == []
+        dumped = row.model_dump()
+        assert "probabilities" in dumped and "rule_evidence" in dumped
+
+
 def test_predict_batch_explains_every_cycle_by_default(batch_plugin, tmp_path):
     """Batch default (include_xai=true): IG for every cycle, no SHAP."""
     instance, calls = batch_plugin

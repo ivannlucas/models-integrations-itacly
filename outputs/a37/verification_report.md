@@ -1,5 +1,43 @@
 # Verificación — ml37-wine-press-predictive-maintenance
 
+## Revisión 2026-12-18 — a37 + a39 completos y vista de resultados del front
+
+Revisión completa de ml37 (a37 + su capa XAI a39) a raíz de lo encontrado en ml41/ml42 y
+ml47/ml48. Versión 1.1.0 → 1.1.1.
+
+- **Entregables sin cambios**: las memorias de `inbox/a37/entregable` (v1.6) e
+  `inbox/a39/entregable` (v1.5) son las mismas que se integraron (commits del 2026-11-16) y el
+  código de `inbox/a37/codigo` / `inbox/a39/codigo` es el mismo de la integración.
+- **IG servido = código de a39**: el código entregado solo produce importancias por sensor
+  promediadas sobre los 600 pasos (figuras 03, 04a/b y 04c de `xai_analysis.py`), igual que el
+  plugin; no hay mapas temporales de IG que falten. t-SNE, calibración y concordancia agregada
+  siguen siendo análisis offline del conjunto de test, como ya decía el manifest de a39.
+  Comprobado con la salida real: el batch golden de 20 ciclos reproduce el top-3 de IG del
+  manifest de a39 (p. ej. ciclo 33, cooler PS6, TS4, TS1).
+- **Corregido — el batch perdía `probabilities` y `rule_evidence`**: `_predict_batch_cycle`
+  los calculaba, pero `BatchCyclePrediction` no los declaraba y Pydantic los descartaba en
+  silencio, así que una fila batch tenía menos información que la respuesta inline (y que
+  `predictions_all.parquet` del entregable, que lleva las probabilidades `p_<head>_<clase>`).
+  Ahora los dos campos están en el contrato batch. Test nuevo
+  `test_predict_batch_rows_keep_probabilities_and_rule_evidence`; tests de ml37: 55 passed.
+  Ejecución real en CPU del batch golden (20 ciclos, IG por ciclo): 38 s; un ciclo inline con
+  SHAP: 56 s.
+- **Hallazgo sin corregir — control de dominio de a37 v1.5**: la memoria v1.5/v1.6 describe un
+  guard de compatibilidad con TRAIN (PASS/WARN/BLOCK, `--allow-domain-warning`) y un
+  `predict_manifest.json`, pero el código entregado (fechas de julio/agosto de 2026) no los
+  contiene, así que el plugin no los sirve. No se implementa desde la descripción de la memoria
+  (umbrales y estadísticas de referencia no entregados): hay que pedir al equipo de IA el código
+  correspondiente a la v1.5. La plataforma cubre parte del riesgo con el servicio ODD y los
+  avisos de rango por sensor.
+- **Front**: vista de resultados nueva (rama `feature/modelo-37-vista-resultados`): tarjetas
+  por componente con probabilidades y la fiabilidad de cada rama según a39 §9, reglas que la
+  vista fusionada no muestra, explicación de a39 por componente con los sensores propios en rojo
+  (figuras 5 y 8 de la memoria) y SHAP con su concordancia si viene; en batch, tira ciclo a
+  ciclo (la visualización de `plot_temporal_predictions.py`), explicación media del lote y
+  detalle del ciclo abierto. No hace falta backend en el servicio de explicabilidad: la
+  explicación sale del propio `/predict` con el mismo modelo que predice (también el
+  reentrenado), igual que ml47.
+
 ## [FUSIÓN a39 — 2026-11-24] Reverificación con la capa XAI integrada
 
 ml37 sirve ahora también el entregable a39 (Integrated Gradients + SHAP por ciclo,

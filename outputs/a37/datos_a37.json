@@ -3,7 +3,7 @@
   "model_slug": "wine-press-predictive-maintenance",
   "fecha": "Diciembre 2026",
   "model_key": "ml37-wine-press-predictive-maintenance",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "descripcion": "Modelo de mantenimiento predictivo para prensas y equipos de embotellado. Una red LSTM multitarea clasifica el estado de cuatro componentes (refrigerador, válvula, bomba y acumulador) a partir de un ciclo de 60 s de 14 sensores físicos, y una capa neurosimbólica combina esa predicción con 9 reglas físicas en alertas de severidad por componente. Incluye la capa de explicabilidad del caso de uso 39 sobre el mismo modelo: importancia de cada sensor por componente con Integrated Gradients y, opcionalmente, SHAP.",
   "task_type": "Clasificación multitarea de secuencias (4 cabezas) + fusión neurosimbólica de reglas + explicabilidad local por ciclo (Integrated Gradients, SHAP)",
   "framework": "Keras 3 (backend torch) + scikit-learn (StandardScaler) + shap (GradientExplainer) + pandas / numpy",
@@ -79,7 +79,7 @@
     {
       "nombre": "probabilities",
       "tipo": "dict[str, dict[int, float]]",
-      "descripcion": "Probabilidad softmax de cada código por componente",
+      "descripcion": "Probabilidad softmax de cada código por componente, inline y en cada fila del lote",
       "rango": "0–1, suman 1 por componente",
       "interpretacion": "probabilidades sin calibrar (ver Brier); no usarlas como umbral de alarma sin recalibrar"
     },
@@ -93,7 +93,7 @@
     {
       "nombre": "rule_evidence",
       "tipo": "list[dict]",
-      "descripcion": "Todas las reglas físicas disparadas en el ciclo, sin colapsar por componente",
+      "descripcion": "Todas las reglas físicas disparadas en el ciclo, sin colapsar por componente, inline y en cada fila del lote",
       "rango": "una entrada por regla disparada",
       "interpretacion": "en accumulator pueden dispararse dos reglas a la vez; alerts conserva solo una y esta lista expone ambas"
     },
@@ -217,6 +217,10 @@
       "descripcion": "risk y su semáforo miden la seguridad del modelo en su predicción, no el desgaste del componente; la severidad la dan las alertas."
     },
     {
+      "tipo": "Sin control de compatibilidad con el entrenamiento",
+      "descripcion": "La memoria (v1.5 y v1.6) describe un control previo de los datos externos frente a la partición de entrenamiento (PASS, WARN o BLOCK por estructura, unidades, duración del ciclo y estadística de cada sensor), pero el código entregado no lo incluye y el servicio no lo aplica. La plataforma cubre parte del riesgo con la detección de deriva y los avisos de rango por sensor; queda pendiente del código del equipo de IA."
+    },
+    {
       "tipo": "Análisis globales fuera del servicio",
       "descripcion": "t-SNE, curvas de calibración y concordancias sobre todo el test son análisis de auditoría offline; el servicio solo calcula la explicación local de cada ciclo."
     }
@@ -224,5 +228,41 @@
   "fichero_nombre": "20 ciclos reales del conjunto de test de referencia (configuración no_virtual_v1__rand_scool)",
   "fichero_registros": "20 ciclos × 600 lecturas de 14 sensores, seleccionados de los 331 ciclos de test",
   "fichero_resultado": "Inline reproduce exactamente las 4 clases, el riesgo (4 decimales) y las alertas de los 20 ciclos, y el top-3 de sensores por Integrated Gradients en las 80 combinaciones ciclo × componente (valores dentro del 1 % salvo en ciclos de atribución casi nula, por el redondeo de la referencia)",
-  "observaciones_tecnicas": "CPU suficiente, sin GPU; Keras 3 con backend torch, sin TensorFlow en ejecución (el gradiente de IG usa torch autograd, o tf.GradientTape si el proceso arranca con backend TensorFlow). Coste por ciclo en CPU: 0,5 s sin explicación, 2-3 s con IG (un forward compartido por las 4 cabezas), ≈65 s con SHAP (nsamples=200). Memoria del proceso: 0,6 GiB cargado y 1,4 GiB de pico con SHAP (cabe en 2 GiB; evitar SHAP concurrente). Para lotes grandes, /predict?wait=false. Reentrenamiento desde cero con el procedimiento original (≈5 min con 60 ciclos en CPU; más con el split completo, usar /train?wait=false); genera su propio fondo de SHAP desde el split de entrenamiento y lo guarda en MLflow. Artefactos ligeros (best_model.keras ≈ 425 KB, shap_background.npy ≈ 2,7 MB)."
+  "observaciones_tecnicas": "CPU suficiente, sin GPU; Keras 3 con backend torch, sin TensorFlow en ejecución (el gradiente de IG usa torch autograd, o tf.GradientTape si el proceso arranca con backend TensorFlow). Coste por ciclo en CPU: 0,5 s sin explicación, 2-3 s con IG (un forward compartido por las 4 cabezas), ≈65 s con SHAP (nsamples=200). Memoria del proceso: 0,6 GiB cargado y 1,4 GiB de pico con SHAP (cabe en 2 GiB; evitar SHAP concurrente). Para lotes grandes, /predict?wait=false. Reentrenamiento desde cero con el procedimiento original (≈5 min con 60 ciclos en CPU; más con el split completo, usar /train?wait=false); genera su propio fondo de SHAP desde el split de entrenamiento y lo guarda en MLflow. Artefactos ligeros (best_model.keras ≈ 425 KB, shap_background.npy ≈ 2,7 MB).",
+  "uso_plataforma": {
+    "intro": "En la plataforma, predicción inline (un ciclo) o por CSV (varios ciclos). Un único servicio (modelo 37) devuelve el diagnóstico y la explicabilidad del caso de uso 39; el resultado se guarda como una fuente con una fila por ciclo y columnas planas por componente.",
+    "filas": [
+      {
+        "campo": "pred_<componente> / state_<componente>",
+        "tipo": "Código UCI / texto",
+        "uso": "Código de condición predicho y su lectura: NOMINAL, WARNING o CRITICAL según las clases críticas del entregable."
+      },
+      {
+        "campo": "risk_<componente> / sem_<componente>",
+        "tipo": "0–1 / green, yellow, red",
+        "uso": "Incertidumbre del modelo y su semáforo; la vista los presenta como confianza, nunca como desgaste."
+      },
+      {
+        "campo": "alerts_max_severity",
+        "tipo": "Texto",
+        "uso": "Peor alerta del ciclo (NONE si no hay). Ordena el detalle por ciclo y alimenta el resumen del lote."
+      },
+      {
+        "campo": "ig_top_<componente>",
+        "tipo": "Texto",
+        "uso": "Los 3 sensores con más |IG| de cada componente, para filtrar la tabla de resultados."
+      },
+      {
+        "campo": "probabilities, alerts, rule_evidence, ig_importance, shap_importance",
+        "tipo": "JSON por fila, columnas ocultas",
+        "uso": "La vista de resultados los muestra por ciclo: probabilidades de cada código, alertas y reglas que no aparecen en la vista fusionada, y un gráfico por componente con el peso de los 14 sensores (propios del componente en rojo) y, si viene, SHAP con su concordancia con IG."
+      },
+      {
+        "campo": "xai_error / error",
+        "tipo": "Texto, si procede",
+        "uso": "Avisos de ciclos sin explicación o sin diagnóstico; la predicción del resto del lote sigue siendo válida."
+      }
+    ],
+    "nota": "La plataforma pide siempre la explicación con Integrated Gradients y nunca SHAP (≈1 min por ciclo en CPU); SHAP solo está disponible llamando al servicio directamente. Cada resultado explicado queda registrado en la sección Explicabilidad, desde donde se abre su vista."
+  }
 }
