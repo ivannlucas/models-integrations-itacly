@@ -3,7 +3,7 @@
   "model_slug": "wine-press-predictive-maintenance",
   "fecha": "Diciembre 2026",
   "model_key": "ml37-wine-press-predictive-maintenance",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "descripcion": "Herramienta que revisa un ciclo de trabajo de una prensa o de una línea de embotellado y te dice cómo están cuatro de sus componentes: el refrigerador, la válvula, la bomba y el acumulador. Combina lo que ha aprendido de datos históricos con reglas físicas de expertos para lanzar alertas, y te muestra en qué sensores se ha fijado para llegar a cada diagnóstico.",
   "objetivo": "Ayudarte a detectar a tiempo el desgaste de los componentes críticos de prensas y embotelladoras, para planificar el mantenimiento antes de una parada no prevista, sobre todo en vendimia. Saber qué sensores han pesado en cada diagnóstico te permite contrastarlo con lo que conoces del equipo y decidir qué revisar primero.",
   "caso_uso": "Envías las lecturas de los sensores de un ciclo de un minuto (o un fichero con muchos ciclos). Para cada ciclo obtienes el estado de los cuatro componentes, lo seguro que está el modelo de cada diagnóstico, las alertas cuando hay indicios de fallo y la lista de sensores que más influyeron en cada componente. Con esa información decides si hace falta una inspección y por dónde empezar.",
@@ -42,6 +42,11 @@
       "interpretacion": "Un estado crítico o de aviso indica degradación probable; confírmalo con una inspección, sobre todo en válvula, bomba y acumulador."
     },
     {
+      "nombre": "Probabilidad de cada estado",
+      "descripcion": "Para cada componente, lo probable que ve el modelo cada uno de sus estados posibles.",
+      "interpretacion": "Si el segundo estado más probable está cerca del primero, el diagnóstico es menos claro de lo que parece."
+    },
+    {
       "nombre": "Confianza del diagnóstico",
       "descripcion": "Semáforo verde, amarillo o rojo para cada componente.",
       "interpretacion": "Mide lo seguro que está el modelo, no el desgaste: un rojo significa que el diagnóstico es dudoso, no que el componente esté peor."
@@ -53,7 +58,7 @@
     },
     {
       "nombre": "Sensores más influyentes",
-      "descripcion": "Para cada componente, los sensores en los que más se apoyó el modelo en ese ciclo. Bajo petición, una segunda explicación independiente.",
+      "descripcion": "Para cada componente, el peso de cada uno de los 14 sensores en el diagnóstico de ese ciclo, con los sensores propios del componente destacados. Bajo petición, una segunda explicación independiente.",
       "interpretacion": "Te ayuda a saber qué mirar primero. Si el sensor más influyente no tiene relación física con el componente, toma el diagnóstico con más cautela."
     }
   ],
@@ -126,6 +131,36 @@
     {
       "tipo": "Sin anticipación demostrada",
       "descripcion": "Diagnostica el ciclo que envías; no se ha demostrado que avise con antelación de un fallo futuro."
+    },
+    {
+      "tipo": "Sin control previo de tus datos",
+      "descripcion": "El equipo de IA describe una comprobación de que tus datos se parecen a los de entrenamiento antes de diagnosticar, pero no está en el código entregado. Revisa que tus sensores, unidades y ciclos de 60 segundos coinciden con los esperados."
     }
-  ]
+  ],
+  "uso_plataforma_funcional": {
+    "intro": "En la plataforma puedes diagnosticar un ciclo o un fichero CSV con varios ciclos. Un único servicio (modelo 37) devuelve el diagnóstico y la explicación del caso de uso 39.",
+    "filas": [
+      {
+        "resultado": "Tarjeta de cada componente",
+        "significado": "Estado, código, probabilidad de cada estado, confianza y fiabilidad del modelo en ese componente según el análisis de explicabilidad."
+      },
+      {
+        "resultado": "Alertas",
+        "significado": "Avisos por gravedad, indicando si vienen de las reglas físicas, del modelo o de ambos, y otras reglas físicas que también se activaron."
+      },
+      {
+        "resultado": "En qué se apoyó el modelo",
+        "significado": "Un gráfico por componente con el peso de cada sensor; en rojo, los sensores propios del componente."
+      },
+      {
+        "resultado": "Ciclo a ciclo (lotes)",
+        "significado": "Una tira por componente con el estado de cada ciclo y la peor alerta, la explicación media del lote y el detalle de cada ciclo, empezando por los más graves."
+      },
+      {
+        "resultado": "Sección Explicabilidad",
+        "significado": "Cada resultado explicado aparece en la sección Explicabilidad del menú, desde donde se abre."
+      }
+    ],
+    "nota": "La explicación describe en qué se apoya el modelo; no modifica el diagnóstico ni sustituye la inspección del equipo."
+  }
 }

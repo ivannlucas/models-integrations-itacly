@@ -142,7 +142,15 @@ class BatchCyclePrediction(PluginDTO):
     predictions: dict[str, int] | None = None
     risk: dict[str, float] | None = None
     confidence_level: dict[str, str] | None = None
+    probabilities: dict[str, dict[int, float]] | None = Field(
+        default=None, description="Probabilidad softmax de cada clase real por head, como inline"
+    )
     alerts: list[dict[str, Any]] | None = None
+    rule_evidence: list[dict[str, Any]] | None = Field(
+        default=None,
+        description="Todas las reglas físicas que se dispararon en el ciclo, como inline (la "
+        "vista 'legacy' de alerts colapsa a una por componente)",
+    )
     ig_importance: dict[str, dict[str, float]] | None = Field(
         default=None, description=_IG_IMPORTANCE_DESC
     )

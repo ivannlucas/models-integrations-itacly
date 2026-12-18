@@ -17,7 +17,7 @@ best_model.keras, same run_id), so it lives here instead of in a separate plugin
 
 MODEL_ID = "ml37-wine-press-predictive-maintenance"
 ARTIFACT_FOLDER_NAME = "ml37_wine_press_predictive_maintenance"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 FRAMEWORK = (
     "keras3(backend=torch) + scikit-learn (StandardScaler) + numpy/pandas; XAI: Integrated "
     "Gradients (torch autograd) + shap (GradientExplainer)"
