@@ -14,6 +14,9 @@
 #     filtro MODEL, así que en el pod el backend es siempre torch y el SHAP de ml39 nunca
 #     funcionaba. SHAP funciona ahora sobre el modelo Keras-torch (shap, ruta PyTorch).
 #   - a39_vs_a37_wiring_note: ya no hay que llamar a dos plugins con el mismo payload.
+#   - Fichas propias de a39 (outputs/a39): eliminadas el 2026-12-18. Las de modelo-37 son
+#     outputs/a37/a37_ficha_*, que cubren a37 + a39; el informe de verificación de ml39 está en
+#     outputs/a37/verification_report_xai_cu39.md.
 # El resto (alcance en vivo vs offline, perfil full vs audit, golden_cases de IG) sigue vigente.
 # El texto histórico de debajo no se reescribe.
 

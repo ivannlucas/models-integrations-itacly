@@ -104,6 +104,8 @@ frente al entregable: el informe de ml39 la había dejado pendiente.
   89f4838a69e2f940b0beef18a20f1a2f). Hoy no existe en S3 ni la carpeta de ml37 ni la de ml39.
 - Fichas: `outputs/a39/datos_a39.json` sigue apuntando a `ml39-wine-predictive-maintenance-xai`
   y la ficha de a37 no menciona la explicabilidad; regenerar con `docs-generation`.
+  *(Resuelto: las fichas `a37_ficha_*` cubren a37 + a39 y el 2026-12-18 se eliminaron las de
+  `outputs/a39`; su informe de verificación está en `outputs/a37/verification_report_xai_cu39.md`.)*
 
 ---
 

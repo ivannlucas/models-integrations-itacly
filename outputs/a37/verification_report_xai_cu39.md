@@ -1,5 +1,10 @@
 # Verificación — ml39-wine-predictive-maintenance-xai
 
+> **[2026-12-18]** Movido desde `outputs/a39/verification_report.md`: los outputs de 37 y 39 están
+> unificados en `outputs/a37`, como a43 (43 + 44) y a47 (47 + 48). Las fichas de modelo-37 son las
+> `a37_ficha_*`, que cubren a37 + a39; las `a39_ficha_*`, `a39_metadatos.docx` y `datos_a39.json`
+> se han eliminado (describían ml39 como un plugin aparte).
+
 > **[FUSIONADO EN ml37 — 2026-11-24]** Este plugin se ha eliminado: la capa XAI de a39 se sirve
 > desde `ml37-wine-press-predictive-maintenance` (`include_xai` / `include_shap`). La
 > reverificación está en `outputs/a37/verification_report.md`. Corrección a este informe: el
