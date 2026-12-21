@@ -6,20 +6,18 @@ next to the retrained checkpoint — the original repos rebuild it from xai_back
 the current scaler on every reprocessing.
 """
 # pylint: disable=protected-access  # exercises the plugins' private _save_and_upload
+import importlib
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 import pytest
-from sklearn.preprocessing import StandardScaler
 
 from app.domain.services.shap_background import rescale_background
-from app.plugins.ml43_cereals_dnsl_anomaly_fault_detection.plugin import (
-    Ml43CerealsDnslAnomalyFaultDetectionPlugin,
-)
-from app.plugins.ml45_cereals_dnsl_critical_point_detection.plugin import (
-    Ml45CerealsDnslCriticalPointDetectionPlugin,
-)
+
+# The scenario's scalers are scikit-learn's: these tests run in the envs that have it. The retrain
+# cases run in ml43's and ml45's own env (tests/plugin_env.py).
+StandardScaler = pytest.importorskip("sklearn.preprocessing").StandardScaler
 
 N_WINDOWS, N_STEPS, N_FEATURES = 6, 12, 4
 
@@ -72,23 +70,21 @@ def test_rescale_is_a_no_op_when_something_is_missing(scenario, missing):
 
 
 @pytest.mark.parametrize(
-    "plugin_cls, plugin_module",
+    "plugin_module, plugin_class",
     [
-        (
-            Ml43CerealsDnslAnomalyFaultDetectionPlugin,
-            "app.plugins.ml43_cereals_dnsl_anomaly_fault_detection.plugin",
-        ),
-        (
-            Ml45CerealsDnslCriticalPointDetectionPlugin,
-            "app.plugins.ml45_cereals_dnsl_critical_point_detection.plugin",
-        ),
+        pytest.param("app.plugins.ml43_cereals_dnsl_anomaly_fault_detection.plugin",
+                     "Ml43CerealsDnslAnomalyFaultDetectionPlugin",
+                     marks=pytest.mark.plugin("ml43"), id="ml43"),
+        pytest.param("app.plugins.ml45_cereals_dnsl_critical_point_detection.plugin",
+                     "Ml45CerealsDnslCriticalPointDetectionPlugin",
+                     marks=pytest.mark.plugin("ml45"), id="ml45"),
     ],
 )
 def test_retrain_uploads_the_background_rescaled_with_the_new_scaler(
-    scenario, plugin_cls, plugin_module
+    scenario, plugin_module, plugin_class
 ):
     """The xai_background.npy uploaded with a retrained model is in that model's input space."""
-    plugin = plugin_cls()
+    plugin = getattr(importlib.import_module(plugin_module), plugin_class)()
     plugin._scaler_x = scenario["base_scaler"]
     plugin._xai_background = scenario["shipped_background"]
 

@@ -6,20 +6,35 @@ import os
 import tempfile
 from pathlib import Path
 
-import pandas as pd
 import pytest
 import numpy as np
-import torch
-from PIL import Image
 from pydantic import ValidationError
 
 from app.application.dto import plugin_dto
 from app.application.dto.stats_dto import RuntimeStats, StatsResponse
-from app.domain.services import image_cam, mlflow_artifacts, torch_device
+from app.domain.services import mlflow_artifacts
 from app.domain.services.batch_rows import row_error_capture
 from app.domain.services.exceptions import ModelNotLoadedError, ModelPersistenceError
 from app.domain.services.plugin_runtime import PluginRuntimeMixin
 from app.domain.services.xai_values import xai_feature_values
+
+
+# The helpers for torch/image models are tested in the envs that have those libraries
+# (tests/plugin_env.py): here they are imported per test, so the rest also runs in the shared env.
+# pylint: disable=import-outside-toplevel
+
+
+def _torch():
+    return pytest.importorskip("torch")
+
+
+def _image_cam():
+    """(torch, PIL.Image, image_cam); skips where torch, PIL or cv2 is missing."""
+    torch = _torch()
+    image = pytest.importorskip("PIL.Image")
+    pytest.importorskip("cv2")
+    from app.domain.services import image_cam
+    return torch, image, image_cam
 
 
 class _FakeTracker:
@@ -238,6 +253,8 @@ def test_row_error_capture_appends_error_row_and_goes_on():
 
 def test_safe_torch_device(monkeypatch):
     """CPU without CUDA or when the CUDA probe fails; CUDA only when the probe runs."""
+    torch = _torch()
+    from app.domain.services import torch_device
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
     assert torch_device.safe_torch_device() == torch.device("cpu")
 
@@ -282,12 +299,14 @@ def test_xai_feature_values():
     assert xai_feature_values(row, ["a", "b", "c", "d", "e", "f", "missing"]) == {
         "a": 1.5, "e": 3.0,
     }
+    pd = pytest.importorskip("pandas")
     assert xai_feature_values(pd.Series(row), ["a", "e"]) == {"a": 1.5, "e": 3.0}
     assert not xai_feature_values({}, ["a"])
 
 
 def test_compute_and_encode_cam():
     """CAM overlay is a JPEG data URI, downscaled to at most MAX_HEATMAP_SIZE."""
+    torch, Image, image_cam = _image_cam()  # pylint: disable=invalid-name
     feature_map = torch.rand(1, 4, 7, 7)
     weight = torch.rand(3, 4)
     uri = image_cam.compute_and_encode_cam(feature_map, weight, 1, Image.new("RGB", (1280, 640)))
@@ -300,6 +319,7 @@ def test_compute_and_encode_cam():
 
 def test_cam_zone_contributions_matches_the_explainability_grid():
     """3x3 zones, same naming as the XAI service's top_features, highest first, all 9."""
+    _, _, image_cam = _image_cam()
     cam = np.zeros((7, 7), dtype=np.float32)
     cam[:2, 5:] = 1.0  # hot top-right corner
     zones = image_cam.cam_zone_contributions(cam)
@@ -312,7 +332,8 @@ def test_cam_zone_contributions_matches_the_explainability_grid():
 
 def test_ml4_every_batch_row_has_its_own_zone_contributions(tmp_path):
     """QA: batch rows showed the heatmap but not the per-zone contribution of inline."""
-    from torch import nn  # pylint: disable=import-outside-toplevel
+    torch, Image, _ = _image_cam()  # pylint: disable=invalid-name
+    nn = torch.nn
 
     from app.plugins.ml4_lactic_cnn_thermal_early_disease_detection import plugin as ml4
 

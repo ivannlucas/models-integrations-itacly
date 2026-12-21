@@ -2,7 +2,7 @@
 into this plugin (app/plugins/ml37_wine_press_predictive_maintenance/xai.py).
 
 - Integrated Gradients against a finite-difference reference on a tiny Keras model, on whatever
-  Keras backend this process has (torch in the server, often tensorflow under pytest).
+  Keras backend this process has (tensorflow in the ml37 image, as the delivered code).
 - SHAP background sampling, loading and per-cycle wiring (xai_error, SHAP budget in batch).
 - The background produced by a real (1-epoch) retrain.
 - Golden cases of inbox/a39/manifest.yaml through the real plugin, skipped when the real
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-os.environ.setdefault("KERAS_BACKEND", "torch")
+os.environ.setdefault("KERAS_BACKEND", "tensorflow")
 
 import keras  # noqa: E402  pylint: disable=wrong-import-position
 
@@ -386,7 +386,7 @@ def test_retrain_releases_the_input_table(monkeypatch):
     fit_original = training._compile_and_fit
     monkeypatch.setattr(training, "_build_tensors_and_targets", build)
     monkeypatch.setattr(training, "_compile_and_fit", fit)
-    training.train_lstm_multitask(_training_frame())
+    training.train_lstm_multitask(_training_frame)  # a reader, as plugin.train passes it
     assert seen["alive_during_fit"] is False
 
 

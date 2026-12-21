@@ -7,13 +7,16 @@ train/val/predict of ml1, ml7 and ml10.
 import tempfile
 from pathlib import Path
 
-import ultralytics.utils as yolo_utils
-from ultralytics.utils.events import events
+import pytest
 
 from app.domain.services.ultralytics_settings import (
     configure_ultralytics,
     ultralytics_weights_dir,
 )
+
+# Shared service used by the YOLO models: tested in their envs (tests/plugin_env.py).
+yolo_utils = pytest.importorskip("ultralytics.utils")
+events = pytest.importorskip("ultralytics.utils.events").events
 
 
 def test_disables_integrations_and_telemetry():

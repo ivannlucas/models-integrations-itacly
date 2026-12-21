@@ -149,7 +149,13 @@ def test_predict_with_a_run_uses_that_runs_bundle(csv, monkeypatch, isolated_bas
     assert out.date_label == pd.to_datetime(_dataset()["date"]).max().strftime("%Y-%m")
 
 
-@pytest.mark.skipif(not CODE.exists(), reason="inbox/a19/codigo (delivered code) not available")
+DELIVERED_SOURCES = ("src/training/train.py", "src/training/feature_selection.py",
+                     "src/training/models.py", "src/training/walk_forward.py")
+
+
+# inbox/*/codigo is never committed and is emptied between reviews: check the files, not the folder.
+@pytest.mark.skipif(not all((CODE / rel).exists() for rel in DELIVERED_SOURCES),
+                    reason="inbox/a19/codigo (delivered code) not available")
 def test_vendored_helpers_are_verbatim_copies_of_the_delivered_code():
     """The bodies in _vendor/training_core.py must match the original functions exactly."""
     vendored = {
@@ -157,8 +163,7 @@ def test_vendored_helpers_are_verbatim_copies_of_the_delivered_code():
         for n in ast.parse(Path(core.__file__).read_text(encoding="utf-8")).body
         if isinstance(n, ast.FunctionDef)
     }
-    sources = ("src/training/train.py", "src/training/feature_selection.py",
-               "src/training/models.py", "src/training/walk_forward.py")
+    sources = DELIVERED_SOURCES
     original = {}
     for rel in sources:
         for node in ast.parse((CODE / rel).read_text(encoding="utf-8")).body:

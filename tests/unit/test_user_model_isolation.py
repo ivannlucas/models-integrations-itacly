@@ -25,8 +25,12 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import numpy as np
-import pandas as pd
 import pytest
+
+try:
+    import pandas as pd
+except ModuleNotFoundError:  # an env without pandas (ml6): its fixture does not use it
+    pd = None  # pylint: disable=invalid-name
 
 BASE = "BASE"
 WAIT_S = 5
@@ -906,14 +910,18 @@ def ml5(monkeypatch):
     }
 
 
-CASES = [("ml5", "predict_inline"),
-         ("ml9", "predict_inline"), ("ml9", "predict_batch"),
-         ("ml2", "predict_inline"), ("ml2", "predict_batch"), ("ml2", "stats")] + [
+_CASES = [("ml5", "predict_inline"),
+          ("ml9", "predict_inline"), ("ml9", "predict_batch"),
+          ("ml2", "predict_inline"), ("ml2", "predict_batch"), ("ml2", "stats")] + [
     (name, method)
     for name in ("ml1", "ml4", "ml6", "ml8", "ml13", "ml14", "ml17", "ml18", "ml21", "ml22", "ml24",
                  "ml25", "ml26", "ml29", "ml30", "ml34", "ml35", "ml37", "ml38", "ml46")
     for method in ("predict_inline", "predict_batch")
 ]
+
+
+# Each case runs in its model's env (tests/plugin_env.py).
+CASES = [pytest.param(name, method, marks=pytest.mark.plugin(name)) for name, method in _CASES]
 
 
 def _plugin(request, name):
