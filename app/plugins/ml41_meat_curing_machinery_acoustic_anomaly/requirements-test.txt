@@ -1,0 +1,5 @@
+# Test-only libraries of ml41: installed by deployment/images/model_env.sh in .venvs/<plugin>, never
+# in the image (the Dockerfile only installs requirements.txt).
+# torchaudio: tests/unit/test_ml41_baseline.py runs the AI team's original preprocess_baseline to check
+# that the plugin's port of its log-Mel features (torch.stft + htk filterbank) is bit-identical.
+torchaudio==2.4.1                        # [equipo] inbox/a41/manifest.yaml (a la par que torch==2.4.1)

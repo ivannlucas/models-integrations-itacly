@@ -10,9 +10,10 @@ known_issues).
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 
-os.environ.setdefault("KERAS_BACKEND", "torch")
+os.environ.setdefault("KERAS_BACKEND", "tensorflow")
 
 import keras  # noqa: E402  pylint: disable=wrong-import-position
 import numpy as np  # noqa: E402  pylint: disable=wrong-import-position
@@ -309,16 +310,19 @@ def _evaluate_test(
     return {"accuracy": accuracy, "balanced_accuracy": balanced_accuracy, "f1_macro": f1_macro}
 
 
-def train_lstm_multitask(df: pd.DataFrame) -> LstmTrainResult:
+def train_lstm_multitask(df: pd.DataFrame | Callable[[], pd.DataFrame]) -> LstmTrainResult:
     """Validate the input table, build (N,600,40) tensors + targets, split
     random_stratified_cooler (70/15/15, stratified on cooler, seed=42), fit a fresh
     StandardScaler on train only, train a fresh LSTM from scratch with the original's exact
     hyperparameters/callbacks, and evaluate on the held-out test split.
 
-    Memory (the pod runs it in a child next to the serving process, 2 GiB in total): the caller
-    must not keep its own reference to ``df`` (plugin.train passes it straight from the reader),
-    so the table is freed as soon as the tensors exist; the unscaled and the full scaled tensors
-    are dropped once their slices are taken. The computation is unchanged."""
+    Memory (the pod runs it in a child next to the serving process, 2 GiB in total): ``df``
+    is the input table or, as plugin.train passes it, a function that reads it — then this is
+    the only reference and the table is freed as soon as the tensors exist (a table passed as
+    ``f(read())`` stays alive in the caller's frame for the whole call on Python 3.10, the
+    image's). The unscaled and the full scaled tensors are dropped once their slices are taken.
+    The computation is unchanged."""
+    df = df() if callable(df) else df
     _validate_training_frame(df)
     x, y = _build_tensors_and_targets(df)[:2]
     del df

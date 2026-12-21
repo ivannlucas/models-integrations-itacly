@@ -1,0 +1,33 @@
+# Libraries of ml21_cereals_price_spatial (use case a21), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.13: notebooks de a21: Python 3.13.7.
+-r ../../../requirements/base.in
+
+numpy==2.4.1                             # [equipo] inbox/a21/codigo/requirements.txt
+pandas==3.0.0                            # [equipo] inbox/a21/codigo/requirements.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a21/codigo/requirements.txt (= .joblib)
+scipy==1.17.0                            # [equipo] inbox/a21/codigo/requirements.txt
+xgboost==3.2.0                           # [equipo] inbox/a21/codigo/requirements.txt
+joblib==1.5.3                            # [equipo] inbox/a21/codigo/requirements.txt
+certifi==2026.1.4                        # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+cffi==2.0.0                              # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.4                # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+cloudpickle==3.1.2                       # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+cryptography==46.0.3                     # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+google-auth==2.48.0                      # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+idna==3.11                               # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+protobuf==6.33.4                         # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+pyasn1==0.6.2                            # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+pycparser==3.0                           # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+urllib3==2.6.3                           # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+websockets==16.0                         # [equipo] inbox/a21/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): keras, tensorflow, torch, shap, statsmodels (no usados por el plugin).

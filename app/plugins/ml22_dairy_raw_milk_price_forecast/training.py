@@ -10,10 +10,10 @@ LightGBM and CatBoost on the unscaled features + embedding PCs → inverse-MAE e
 the inner validation. The walk-forward scheme (8 folds x 52 weeks) is kept for the verification
 evidence only (``scheme="walkforward"``); it does not produce the served model.
 
-Plugin adaptations (manifest plugin_adaptations): the DRNN trains on Keras 3 with the torch
-backend instead of TensorFlow, and the seeds are local (explicit seeds in the DRNN layers, torch
-RNG forked and seeded per fold) instead of the original's global set_global_seed. The result is
-reproducible run to run but not bit-identical to the TF artifact (manifest KI-08).
+The DRNN trains on Keras 3 with the TensorFlow backend, as the original, and each fold is seeded
+like the original's set_global_seed (Python, NumPy and TensorFlow through
+keras.utils.set_random_seed): the model's pod serves only ml22, so the global seed touches no other
+model. The DRNN layers keep their explicit seeds (manifest KI-08).
 """
 from __future__ import annotations
 
@@ -154,13 +154,10 @@ def _save_json(path: Path, payload) -> None:
 
 
 @contextmanager
-def _seeded_torch(seed: int):
-    """Fork the torch RNG (fit shuffling uses it) and seed it, leaving the server's RNG intact."""
-    import torch  # pylint: disable=import-outside-toplevel  # keras' backend, loaded lazily
-    devices = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
-    with torch.random.fork_rng(devices=devices):
-        torch.manual_seed(seed)
-        yield
+def _seeded(seed: int):
+    """Seed Python, NumPy and TensorFlow as the original set_global_seed (src/utils/runtime.py)."""
+    drnn.keras_module().utils.set_random_seed(seed)
+    yield
 
 
 def fold_specs(n_valid: int, hw: int, scheme: str) -> list[tuple[int, int, int]]:
@@ -199,7 +196,7 @@ def _iqr_bounds(frame: pd.DataFrame, rows, cols: list[str]) -> dict[str, list[fl
 def _fit_drnn(x_tr, yd_tr, x_vi, yd_vi, seed: int):
     """Compile and fit the DRNN as the original (Adam, Huber(2) + 0.1 MSE on |delta|)."""
     keras = drnn.keras_module()
-    with _seeded_torch(seed):
+    with _seeded(seed):
         model, encoder = drnn.build_drnn(x_tr.shape[2], seed)
         model.compile(
             optimizer=keras.optimizers.Adam(TRAIN_LR),
@@ -315,7 +312,8 @@ def _train_fold(
     xgb_reg = xgboost.XGBRegressor(**TRAIN_XGB_PARAMS)
     xgb_reg.fit(x_tr_h, y_delta_tr, eval_set=[(x_vi_h, y_delta_vi)], verbose=False)
     lgbm_reg = lightgbm.LGBMRegressor(**TRAIN_LGBM_PARAMS)
-    lgbm_reg.fit(x_tr_h, y_delta_tr, eval_set=[(x_vi_h, y_delta_vi)],
+    # eval_X/eval_y = the original eval_set=[(x_vi_h, y_delta_vi)], deprecated by LightGBM 4.7.
+    lgbm_reg.fit(x_tr_h, y_delta_tr, eval_X=(x_vi_h,), eval_y=(y_delta_vi,),
                  callbacks=[lightgbm.early_stopping(TRAIN_LGBM_EARLY_STOPPING, verbose=False),
                             lightgbm.log_evaluation(0)])
     cb_reg = CatBoostRegressor(**TRAIN_CATBOOST_PARAMS)

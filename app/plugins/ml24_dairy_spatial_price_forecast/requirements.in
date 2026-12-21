@@ -1,0 +1,32 @@
+# Libraries of ml24_dairy_spatial_price_forecast (use case a24), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.11: notebooks de a24: Python 3.11.9.
+-r ../../../requirements/base.in
+
+catboost==1.2.10                         # [equipo] inbox/a24/codigo/requirements.txt
+numpy==2.4.4                             # [equipo] inbox/a24/codigo/requirements.txt
+pandas==3.0.2                            # [equipo] inbox/a24/codigo/requirements.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a24/codigo/requirements.txt
+certifi==2026.4.22                       # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+cffi==2.0.0                              # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.7                # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+cryptography==46.0.7                     # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+fonttools==4.62.1                        # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+joblib==1.5.3                            # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+kiwisolver==1.5.0                        # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+matplotlib==3.10.8                       # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+narwhals==2.20.0                         # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.1                          # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+pillow==12.2.0                           # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+plotly==6.7.0                            # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+pycparser==3.0                           # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+pyparsing==3.3.2                         # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a24/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): torch, scipy, joblib (no usados por el plugin).

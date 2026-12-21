@@ -13,15 +13,14 @@ inbox/a39/codigo/src/xai/xai_analysis.py:
 - ``background_positions`` = the original's ``np.random.default_rng(42)`` call sequence for the
   SHAP background.
 
-Keras 3 backend. The original uses ``tf.GradientTape``. In the server this model always runs on
-the torch backend (model_loader.py sets it, and ml1's loader does the same as soon as
-app.registry is imported), so the gradient comes from torch autograd; when the process locked
-Keras to TensorFlow first (e.g. some pytest orders) it comes from ``tf.GradientTape``. Only the
-gradient call differs — interpolation, averaging and aggregation are shared — and both give the
-20 golden cases of inbox/a39/manifest.yaml. ``shap.GradientExplainer`` picks its TensorFlow or
-PyTorch path from the model (a Keras-torch model is a ``torch.nn.Module``); both draw their
-random samples with the same ``np.random`` call sequence. This replaces the old separate ml39
-plugin, whose ``tf.GradientTape``-only SHAP always failed in the server (backend = torch).
+Keras 3 backend. The original uses ``tf.GradientTape`` and the model runs on TensorFlow, the
+backend of the delivered code (a37 and a39 import tensorflow and never set KERAS_BACKEND); the
+ml37 image ships tensorflow 2.19.0, the team's. The torch autograd path stays for a process that
+locked Keras to torch before this module (a development env sharing a process with another
+Keras model): only the gradient call differs — interpolation, averaging and aggregation are
+shared — and both give the 20 golden cases of inbox/a39/manifest.yaml. ``shap.GradientExplainer``
+picks its TensorFlow or PyTorch path from the model; both draw their random samples with the
+same ``np.random`` call sequence.
 
 t-SNE, calibration (Brier) and the test-set-wide IG-SHAP / neurosymbolic concordance are audit
 analyses over the whole test split in the original, not explanations of one cycle: they stay
@@ -31,11 +30,10 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("KERAS_BACKEND", "torch")
+os.environ.setdefault("KERAS_BACKEND", "tensorflow")
 
 import keras  # noqa: E402  pylint: disable=wrong-import-position
 import numpy as np  # noqa: E402  pylint: disable=wrong-import-position
-import torch  # noqa: E402  pylint: disable=wrong-import-position
 
 from app.plugins.ml37_wine_press_predictive_maintenance.constants import (  # noqa: E402  pylint: disable=wrong-import-position
     IG_STEPS,
@@ -57,6 +55,8 @@ def _head_positions(model) -> dict[str, int]:
 
 def _max_score_gradients_torch(model, interp_flat: np.ndarray) -> dict[str, np.ndarray]:
     """d(max softmax)/d(input) per head, torch autograd, one shared forward pass."""
+    import torch  # pylint: disable=import-outside-toplevel  # only on the torch backend
+
     pos = _head_positions(model)
     x = torch.as_tensor(interp_flat).requires_grad_(True)
     with torch.enable_grad():
@@ -129,6 +129,12 @@ def compute_ig_importance(model, x_scaled: np.ndarray) -> dict[str, dict[str, fl
     return {target: sensor_importance(attrs[target]) for target in TARGET_NAMES}
 
 
+def _torch_tensors(*arrays: np.ndarray) -> tuple:
+    import torch  # pylint: disable=import-outside-toplevel  # only on the torch backend
+
+    return tuple(torch.as_tensor(a) for a in arrays)
+
+
 def shap_attributions(
     model, x_scaled: np.ndarray, background_scaled: np.ndarray, *, rseed: int | None = XAI_SEED,
 ) -> dict[str, np.ndarray]:
@@ -147,7 +153,7 @@ def shap_attributions(
     x_expl = np.asarray(x_scaled, dtype=np.float32)
     x_bg = np.asarray(background_scaled, dtype=np.float32)
     if keras.config.backend() == "torch":  # shap's PyTorch path wants tensors, not arrays
-        x_expl, x_bg = torch.as_tensor(x_expl), torch.as_tensor(x_bg)
+        x_expl, x_bg = _torch_tensors(x_expl, x_bg)
     saved_state = np.random.get_state() if rseed is not None else None
     try:
         result: dict[str, np.ndarray] = {}

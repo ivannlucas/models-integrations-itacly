@@ -3,11 +3,9 @@
 The same bundle layout is used for the base artifacts (ArtifactStore, local copy or S3) and for a
 user model retrained into MLflow, so both go through :func:`load_bundle_from`.
 
-Keras is never imported at module level: ml1 sets ``KERAS_BACKEND=torch`` when registry.py
-imports it, and importing keras earlier would freeze another backend for the whole process.
-Unpickling ``severity_models.pkl`` imports keras lazily, after every plugin module is loaded.
-The severity MLPs were pickled under the TensorFlow backend and load under either backend
-(manifest known_issues KI-04).
+Keras is never imported at module level: unpickling ``severity_models.pkl`` imports it lazily.
+The model's image has no torch, so Keras runs on the TensorFlow backend the severity MLPs were
+pickled with (they load under either backend, manifest known_issues KI-04).
 """
 from __future__ import annotations
 

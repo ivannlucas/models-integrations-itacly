@@ -1,6 +1,6 @@
 """Artifact loading for ml22 — the reducer bundle, one fold per horizon and the bundled sources.
 
-Port of src/inference/predict.py::load_fold_models with the torch-backend DRNN loader
+Port of src/inference/predict.py::load_fold_models with the DRNN loader
 (drnn.load_keras_model). The artifact is the AI team's milk_v15_prod_20261005_180837 (trained
 with --eval-scheme final: one fold per horizon, fold_1) plus data/ with the source files it was
 built from; /train writes the same layout. Files resolve through ArtifactStore.path() (base

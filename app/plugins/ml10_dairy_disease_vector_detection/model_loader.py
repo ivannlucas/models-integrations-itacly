@@ -80,7 +80,8 @@ def load_detector_and_classifier(device: torch.device):
 
     # Load MobileNetV3 classifier
     classifier = _build_mobilenetv3_classifier(len(class_names))
-    state_dict = torch.load(str(classifier_path), map_location=device)
+    # A plain state_dict of tensors: weights_only loads it without running arbitrary pickle code.
+    state_dict = torch.load(str(classifier_path), map_location=device, weights_only=True)
     classifier.load_state_dict(state_dict)
     classifier.eval()
     classifier.to(device)

@@ -15,3 +15,13 @@ Dockerfile
 *.pyc
 *.pyo
 *.pyd
+# Per-model images copy only main.py, app/ and the plugin's lock: keep the context small
+.venv
+.venvs
+inbox
+artifacts
+outputs
+data
+docs
+tests
+deployment

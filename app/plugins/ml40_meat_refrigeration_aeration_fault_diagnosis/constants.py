@@ -18,6 +18,13 @@ MODEL_FILENAMES = {
     "aireado": "aireado_model.pkl",
 }
 SCALER_FILENAMES = {"refrigeracion": "refrigeracion_scaler.pkl"}  # aireado has no scaler by design
+
+# The delivery mixes scikit-learn versions: refrigeracion_model.pkl was saved with 1.8.0, its
+# scaler and aireado_model.pkl with 1.9.0 (the image's, the newest). Loaded with 1.9.0 the 200
+# trees of refrigeracion_model.pkl are identical node by node to 1.8.0's and predict_proba differs
+# by 1.1e-16 (outputs/entornos_por_modelo.md, ml40), so only that exact (saved, installed) pair
+# of that file is known to be safe: any other mismatch still warns.
+EQUIVALENT_PICKLE_VERSIONS = {"refrigeracion_model.pkl": ("1.8.0", "1.9.0")}
 THRESHOLDS_FILENAMES = {
     "refrigeracion": "refrigeracion_thresholds.yaml",
     "aireado": "aireado_thresholds.yaml",

@@ -1,0 +1,16 @@
+# Libraries of ml17_meat_market_price_analysis (use case a17), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: sin versión en la entrega: versión de la plataforma.
+-r ../../../requirements/base.in
+
+scikit-learn==1.5.2                      # [artefacto] sidecar library_versions de ridge_official_v1_4.pkl (regenerado por el equipo 2026-10-01; pyproject dice 1.8.0)
+numpy==1.26.4                            # [artefacto] sidecar library_versions de ridge_official_v1_4.pkl (pyproject dice 2.4.4)
+pandas==3.0.2                            # [equipo] inbox/a17/codigo/pyproject.toml
+joblib==1.6.0                            # [plataforma] manifest: joblib sin versión
+pyyaml==6.0.3                            # [equipo] inbox/a17/codigo/pyproject.toml (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): xgboost (no usado por el plugin).

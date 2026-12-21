@@ -19,6 +19,12 @@ from app.plugins.ml21_cereals_price_spatial.constants import (
     VALID_HORIZONS,
 )
 
+# Text columns one-hot encoded as in the team's notebooks. pandas 3 (the team's version) stores
+# text as the "str" dtype, which select_dtypes("object") only includes with a deprecation warning:
+# name it explicitly there; pandas 2 rejects "str", and keeps text as object.
+_PANDAS_MAJOR = int(pd.__version__.split(".", maxsplit=1)[0])
+_TEXT_DTYPES = ["object", "str", "category"] if _PANDAS_MAJOR >= 3 else ["object", "category"]
+
 BASE_PRICE_COL = "precio_provincial_lag_1"
 CUT_DATE = pd.Timestamp("2021-01-01")
 
@@ -41,7 +47,7 @@ def build_features_from_row(
     keep = [c for c in row.columns if c not in drop]
     feat = row[keep].copy()
 
-    obj_cols = feat.select_dtypes(include=["object", "category"]).columns.tolist()
+    obj_cols = feat.select_dtypes(include=_TEXT_DTYPES).columns.tolist()
     for col in obj_cols:
         feat[col] = feat[col].astype(str)
     feat = pd.get_dummies(feat, columns=obj_cols, drop_first=False)
@@ -164,7 +170,7 @@ def build_features_batch(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
     keep_cols = [c for c in df.columns if c not in drop_cols]
     feat = df[keep_cols].copy()
 
-    obj_cols = feat.select_dtypes(include=["object", "category"]).columns.tolist()
+    obj_cols = feat.select_dtypes(include=_TEXT_DTYPES).columns.tolist()
     for col in obj_cols:
         feat[col] = feat[col].astype(str)
     feat = pd.get_dummies(feat, columns=obj_cols, drop_first=False)

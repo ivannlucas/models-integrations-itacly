@@ -1,25 +1,22 @@
-"""DRNN of ml22 (GRU + TemporalAttention) on Keras 3 with the torch backend.
+"""DRNN of ml22 (GRU + TemporalAttention) on Keras 3 with the TensorFlow backend, as delivered.
 
-The AI team trained and saved the models with TensorFlow (tf.keras, Keras 3 .keras format). In
-the server Keras always runs on the torch backend (app/registry.py sets it before any plugin is
-imported), so the custom TemporalAttention layer is rewritten with keras.ops: same weights
-(attn_W, attn_b, attn_v), same maths. Loading the delivered .keras files with it reproduces the
-1,248 walk-forward holdout predictions of the artifact within 2e-6 €/100L (manifest KI-02).
+The AI team trained and saved the models with TensorFlow (tf.keras, Keras 3 .keras format) and the
+model's image installs their TensorFlow, so Keras runs on that backend. The custom
+TemporalAttention layer is written with keras.ops: same weights (attn_W, attn_b, attn_v), same
+maths; the delivered .keras files load with it.
 
 The class is not registered globally: the delivered config names it "TemporalAttention" with no
 package, so it is passed as custom_objects when loading. keras is imported lazily (the module is
 importable without it).
 
 Training (build_drnn) is the original architecture; every initializer, dropout and GRU gets an
-explicit seed derived from the fold seed, because the server never seeds Keras globally
-(set_global_seed of the original would change the RNG of every other model in the process).
+explicit seed derived from the fold seed, and the fit is seeded like the original set_global_seed
+(training.py).
 """
 from __future__ import annotations
 
-import contextlib
 import functools
 import os
-import sys
 
 from app.plugins.ml22_dairy_raw_milk_price_forecast.constants import (
     TRAIN_ATTENTION_UNITS,
@@ -32,9 +29,9 @@ from app.plugins.ml22_dairy_raw_milk_price_forecast.constants import (
 
 
 def keras_module():
-    """Import keras on the torch backend (the server's backend; a no-op if already imported)."""
-    os.environ.setdefault("KERAS_BACKEND", "torch")
-    import keras  # pylint: disable=import-outside-toplevel  # lazy: heavy, torch backend first
+    """Import keras on the TensorFlow backend of the delivery (a no-op if already imported)."""
+    os.environ.setdefault("KERAS_BACKEND", "tensorflow")
+    import keras  # pylint: disable=import-outside-toplevel  # lazy: heavy
     return keras
 
 
@@ -88,33 +85,9 @@ def load_keras_model(path):
     )
 
 
-@contextlib.contextmanager
-def _tensorflow_probe_disabled():
-    """Keep Keras' serializer from importing TensorFlow while saving.
-
-    serialization_lib checks ``tf.available and isinstance(obj, tf.TensorShape)``: with TF
-    installed (requirements.txt keeps it for other models) that imports the whole of TensorFlow
-    into the server process only for that check, +~460 MB RSS measured, in a 2Gi pod where /train
-    runs next to the served model. A torch-backend model never holds TF objects, so while saving
-    the lazy module reports TF as unavailable; if TF is already imported nothing changes.
-    """
-    from keras.src.utils import module_utils  # pylint: disable=import-outside-toplevel
-    lazy = getattr(module_utils, "tensorflow", None)
-    if "tensorflow" in sys.modules or not isinstance(lazy, module_utils.LazyModule):
-        yield
-        return
-    previous = lazy._available  # pylint: disable=protected-access
-    lazy._available = False  # pylint: disable=protected-access
-    try:
-        yield
-    finally:
-        lazy._available = previous  # pylint: disable=protected-access
-
-
 def save_keras_model(model, path) -> None:
-    """model.save(path) without pulling TensorFlow into the process (see above)."""
-    with _tensorflow_probe_disabled():
-        model.save(str(path))
+    """model.save(path) in the delivered .keras format."""
+    model.save(str(path))
 
 
 def build_drnn(n_features: int, seed: int):  # pylint: disable=too-many-locals  # one per layer

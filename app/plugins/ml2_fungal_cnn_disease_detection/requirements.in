@@ -1,0 +1,17 @@
+# Libraries of ml2_fungal_cnn_disease_detection (use case a02), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: inbox/a02/codigo/notebooks (EDA, analisis_resultados): Python 3.10.11.
+-r ../../../requirements/base.in
+
+torch>=2.5.0                             # [rango→lock] inbox/a02/codigo/requirements.txt: torch>=2.5.0
+torchvision>=0.20.0                      # [rango→lock] inbox/a02/codigo/requirements.txt: torchvision>=0.20.0
+numpy>=2.1.0                             # [rango→lock] inbox/a02/codigo/requirements.txt: numpy>=2.1.0
+scikit-learn==1.7.2                      # [rango→lock] inbox/a02/codigo/requirements.txt: scikit-learn>=1.7.0; la plataforma (1.5.2) queda fuera: último parche de la mínima declarada
+Pillow>=11.0.0                           # [rango→lock] inbox/a02/manifest.yaml: Pillow>=11.0.0
+opencv-python-headless>=4.10.0           # [rango→lock] inbox/a02/manifest.yaml (opencv-python): opencv-python-headless>=4.10.0
+
+# Not installed (in the delivery but not imported by this plugin): pandas, scipy, grad-cam (no usados por el plugin).

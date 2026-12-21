@@ -1,0 +1,46 @@
+# Libraries of ml38_wine_machinery_fault_detection (use case a38), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: inbox/a38/manifest.yaml: Python 3.10.20 (conda m38).
+-r ../../../requirements/base.in
+
+tensorflow==2.20.0                       # [equipo] inbox/a38/codigo/requirements.txt
+keras==3.12.1                            # [equipo] inbox/a38/codigo/requirements.txt
+numpy==2.2.6                             # [equipo] inbox/a38/codigo/requirements.txt
+pandas==2.3.3                            # [equipo] inbox/a38/codigo/requirements.txt
+scikit-learn==1.7.2                      # [equipo] inbox/a38/codigo/requirements.txt (= .pkl)
+scipy==1.15.3                            # [equipo] inbox/a38/codigo/requirements.txt
+joblib==1.5.3                            # [equipo] inbox/a38/codigo/requirements.txt
+pyarrow==23.0.1                          # [equipo] inbox/a38/manifest.yaml
+absl-py==2.4.0                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+anyio==4.12.1                            # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+certifi==2026.1.4                        # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+cffi==2.0.0                              # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.4                # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+exceptiongroup==1.3.1                    # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+flatbuffers==25.12.19                    # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+grpcio==1.78.1                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+h5py==3.15.1                             # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+idna==3.11                               # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+markdown==3.10.2                         # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+markdown-it-py==4.0.0                    # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+markupsafe==3.0.3                        # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+ml-dtypes==0.5.4                         # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+optree==0.19.0                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==25.0                          # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+pillow==12.1.1                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+protobuf==6.33.5                         # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+pycparser==3.0                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+pygments==2.19.2                         # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+pytz==2025.2                             # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+rich==14.3.3                             # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+tzdata==2025.3                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+urllib3==2.6.3                           # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+werkzeug==3.1.6                          # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)
+wrapt==2.1.1                             # [equipo] inbox/a38/codigo/requirements.txt (dependencia fijada por el equipo)

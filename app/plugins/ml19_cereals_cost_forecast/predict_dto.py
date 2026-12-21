@@ -16,7 +16,7 @@ _DATE_DESC = (
 )
 
 
-class RegResult(BaseModel):
+class RegResult(PluginDTO):
     """Regression leg of one horizon's prediction."""
 
     model_name: str = Field(..., description="Ridge | XGBoost")
@@ -25,7 +25,7 @@ class RegResult(BaseModel):
     signal_str: str = Field(..., description="LONG | SHORT | FLAT")
 
 
-class ClfResult(BaseModel):
+class ClfResult(PluginDTO):
     """Classification leg of one horizon's prediction."""
 
     model_name: str = Field(..., description="LogReg | XGBoost")

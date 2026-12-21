@@ -1,0 +1,24 @@
+# Libraries of ml36_dairy_dnl_co2_emissions_optimizer (use case a36), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.11: notebooks de a36: Python 3.11.9.
+-r ../../../requirements/base.in
+
+torch==2.13.0                            # [rango] inbox/a36/codigo/requirements.txt: torch>=2.6,<3
+deap==1.4.3                              # [equipo] inbox/a36/codigo/requirements.txt
+numpy==2.4.2                             # [equipo] inbox/a36/codigo/requirements.txt
+pandas==3.0.1                            # [equipo] inbox/a36/codigo/requirements.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a36/codigo/requirements.txt (= .pkl)
+joblib==1.5.3                            # [equipo] inbox/a36/codigo/requirements.txt
+filelock==3.25.2                         # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+fsspec==2026.2.0                         # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+markupsafe==3.0.3                        # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a36/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): scipy, statsmodels (no usados por el plugin).

@@ -1,0 +1,16 @@
+# Libraries of ml43_cereals_dnsl_anomaly_fault_detection (use case a43), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.11: memoria a43: Python 3.11; notebook CU44.ipynb: 3.11.9.
+-r ../../../requirements/base.in
+
+torch==2.5.1                             # [equipo] inbox/a43/manifest.yaml (2.5.1+cu121; build PyPI equivalente)
+numpy==2.4.6                             # [equipo] inbox/a43/manifest.yaml
+pandas==3.0.3                            # [equipo] inbox/a43/manifest.yaml
+scikit-learn==1.8.0                      # [equipo] inbox/a43/manifest.yaml (= scaler.pkl)
+shap==0.51.0                             # [equipo] inbox/a43/manifest.yaml
+
+# Not installed (in the delivery but not imported by this plugin): scipy, pyyaml (no usados directamente por el plugin).

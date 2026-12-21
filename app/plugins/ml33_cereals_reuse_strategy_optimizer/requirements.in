@@ -1,0 +1,20 @@
+# Libraries of ml33_cereals_reuse_strategy_optimizer (use case a33), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.11: notebooks de a33: Python 3.11.9.
+-r ../../../requirements/base.in
+
+numpy==2.2.6                             # [equipo] inbox/a33/codigo/requirements.txt
+pandas==2.3.3                            # [equipo] inbox/a33/codigo/requirements.txt
+scipy==1.15.3                            # [equipo] inbox/a33/codigo/requirements.txt
+annotated-types==0.7.0                   # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+pytz==2026.1.post1                       # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-inspection==0.4.2                 # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+tzdata==2026.1                           # [equipo] inbox/a33/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): torch, scikit-learn, joblib, neat-python (benchmark no desplegado).

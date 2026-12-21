@@ -55,7 +55,7 @@ Cambiar el nombre **es un cambio de contrato**: cambia la ruta de la API
 2. Sustituir los identificadores con un script de reglas ordenadas, de la más específica a la
    más general. Primero lanzarlo en seco para ver el recuento por fichero, y revisar
    `app/`, `tests/` (incluido `conftest.py`: alias, factorías y `TEST_REGISTRY`), los imports
-   de otros tests (p. ej. `test_infrastructure.py`), `requirements.txt` y el manifest.
+   de otros tests (p. ej. `test_infrastructure.py`), `tests/golden/`, `deployment/images/` y el manifest.
    Cuidado con las subcadenas: `wine_sulphite` está dentro de `ml25_wine_sulphites`.
 3. Renombrar la carpeta local `artifacts/<viejo>/` → `artifacts/<nuevo>/` (no se commitea).
 4. **Copiar en S3** `artifacts/fixed/<viejo>/` → `artifacts/fixed/<nuevo>/` **antes de
@@ -98,6 +98,7 @@ resultado es un 500 en *todas* las llamadas reales (pasó en ml21).
 | `predict_dto.py` | Sí | `PredictBatchRequest/Response`, `PredictInlineRequest/Response` (sobre las bases de `plugin_dto`), `PredictRequest = Annotated[Union[...], Field(discriminator="mode")]` |
 | `model_loader.py` | Sí | `ArtifactStore(ARTIFACT_FOLDER_NAME)` con carga perezosa (ver Artefactos) |
 | `mlflow_utils.py` | **Sí, siempre** | Carga del modelo reentrenado sobre los helpers de `mlflow_artifacts` (plantilla abajo). En modelos sin entrenamiento, un stub documentado |
+| `requirements.in` + `requirements.txt` + `python-version` | **Sí, siempre** | Librerías del modelo con las versiones de la entrega y la fuente de cada una, su lock generado por `deployment/images/compile_locks.sh` y la versión de Python de su imagen. Criterio en `deployment/images/README.md`: cada modelo tiene su propia imagen y no hay `requirements.txt` raíz; una librería de un modelo nunca va a `requirements/base.in` (solo código compartido) |
 | `train_dto.py` | Si `train()` es real | `TrainRequest` (con `mlflow_run_id` **obligatorio**, salvo en los modelos que promueven su base (ver «Modelos que promueven su base»), donde es opcional) y `TrainResponse` |
 | `training.py` | Si el entrenamiento es largo | Lógica de entrenamiento portada del código original (ml5, ml23) |
 | `preprocessing.py` / `postprocessing.py` | Si aplica | Transformación de entrada y salida |
@@ -355,7 +356,7 @@ del run.
 | Device explícito | Pasa `device=` explícito a YOLO y a cualquier `.predict()` de librería | El detector de modelo10 daba un 500 real |
 | Artefacto base | Comprueba con md5 que `artifacts/<ARTIFACT_FOLDER_NAME>/` es **bit a bit** el entregado por el equipo de IA | ml25 servía un modelo generado por un `train()` antiguo |
 | `predict_inline` de series temporales | Si para construir la secuencia se repite (`tile`) una sola fila, documéntalo como aproximación en `known_issues` | ml23, ml16, ml40, ml46 |
-| `model.save()` de Keras en el servidor | Con TensorFlow instalado (está en `requirements.txt`), el serializador de Keras 3 importa TF entero solo para un `isinstance(obj, tf.TensorShape)`, también con backend torch: +~460 MB de RSS en el proceso que entrena. Guarda con el probe desactivado (`drnn.save_keras_model` de ml22) | Detectado en ml22 (03/12/2026): el `/train` síncrono cargaba TF junto al modelo servido |
+| `model.save()` de Keras en el servidor | Con TensorFlow instalado en el entorno del modelo, el serializador de Keras 3 importa TF entero solo para un `isinstance(obj, tf.TensorShape)`, también con backend torch: +~460 MB de RSS en el proceso que entrena. Guarda con el probe desactivado (`drnn.save_keras_model` de ml22) | Detectado en ml22 (03/12/2026): el `/train` síncrono cargaba TF junto al modelo servido |
 
 ## Registro en app/registry.py
 
@@ -435,6 +436,12 @@ en `FAKE_FACTORIES` y, si es entrenable, en `TRAIN_FACTORIES` y en el `ModelEntr
 `test_train_returns_200_with_metrics` y `test_train_without_mlflow_run_id_returns_422` (o
 `test_train_returns_501` si no es entrenable).
 
+Cada test corre en el entorno al que pertenece (`tests/plugin_env.py`), porque no hay entorno con
+todos los modelos. Un test que importa el código del plugin va en `test_mlNN_*.py`, se llama
+`test_mlNN_*` o lleva `@pytest.mark.plugin("mlNN")`, y se pasa con
+`deployment/images/model_env.sh <carpeta> --test`. Un fichero compartido nunca importa a nivel de
+módulo el plugin ni sus librerías.
+
 ⚠ **Estos tests usan `FakePlugin`, que devuelve el DTO correcto sin ejecutar el código del
 plugin.** Validan el *wiring*, no el plugin. Ningún bug de la tabla de trampas los hizo fallar.
 Lo mismo vale para cualquier test que sustituya el modelo, el detector o `load_artifacts` por
@@ -445,7 +452,7 @@ correctos. Los tests de entrenamiento y robustez llaman al código real
 informe de verificación contra el servidor real.
 Por eso, antes de dar el plugin por integrado:
 
-- Arranca el servidor real (`MODEL=<model-id> python main.py`) y llama a `/health`, `/predict`
+- Arranca el servidor real en su entorno (`MODEL=<model-id> .venvs/<carpeta>/bin/python main.py`) y llama a `/health`, `/predict`
   (inline y batch) y `/train` sin `mlflow_run_id` (→ 422) con datos reales del entregable.
   Para el proceso al terminar, incluidos los hijos `multiprocessing.spawn` del `--reload`.
 - `BaseMLflowTracker` **no tiene timeout de conexión**. En los tests que ejecuten el `train()`
@@ -476,6 +483,9 @@ La correctitud numérica se valida después, en el skill `verification`, contra 
 [ ] Nomenclatura: carpeta mlNN_<sector>_<desc>, MODEL_ID con guiones,
     ARTIFACT_FOLDER_NAME = carpeta, constantes en la cabecera de constants.py
 [ ] Todos los ficheros obligatorios, incluido mlflow_utils.py con descarga/subida reales
+[ ] requirements.in con las versiones de la entrega (fuente comentada) + lock compilado, y
+    golden en verde en su propio entorno: deployment/images/model_env.sh <plugin> --test
+[ ] tests/golden/test_golden_<plugin>.py con los golden_cases del manifest (tests/golden/harness.py)
 [ ] predict_inline/predict_batch devuelven el DTO tipado (nunca dict)
 [ ] mlflow_run_id usado de verdad en predict/stats, sin mutar self._model, con removing_dir(tmp)
 [ ] training.supported decidido con el código real (qué entrena y si es el motor desplegado)

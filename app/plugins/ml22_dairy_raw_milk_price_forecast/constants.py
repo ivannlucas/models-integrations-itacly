@@ -11,7 +11,7 @@ inbox/a22/manifest.yaml.
 MODEL_ID = "ml22-dairy-raw-milk-price-forecast"
 ARTIFACT_FOLDER_NAME = "ml22_dairy_raw_milk_price_forecast"
 VERSION = "1.0.0"
-FRAMEWORK = ("keras==3.15.1 (backend torch), xgboost, lightgbm==4.7.0, catboost==1.2.10, "
+FRAMEWORK = ("keras==3.15.1 (backend tensorflow), xgboost, lightgbm==4.7.0, catboost==1.2.10, "
              "scikit-learn")
 MLFLOW_ARTIFACT_PATH = "model"
 

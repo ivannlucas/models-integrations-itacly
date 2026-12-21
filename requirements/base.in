@@ -1,0 +1,20 @@
+# The only requirements of the repo outside the models: the shared code (app/ outside app/plugins/:
+# FastAPI service, DTOs, S3 artifact store, MLflow tracking client). Every model image installs it
+# under its own libraries and versions (app/plugins/<plugin>/requirements.in, see
+# deployment/images/README.md); the shared env (.venvs/_shared) installs just this, through its
+# lock requirements/base.txt. No model library goes here.
+fastapi==0.136.1
+uvicorn[standard]==0.30.6
+# pydantic 2.9.2: platform DTOs. pydantic-core 2.23.x ships wheels up to Python 3.13.
+pydantic==2.9.2
+boto3==1.43.107
+python-dotenv==1.2.4
+requests==2.34.2
+tqdm==4.70.0
+# Only the tracking client is used (MlflowClient, start_run, set_experiment, artifacts): the
+# skinny package, without the server and without pinning numpy/pandas/scikit-learn.
+mlflow-skinny==3.16.1
+# numpy: imported by the shared code (predict use case, base model publisher, feature_ood,
+# shap_background). Unpinned here because its version is the model's: every plugin
+# requirements.in pins it, and the shared env takes the one in requirements/base.txt.
+numpy

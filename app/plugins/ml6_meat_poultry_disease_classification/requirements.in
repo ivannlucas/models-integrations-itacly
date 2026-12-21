@@ -1,0 +1,24 @@
+# Libraries of ml6_meat_poultry_disease_classification (use case a06), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: notebooks de inbox/a06/codigo (3.12.3; solo tuning-old.ipynb, descartado, es 3.10.12). numpy
+# 2.4.6 del equipo exige >= 3.11. inbox/a06/codigo/requirements.txt = inbox/a06/requirements_equipo.txt.
+# The team installs torch from the CUDA 12.6 index (+cu126); the image takes the same
+# torch/torchvision versions from PyPI (pods run on CPU).
+-r ../../../requirements/base.in
+
+torch==2.12.0                            # [equipo] inbox/a06/requirements_equipo.txt
+torchvision==0.27.0                      # [equipo] inbox/a06/requirements_equipo.txt
+numpy==2.4.6                             # [equipo] inbox/a06/requirements_equipo.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a06/requirements_equipo.txt
+joblib==1.5.3                            # [equipo] inbox/a06/requirements_equipo.txt
+opencv-python==4.13.0.92                 # [equipo] inbox/a06/requirements_equipo.txt
+Pillow==12.2.0                           # [equipo] inbox/a06/requirements_equipo.txt
+pyyaml==6.0.3                            # [equipo] inbox/a06/requirements_equipo.txt (dependencia fijada por el equipo)
+scipy==1.18.0                            # [equipo] inbox/a06/requirements_equipo.txt (dependencia fijada por el equipo)
+
+# Not installed (in the team's list but not imported by this plugin): pandas, matplotlib, seaborn,
+# imagehash, optuna, tqdm, jupyter (EDA, tuning y notebooks).

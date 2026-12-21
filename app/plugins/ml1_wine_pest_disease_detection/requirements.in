@@ -1,0 +1,21 @@
+# Libraries of ml1_wine_pest_disease_detection (use case a01), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: memoria a01 y notebooks/EDA: Python 3.12.7.
+-r ../../../requirements/base.in
+
+torch==2.5.1                             # [equipo] inbox/a01/codigo/requirements.txt
+torchvision==0.20.1                      # [equipo] inbox/a01/codigo/requirements.txt
+numpy>=1.23.5,<2.0.0                     # [rango→lock] inbox/a01/codigo/requirements.txt (numpy<2)
+pandas==3.0.6                            # [rango] inbox/a01/codigo/requirements.txt: pandas>=2.0.0
+scikit-learn==1.8.0                      # [artefacto] rf_riesgo_expert_no_gases.joblib entregado, guardado con 1.8.0 (equipo: scikit-learn>=1.2.0)
+joblib==1.6.0                            # [rango] inbox/a01/codigo/requirements.txt: joblib>=1.3.0
+keras==3.15.1                            # [rango] inbox/a01/codigo/requirements.txt (backend torch): keras>=3.0.0
+ultralytics==8.4.7                       # [artefacto] best.pt servido, guardado con ultralytics 8.4.7 el 2026-02-02 (equipo: ultralytics>=8.0.0)
+opencv-python<5                          # [rango→lock] sin versión en la entrega (dependencia de ultralytics); opencv 5 exige numpy>=2 y el equipo fija numpy<2
+Pillow==12.3.0                           # [plataforma] sin versión en la entrega
+
+# Not installed (in the delivery but not imported by this plugin): tensorflow-cpu (backend Keras = torch: el plugin no importa TF), xgboost, scipy (no usados por el plugin).

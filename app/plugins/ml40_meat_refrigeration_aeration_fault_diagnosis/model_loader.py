@@ -2,13 +2,18 @@
 from __future__ import annotations
 
 import logging
+import re
+import warnings
+from pathlib import Path
 
 import joblib
 import yaml
+from sklearn.exceptions import InconsistentVersionWarning
 
 from app.infrastructure.artifact_store import ArtifactStore
 from app.plugins.ml40_meat_refrigeration_aeration_fault_diagnosis.constants import (
     ARTIFACT_FOLDER_NAME,
+    EQUIVALENT_PICKLE_VERSIONS,
     MODEL_FILENAMES,
     SCALER_FILENAMES,
     STATS_FILENAMES,
@@ -26,16 +31,33 @@ def _load_yaml(path) -> dict:
         return yaml.safe_load(fh) or {}
 
 
+def load_pickle(path) -> object:
+    """joblib.load, without the version warning of a file in EQUIVALENT_PICKLE_VERSIONS.
+
+    Only the (saved, installed) pair verified for that file is ignored; any other version
+    mismatch, of that file or of another, still warns.
+    """
+    versions = EQUIVALENT_PICKLE_VERSIONS.get(Path(path).name)
+    with warnings.catch_warnings():
+        if versions is not None:
+            saved, installed = (re.escape(v) for v in versions)
+            warnings.filterwarnings(
+                "ignore", category=InconsistentVersionWarning,
+                message=rf"Trying to unpickle estimator \w+ from version {saved} "
+                        rf"when using version {installed}\.")
+        return joblib.load(path)
+
+
 def load_system_artifacts(system: str) -> dict:
     """Load model, optional scaler, neurosymbolic thresholds and drift stats for one system."""
     bundle = {
-        "model": joblib.load(_store.path(MODEL_FILENAMES[system])),
+        "model": load_pickle(_store.path(MODEL_FILENAMES[system])),
         "scaler": None,
         "thresholds": _load_yaml(_store.path(THRESHOLDS_FILENAMES[system])),
         "stats": _load_yaml(_store.path(STATS_FILENAMES[system])),
     }
     if system in SCALER_FILENAMES:
-        bundle["scaler"] = joblib.load(_store.path(SCALER_FILENAMES[system]))
+        bundle["scaler"] = load_pickle(_store.path(SCALER_FILENAMES[system]))
     logger.info(
         "ml40 artifacts loaded for %s — model=%s thresholds=%s",
         system, type(bundle["model"]).__name__, sorted(bundle["thresholds"]),

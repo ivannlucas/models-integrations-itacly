@@ -78,7 +78,7 @@ def _mlflow_params(result: training.TrainResult) -> dict:
         "as_of": f"{result.as_of.date()}",
         "n_weeks": len(result.reduced),
         "n_features": len(result.feat_cols),
-        "keras_backend": "torch",
+        "keras_backend": "tensorflow",
     }
 
 

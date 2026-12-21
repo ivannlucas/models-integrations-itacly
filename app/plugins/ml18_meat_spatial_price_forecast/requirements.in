@@ -1,0 +1,47 @@
+# Libraries of ml18_meat_spatial_price_forecast (use case a18), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: a18: Python 3.9.13 (memoria y notebooks); la plataforma exige >= 3.10: la más cercana.
+-r ../../../requirements/base.in
+
+tensorflow==2.20.0                       # [equipo] inbox/a18/codigo/requirements.txt
+keras==3.10.0                            # [equipo] inbox/a18/codigo/requirements.txt
+numpy==2.0.2                             # [equipo] inbox/a18/codigo/requirements.txt
+pandas==2.3.3                            # [equipo] inbox/a18/codigo/requirements.txt
+scikit-learn==1.6.1                      # [equipo] inbox/a18/codigo/requirements.txt
+joblib==1.5.3                            # [equipo] inbox/a18/codigo/requirements.txt
+absl-py==2.3.1                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+certifi==2026.2.25                       # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.6                # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+exceptiongroup==1.3.1                    # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+flatbuffers==25.12.19                    # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+grpcio==1.78.0                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+h5py==3.14.0                             # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+idna==3.11                               # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+importlib-metadata==8.7.1                # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+markdown==3.9                            # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+markdown-it-py==3.0.0                    # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+markupsafe==3.0.3                        # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+ml-dtypes==0.5.4                         # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+optree==0.19.0                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+pillow==11.3.0                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+protobuf==6.33.6                         # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+pygments==2.19.2                         # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+pytz==2026.1.post1                       # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+rich==14.3.3                             # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+scipy==1.13.1                            # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+termcolor==3.1.0                         # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+tzdata==2025.3                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+urllib3==2.6.3                           # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+werkzeug==3.1.7                          # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+wrapt==2.1.2                             # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+zipp==3.23.0                             # [equipo] inbox/a18/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): scipy, statsmodels (no usados por el plugin).

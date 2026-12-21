@@ -1,3 +1,5 @@
 [flake8]
 extend-ignore = E501
 max-line-length = 120
+# Local environments (deployment/images/model_env.sh): installed libraries, not our code.
+extend-exclude = .venv,.venvs

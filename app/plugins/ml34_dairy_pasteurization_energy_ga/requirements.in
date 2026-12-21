@@ -1,0 +1,15 @@
+# Libraries of ml34_dairy_pasteurization_energy_ga (use case a34), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: inbox/a34/memoria.md: entorno Python 3.10.
+-r ../../../requirements/base.in
+
+torch==2.5.1                             # [equipo] inbox/a34/manifest.yaml (2.5.1+cu121; build PyPI equivalente)
+deap==1.4.3                              # [equipo] inbox/a34/manifest.yaml
+scikit-learn==1.7.2                      # [equipo] inbox/a34/manifest.yaml (= .pkl)
+joblib==1.5.3                            # [equipo] inbox/a34/manifest.yaml
+numpy==2.2.6                             # [equipo] inbox/a34/manifest.yaml
+pandas==2.3.3                            # [equipo] inbox/a34/manifest.yaml

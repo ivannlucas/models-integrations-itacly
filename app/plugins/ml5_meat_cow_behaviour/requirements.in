@@ -1,0 +1,19 @@
+# Libraries of ml5_meat_cow_behaviour (use case a05), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: notebooks de a05: Python 3.12.3 (también la salida de ultralytics del benchmark).
+-r ../../../requirements/base.in
+
+torch==2.9.1                             # [equipo] salida de notebooks/model_selection_benchmark.ipynb (torch-2.9.1+cu128; requirements.txt: torch>=2.0.0)
+torchvision==0.24.1                      # [equipo] la de torch 2.9.1 (requirements.txt: torchvision>=0.15.0)
+pytorchvideo==0.1.5                      # [rango] inbox/a05/codigo/requirements.txt: pytorchvideo>=0.1.5
+fvcore==0.1.5.post20221221               # [rango] inbox/a05/codigo/requirements.txt: fvcore>=0.1.5
+iopath==0.1.9                            # [plataforma] sin versión en la entrega (dependencia de detectron2/fvcore)
+opencv-python-headless==5.0.0.93         # [rango] inbox/a05/codigo/requirements.txt: opencv-python>=4.7.0 (variante headless, servidor sin GUI)
+numpy==2.5.3                             # [rango] inbox/a05/codigo/requirements.txt: numpy>=1.21.0
+scikit-learn==1.5.2                      # [rango] inbox/a05/codigo/requirements.txt: scikit-learn>=1.0.0 (solo train_test_split)
+
+# detectron2: se instala desde git en post_install.sh (commit fijado), no desde PyPI.
