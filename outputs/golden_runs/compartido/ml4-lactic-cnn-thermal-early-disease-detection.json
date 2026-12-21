@@ -1,0 +1,383 @@
+{
+  "model_id": "ml4-lactic-cnn-thermal-early-disease-detection",
+  "use_case": "a04",
+  "sources": [
+    "inbox/a04/manifest.yaml",
+    "outputs/a04/datos_prueba/expected_golden.csv",
+    "outputs/a04/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 6.21,
+  "seconds_total": 7.3,
+  "cases_total": 18,
+  "cases_ok": 18,
+  "cases": [
+    {
+      "id": "tids_test_017_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.6106
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.6105504035949707
+      },
+      "diff": 4.9596405029328494e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (model miss)"
+    },
+    {
+      "id": "tids_test_109_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.5199
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.5198960304260254
+      },
+      "diff": 3.969573974638152e-06,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (model miss)"
+    },
+    {
+      "id": "tids_test_147_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.565
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5649542212486267
+      },
+      "diff": 4.5778751373237725e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_326_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5583
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5583149194717407
+      },
+      "diff": 1.4919471740704182e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_365_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.6326
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.6326273083686829
+      },
+      "diff": 2.730836868281017e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (model miss)"
+    },
+    {
+      "id": "tids_test_382_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.6229
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.6228735446929932
+      },
+      "diff": 2.6455307006845175e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_404_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5405
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5404894351959229
+      },
+      "diff": 1.0564804077128898e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_413_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5627
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5627307295799255
+      },
+      "diff": 3.0729579925559136e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_423_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5159
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5159499049186707
+      },
+      "diff": 4.990491867062907e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label Healthy (hit)"
+    },
+    {
+      "id": "tids_test_011_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5096
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.509620189666748
+      },
+      "diff": 2.018966674799394e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (model miss)"
+    },
+    {
+      "id": "tids_test_083_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5443
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5442744493484497
+      },
+      "diff": 2.555065155029901e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (model miss)"
+    },
+    {
+      "id": "tids_test_133_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.6126
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.6125613451004028
+      },
+      "diff": 3.8654899597201364e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (model miss)"
+    },
+    {
+      "id": "tids_test_309_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.584
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.5840349197387695
+      },
+      "diff": 3.4919738769567665e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (hit)"
+    },
+    {
+      "id": "tids_test_311_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.5797
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.5796945691108704
+      },
+      "diff": 5.430889129631744e-06,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (hit)"
+    },
+    {
+      "id": "tids_test_315_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.5377
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.5377052426338196
+      },
+      "diff": 5.242633819624309e-06,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (hit)"
+    },
+    {
+      "id": "tids_test_366_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.6233
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.6233471632003784
+      },
+      "diff": 4.7163200378452785e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (hit)"
+    },
+    {
+      "id": "tids_test_371_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "Healthy",
+        "confidence": 0.5688
+      },
+      "obtained": {
+        "prediction": "Healthy",
+        "confidence": 0.5687982439994812
+      },
+      "diff": 1.756000518771117e-06,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (model miss)"
+    },
+    {
+      "id": "tids_test_372_scm",
+      "ok": true,
+      "expected": {
+        "prediction": "SCM",
+        "confidence": 0.576
+      },
+      "obtained": {
+        "prediction": "SCM",
+        "confidence": 0.5759634971618652
+      },
+      "diff": 3.6502838134722104e-05,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 5e-05
+      },
+      "note": "real label SCM (hit)"
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

@@ -1,0 +1,20 @@
+# Libraries of ml8_cereals_img_anomaly_detector (use case a08), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: notebooks de a08: Python 3.12.3 (README y memoria dicen 3.10, pero numpy 2.4.4 y pandas 3.0.2 del equipo exigen >= 3.11).
+-r ../../../requirements/base.in
+
+torch==2.5.1                             # [equipo] inbox/a08/codigo/requirements.txt
+torchvision==0.20.1                      # [equipo] inbox/a08/codigo/requirements.txt
+Pillow==12.2.0                           # [equipo] inbox/a08/codigo/requirements.txt
+numpy==2.4.4                             # [equipo] inbox/a08/codigo/requirements.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a08/codigo/requirements.txt
+pyyaml==6.0.3                            # [equipo] inbox/a08/codigo/requirements.txt (dependencia fijada por el equipo)
+scipy==1.17.1                            # [equipo] inbox/a08/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): pandas, scikit-image, h5py,
+# matplotlib, seaborn, plotly, ipykernel (EDA, entrenamiento y notebooks) y tqdm 4.67.3 (la capa de
+# plataforma fija 4.70.0).

@@ -1,0 +1,344 @@
+{
+  "model_id": "ml45-cereals-dnsl-critical-point-detection",
+  "use_case": "a45",
+  "sources": [
+    "inbox/a45/manifest.yaml",
+    "outputs/a45/verification_report.md",
+    "test-modelos/modelo 45/full_train_dataset_45.csv"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.11.16",
+    "executable": ".venvs/ml45_cereals_dnsl_critical_point_detection/bin/python",
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.6.0",
+      "torch": "2.5.1",
+      "numba": "0.68.1",
+      "shap": "0.51.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 6.97,
+  "seconds_total": 55.0,
+  "cases_total": 6,
+  "cases_ok": 6,
+  "cases": [
+    {
+      "id": "cycle_2400_normal",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.43
+        ],
+        "2": [
+          0,
+          0.6315
+        ],
+        "3": [
+          0,
+          0.0863
+        ],
+        "4": [
+          0,
+          0.0325
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.43
+        ],
+        "2": [
+          0,
+          0.6315
+        ],
+        "3": [
+          0,
+          0.0863
+        ],
+        "4": [
+          0,
+          0.0325
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2405_discharge_jam",
+      "ok": true,
+      "expected": {
+        "1": [
+          1,
+          0.9576
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          1,
+          0.9576
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2407_humidity_sensor_drift",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.3549
+        ],
+        "2": [
+          0,
+          0.2031
+        ],
+        "3": [
+          0,
+          0.2975
+        ],
+        "4": [
+          0,
+          0.1375
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.3549
+        ],
+        "2": [
+          0,
+          0.2031
+        ],
+        "3": [
+          0,
+          0.2975
+        ],
+        "4": [
+          0,
+          0.1375
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2412_filter_clogged",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.4072
+        ],
+        "2": [
+          1,
+          0.9998
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.4072
+        ],
+        "2": [
+          1,
+          0.9998
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2423_burner_degraded",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.4486
+        ],
+        "2": [
+          1,
+          0.7942
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.4486
+        ],
+        "2": [
+          1,
+          0.7942
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2440_plenum_thermal_leak",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.3478
+        ],
+        "2": [
+          0,
+          0.6668
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          0.9999
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.3478
+        ],
+        "2": [
+          0,
+          0.6668
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          0.9999
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

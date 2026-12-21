@@ -1,0 +1,655 @@
+{
+  "model_id": "ml9-cereals-infestation-sequence-classifier",
+  "use_case": "a09",
+  "sources": [
+    "inbox/a09/manifest.yaml",
+    "outputs/a09/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml9_cereals_infestation_sequence_classifier/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.6.0",
+      "torch": "2.13.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 6.42,
+  "seconds_total": 8.8,
+  "cases_total": 20,
+  "cases_ok": 20,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9982911,
+        "proba_insectos": 0.0016914126,
+        "proba_moho_critico": 1.7492193e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9982910752296448,
+        "proba_insectos": 0.0016914126463234425,
+        "proba_moho_critico": 1.74921933648875e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 2.4770355211423123e-08,
+        "proba_insectos": 4.63234424777359e-11,
+        "proba_moho_critico": 3.648874991491347e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.999458,
+        "proba_insectos": 0.0005240507,
+        "proba_moho_critico": 1.8026865e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9994580149650574,
+        "proba_insectos": 0.0005240509635768831,
+        "proba_moho_critico": 1.8026865291176364e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.4965057415494698e-08,
+        "proba_insectos": 2.6357688308418364e-10,
+        "proba_moho_critico": 2.9117636443252645e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9907514,
+        "proba_insectos": 0.0091451425,
+        "proba_moho_critico": 0.00010341399
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9907513856887817,
+        "proba_insectos": 0.009145142510533333,
+        "proba_moho_critico": 0.0001034140950650908
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.4311218210494303e-08,
+        "proba_insectos": 1.05333328864754e-11,
+        "proba_moho_critico": 1.0506509080983068e-10
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9983907,
+        "proba_insectos": 0.0015928718,
+        "proba_moho_critico": 1.6427204e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9983906745910645,
+        "proba_insectos": 0.001592871849425137,
+        "proba_moho_critico": 1.6427204172941856e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 2.540893551117307e-08,
+        "proba_insectos": 4.9425136943240244e-11,
+        "proba_moho_critico": 1.7294185763907892e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.0015939173,
+        "proba_insectos": 0.99807847,
+        "proba_moho_critico": 0.0003276942
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.0015939157456159592,
+        "proba_insectos": 0.998078465461731,
+        "proba_moho_critico": 0.00032769390963949263
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.554384040751422e-09,
+        "proba_insectos": 4.538269093856684e-09,
+        "proba_moho_critico": 2.903605073934813e-10
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 7.866509e-05,
+        "proba_insectos": 0.9997508,
+        "proba_moho_critico": 0.00017060459
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 7.866509258747101e-05,
+        "proba_insectos": 0.9997507929801941,
+        "proba_moho_critico": 0.00017060458776541054
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 2.5874710089367897e-12,
+        "proba_insectos": 7.019805958741188e-09,
+        "proba_moho_critico": 2.2345894665903865e-12
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.00011352211,
+        "proba_insectos": 0.99981433,
+        "proba_moho_critico": 7.219821e-05
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.00011352221918059513,
+        "proba_insectos": 0.9998143315315247,
+        "proba_moho_critico": 7.219820690806955e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.0918059513388093e-10,
+        "proba_insectos": 1.5315246848501829e-09,
+        "proba_moho_critico": 3.0919304524470656e-12
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.96595585,
+        "proba_insectos": 0.030029764,
+        "proba_moho_critico": 0.0040144254
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9659558534622192,
+        "proba_insectos": 0.030029764398932457,
+        "proba_moho_critico": 0.004014425445348024
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 3.462219289041002e-09,
+        "proba_insectos": 3.9893245651345666e-10,
+        "proba_moho_critico": 4.534802394706716e-11
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.002126982,
+        "proba_insectos": 0.9844056,
+        "proba_moho_critico": 0.013467494
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.002126981969922781,
+        "proba_insectos": 0.9844055771827698,
+        "proba_moho_critico": 0.013467494398355484
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 3.007721892725468e-11,
+        "proba_insectos": 2.281723021635429e-08,
+        "proba_moho_critico": 3.983554840158998e-10
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 0.00028716738,
+        "proba_insectos": 0.00039185915,
+        "proba_moho_critico": 0.999321
+      },
+      "obtained": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 0.0002871673787012696,
+        "proba_insectos": 0.0003918591537512839,
+        "proba_moho_critico": 0.9993209838867188
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.2987303832194541e-12,
+        "proba_insectos": 3.751283897228397e-12,
+        "proba_moho_critico": 1.6113281264829027e-08
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 8.532098e-06,
+        "proba_insectos": 0.00018082264,
+        "proba_moho_critico": 0.99981064
+      },
+      "obtained": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 8.532114406989422e-06,
+        "proba_insectos": 0.0001808228116715327,
+        "proba_moho_critico": 0.9998106360435486
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.6406989421311868e-11,
+        "proba_insectos": 1.7167153270225728e-10,
+        "proba_moho_critico": 3.956451388731352e-09
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 1.8603289e-06,
+        "proba_insectos": 0.00014952141,
+        "proba_moho_critico": 0.9998486
+      },
+      "obtained": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 1.8603307125886204e-06,
+        "proba_insectos": 0.00014952140918467194,
+        "proba_moho_critico": 0.9998486042022705
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.8125886203559775e-12,
+        "proba_insectos": 8.153280568051757e-13,
+        "proba_moho_critico": 4.202270531550312e-09
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.025918998,
+        "proba_insectos": 0.97175187,
+        "proba_moho_critico": 0.0023291127
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.025919009000062943,
+        "proba_insectos": 0.971751868724823,
+        "proba_moho_critico": 0.0023291127290576696
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.1000062943855582e-08,
+        "proba_insectos": 1.2751769640217958e-09,
+        "proba_moho_critico": 2.905766946503796e-11
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.999047,
+        "proba_insectos": 0.0009263022,
+        "proba_moho_critico": 2.6721591e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9990469813346863,
+        "proba_insectos": 0.0009263022220693529,
+        "proba_moho_critico": 2.6721590984379873e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 1.866531373906355e-08,
+        "proba_insectos": 2.2069352855619284e-11,
+        "proba_moho_critico": 1.5620127804052975e-14
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 0.0003323944,
+        "proba_insectos": 0.051167358,
+        "proba_moho_critico": 0.9485002
+      },
+      "obtained": {
+        "pred_class": 2,
+        "pred_label": "moho_critico",
+        "proba_sano": 0.00033239470212720335,
+        "proba_insectos": 0.051167357712984085,
+        "proba_moho_critico": 0.9485002160072327
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 3.021272033552555e-10,
+        "proba_insectos": 2.8701591797686277e-10,
+        "proba_moho_critico": 1.600723265049453e-08
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.0015487903,
+        "proba_insectos": 0.5276487,
+        "proba_moho_critico": 0.47080258
+      },
+      "obtained": {
+        "pred_class": 1,
+        "pred_label": "insectos",
+        "proba_sano": 0.0015487897908315063,
+        "proba_insectos": 0.5276485085487366,
+        "proba_moho_critico": 0.4708026945590973
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 5.091684938257623e-10,
+        "proba_insectos": 1.914512633982568e-07,
+        "proba_moho_critico": 1.1455909726398872e-07
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_iso_001",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.99089104,
+        "proba_insectos": 0.0064623295,
+        "proba_moho_critico": 0.0026466227
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9908910393714905,
+        "proba_insectos": 0.006462326273322105,
+        "proba_moho_critico": 0.002646621549502015
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 6.28509466693572e-10,
+        "proba_insectos": 3.2266778944925467e-09,
+        "proba_moho_critico": 1.1504979850751607e-09
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_iso_002",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9995184,
+        "proba_insectos": 0.0004715003,
+        "proba_moho_critico": 1.0078261e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9995183944702148,
+        "proba_insectos": 0.00047150030150078237,
+        "proba_moho_critico": 1.007826085697161e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 5.529785185309777e-09,
+        "proba_insectos": 1.5007823542939613e-12,
+        "proba_moho_critico": 1.4302838935735442e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_iso_003",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.99977726,
+        "proba_insectos": 0.00021051464,
+        "proba_moho_critico": 1.2217202e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9997772574424744,
+        "proba_insectos": 0.000210514641366899,
+        "proba_moho_critico": 1.2217202311148867e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 2.5575256357157627e-09,
+        "proba_insectos": 1.3668990256083396e-12,
+        "proba_moho_critico": 3.111488676980261e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_iso_004",
+      "ok": true,
+      "expected": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.99947923,
+        "proba_insectos": 0.00050523056,
+        "proba_moho_critico": 1.5659894e-05
+      },
+      "obtained": {
+        "pred_class": 0,
+        "pred_label": "sano",
+        "proba_sano": 0.9994792342185974,
+        "proba_insectos": 0.0005052305641584098,
+        "proba_moho_critico": 1.5659894415875897e-05
+      },
+      "diff": {
+        "pred_class": 0.0,
+        "pred_label": null,
+        "proba_sano": 4.218597360328147e-09,
+        "proba_insectos": 4.15840983609278e-12,
+        "proba_moho_critico": 4.158758976297375e-13
+      },
+      "tolerance": {
+        "class": "exact",
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

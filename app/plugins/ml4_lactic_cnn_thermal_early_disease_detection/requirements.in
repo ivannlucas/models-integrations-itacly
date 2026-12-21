@@ -1,0 +1,20 @@
+# Libraries of ml4_lactic_cnn_thermal_early_disease_detection (use case a04), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: inbox/a04/codigo/INSTRUCTIONS.md (python=3.10), memoria y notebooks/predict_image.ipynb (3.10.19).
+-r ../../../requirements/base.in
+
+torch>=2.0.0                             # [rango→lock] inbox/a04/codigo/requirements.txt: torch>=2.0.0
+timm>=0.9.0                              # [rango→lock] inbox/a04/codigo/requirements.txt: timm>=0.9.0
+albumentations>=1.3.0                    # [rango→lock] inbox/a04/codigo/requirements.txt: albumentations>=1.3.0
+opencv-python-headless>=4.8.0            # [rango→lock] inbox/a04/codigo/requirements.txt: opencv-python>=4.8.0 (variante headless)
+numpy>=1.24.0                            # [rango→lock] inbox/a04/codigo/requirements.txt: numpy>=1.24.0
+Pillow>=10.0.0                           # [rango→lock] inbox/a04/codigo/requirements.txt: pillow>=10.0.0
+scikit-learn==1.7.2                      # [artefacto] versión de los pickles del ensemble de la entrega
+                                         # (experiments/results/rigorous/ensemble_20260526_074452/*.joblib),
+                                         # dentro del rango del equipo scikit-learn>=1.3.0
+
+# Not installed (in the delivery but not imported by this plugin): grad-cam (no usado por el plugin).

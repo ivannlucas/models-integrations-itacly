@@ -1,0 +1,543 @@
+{
+  "model_id": "ml38-wine-machinery-fault-detection",
+  "use_case": "a38",
+  "sources": [
+    "inbox/a38/manifest.yaml",
+    "outputs/a38/datos_prueba/expected_golden.csv",
+    "outputs/a38/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml38_wine_machinery_fault_detection/bin/python",
+    "libraries": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.5.3",
+      "tensorflow": "2.20.0",
+      "keras": "3.12.1",
+      "Pillow": "12.1.1",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "tensorflow"
+  },
+  "load_error": null,
+  "load_seconds": 3.15,
+  "seconds_total": 6.1,
+  "cases_total": 21,
+  "cases_ok": 21,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.719050943851471
+      },
+      "obtained": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.719050943851471
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.7714857459068298
+      },
+      "obtained": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.7714856863021851
+      },
+      "diff": 5.960464477539063e-08,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9959688186645508
+      },
+      "obtained": {
+        "family": "alignment",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9959688186645508
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "family": "bearing",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.981412410736084
+      },
+      "obtained": {
+        "family": "bearing",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.981412410736084
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "family": "bearing",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.0361674167215824
+      },
+      "obtained": {
+        "family": "bearing",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.03616739809513092
+      },
+      "diff": 1.8626451478431783e-08,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "family": "bearing",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9745036363601683
+      },
+      "obtained": {
+        "family": "bearing",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9745036363601685
+      },
+      "diff": 1.1102230246251565e-16,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "family": "cavitation",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.1247759535908699
+      },
+      "obtained": {
+        "family": "cavitation",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.12477598339319229
+      },
+      "diff": 2.9802322387695312e-08,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "family": "cavitation",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.7672272324562073
+      },
+      "obtained": {
+        "family": "cavitation",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.767227292060852
+      },
+      "diff": 5.960464477539063e-08,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "family": "cavitation",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9457056522369384
+      },
+      "obtained": {
+        "family": "cavitation",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9457056522369385
+      },
+      "diff": 1.1102230246251565e-16,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "family": "electrical",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.0044495831243693
+      },
+      "obtained": {
+        "family": "electrical",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.004449587780982256
+      },
+      "diff": 4.6566129563441194e-09,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "family": "electrical",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.033683143556118
+      },
+      "obtained": {
+        "family": "electrical",
+        "severity": 0,
+        "severity_label": "leve",
+        "severity_confidence": 0.033683136105537415
+      },
+      "diff": 7.45058058304604e-09,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "family": "electrical",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.7552488446235657
+      },
+      "obtained": {
+        "family": "electrical",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.7552488446235657
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "obtained": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "diff": null,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "obtained": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "diff": null,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "obtained": {
+        "family": "healthy",
+        "severity": null,
+        "severity_label": "sin fallo",
+        "severity_confidence": null
+      },
+      "diff": null,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.983081579208374
+      },
+      "obtained": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.983081579208374
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9373299479484558
+      },
+      "obtained": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9373299479484558
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9994754195213318
+      },
+      "obtained": {
+        "family": "mechanical_other",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9994754195213318
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_019",
+      "ok": true,
+      "expected": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9111899733543396
+      },
+      "obtained": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9111899733543396
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_020",
+      "ok": true,
+      "expected": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9782146215438844
+      },
+      "obtained": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9782146215438843
+      },
+      "diff": 1.1102230246251565e-16,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_021",
+      "ok": true,
+      "expected": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9876866936683656
+      },
+      "obtained": {
+        "family": "unbalance",
+        "severity": 1,
+        "severity_label": "significativo",
+        "severity_confidence": 0.9876866936683655
+      },
+      "diff": 1.1102230246251565e-16,
+      "tolerance": {
+        "family/severity/label": "exact",
+        "severity_confidence": 0.05
+      },
+      "note": ""
+    }
+  ],
+  "notes": [
+    "keras backend used: tensorflow"
+  ],
+  "version_warnings": [],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:07:44.594254: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:07:44.629141: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:07:46.041065: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:07:46.378116: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected",
+      "count": 1
+    }
+  ]
+}

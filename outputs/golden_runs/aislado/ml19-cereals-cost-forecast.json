@@ -1,0 +1,1295 @@
+{
+  "model_id": "ml19-cereals-cost-forecast",
+  "use_case": "a19",
+  "sources": [
+    "inbox/a19/manifest.yaml",
+    "outputs/a19/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.11.16",
+    "executable": ".venvs/ml19_cereals_cost_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.4.1",
+      "pandas": "3.0.0",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "xgboost": "3.2.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.94,
+  "seconds_total": 4.0,
+  "cases_total": 18,
+  "cases_ok": 18,
+  "cases": [
+    {
+      "id": "caso_2020-01",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 1.024653,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.545627,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 0.68803,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.606622,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 0.055783,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.779348,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 1.0246526127374245,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.5456273379397127,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 0.6880303025245667,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.6066216230392456,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 0.05578311160206795,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.7793483734130859,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.872625755629855e-07,
+        "h1.clf.prob_up": 3.379397127689643e-07,
+        "h2.reg.pred": 3.0252456661994387e-07,
+        "h2.clf.prob_up": 3.769607543890885e-07,
+        "h3.reg.pred": 1.1160206794813554e-07,
+        "h3.clf.prob_up": 3.734130858967788e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2020-04",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -0.035588,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.284651,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -3.13893,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.173987,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -3.845091,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.132301,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -0.0355881606379177,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.28465052409429087,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -3.138930320739746,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.17398710548877716,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -3.8450913429260254,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.132301464676857,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 1.6063791769688196e-07,
+        "h1.clf.prob_up": 4.7590570911859587e-07,
+        "h2.reg.pred": 3.2073974587376597e-07,
+        "h2.clf.prob_up": 1.0548877715788052e-07,
+        "h3.reg.pred": 3.4292602535401784e-07,
+        "h3.clf.prob_up": 4.6467685699269623e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2020-07",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 0.529847,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.48808,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 1.757459,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.923678,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 6.70091,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.923336,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 0.5298465633540592,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.4880796217549796,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 1.757459044456482,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9236775040626526,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 6.7009100914001465,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9233362674713135,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 4.3664594073788976e-07,
+        "h1.clf.prob_up": 3.78245020415946e-07,
+        "h2.reg.pred": 4.445648182915818e-08,
+        "h2.clf.prob_up": 4.959373474111572e-07,
+        "h3.reg.pred": 9.140014611830338e-08,
+        "h3.clf.prob_up": 2.6747131343096697e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2020-10",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 2.479238,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.936612,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 5.062689,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.937907,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 8.27161,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.947035,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 2.479237843665757,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9366123906872739,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 5.062689304351807,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9379066228866577,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 8.271610260009766,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9470353722572327,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 1.5633424288452602e-07,
+        "h1.clf.prob_up": 3.9068727386570856e-07,
+        "h2.reg.pred": 3.0435180686794183e-07,
+        "h2.clf.prob_up": 3.7711334233136995e-07,
+        "h3.reg.pred": 2.6000976482976057e-07,
+        "h3.clf.prob_up": 3.7225723270584155e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2021-01",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 2.290933,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.866985,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 4.665113,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.960165,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 8.744989,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.957694,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 2.29093268715297,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.866984586990971,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 4.6651129722595215,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9601653218269348,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 8.744989395141602,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.957694411277771,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.128470300595154e-07,
+        "h1.clf.prob_up": 4.1300902897667413e-07,
+        "h2.reg.pred": 2.774047835885085e-08,
+        "h2.clf.prob_up": 3.218269347682323e-07,
+        "h3.reg.pred": 3.951416012171194e-07,
+        "h3.clf.prob_up": 4.112777709508464e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2021-04",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 3.191981,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.948235,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 3.125839,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.942894,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 4.047223,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.967425,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 3.1919806422775223,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9482352351922263,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 3.1258387565612793,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9428935647010803,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 4.04722261428833,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9674254655838013,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.577224778616994e-07,
+        "h1.clf.prob_up": 2.351922262500139e-07,
+        "h2.reg.pred": 2.434387207372879e-07,
+        "h2.clf.prob_up": 4.3529891968763224e-07,
+        "h3.reg.pred": 3.857116697147944e-07,
+        "h3.clf.prob_up": 4.65583801290137e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2021-07",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 2.465281,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.749818,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 7.248952,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.949988,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 14.335695,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.967808,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 2.465280908613898,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.749818490835137,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 7.2489519119262695,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9499878287315369,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 14.335695266723633,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9678075313568115,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 9.138610224113108e-08,
+        "h1.clf.prob_up": 4.908351369792285e-07,
+        "h2.reg.pred": 8.807373053087986e-08,
+        "h2.clf.prob_up": 1.7126846318937794e-07,
+        "h3.reg.pred": 2.6672363340196625e-07,
+        "h3.clf.prob_up": 4.6864318847816833e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2021-10",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 2.450675,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.840633,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 7.021894,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.857576,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 7.294889,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.940812,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 2.4506749756119484,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.8406328124995467,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 7.021893501281738,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.8575760126113892,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 7.294888973236084,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.9408119916915894,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 2.4388051578227987e-08,
+        "h1.clf.prob_up": 1.8750045327475817e-07,
+        "h2.reg.pred": 4.987182613547247e-07,
+        "h2.clf.prob_up": 1.2611389155203767e-08,
+        "h3.reg.pred": 2.6763916416427946e-08,
+        "h3.clf.prob_up": 8.308410626156615e-09
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2022-01",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 1.239211,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.434297,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 15.238453,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.788066,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 22.462124,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.809145,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 1.2392105279662213,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.43429693368216626,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 15.238452911376953,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.7880655527114868,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 22.46212387084961,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.8091452717781067,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 4.7203377873117347e-07,
+        "h1.clf.prob_up": 6.631783372457178e-08,
+        "h2.reg.pred": 8.862304667900389e-08,
+        "h2.clf.prob_up": 4.4728851322783925e-07,
+        "h3.reg.pred": 1.2915038993810413e-07,
+        "h3.clf.prob_up": 2.7177810668632674e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2022-04",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 1.190999,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.320169,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 2.334261,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.628836,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 0.454068,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.122837,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 1.1909989984468234,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.32016908504611313,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 2.3342607021331787,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.6288360953330994,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": 0.4540681838989258,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.12283691763877869,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 1.5531764763210276e-09,
+        "h1.clf.prob_up": 8.504611315185429e-08,
+        "h2.reg.pred": 2.9786682143040366e-07,
+        "h2.clf.prob_up": 9.533309941467394e-08,
+        "h3.reg.pred": 1.8389892575410016e-07,
+        "h3.clf.prob_up": 8.236122131521917e-08
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2022-07",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -2.025116,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.027447,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 0.325668,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.281091,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h3": {
+          "reg.pred": 2.738874,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.270673,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -2.025116332524328,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.02744673107045609,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": 0.32566776871681213,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.2810906767845154,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h3": {
+          "reg.pred": 2.7388739585876465,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.2706734240055084,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.3252432807273635e-07,
+        "h1.clf.prob_up": 2.6892954390830837e-07,
+        "h2.reg.pred": 2.3128318787923874e-07,
+        "h2.clf.prob_up": 3.2321548459890437e-07,
+        "h3.reg.pred": 4.141235354637729e-08,
+        "h3.clf.prob_up": 4.2400550842591755e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2022-10",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -1.752937,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.068489,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.423251,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.074071,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -7.389459,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.030356,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -1.7529367787138619,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.06848896998323287,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.423250675201416,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.07407093048095703,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -7.389458656311035,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.030356494709849358,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 2.2128613808014563e-07,
+        "h1.clf.prob_up": 3.0016767127438726e-08,
+        "h2.reg.pred": 3.247985835841405e-07,
+        "h2.clf.prob_up": 6.951904296670364e-08,
+        "h3.reg.pred": 3.4368896528746973e-07,
+        "h3.clf.prob_up": 4.947098493565671e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-01",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -2.881133,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.02576,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.291079,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.066597,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -8.472891,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.06112,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -2.8811329014176086,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.025759943792868972,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.291078567504883,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.06659699976444244,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -8.472890853881836,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.06111961975693703,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 9.858239158333504e-08,
+        "h1.clf.prob_up": 5.6207131029356594e-08,
+        "h2.reg.pred": 4.3249511705312216e-07,
+        "h2.clf.prob_up": 2.3555755956916613e-10,
+        "h3.reg.pred": 1.4611816467891003e-07,
+        "h3.clf.prob_up": 3.8024306297373967e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-04",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -4.331855,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.008866,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -8.011656,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.032838,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -11.056545,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.029187,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -4.331854735537471,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.008866258227166432,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -8.011655807495117,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.03283806890249252,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -11.05654525756836,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.02918720804154873,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 2.6446252920919733e-07,
+        "h1.clf.prob_up": 2.582271664310076e-07,
+        "h2.reg.pred": 1.9250488314526137e-07,
+        "h2.clf.prob_up": 6.890249252405889e-08,
+        "h3.reg.pred": 2.575683595296141e-07,
+        "h3.clf.prob_up": 2.0804154872780534e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-07",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -2.489644,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.030439,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -4.536053,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.041556,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -5.258287,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.039937,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -2.489643691737815,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.0304385300273701,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -4.536052703857422,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.041556067764759064,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -5.258286952972412,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.03993671387434006,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.0826218511137427e-07,
+        "h1.clf.prob_up": 4.699726298997009e-07,
+        "h2.reg.pred": 2.961425780156901e-07,
+        "h2.clf.prob_up": 6.776475906106194e-08,
+        "h3.reg.pred": 4.7027588045978064e-08,
+        "h3.clf.prob_up": 2.8612565994290406e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-10",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -0.875264,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.374814,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -2.082461,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.214184,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -3.474706,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.048798,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -0.8752643580734439,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.37481388773116325,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -2.082461357116699,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.21418380737304688,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -3.474705696105957,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.04879751056432724,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.5807344389571227e-07,
+        "h1.clf.prob_up": 1.12268836727214e-07,
+        "h2.reg.pred": 3.571166993232566e-07,
+        "h2.clf.prob_up": 1.9262695313826406e-07,
+        "h3.reg.pred": 3.0389404281905286e-07,
+        "h3.clf.prob_up": 4.894356727611071e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-01",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": -1.517924,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.106467,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.348886,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.043108,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -6.577773,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.060544,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": -1.517924419094514,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.1064671869305869,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h2": {
+          "reg.pred": -5.348886013031006,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.0431080088019371,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -6.577772617340088,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.060543641448020935,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 4.1909451398147723e-07,
+        "h1.clf.prob_up": 1.8693058689844833e-07,
+        "h2.reg.pred": 1.3031005607899715e-08,
+        "h2.clf.prob_up": 8.801937102786983e-09,
+        "h3.reg.pred": 3.826599117573437e-07,
+        "h3.clf.prob_up": 3.585519790655356e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-04",
+      "ok": true,
+      "expected": {
+        "h1": {
+          "reg.pred": 0.592011,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.474449,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 0.471756,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.770851,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -2.393356,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.232141,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "obtained": {
+        "h1": {
+          "reg.pred": 0.592011324534961,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.4744489594428404,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "FLAT",
+          "confidence": "BAJA"
+        },
+        "h2": {
+          "reg.pred": 0.47175630927085876,
+          "reg.signal_str": "LONG",
+          "clf.prob_up": 0.7708510756492615,
+          "clf.signal_str": "LONG",
+          "ensemble_str": "LONG",
+          "confidence": "ALTA"
+        },
+        "h3": {
+          "reg.pred": -2.3933558464050293,
+          "reg.signal_str": "SHORT",
+          "clf.prob_up": 0.23214130103588104,
+          "clf.signal_str": "SHORT",
+          "ensemble_str": "SHORT",
+          "confidence": "ALTA"
+        }
+      },
+      "diff": {
+        "h1.reg.pred": 3.2453496101592094e-07,
+        "h1.clf.prob_up": 4.055715963069417e-08,
+        "h2.reg.pred": 3.0927085875598337e-07,
+        "h2.clf.prob_up": 7.564926152170415e-08,
+        "h3.reg.pred": 1.5359497052003235e-07,
+        "h3.clf.prob_up": 3.01035881056233e-07
+      },
+      "tolerance": {
+        "reg.pred": 0.0001,
+        "clf.prob_up": 0.0001,
+        "rest": "exact"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

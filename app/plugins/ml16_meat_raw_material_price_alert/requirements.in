@@ -1,0 +1,36 @@
+# Libraries of ml16_meat_raw_material_price_alert (use case a16), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.10: a16: Python 3.9.13 (memoria y notebooks); la plataforma exige >= 3.10: la más cercana.
+-r ../../../requirements/base.in
+
+numpy==2.0.2                             # [equipo] inbox/a16/codigo/requirements.txt
+pandas==2.3.3                            # [equipo] inbox/a16/codigo/requirements.txt
+scikit-learn==1.6.1                      # [equipo] inbox/a16/codigo/requirements.txt (= .joblib)
+xgboost==2.1.4                           # [equipo] inbox/a16/codigo/requirements.txt
+joblib==1.5.3                            # [equipo] inbox/a16/codigo/requirements.txt
+certifi==2026.1.4                        # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+cffi==2.0.0                              # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.4                # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+cryptography==46.0.5                     # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+exceptiongroup==1.3.1                    # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+google-auth==2.48.0                      # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+idna==3.11                               # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+importlib-metadata==8.7.1                # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+protobuf==6.33.5                         # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+pyasn1==0.6.2                            # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+pycparser==2.23                          # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+pytz==2025.2                             # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.2                            # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+scipy==1.13.1                            # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+tzdata==2025.3                           # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+urllib3==2.6.3                           # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+zipp==3.23.0                             # [equipo] inbox/a16/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): keras, tensorflow, statsmodels, scipy (no usados por el plugin).

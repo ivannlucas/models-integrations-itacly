@@ -16,13 +16,17 @@ Reproduce el pipeline de Bitbucket en local, en este orden, y **repite hasta que
 antes de continuar a la Parte B. Si algo falla: leer el error, corregir el fichero
 correspondiente en `app/plugins/<nombre>/`, repetir.
 
-```bash
-flake8 . --extend-exclude=dist,build --show-source --statistics
-python -m pytest tests/unit/ --cov=app -v
-pylint app/plugins/<nombre>/ --disable=import-error
-pip-audit -r requirements.txt
+Todo se ejecuta en el entorno del modelo (`.venvs/<nombre>/`, el de su imagen: ver
+`deployment/images/README.md`); no hay entorno con todos los modelos ni `requirements.txt` raíz.
 
-MODEL=<model_id> python main.py &
+```bash
+deployment/images/model_env.sh <nombre> --test   # crea/actualiza el entorno; tests unitarios + golden
+.venvs/<nombre>/bin/python -m flake8 . --extend-exclude=dist,build --show-source --statistics
+.venvs/<nombre>/bin/python -m pylint app/plugins/<nombre>/
+uvx pip-audit -r app/plugins/<nombre>/requirements.txt
+deployment/images/model_env.sh shared --test     # si se ha tocado código compartido
+
+MODEL=<model_id> .venvs/<nombre>/bin/python main.py &
 curl http://localhost:8000/models/<model_id>/health
 curl -X POST http://localhost:8000/models/<model_id>/predict \
   -H "Content-Type: application/json" -d '<payload de ejemplo, sacado del manifest>'

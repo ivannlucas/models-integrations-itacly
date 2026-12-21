@@ -1,0 +1,14 @@
+# Libraries of ml40_meat_refrigeration_aeration_fault_diagnosis (use case a40), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: inbox/a40/memoria.md: Python 3.12.
+-r ../../../requirements/base.in
+
+pandas==3.0.6                            # [rango] inbox/a40/manifest.yaml: pandas>=2.0.0
+numpy==2.5.3                             # [rango] inbox/a40/manifest.yaml: numpy>=1.24.0
+scikit-learn==1.9.0                      # [artefacto] _sklearn_version de los .pkl: 1.8.0 y 1.9.0, se toma la más reciente (equipo: >=1.2.0)
+joblib==1.6.0                            # [rango] inbox/a40/manifest.yaml: joblib>=1.2.0
+PyYAML==6.0.3                            # [rango] inbox/a40/manifest.yaml: PyYAML>=6.0

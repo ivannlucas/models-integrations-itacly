@@ -1,0 +1,15 @@
+# Libraries of ml26_wine_sulfite_gru_pso_forecast (use case a26), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: sin versión en la entrega: versión de la plataforma.
+-r ../../../requirements/base.in
+
+torch==2.9.1                             # [equipo] inbox/a26/codigo/requirements.txt
+numpy==2.3.5                             # [equipo] inbox/a26/codigo/requirements.txt
+pandas==2.3.3                            # [equipo] inbox/a26/codigo/requirements.txt
+pyyaml==6.0.3                            # [equipo] inbox/a26/codigo/pyproject.toml (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): scikit-learn, scipy, joblib (no usados por el plugin); pydantic==2.12.0 del equipo: la capa de plataforma usa 2.9.2.

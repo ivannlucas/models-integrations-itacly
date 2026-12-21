@@ -24,7 +24,7 @@ Docker, and CI with Bitbucket Pipelines and Sonar. Includes basic logging, monit
 - Web: Flask (`src.main.app`)
 - API Docs: Flasgger (`swagger.yaml`)
 - WSGI: Gunicorn (production example)
-- Package manager: pip (`requirements.txt`)
+- Package manager: uv/pip. One environment per model (`app/plugins/<plugin>/requirements.txt`) plus the shared code's (`requirements/base.in`)
 - Tests: pytest + unittest-style test cases
 - CI/CD: Bitbucket Pipelines (`bitbucket-pipelines.yml`), Sonar (`sonar-project.properties`)
 
@@ -34,7 +34,11 @@ Docker, and CI with Bitbucket Pipelines and Sonar. Includes basic logging, monit
 - pip
 - Optional: Docker, `gcloud` SDK for GCP deployment
 
-Python dependencies are pinned in `requirements.txt`.
+There is no repo-wide `requirements.txt`. Each model runs in its own image with its AI team's
+library versions, pinned in `app/plugins/<plugin>/requirements.txt` (an exact lock compiled from its
+`requirements.in`) with its Python in `app/plugins/<plugin>/python-version`. `requirements/base.in`
+holds the only requirements of the shared code (FastAPI, pydantic, boto3, mlflow-skinny, numpy); its
+lock `requirements/base.txt` is the shared environment's. Details in `deployment/images/README.md`.
 
 ## Install project:
 
@@ -98,23 +102,16 @@ Python dependencies are pinned in `requirements.txt`.
 
 ## Setup
 
-1) Create and activate a virtual environment
+Install [uv](https://docs.astral.sh/uv/). There is no single environment with every model: each
+one is built locally exactly like its image, in `.venvs/<plugin>/`, and the shared code's in
+`.venvs/_shared/`:
 
-    - Windows (PowerShell):
-      ```
-      python -m venv .venv
-      .venv\Scripts\activate
-      ```
-    - Linux/Mac:
-      ```
-      python -m venv .venv
-      source .venv/bin/activate
-      ```
+```bash
+deployment/images/model_env.sh <plugin>    # e.g. ml25_wine_sulphites
+deployment/images/model_env.sh shared
+```
 
-2) Install dependencies
-    ```
-    pip install -r requirements.txt
-    ```
+To run a model, use its env: `MODEL=<model-id> .venvs/<plugin>/bin/python main.py`.
 
 ## Running the application
 
@@ -292,33 +289,28 @@ Run on Pycharm:
 4. Working directory: path/to/project/<PROJECT_NAME>
 5. Then, run the configuration
 
-Run all tests:
+Each test runs in the environment it belongs to (`tests/plugin_env.py`): a model's tests
+(`test_mlNN_*`, `@pytest.mark.plugin("mlNN")`) only in that model's env, the shared code's in every env.
 
 ```bash
-python -m pytest
+deployment/images/model_env.sh <plugin> --test   # its unit tests + its golden cases, in its env
+deployment/images/model_env.sh shared --test     # the shared code's unit tests
+deployment/images/test_all.sh                    # every env, one after another, memory-capped
 ```
 
-Run with coverage (package is `src`):
+A single test, inside an env that already exists:
 
 ```bash
-python -m pytest --cov=src
+TEST_PLUGIN=ml25_wine_sulphites .venvs/ml25_wine_sulphites/bin/python -m pytest tests/unit/test_ml25_postprocessing.py
 ```
 
-Run a specific test file or test:
-
-```bash
-python -m pytest tests/unit/test_main.py
-python -m pytest tests/unit/test_main.py::TestIndexEndpoint::test_index
-```
-
-Pytest configuration/fixtures live in `conftest.py`.
+Pytest configuration/fixtures live in `tests/conftest.py`.
 
 ## Useful scripts/commands
 
 - Run app (dev): `python main.py`
 - Run with Gunicorn: `gunicorn -c gunicorn.conf.py src.main:app`
-- Run tests: `python -m pytest`
-- Coverage: `python -m pytest --cov=src`
+- Run tests: `deployment/images/model_env.sh <plugin|shared> --test`, or `deployment/images/test_all.sh`
 - Docker build/run: see commands above
 - CI: configured in `bitbucket-pipelines.yml` (executed by Bitbucket Pipelines)
 - Sonar: configuration in `sonar-project.properties` (execution handled in CI)
@@ -355,7 +347,7 @@ basic_webapp/                 # The main project root directory
 ├── gunicorn.conf.py          # Configuration file for the Gunicorn production WSGI server
 ├── LICENSE                   # Copyright/License project information
 ├── main.py                   # Project root entrypoint (delegates to src.main for Gunicorn)
-├── requirements.txt          # List of Python package dependencies (installed via pip)
+├── requirements/             # base.in: the shared code's requirements (each model: app/plugins/<plugin>/requirements.in)
 ├── setup.py                  # Script to package the application as an installable Python library
 ├── sonar-project.properties  # Configuration for SonarQube/SonarCloud static code analysis
 ├── swagger.yaml              # OpenAPI (Swagger) specification for API documentation

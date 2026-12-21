@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 
 from app.infrastructure.http.dependencies.container import ModelContainer
 from app.infrastructure.http.router_factory import make_model_router
-from app.registry import REGISTRY
+from app.registry import active_entries
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,9 +23,17 @@ logger = logging.getLogger(__name__)
 # When MODEL is set (e.g. by Kubernetes via configmap), only that plugin is loaded.
 # Without MODEL, all registry entries are loaded (useful for local development).
 _model_filter = os.getenv("MODEL")
+# A per-model image (Dockerfile) carries only its model's libraries and sets IMAGE_MODEL: serving
+# another model from it would fail on import, so refuse to start with a clear message instead.
+_image_model = os.getenv("IMAGE_MODEL")
+if _image_model and _model_filter != _image_model:
+    raise RuntimeError(
+        f"This image only serves {_image_model!r} (its libraries are pinned for that model); "
+        f"got MODEL={_model_filter!r}."
+    )
 if _model_filter:
     logger.info("MODEL env var set — loading only '%s'.", _model_filter)
-_active_entries = [e for e in REGISTRY if not _model_filter or e.model_id == _model_filter]
+_active_entries = active_entries(_model_filter)
 
 
 @asynccontextmanager

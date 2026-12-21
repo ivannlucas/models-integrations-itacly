@@ -115,3 +115,10 @@ inbox/*/codigo/
 .claude/settings.local.json
 # Metadatos de descarga de Windows (WSL)
 *:Zone.Identifier
+
+# Per-model local environments (deployment/images/model_env.sh) and golden-run MLflow store
+.venvs/
+.golden_mlruns/
+
+# Golden reports of a run with inputs missing on this machine (tests/golden/harness.py)
+outputs/golden_runs/**/*.partial.json

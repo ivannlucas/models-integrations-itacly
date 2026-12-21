@@ -1,0 +1,431 @@
+{
+  "model_id": "ml45-cereals-dnsl-critical-point-detection",
+  "use_case": "a45",
+  "sources": [
+    "inbox/a45/manifest.yaml",
+    "outputs/a45/verification_report.md",
+    "test-modelos/modelo 45/full_train_dataset_45.csv"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.53,
+  "seconds_total": 23.3,
+  "cases_total": 6,
+  "cases_ok": 6,
+  "cases": [
+    {
+      "id": "cycle_2400_normal",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.43
+        ],
+        "2": [
+          0,
+          0.6315
+        ],
+        "3": [
+          0,
+          0.0863
+        ],
+        "4": [
+          0,
+          0.0325
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.43
+        ],
+        "2": [
+          0,
+          0.6315
+        ],
+        "3": [
+          0,
+          0.0863
+        ],
+        "4": [
+          0,
+          0.0325
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2405_discharge_jam",
+      "ok": true,
+      "expected": {
+        "1": [
+          1,
+          0.9576
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          1,
+          0.9576
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2407_humidity_sensor_drift",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.3549
+        ],
+        "2": [
+          0,
+          0.2031
+        ],
+        "3": [
+          0,
+          0.2975
+        ],
+        "4": [
+          0,
+          0.1375
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.3549
+        ],
+        "2": [
+          0,
+          0.2031
+        ],
+        "3": [
+          0,
+          0.2975
+        ],
+        "4": [
+          0,
+          0.1375
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2412_filter_clogged",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.4072
+        ],
+        "2": [
+          1,
+          0.9998
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.4072
+        ],
+        "2": [
+          1,
+          0.9998
+        ],
+        "3": [
+          1,
+          1.0
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2423_burner_degraded",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.4486
+        ],
+        "2": [
+          1,
+          0.7942
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.4486
+        ],
+        "2": [
+          1,
+          0.7942
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          1.0
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2440_plenum_thermal_leak",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.3478
+        ],
+        "2": [
+          0,
+          0.6668
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          0.9999
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.3478
+        ],
+        "2": [
+          0,
+          0.6668
+        ],
+        "3": [
+          1,
+          0.9999
+        ],
+        "4": [
+          1,
+          0.9999
+        ]
+      },
+      "diff": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:47",
+      "message": "The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:48",
+      "message": "The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:49",
+      "message": "The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:47",
+      "message": "The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:48",
+      "message": "The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:49",
+      "message": "The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.",
+      "count": 1
+    }
+  ]
+}

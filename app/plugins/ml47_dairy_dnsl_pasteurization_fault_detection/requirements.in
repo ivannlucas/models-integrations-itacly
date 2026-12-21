@@ -1,0 +1,18 @@
+# Libraries of ml47_dairy_dnsl_pasteurization_fault_detection (use case a47 + a48), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.13: a47: INSTRUCTIONS.md, memoria v2.0 y notebooks, Python 3.13.10.
+-r ../../../requirements/base.in
+
+torch==2.12.0                            # [equipo] salida de a47 notebooks/evaluacion/evaluacion_DNSL.ipynb (torch 2.12.0+cu130; requirements.txt sin versión; a48 v1.3: 2.5.1)
+numpy==2.1.0                             # [equipo] inbox/a47/codigo/requirements.txt (a48 v1.3: 2.2.6)
+pandas==2.3.3                            # [equipo] inbox/a47/codigo/requirements.txt (a48 v1.3: 2.2.3)
+scikit-learn==1.6.1                      # [equipo] inbox/a47/codigo/requirements.txt (= scaler_cnn_dns.pkl entregado)
+shap==0.51.0                             # [equipo] memoria a48 v1.3 (a48/codigo/requirements.txt: 0.42.0)
+joblib==1.5.3                            # [equipo] inbox/a47/codigo/requirements.txt
+PyYAML==6.0.3                            # [equipo] inbox/a47/codigo/requirements.txt
+
+# Not installed (in the delivery but not imported by this plugin): torchvision (no usado por el plugin).

@@ -1,5 +1,8 @@
 """Loads the YOLO detector from ArtifactStore. ultralytics is imported lazily."""
 import logging
+import os
+import pathlib
+from contextlib import contextmanager
 
 from app.domain.services.ultralytics_settings import configure_ultralytics
 from app.infrastructure.artifact_store import ArtifactStore
@@ -38,6 +41,27 @@ def load_yolo():
 
     configure_ultralytics()
     model_path = _store.path(MODEL_FILENAME)
-    model = YOLO(str(model_path))
+    with _windows_paths_as_posix():
+        model = YOLO(str(model_path))
     logger.info("Ml7CerealsGrainPestDetection YOLO loaded from %s", model_path)
     return model
+
+
+@contextmanager
+def _windows_paths_as_posix():
+    """Unpickle the ``WindowsPath`` objects of the delivered checkpoint as ``PosixPath``.
+
+    The a07 team trained on Windows, so best.pt keeps ``pathlib.WindowsPath`` values in its
+    training args, and Linux cannot instantiate them. ultralytics does this same mapping
+    itself only from 8.4.17; the image keeps the team's 8.4.6, so the plugin does it here.
+    The paths are training metadata: weights and predictions do not change.
+    """
+    if os.name == "nt":
+        yield
+        return
+    original = pathlib.WindowsPath
+    pathlib.WindowsPath = pathlib.PosixPath  # type: ignore[misc]
+    try:
+        yield
+    finally:
+        pathlib.WindowsPath = original  # type: ignore[misc]

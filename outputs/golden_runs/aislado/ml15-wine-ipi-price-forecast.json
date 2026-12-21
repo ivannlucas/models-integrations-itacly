@@ -1,0 +1,320 @@
+{
+  "model_id": "ml15-wine-ipi-price-forecast",
+  "use_case": "a15",
+  "sources": [
+    "inbox/a15/manifest.yaml",
+    "outputs/a15/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml15_wine_ipi_price_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.4.2",
+      "pandas": "3.0.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.0,
+  "seconds_total": 1.9,
+  "cases_total": 13,
+  "cases_ok": 13,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "y_pred": 125.48069826420476,
+        "y_anchor": 123.85,
+        "y_true": 126.55
+      },
+      "obtained": {
+        "y_pred": 125.48069826420476,
+        "y_anchor": 123.85,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.42019517720777,
+        "y_anchor": 124.4,
+        "y_true": 127.07
+      },
+      "obtained": {
+        "y_pred": 126.42019517720777,
+        "y_anchor": 124.4,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.32274004023533,
+        "y_anchor": 125.02,
+        "y_true": 127.69
+      },
+      "obtained": {
+        "y_pred": 126.32274004023533,
+        "y_anchor": 125.02,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.1130040260697,
+        "y_anchor": 125.7,
+        "y_true": 125.72
+      },
+      "obtained": {
+        "y_pred": 126.1130040260697,
+        "y_anchor": 125.7,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "y_pred": 127.22654687320716,
+        "y_anchor": 126.44,
+        "y_true": 128.87
+      },
+      "obtained": {
+        "y_pred": 127.22654687320716,
+        "y_anchor": 126.44,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "y_pred": 127.99860145615254,
+        "y_anchor": 126.46,
+        "y_true": 128.9
+      },
+      "obtained": {
+        "y_pred": 127.99860145615254,
+        "y_anchor": 126.46,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "y_pred": 128.48974893074552,
+        "y_anchor": 126.55,
+        "y_true": 128.82
+      },
+      "obtained": {
+        "y_pred": 128.48974893074552,
+        "y_anchor": 126.55,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "y_pred": 129.80745910687543,
+        "y_anchor": 127.07,
+        "y_true": 128.61
+      },
+      "obtained": {
+        "y_pred": 129.80745910687543,
+        "y_anchor": 127.07,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "y_pred": 131.7418608027342,
+        "y_anchor": 127.69,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 131.7418608027342,
+        "y_anchor": 127.69,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.38528672382583,
+        "y_anchor": 125.72,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.38528672382583,
+        "y_anchor": 125.72,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.10210007899934,
+        "y_anchor": 128.87,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.10210007899934,
+        "y_anchor": 128.87,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.20420678675205,
+        "y_anchor": 128.9,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.20420678675205,
+        "y_anchor": 128.9,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "y_pred": 129.98026231564273,
+        "y_anchor": 128.82,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 129.98026231564273,
+        "y_anchor": 128.82,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

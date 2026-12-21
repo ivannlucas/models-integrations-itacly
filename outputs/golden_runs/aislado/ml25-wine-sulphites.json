@@ -1,0 +1,328 @@
+{
+  "model_id": "ml25-wine-sulphites",
+  "use_case": "a25",
+  "sources": [
+    "inbox/a25/manifest.yaml",
+    "outputs/a25/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml25_wine_sulphites/bin/python",
+    "libraries": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.6.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.46,
+  "seconds_total": 5.2,
+  "cases_total": 14,
+  "cases_ok": 10,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "quality": 6,
+        "bound_so2": 125.0
+      },
+      "obtained": {
+        "quality": 5.903333333333333,
+        "bound_so2": 126.06324589011494
+      },
+      "diff": {
+        "quality": 0.09666666666666668,
+        "bound_so2": 1.063245890114942
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "quality": 5,
+        "bound_so2": 52.0
+      },
+      "obtained": {
+        "quality": 5.326666666666667,
+        "bound_so2": 60.60352229919759
+      },
+      "diff": {
+        "quality": 0.3266666666666671,
+        "bound_so2": 8.603522299197593
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "quality": 7,
+        "bound_so2": 95.0
+      },
+      "obtained": {
+        "quality": 6.983333333333333,
+        "bound_so2": 93.96702662650131
+      },
+      "diff": {
+        "quality": 0.016666666666666607,
+        "bound_so2": 1.0329733734986917
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "quality": 8,
+        "bound_so2": 46.0
+      },
+      "obtained": {
+        "quality": 7.716666666666667,
+        "bound_so2": 48.18129804445769
+      },
+      "diff": {
+        "quality": 0.2833333333333332,
+        "bound_so2": 2.181298044457691
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "quality": 4,
+        "bound_so2": 143.0
+      },
+      "obtained": {
+        "quality": 4.43,
+        "bound_so2": 140.04655733940623
+      },
+      "diff": {
+        "quality": 0.4299999999999997,
+        "bound_so2": 2.9534426605937654
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "quality": 3,
+        "bound_so2": 156.0
+      },
+      "obtained": {
+        "quality": 3.8533333333333335,
+        "bound_so2": 144.47554083213288
+      },
+      "diff": {
+        "quality": 0.8533333333333335,
+        "bound_so2": 11.524459167867121
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": false,
+      "expected": {
+        "quality": 9,
+        "bound_so2": 96.0
+      },
+      "obtained": {
+        "quality": 7.613333333333333,
+        "bound_so2": 104.18863542159897
+      },
+      "diff": {
+        "quality": 1.3866666666666667,
+        "bound_so2": 8.188635421598974
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "caso_008",
+      "ok": false,
+      "expected": {
+        "quality": 9,
+        "bound_so2": 112.0
+      },
+      "obtained": {
+        "quality": 7.93,
+        "bound_so2": 97.20720144125964
+      },
+      "diff": {
+        "quality": 1.0700000000000003,
+        "bound_so2": 14.792798558740358
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "caso_009",
+      "ok": false,
+      "expected": {
+        "quality": 3,
+        "bound_so2": 97.5
+      },
+      "obtained": {
+        "quality": 3.95,
+        "bound_so2": 107.8948966965238
+      },
+      "diff": {
+        "quality": 0.9500000000000002,
+        "bound_so2": 10.394896696523801
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "caso_010",
+      "ok": false,
+      "expected": {
+        "quality": 4,
+        "bound_so2": 108.0
+      },
+      "obtained": {
+        "quality": 4.993333333333333,
+        "bound_so2": 97.83715717418971
+      },
+      "diff": {
+        "quality": 0.9933333333333332,
+        "bound_so2": 10.162842825810287
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "quality": 5,
+        "bound_so2": 141.0
+      },
+      "obtained": {
+        "quality": 5.026666666666666,
+        "bound_so2": 139.77682507097882
+      },
+      "diff": {
+        "quality": 0.026666666666666394,
+        "bound_so2": 1.2231749290211837
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "quality": 8,
+        "bound_so2": 130.0
+      },
+      "obtained": {
+        "quality": 7.746666666666667,
+        "bound_so2": 125.85921673717725
+      },
+      "diff": {
+        "quality": 0.25333333333333297,
+        "bound_so2": 4.140783262822751
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "quality": 7,
+        "bound_so2": 78.0
+      },
+      "obtained": {
+        "quality": 6.89,
+        "bound_so2": 77.39589008092972
+      },
+      "diff": {
+        "quality": 0.11000000000000032,
+        "bound_so2": 0.6041099190702823
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "quality": 6,
+        "bound_so2": 62.0
+      },
+      "obtained": {
+        "quality": 6.1466666666666665,
+        "bound_so2": 65.87328086141783
+      },
+      "diff": {
+        "quality": 0.1466666666666665,
+        "bound_so2": 3.8732808614178253
+      },
+      "tolerance": {
+        "quality": 0.854,
+        "bound_so2": 29.02
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

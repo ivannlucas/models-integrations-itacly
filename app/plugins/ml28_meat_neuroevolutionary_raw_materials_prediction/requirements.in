@@ -1,0 +1,13 @@
+# Libraries of ml28_meat_neuroevolutionary_raw_materials_prediction (use case a28), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.12: sin versión en la entrega: versión de la plataforma.
+-r ../../../requirements/base.in
+
+numpy==2.5.3                             # [rango] inbox/a28/codigo/.../requirements.txt: numpy>=1.23.0
+pandas==3.0.6                            # [rango] inbox/a28/codigo/.../requirements.txt: pandas>=1.5.0
+
+# Not installed (in the delivery but not imported by this plugin): lightgbm, xgboost, scikit-learn, joblib (no usados por el motor vendorizado).

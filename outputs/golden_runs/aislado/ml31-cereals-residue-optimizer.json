@@ -1,0 +1,374 @@
+{
+  "model_id": "ml31-cereals-residue-optimizer",
+  "use_case": "a31",
+  "sources": [
+    "inbox/a31/manifest.yaml",
+    "outputs/a31/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.11.16",
+    "executable": ".venvs/ml31_cereals_residue_optimizer/bin/python",
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "pulp": "3.3.2",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.52,
+  "seconds_total": 4.5,
+  "cases_total": 12,
+  "cases_ok": 12,
+  "cases": [
+    {
+      "id": "caso_optimize_2023_ref",
+      "ok": true,
+      "expected": {
+        "total_secano_ha": 1445804.0,
+        "total_regadio_ha": 270818.0,
+        "baseline_total_residue_t": 6511018.9,
+        "baseline_total_benefit_eur": 340734197.13,
+        "total_production_t": 5808035.43,
+        "total_residue_t": 4481067.28,
+        "total_benefit_eur": 340734196.59,
+        "residue_reduction_pct": 31.18,
+        "benefit_change_eur": -0.54,
+        "production_change_pct": -5.05,
+        "solver_status": "OPTIMAL",
+        "verdict": "PASADO"
+      },
+      "obtained": {
+        "baseline_total_residue_t": 6511018.9,
+        "baseline_total_benefit_eur": 340734197.13,
+        "total_production_t": 5808035.43,
+        "total_residue_t": 4481067.28,
+        "total_benefit_eur": 340734196.59,
+        "residue_reduction_pct": 31.18,
+        "benefit_change_eur": -0.54,
+        "production_change_pct": -5.05,
+        "solver_status": "OPTIMAL",
+        "verdict": "PASADO",
+        "Trigo semiduro y blando.secano_ha": 736266.86,
+        "Trigo semiduro y blando.regadio_ha": 179614.1,
+        "Trigo semiduro y blando.residue_t": 2224614.67,
+        "Maíz.secano_ha": 0.0,
+        "Maíz.regadio_ha": 76446.75,
+        "Maíz.residue_t": 875583.0,
+        "Cebada de 2 carreras.secano_ha": 501134.25,
+        "Cebada de 2 carreras.regadio_ha": 0.0,
+        "Cebada de 2 carreras.residue_t": 1072234.22
+      },
+      "diff": {
+        "baseline_total_residue_t": 0.0,
+        "baseline_total_benefit_eur": 0.0,
+        "total_production_t": 0.0,
+        "total_residue_t": 0.0,
+        "total_benefit_eur": 0.0,
+        "residue_reduction_pct": 0.0,
+        "benefit_change_eur": 0.0,
+        "production_change_pct": 0.0,
+        "Trigo semiduro y blando.secano_ha": 0.0,
+        "Trigo semiduro y blando.regadio_ha": 0.0,
+        "Trigo semiduro y blando.residue_t": 0.0,
+        "Maíz.secano_ha": 0.0,
+        "Maíz.regadio_ha": 0.0,
+        "Maíz.residue_t": 0.0,
+        "Cebada de 2 carreras.secano_ha": 0.0,
+        "Cebada de 2 carreras.regadio_ha": 0.0,
+        "Cebada de 2 carreras.residue_t": 0.0
+      },
+      "tolerance": "rtol 0.5%",
+      "note": "not response fields, not compared: ['total_regadio_ha', 'total_secano_ha']"
+    },
+    {
+      "id": "caso_optimize_2021",
+      "ok": true,
+      "expected": {
+        "residue_reduction_pct": -7.4,
+        "benefit_preservation_pct": 100.0,
+        "sequia_primavera": false,
+        "verdict": "PASADO"
+      },
+      "obtained": {
+        "residue_reduction_pct": -7.44,
+        "benefit_preservation_pct": 100.00000002940669,
+        "verdict": "PASADO"
+      },
+      "diff": {
+        "residue_reduction_pct": 0.040000000000000036,
+        "benefit_preservation_pct": 2.940669219242409e-08
+      },
+      "tolerance": "rtol 1.0%",
+      "note": "not response fields, not compared: ['sequia_primavera']"
+    },
+    {
+      "id": "caso_optimize_2022",
+      "ok": true,
+      "expected": {
+        "residue_reduction_pct": -7.3,
+        "benefit_preservation_pct": 100.0,
+        "sequia_primavera": false,
+        "verdict": "PASADO"
+      },
+      "obtained": {
+        "residue_reduction_pct": -7.3,
+        "benefit_preservation_pct": 99.99999995590801,
+        "verdict": "PASADO"
+      },
+      "diff": {
+        "residue_reduction_pct": 0.0,
+        "benefit_preservation_pct": 4.4091990503147827e-08
+      },
+      "tolerance": "rtol 1.0%",
+      "note": "not response fields, not compared: ['sequia_primavera']"
+    },
+    {
+      "id": "caso_pareto_bound_min_residue",
+      "ok": true,
+      "expected": {
+        "total_residue_t": 3679010.51,
+        "total_benefit_eur": 172962089.14
+      },
+      "obtained": {
+        "total_residue_t": 3679010.51,
+        "total_benefit_eur": 172962089.14
+      },
+      "diff": {
+        "total_residue_t": 0.0,
+        "total_benefit_eur": 0.0
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_bound_max_benefit",
+      "ok": true,
+      "expected": {
+        "total_benefit_eur": 397321163.38,
+        "total_residue_t": 5094873.39
+      },
+      "obtained": {
+        "total_benefit_eur": 397321163.38,
+        "total_residue_t": 5094873.39
+      },
+      "diff": {
+        "total_benefit_eur": 0.0,
+        "total_residue_t": 0.0
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p01",
+      "ok": true,
+      "expected": {
+        "point_index": 0,
+        "benefit_eur_M": 198.66,
+        "residue_t_M": 3.71,
+        "production_t_M": 4.99
+      },
+      "obtained": {
+        "point_index": 0,
+        "benefit_eur_M": 198.66058202000002,
+        "residue_t_M": 3.70639721,
+        "production_t_M": 4.98947192
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.0005820200000243858,
+        "residue_t_M": 0.003602789999999967,
+        "production_t_M": 0.0005280800000004859
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p03",
+      "ok": true,
+      "expected": {
+        "point_index": 2,
+        "benefit_eur_M": 219.57,
+        "residue_t_M": 3.73,
+        "production_t_M": 5.07
+      },
+      "obtained": {
+        "point_index": 2,
+        "benefit_eur_M": 219.57222161,
+        "residue_t_M": 3.73252359,
+        "production_t_M": 5.07011963
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.002221610000020746,
+        "residue_t_M": 0.00252359000000002,
+        "production_t_M": 0.0001196299999994821
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_knee",
+      "ok": true,
+      "expected": {
+        "point_index": 5,
+        "is_knee": true,
+        "benefit_eur_M": 250.94,
+        "residue_t_M": 3.78,
+        "production_t_M": 5.18
+      },
+      "obtained": {
+        "point_index": 5,
+        "is_knee": true,
+        "benefit_eur_M": 250.93968163,
+        "residue_t_M": 3.7771381600000002,
+        "production_t_M": 5.182958
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.0003183700000022327,
+        "residue_t_M": 0.0028618399999995603,
+        "production_t_M": 0.0029580000000004603
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p09",
+      "ok": true,
+      "expected": {
+        "point_index": 8,
+        "benefit_eur_M": 282.31,
+        "residue_t_M": 4.02,
+        "production_t_M": 5.39
+      },
+      "obtained": {
+        "point_index": 8,
+        "benefit_eur_M": 282.30714208999996,
+        "residue_t_M": 4.016085299999999,
+        "production_t_M": 5.3940826
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.002857910000045649,
+        "residue_t_M": 0.00391470000000016,
+        "production_t_M": 0.004082600000000269
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p12",
+      "ok": true,
+      "expected": {
+        "point_index": 11,
+        "benefit_eur_M": 313.67,
+        "residue_t_M": 4.26,
+        "production_t_M": 5.61
+      },
+      "obtained": {
+        "point_index": 11,
+        "benefit_eur_M": 313.67460219,
+        "residue_t_M": 4.26379668,
+        "production_t_M": 5.60927606
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.004602189999957318,
+        "residue_t_M": 0.0037966799999997747,
+        "production_t_M": 0.0007239400000003116
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p15",
+      "ok": true,
+      "expected": {
+        "point_index": 14,
+        "benefit_eur_M": 345.04,
+        "residue_t_M": 4.52,
+        "production_t_M": 5.86
+      },
+      "obtained": {
+        "point_index": 14,
+        "benefit_eur_M": 345.04206181,
+        "residue_t_M": 4.52235209,
+        "production_t_M": 5.86422295
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.002061809999986508,
+        "residue_t_M": 0.002352090000000473,
+        "production_t_M": 0.004222949999999948
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    },
+    {
+      "id": "caso_pareto_p19",
+      "ok": true,
+      "expected": {
+        "point_index": 18,
+        "benefit_eur_M": 386.87,
+        "residue_t_M": 4.96,
+        "production_t_M": 6.26
+      },
+      "obtained": {
+        "point_index": 18,
+        "benefit_eur_M": 386.86534374,
+        "residue_t_M": 4.96205515,
+        "production_t_M": 6.261659389999999
+      },
+      "diff": {
+        "point_index": 0.0,
+        "benefit_eur_M": 0.004656259999990198,
+        "residue_t_M": 0.0020551500000003387,
+        "production_t_M": 0.0016593899999994832
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "pulp.py:318",
+      "message": "Constructing LpVariable(name, ...) directly is deprecated; in PuLP 4.0 use prob.add_variable(name, lowBound, upBound, cat=...). Variables are then attached to the model when created.",
+      "count": 3780
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "coin_api.py:70",
+      "message": "PULP_CBC_CMD is deprecated and will be removed in PuLP 4.0. Install CBC with `pip install pulp[cbc]` and use COIN_CMD instead.",
+      "count": 189
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "pulp.py:318",
+      "message": "Constructing LpVariable(name, ...) directly is deprecated; in PuLP 4.0 use prob.add_variable(name, lowBound, upBound, cat=...). Variables are then attached to the model when created.",
+      "count": 3780
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "coin_api.py:70",
+      "message": "PULP_CBC_CMD is deprecated and will be removed in PuLP 4.0. Install CBC with `pip install pulp[cbc]` and use COIN_CMD instead.",
+      "count": 189
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain.services.train_job import TrainJobRecord
 
@@ -15,6 +15,8 @@ def _utc(epoch: float) -> datetime:
 
 class TrainJobResponse(BaseModel):
     """State of an async training job. ``job_id`` is the MLflow run id sent in the TrainRequest."""
+
+    model_config = ConfigDict(protected_namespaces=())  # model_id is a field name
 
     job_id: str
     model_id: str

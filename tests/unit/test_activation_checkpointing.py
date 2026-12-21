@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import pytest
-import torch
-from torch import nn
 
-from app.domain.services.activation_checkpointing import (
+# Shared service used by the torch models: tested in their envs (tests/plugin_env.py).
+torch = pytest.importorskip("torch")
+nn = torch.nn
+
+# pylint: disable-next=wrong-import-position  # needs torch, checked just above
+from app.domain.services.activation_checkpointing import (  # noqa: E402
     activation_checkpointing,
     checkpointed_sequential,
 )

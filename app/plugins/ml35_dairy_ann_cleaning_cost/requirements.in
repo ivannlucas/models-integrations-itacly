@@ -1,0 +1,39 @@
+# Libraries of ml35_dairy_ann_cleaning_cost (use case a35), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.13: notebooks de a35: Python 3.13.3.
+-r ../../../requirements/base.in
+
+torch==2.10.0                            # [equipo] inbox/a35/codigo/requirements.txt
+pygad==3.5.0                             # [equipo] inbox/a35/codigo/requirements.txt
+numpy==2.4.1                             # [equipo] inbox/a35/codigo/requirements.txt
+pandas==3.0.0                            # [equipo] inbox/a35/codigo/requirements.txt
+scikit-learn==1.8.0                      # [equipo] inbox/a35/codigo/requirements.txt (= .pkl)
+joblib==1.5.3                            # [equipo] inbox/a35/codigo/requirements.txt
+certifi==2026.1.4                        # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+charset-normalizer==3.4.4                # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+cloudpickle==3.1.2                       # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+contourpy==1.3.3                         # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+filelock==3.24.2                         # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+fonttools==4.61.1                        # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+fsspec==2026.2.0                         # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+idna==3.11                               # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+kiwisolver==1.4.9                        # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+markupsafe==3.0.3                        # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+matplotlib==3.10.8                       # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+networkx==3.6.1                          # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+packaging==26.0                          # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+pillow==12.1.0                           # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+protobuf==6.33.4                         # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+pyparsing==3.3.2                         # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+pyyaml==6.0.3                            # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+scipy==1.17.0                            # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+setuptools==80.10.2                      # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+threadpoolctl==3.6.0                     # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+typing-extensions==4.15.0                # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+urllib3==2.6.3                           # [equipo] inbox/a35/codigo/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): scipy (no usado directamente por el plugin).

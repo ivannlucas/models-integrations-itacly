@@ -1,0 +1,641 @@
+{
+  "model_id": "ml34-dairy-pasteurization-energy-ga",
+  "use_case": "a34",
+  "sources": [
+    "inbox/a34/manifest.yaml",
+    "outputs/a34/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml34_dairy_pasteurization_energy_ga/bin/python",
+    "libraries": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.5.3",
+      "torch": "2.5.1",
+      "deap": "1.4.3",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.93,
+  "seconds_total": 6.8,
+  "cases_total": 20,
+  "cases_ok": 20,
+  "cases": [
+    {
+      "id": "predict_001",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 313.5495,
+        "T_out_pred": 72.9252
+      },
+      "obtained": {
+        "E_consumo_pred": 313.5495,
+        "T_out_pred": 72.9252
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_002",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 384.9313,
+        "T_out_pred": 72.6017
+      },
+      "obtained": {
+        "E_consumo_pred": 384.9313,
+        "T_out_pred": 72.6017
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_003",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 397.8086,
+        "T_out_pred": 72.6107
+      },
+      "obtained": {
+        "E_consumo_pred": 397.8086,
+        "T_out_pred": 72.6107
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_004",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 406.979,
+        "T_out_pred": 72.5966
+      },
+      "obtained": {
+        "E_consumo_pred": 406.979,
+        "T_out_pred": 72.5966
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_005",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 414.4876,
+        "T_out_pred": 72.5922
+      },
+      "obtained": {
+        "E_consumo_pred": 414.4876,
+        "T_out_pred": 72.5922
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_006",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 421.1544,
+        "T_out_pred": 72.5967
+      },
+      "obtained": {
+        "E_consumo_pred": 421.1544,
+        "T_out_pred": 72.5967
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_007",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 427.5305,
+        "T_out_pred": 72.5962
+      },
+      "obtained": {
+        "E_consumo_pred": 427.5305,
+        "T_out_pred": 72.5962
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_008",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 433.4866,
+        "T_out_pred": 72.5977
+      },
+      "obtained": {
+        "E_consumo_pred": 433.4866,
+        "T_out_pred": 72.5977
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_009",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 439.9113,
+        "T_out_pred": 72.5944
+      },
+      "obtained": {
+        "E_consumo_pred": 439.9113,
+        "T_out_pred": 72.5944
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_010",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 446.9276,
+        "T_out_pred": 72.5958
+      },
+      "obtained": {
+        "E_consumo_pred": 446.9276,
+        "T_out_pred": 72.5958
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_011",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 454.095,
+        "T_out_pred": 72.5931
+      },
+      "obtained": {
+        "E_consumo_pred": 454.095,
+        "T_out_pred": 72.5931
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_012",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 464.0237,
+        "T_out_pred": 72.5941
+      },
+      "obtained": {
+        "E_consumo_pred": 464.0237,
+        "T_out_pred": 72.5941
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_013",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 475.4329,
+        "T_out_pred": 72.5932
+      },
+      "obtained": {
+        "E_consumo_pred": 475.4329,
+        "T_out_pred": 72.5932
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_014",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 490.3388,
+        "T_out_pred": 72.5939
+      },
+      "obtained": {
+        "E_consumo_pred": 490.3387,
+        "T_out_pred": 72.5939
+      },
+      "diff": {
+        "E_consumo_pred": 9.999999997489795e-05,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_015",
+      "ok": true,
+      "expected": {
+        "E_consumo_pred": 536.858,
+        "T_out_pred": 72.6035
+      },
+      "obtained": {
+        "E_consumo_pred": 536.858,
+        "T_out_pred": 72.6035
+      },
+      "diff": {
+        "E_consumo_pred": 0.0,
+        "T_out_pred": 0.0
+      },
+      "tolerance": {
+        "E_consumo_pred": {
+          "pct": 2.0
+        },
+        "T_out_pred": {
+          "abs": 0.1
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_001",
+      "ok": true,
+      "expected": {
+        "IA_F_flow": 5422.1,
+        "IA_T_servicio": 80.4,
+        "IA_E_consumo": 412.9016,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.076152,
+        "IA_factible": true
+      },
+      "obtained": {
+        "IA_F_flow": 5422.1,
+        "IA_T_servicio": 80.4,
+        "IA_E_consumo": 412.9016,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.076152,
+        "IA_factible": true
+      },
+      "diff": {
+        "IA_F_flow": 0.0,
+        "IA_T_servicio": 0.0,
+        "IA_E_consumo": 0.0,
+        "IA_T_out": 0.0,
+        "IA_consumo_especifico": 0.0,
+        "IA_factible": null
+      },
+      "tolerance": {
+        "IA_consumo_especifico": {
+          "pct": 2.0
+        },
+        "IA_E_consumo": {
+          "pct": 2.0
+        },
+        "IA_T_out": {
+          "abs": 0.1
+        },
+        "IA_F_flow": {
+          "pct": 2.0
+        },
+        "IA_T_servicio": {
+          "abs": 1.0
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_002",
+      "ok": true,
+      "expected": {
+        "IA_F_flow": 5476.12,
+        "IA_T_servicio": 82.3,
+        "IA_E_consumo": 428.0721,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.078171,
+        "IA_factible": true
+      },
+      "obtained": {
+        "IA_F_flow": 5476.12,
+        "IA_T_servicio": 82.3,
+        "IA_E_consumo": 428.0721,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.078171,
+        "IA_factible": true
+      },
+      "diff": {
+        "IA_F_flow": 0.0,
+        "IA_T_servicio": 0.0,
+        "IA_E_consumo": 0.0,
+        "IA_T_out": 0.0,
+        "IA_consumo_especifico": 0.0,
+        "IA_factible": null
+      },
+      "tolerance": {
+        "IA_consumo_especifico": {
+          "pct": 2.0
+        },
+        "IA_E_consumo": {
+          "pct": 2.0
+        },
+        "IA_T_out": {
+          "abs": 0.1
+        },
+        "IA_F_flow": {
+          "pct": 2.0
+        },
+        "IA_T_servicio": {
+          "abs": 1.0
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_003",
+      "ok": true,
+      "expected": {
+        "IA_F_flow": 5362.54,
+        "IA_T_servicio": 82.23,
+        "IA_E_consumo": 439.8397,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.082021,
+        "IA_factible": true
+      },
+      "obtained": {
+        "IA_F_flow": 5362.54,
+        "IA_T_servicio": 82.23,
+        "IA_E_consumo": 439.8397,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.082021,
+        "IA_factible": true
+      },
+      "diff": {
+        "IA_F_flow": 0.0,
+        "IA_T_servicio": 0.0,
+        "IA_E_consumo": 0.0,
+        "IA_T_out": 0.0,
+        "IA_consumo_especifico": 0.0,
+        "IA_factible": null
+      },
+      "tolerance": {
+        "IA_consumo_especifico": {
+          "pct": 2.0
+        },
+        "IA_E_consumo": {
+          "pct": 2.0
+        },
+        "IA_T_out": {
+          "abs": 0.1
+        },
+        "IA_F_flow": {
+          "pct": 2.0
+        },
+        "IA_T_servicio": {
+          "abs": 1.0
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_004",
+      "ok": true,
+      "expected": {
+        "IA_F_flow": 5351.83,
+        "IA_T_servicio": 81.64,
+        "IA_E_consumo": 430.3456,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.080411,
+        "IA_factible": true
+      },
+      "obtained": {
+        "IA_F_flow": 5351.83,
+        "IA_T_servicio": 81.64,
+        "IA_E_consumo": 430.3456,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.080411,
+        "IA_factible": true
+      },
+      "diff": {
+        "IA_F_flow": 0.0,
+        "IA_T_servicio": 0.0,
+        "IA_E_consumo": 0.0,
+        "IA_T_out": 0.0,
+        "IA_consumo_especifico": 0.0,
+        "IA_factible": null
+      },
+      "tolerance": {
+        "IA_consumo_especifico": {
+          "pct": 2.0
+        },
+        "IA_E_consumo": {
+          "pct": 2.0
+        },
+        "IA_T_out": {
+          "abs": 0.1
+        },
+        "IA_F_flow": {
+          "pct": 2.0
+        },
+        "IA_T_servicio": {
+          "abs": 1.0
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_005",
+      "ok": true,
+      "expected": {
+        "IA_F_flow": 5395.19,
+        "IA_T_servicio": 80.97,
+        "IA_E_consumo": 426.5447,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.07906,
+        "IA_factible": true
+      },
+      "obtained": {
+        "IA_F_flow": 5395.19,
+        "IA_T_servicio": 80.97,
+        "IA_E_consumo": 426.5447,
+        "IA_T_out": 72.3,
+        "IA_consumo_especifico": 0.07906,
+        "IA_factible": true
+      },
+      "diff": {
+        "IA_F_flow": 0.0,
+        "IA_T_servicio": 0.0,
+        "IA_E_consumo": 0.0,
+        "IA_T_out": 0.0,
+        "IA_consumo_especifico": 0.0,
+        "IA_factible": null
+      },
+      "tolerance": {
+        "IA_consumo_especifico": {
+          "pct": 2.0
+        },
+        "IA_E_consumo": {
+          "pct": 2.0
+        },
+        "IA_T_out": {
+          "abs": 0.1
+        },
+        "IA_F_flow": {
+          "pct": 2.0
+        },
+        "IA_T_servicio": {
+          "abs": 1.0
+        }
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

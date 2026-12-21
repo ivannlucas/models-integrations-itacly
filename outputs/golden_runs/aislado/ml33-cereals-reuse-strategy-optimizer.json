@@ -1,0 +1,177 @@
+{
+  "model_id": "ml33-cereals-reuse-strategy-optimizer",
+  "use_case": "a33",
+  "sources": [
+    "inbox/a33/manifest.yaml",
+    "outputs/a33/datos_prueba/predict_inline_*.json",
+    "outputs/a33/datos_prueba/predict_batch_test_completo.csv",
+    "outputs/a33/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.11.16",
+    "executable": ".venvs/ml33_cereals_reuse_strategy_optimizer/bin/python",
+    "libraries": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.6,
+  "seconds_total": 94.2,
+  "cases_total": 3,
+  "cases_ok": 3,
+  "cases": [
+    {
+      "id": "bloque_001_filas_1_15",
+      "ok": true,
+      "expected": {
+        "ai_assigned_strategy": [
+          "Animal feed",
+          "Composting",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Composting"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "obtained": {
+        "ai_assigned_strategy": [
+          "Animal feed",
+          "Composting",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Composting"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "diff": {},
+      "tolerance": "exact_match",
+      "note": ""
+    },
+    {
+      "id": "bloque_002_filas_16_30",
+      "ok": true,
+      "expected": {
+        "ai_assigned_strategy": [
+          "Composting",
+          "Composting",
+          "Biochar",
+          "Biomass combustion",
+          "Composting",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Animal feed",
+          "Biomass combustion",
+          "Animal feed",
+          "Animal feed"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "obtained": {
+        "ai_assigned_strategy": [
+          "Composting",
+          "Composting",
+          "Biochar",
+          "Biomass combustion",
+          "Composting",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Animal feed",
+          "Biomass combustion",
+          "Animal feed",
+          "Animal feed"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "diff": {},
+      "tolerance": "exact_match",
+      "note": ""
+    },
+    {
+      "id": "batch_full_test_split_distribution",
+      "ok": true,
+      "expected": {
+        "n_rows": 10000,
+        "distribution_pct": {
+          "composting": 37.18,
+          "animal_feed": 27.27,
+          "biomass_combustion": 17.86,
+          "biochar": 17.69
+        },
+        "total_estimated_emissions_kg": 30893908.4,
+        "capacity_fallback_count": 0
+      },
+      "obtained": {
+        "n_rows": 10000,
+        "distribution_pct": {
+          "composting": 37.12,
+          "animal_feed": 27.34,
+          "biomass_combustion": 17.86,
+          "biochar": 17.68
+        },
+        "total_estimated_emissions_kg": 30893912.4245,
+        "capacity_fallback_count": 0
+      },
+      "diff": {
+        "n_rows": 0.0,
+        "total_estimated_emissions_kg": 4.024500001221895,
+        "capacity_fallback_count": 0.0,
+        "distribution_pct.composting": 0.060000000000002274,
+        "distribution_pct.animal_feed": 0.07000000000000028,
+        "distribution_pct.biomass_combustion": 0.0,
+        "distribution_pct.biochar": 0.010000000000001563
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

@@ -1,0 +1,2385 @@
+{
+  "model_id": "ml37-wine-press-predictive-maintenance",
+  "use_case": "a37",
+  "sources": [
+    "inbox/a37/manifest.yaml",
+    "inbox/a39/manifest.yaml",
+    "outputs/a37/datos_prueba/expected_predictions.csv",
+    "outputs/a37/verification_report.md",
+    "outputs/a37/verification_report_xai_cu39.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml37_wine_press_predictive_maintenance/bin/python",
+    "libraries": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "tensorflow": "2.19.0",
+      "keras": "3.12.1",
+      "numba": "0.68.1",
+      "shap": "0.49.1",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "tensorflow"
+  },
+  "load_error": null,
+  "load_seconds": 3.26,
+  "seconds_total": 167.3,
+  "cases_total": 40,
+  "cases_ok": 37,
+  "cases": [
+    {
+      "id": "a37/cycle_0033",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0451,
+          "valve": 0.2614,
+          "pump": 0.1367,
+          "accumulator": 0.1592
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0451,
+          "valve": 0.2614,
+          "pump": 0.1367,
+          "accumulator": 0.1592
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0220",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0077,
+          "valve": 0.5618,
+          "pump": 0.6288,
+          "accumulator": 0.4602
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0077,
+          "valve": 0.5618,
+          "pump": 0.6288,
+          "accumulator": 0.4602
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0340",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0109,
+          "valve": 0.3922,
+          "pump": 0.1247,
+          "accumulator": 0.2035
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0109,
+          "valve": 0.3922,
+          "pump": 0.1247,
+          "accumulator": 0.2035
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0556",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0009,
+          "valve": 0.6643,
+          "pump": 0.4565,
+          "accumulator": 0.5052
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY",
+          "valve:rule:WARNING"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0009,
+          "valve": 0.6643,
+          "pump": 0.4565,
+          "accumulator": 0.5052
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY",
+          "valve:rule:WARNING"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0593",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0036,
+          "valve": 0.5357,
+          "pump": 0.0904,
+          "accumulator": 0.3749
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 130
+        },
+        "risk": {
+          "cooler": 0.0036,
+          "valve": 0.5357,
+          "pump": 0.0904,
+          "accumulator": 0.3749
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0688",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0015,
+          "valve": 0.6358,
+          "pump": 0.4757,
+          "accumulator": 0.5595
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY",
+          "valve:rule:WARNING"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 3,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0015,
+          "valve": 0.6358,
+          "pump": 0.4757,
+          "accumulator": 0.5595
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY",
+          "valve:rule:WARNING"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_0858",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 90
+        },
+        "risk": {
+          "cooler": 0.0872,
+          "valve": 0.1093,
+          "pump": 0.067,
+          "accumulator": 0.3166
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 90
+        },
+        "risk": {
+          "cooler": 0.0872,
+          "valve": 0.1093,
+          "pump": 0.067,
+          "accumulator": 0.3166
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1126",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 73,
+          "pump": 1,
+          "accumulator": 115
+        },
+        "risk": {
+          "cooler": 0.0027,
+          "valve": 0.6307,
+          "pump": 0.3745,
+          "accumulator": 0.2865
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 73,
+          "pump": 1,
+          "accumulator": 115
+        },
+        "risk": {
+          "cooler": 0.0027,
+          "valve": 0.6307,
+          "pump": 0.3745,
+          "accumulator": 0.2865
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1175",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 73,
+          "pump": 1,
+          "accumulator": 115
+        },
+        "risk": {
+          "cooler": 0.0027,
+          "valve": 0.6534,
+          "pump": 0.3825,
+          "accumulator": 0.334
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 73,
+          "pump": 1,
+          "accumulator": 115
+        },
+        "risk": {
+          "cooler": 0.0027,
+          "valve": 0.6534,
+          "pump": 0.3825,
+          "accumulator": 0.334
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:combined:EMERGENCY",
+          "pump:combined:EMERGENCY"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1206",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 100,
+          "pump": 2,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0137,
+          "valve": 0.7024,
+          "pump": 0.6185,
+          "accumulator": 0.553
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 100,
+          "pump": 2,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0137,
+          "valve": 0.7024,
+          "pump": 0.6185,
+          "accumulator": 0.553
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1275",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 80,
+          "pump": 2,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0233,
+          "valve": 0.7131,
+          "pump": 0.5949,
+          "accumulator": 0.5367
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 20,
+          "valve": 80,
+          "pump": 2,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0233,
+          "valve": 0.7131,
+          "pump": 0.5949,
+          "accumulator": 0.5367
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "cooler:combined:EMERGENCY",
+          "pump:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1471",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 90
+        },
+        "risk": {
+          "cooler": 0.017,
+          "valve": 0.3911,
+          "pump": 0.2758,
+          "accumulator": 0.3733
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:WARNING"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 0,
+          "accumulator": 90
+        },
+        "risk": {
+          "cooler": 0.017,
+          "valve": 0.3911,
+          "pump": 0.2758,
+          "accumulator": 0.3733
+        },
+        "alerts": [
+          "accumulator:combined:CRITICAL",
+          "cooler:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:WARNING"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1722",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0038,
+          "valve": 0.6922,
+          "pump": 0.6167,
+          "accumulator": 0.6961
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0038,
+          "valve": 0.6922,
+          "pump": 0.6167,
+          "accumulator": 0.6961
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1742",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0039,
+          "valve": 0.6941,
+          "pump": 0.6148,
+          "accumulator": 0.6948
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0039,
+          "valve": 0.6941,
+          "pump": 0.6148,
+          "accumulator": 0.6948
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1792",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0038,
+          "valve": 0.6913,
+          "pump": 0.6095,
+          "accumulator": 0.6836
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0038,
+          "valve": 0.6913,
+          "pump": 0.6095,
+          "accumulator": 0.6836
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1821",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0039,
+          "valve": 0.6937,
+          "pump": 0.6129,
+          "accumulator": 0.6891
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0039,
+          "valve": 0.6937,
+          "pump": 0.6129,
+          "accumulator": 0.6891
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1842",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.004,
+          "valve": 0.6953,
+          "pump": 0.614,
+          "accumulator": 0.6935
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.004,
+          "valve": 0.6953,
+          "pump": 0.614,
+          "accumulator": 0.6935
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1876",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.689,
+          "pump": 0.6068,
+          "accumulator": 0.6799
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 90,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.689,
+          "pump": 0.6068,
+          "accumulator": 0.6799
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_1919",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.6772,
+          "pump": 0.6351,
+          "accumulator": 0.7033
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.6772,
+          "pump": 0.6351,
+          "accumulator": 0.7033
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a37/cycle_2169",
+      "ok": true,
+      "expected": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.6893,
+          "pump": 0.6191,
+          "accumulator": 0.6986
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "obtained": {
+        "predictions": {
+          "cooler": 100,
+          "valve": 100,
+          "pump": 1,
+          "accumulator": 100
+        },
+        "risk": {
+          "cooler": 0.0037,
+          "valve": 0.6893,
+          "pump": 0.6191,
+          "accumulator": 0.6986
+        },
+        "alerts": [
+          "accumulator:rule:WARNING",
+          "pump:rule:CRITICAL",
+          "valve:rule:CRITICAL"
+        ]
+      },
+      "diff": {
+        "cooler": 0.0,
+        "valve": 0.0,
+        "pump": 0.0,
+        "accumulator": 0.0
+      },
+      "tolerance": {
+        "predictions": "exact",
+        "risk_atol": 0.001,
+        "alerts": "set"
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0033",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS6": 0.000318,
+          "TS4": 0.000241,
+          "TS1": 0.000224
+        },
+        "valve": {
+          "PS6": 0.000153,
+          "PS5": 0.00014,
+          "TS4": 0.000138
+        },
+        "pump": {
+          "FS1": 0.000153,
+          "EPS1": 9.5e-05,
+          "VS1": 9e-05
+        },
+        "accumulator": {
+          "PS6": 0.000229,
+          "TS4": 0.000171,
+          "FS1": 0.000168
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS6": 0.0003183197695761919,
+          "TS4": 0.0002410526794847101,
+          "TS1": 0.0002236942236777395
+        },
+        "valve": {
+          "PS6": 0.0001525182742625475,
+          "PS5": 0.00013981573283672333,
+          "TS4": 0.0001384970237268135
+        },
+        "pump": {
+          "FS1": 0.0001534131879452616,
+          "EPS1": 9.454893734073266e-05,
+          "VS1": 9.015040996018797e-05
+        },
+        "accumulator": {
+          "PS6": 0.00022889803221914917,
+          "TS4": 0.0001714534155325964,
+          "FS1": 0.0001676873944234103
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0220",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS6": 0.000335,
+          "TS4": 0.000298,
+          "TS1": 0.000233
+        },
+        "valve": {
+          "TS3": 0.000123,
+          "TS4": 0.000112,
+          "TS1": 0.000107
+        },
+        "pump": {
+          "TS1": 0.00024,
+          "FS1": 0.000207,
+          "PS6": 0.000154
+        },
+        "accumulator": {
+          "FS2": 0.000131,
+          "TS1": 0.00012,
+          "TS4": 0.000116
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS6": 0.00033518148120492697,
+          "TS4": 0.00029844779055565596,
+          "TS1": 0.00023273294209502637
+        },
+        "valve": {
+          "TS3": 0.00012276097550056875,
+          "TS4": 0.0001116640487452969,
+          "TS1": 0.00010746975749498233
+        },
+        "pump": {
+          "TS1": 0.00024023227160796523,
+          "FS1": 0.0002066248416667804,
+          "PS6": 0.00015394158253911883
+        },
+        "accumulator": {
+          "FS2": 0.0001305063342442736,
+          "TS1": 0.00012021664588246495,
+          "TS4": 0.0001155506179202348
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0340",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS6": 0.000237,
+          "TS1": 0.000182,
+          "TS3": 0.00017
+        },
+        "valve": {
+          "PS6": 0.000165,
+          "FS1": 0.000149,
+          "TS4": 0.000147
+        },
+        "pump": {
+          "FS1": 0.00048,
+          "TS1": 0.000394,
+          "VS1": 0.000382
+        },
+        "accumulator": {
+          "PS6": 0.000127,
+          "TS4": 0.000127,
+          "PS5": 0.000114
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS6": 0.00023727933876216412,
+          "TS1": 0.00018152616394218057,
+          "TS3": 0.00016977399354800582
+        },
+        "valve": {
+          "PS6": 0.00016508462431374937,
+          "FS1": 0.0001485808752477169,
+          "TS4": 0.00014703217311762273
+        },
+        "pump": {
+          "FS1": 0.00047961666132323444,
+          "TS1": 0.00039354810724034905,
+          "VS1": 0.0003824295708909631
+        },
+        "accumulator": {
+          "PS6": 0.00012674758909270167,
+          "TS4": 0.0001265085011254996,
+          "PS5": 0.00011442828690633178
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0556",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "TS4": 0.000154,
+          "PS6": 0.000122,
+          "TS3": 0.000103
+        },
+        "valve": {
+          "TS3": 0.000142,
+          "VS1": 0.000126,
+          "TS4": 0.00011
+        },
+        "pump": {
+          "VS1": 0.000138,
+          "TS3": 9.7e-05,
+          "PS6": 7.5e-05
+        },
+        "accumulator": {
+          "VS1": 0.00028,
+          "FS2": 0.000172,
+          "TS1": 0.000147
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS4": 0.00015447987243533134,
+          "PS6": 0.00012172633432783186,
+          "TS3": 0.00010323818423785269
+        },
+        "valve": {
+          "TS3": 0.00014201474550645798,
+          "VS1": 0.0001258444390259683,
+          "TS4": 0.00011037143849534914
+        },
+        "pump": {
+          "VS1": 0.00013803831825498492,
+          "TS3": 9.740788664203137e-05,
+          "PS6": 7.542774255853146e-05
+        },
+        "accumulator": {
+          "VS1": 0.00028039421886205673,
+          "FS2": 0.00017248342919629067,
+          "TS1": 0.0001474090968258679
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0593",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "TS1": 0.000312,
+          "PS6": 0.00031,
+          "TS4": 0.00024
+        },
+        "valve": {
+          "FS2": 0.000207,
+          "TS1": 0.000205,
+          "TS4": 0.000182
+        },
+        "pump": {
+          "VS1": 0.000513,
+          "FS2": 0.000356,
+          "TS1": 0.000323
+        },
+        "accumulator": {
+          "TS1": 0.000227,
+          "FS2": 0.00017,
+          "TS3": 0.00015
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS1": 0.00031165804830379784,
+          "PS6": 0.0003099524765275419,
+          "TS4": 0.00024043307348620147
+        },
+        "valve": {
+          "FS2": 0.00020684339688159525,
+          "TS1": 0.0002045112196356058,
+          "TS4": 0.0001822316990001127
+        },
+        "pump": {
+          "VS1": 0.0005134194507263601,
+          "FS2": 0.00035635175299830735,
+          "TS1": 0.00032292582909576595
+        },
+        "accumulator": {
+          "TS1": 0.00022732181241735816,
+          "FS2": 0.0001699600397842005,
+          "TS3": 0.0001504470856161788
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0688",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS6": 0.00012,
+          "TS1": 0.000106,
+          "TS4": 9.9e-05
+        },
+        "valve": {
+          "TS3": 0.000154,
+          "TS4": 0.000128,
+          "PS6": 0.000108
+        },
+        "pump": {
+          "VS1": 0.000122,
+          "TS3": 8.3e-05,
+          "PS6": 7.5e-05
+        },
+        "accumulator": {
+          "VS1": 0.000212,
+          "FS2": 0.00019,
+          "TS1": 0.000137
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS6": 0.0001204033542308025,
+          "TS1": 0.00010594925697660074,
+          "TS4": 9.872694499790668e-05
+        },
+        "valve": {
+          "TS3": 0.00015362603880930692,
+          "TS4": 0.00012825924204662442,
+          "PS6": 0.00010801392636494711
+        },
+        "pump": {
+          "VS1": 0.000122292956802994,
+          "TS3": 8.34265083540231e-05,
+          "PS6": 7.509273564210162e-05
+        },
+        "accumulator": {
+          "VS1": 0.00021169110550545156,
+          "FS2": 0.00018969351367559284,
+          "TS1": 0.00013742820010520518
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_0858",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS5": 3.7e-05,
+          "VS1": 3.3e-05,
+          "PS6": 3.2e-05
+        },
+        "valve": {
+          "PS5": 0.00017,
+          "PS6": 0.000167,
+          "TS4": 9.9e-05
+        },
+        "pump": {
+          "VS1": 0.000119,
+          "PS5": 0.000101,
+          "PS6": 8.5e-05
+        },
+        "accumulator": {
+          "VS1": 0.00019,
+          "PS5": 0.000127,
+          "PS6": 0.000114
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS5": 3.6857210943708196e-05,
+          "VS1": 3.287650179117918e-05,
+          "PS6": 3.2011834264267236e-05
+        },
+        "valve": {
+          "PS5": 0.00017027345893438905,
+          "PS6": 0.0001667688338784501,
+          "TS4": 9.883978782454506e-05
+        },
+        "pump": {
+          "VS1": 0.00011910155444638804,
+          "PS5": 0.00010144086263608187,
+          "PS6": 8.538714610040188e-05
+        },
+        "accumulator": {
+          "VS1": 0.00018994917627424002,
+          "PS5": 0.00012729702575597912,
+          "PS6": 0.000113631111162249
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1126",
+      "ok": false,
+      "expected": {
+        "cooler": {
+          "PS1": 8e-06,
+          "VS1": 8e-06,
+          "EPS1": 7e-06
+        },
+        "valve": {
+          "VS1": 2.6e-05,
+          "PS1": 2.2e-05,
+          "FS1": 2.1e-05
+        },
+        "pump": {
+          "EPS1": 6.1e-05,
+          "PS1": 4.3e-05,
+          "VS1": 3.1e-05
+        },
+        "accumulator": {
+          "PS1": 7.1e-05,
+          "EPS1": 6.2e-05,
+          "PS3": 5.3e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS1": 7.965530130604748e-06,
+          "VS1": 7.887745596235618e-06,
+          "EPS1": 6.975245923968032e-06
+        },
+        "valve": {
+          "VS1": 2.5953968361136504e-05,
+          "PS1": 2.2428561351262033e-05,
+          "FS1": 2.1436984752654098e-05
+        },
+        "pump": {
+          "EPS1": 6.121100159361959e-05,
+          "PS1": 4.295258258935064e-05,
+          "VS1": 3.081882096012123e-05
+        },
+        "accumulator": {
+          "PS1": 7.099209324223921e-05,
+          "EPS1": 6.224995740922168e-05,
+          "PS3": 5.2806612075073645e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {
+          "cooler.VS1": [
+            8e-06,
+            7.887745596235618e-06
+          ],
+          "valve.PS1": [
+            2.2e-05,
+            2.2428561351262033e-05
+          ],
+          "valve.FS1": [
+            2.1e-05,
+            2.1436984752654098e-05
+          ]
+        }
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": "reference rounded to 6 decimals (verification_report_xai_cu39)"
+    },
+    {
+      "id": "a39/cycle_1175",
+      "ok": false,
+      "expected": {
+        "cooler": {
+          "FS1": 8e-06,
+          "PS1": 8e-06,
+          "EPS1": 8e-06
+        },
+        "valve": {
+          "TS4": 3.4e-05,
+          "TS3": 3e-05,
+          "FS1": 2.9e-05
+        },
+        "pump": {
+          "EPS1": 6.5e-05,
+          "PS1": 4.7e-05,
+          "VS1": 3.2e-05
+        },
+        "accumulator": {
+          "PS1": 8.4e-05,
+          "PS3": 8.3e-05,
+          "FS1": 6.7e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "FS1": 8.03923285275232e-06,
+          "PS1": 7.937374903121963e-06,
+          "EPS1": 7.726002877461724e-06
+        },
+        "valve": {
+          "TS4": 3.3983691537287086e-05,
+          "TS3": 2.9920425731688738e-05,
+          "FS1": 2.8823327738791704e-05
+        },
+        "pump": {
+          "EPS1": 6.53720271657221e-05,
+          "PS1": 4.731926310341805e-05,
+          "VS1": 3.238454883103259e-05
+        },
+        "accumulator": {
+          "PS1": 8.354250167030841e-05,
+          "PS3": 8.31656507216394e-05,
+          "FS1": 6.698095239698887e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {
+          "cooler.EPS1": [
+            8e-06,
+            7.726002877461724e-06
+          ],
+          "pump.VS1": [
+            3.2e-05,
+            3.238454883103259e-05
+          ]
+        }
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": "reference rounded to 6 decimals (verification_report_xai_cu39)"
+    },
+    {
+      "id": "a39/cycle_1206",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "FS1": 2.3e-05,
+          "TS3": 2.1e-05,
+          "EPS1": 2e-05
+        },
+        "valve": {
+          "TS3": 5.7e-05,
+          "TS4": 5.1e-05,
+          "FS1": 5e-05
+        },
+        "pump": {
+          "VS1": 0.000141,
+          "TS3": 0.00014,
+          "TS4": 0.000119
+        },
+        "accumulator": {
+          "TS3": 0.000209,
+          "FS1": 0.00019,
+          "TS4": 0.000187
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "FS1": 2.316153586434666e-05,
+          "TS3": 2.1148160158190876e-05,
+          "EPS1": 1.9886942027369514e-05
+        },
+        "valve": {
+          "TS3": 5.674405474564992e-05,
+          "TS4": 5.0664417358348146e-05,
+          "FS1": 4.9813970690593123e-05
+        },
+        "pump": {
+          "VS1": 0.0001414959697285667,
+          "TS3": 0.00014002043462824076,
+          "TS4": 0.0001187820962513797
+        },
+        "accumulator": {
+          "TS3": 0.00020873233734164387,
+          "FS1": 0.00019047582463826984,
+          "TS4": 0.00018652257858775556
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1275",
+      "ok": false,
+      "expected": {
+        "cooler": {
+          "TS3": 2.5e-05,
+          "PS1": 2.2e-05,
+          "TS4": 1.9e-05
+        },
+        "valve": {
+          "VS1": 3.8e-05,
+          "TS3": 3.3e-05,
+          "TS4": 2.8e-05
+        },
+        "pump": {
+          "TS3": 7.7e-05,
+          "VS1": 7.3e-05,
+          "TS4": 6.7e-05
+        },
+        "accumulator": {
+          "TS3": 9.3e-05,
+          "TS4": 8.5e-05,
+          "TS2": 7.4e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS3": 2.526189746276941e-05,
+          "PS1": 2.170734660467133e-05,
+          "TS4": 1.8532135072746314e-05
+        },
+        "valve": {
+          "VS1": 3.8268553907983005e-05,
+          "TS3": 3.3433421776862815e-05,
+          "TS4": 2.7686593966791406e-05
+        },
+        "pump": {
+          "TS3": 7.661254494450986e-05,
+          "VS1": 7.3398114182055e-05,
+          "TS4": 6.734416092513129e-05
+        },
+        "accumulator": {
+          "TS3": 9.347980812890455e-05,
+          "TS4": 8.545951277483255e-05,
+          "TS2": 7.427603850373998e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {
+          "cooler.TS3": [
+            2.5e-05,
+            2.526189746276941e-05
+          ],
+          "cooler.PS1": [
+            2.2e-05,
+            2.170734660467133e-05
+          ],
+          "cooler.TS4": [
+            1.9e-05,
+            1.8532135072746314e-05
+          ],
+          "valve.TS3": [
+            3.3e-05,
+            3.3433421776862815e-05
+          ],
+          "valve.TS4": [
+            2.8e-05,
+            2.7686593966791406e-05
+          ]
+        }
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": "reference rounded to 6 decimals (verification_report_xai_cu39)"
+    },
+    {
+      "id": "a39/cycle_1471",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "TS1": 0.000558,
+          "PS6": 0.000534,
+          "PS5": 0.00046
+        },
+        "valve": {
+          "PS5": 0.000187,
+          "PS4": 0.000151,
+          "PS6": 0.000148
+        },
+        "pump": {
+          "TS4": 0.000186,
+          "PS5": 0.00017,
+          "PS4": 0.00015
+        },
+        "accumulator": {
+          "TS4": 0.000211,
+          "PS5": 0.000204,
+          "PS4": 0.000195
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS1": 0.0005578073905780911,
+          "PS6": 0.0005335220484994352,
+          "PS5": 0.0004604950954671949
+        },
+        "valve": {
+          "PS5": 0.0001865182421170175,
+          "PS4": 0.00015125992649700493,
+          "PS6": 0.00014766637468710542
+        },
+        "pump": {
+          "TS4": 0.00018571567488834262,
+          "PS5": 0.0001700451539363712,
+          "PS4": 0.00015011426876299083
+        },
+        "accumulator": {
+          "TS4": 0.00021131416724529117,
+          "PS5": 0.00020429579308256507,
+          "PS4": 0.0001951579179149121
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1722",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 0.000227,
+          "TS1": 0.00019,
+          "TS2": 0.000181
+        },
+        "valve": {
+          "PS4": 0.000245,
+          "PS5": 8.2e-05,
+          "TS4": 5.6e-05
+        },
+        "pump": {
+          "PS4": 0.000215,
+          "VS1": 0.000117,
+          "TS4": 8.3e-05
+        },
+        "accumulator": {
+          "PS4": 0.000145,
+          "TS4": 5.9e-05,
+          "VS1": 5.8e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 0.00022684020223096013,
+          "TS1": 0.00019034548313356936,
+          "TS2": 0.00018121230823453516
+        },
+        "valve": {
+          "PS4": 0.00024465512251481414,
+          "PS5": 8.157841512002051e-05,
+          "TS4": 5.643637268804014e-05
+        },
+        "pump": {
+          "PS4": 0.00021477859991136938,
+          "VS1": 0.00011687107325997204,
+          "TS4": 8.335198072018102e-05
+        },
+        "accumulator": {
+          "PS4": 0.00014514221402350813,
+          "TS4": 5.879194941371679e-05,
+          "VS1": 5.846156273037195e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1742",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 0.000315,
+          "TS1": 0.000275,
+          "TS2": 0.000244
+        },
+        "valve": {
+          "PS4": 0.000205,
+          "PS5": 7.1e-05,
+          "TS4": 5.1e-05
+        },
+        "pump": {
+          "PS4": 0.00021,
+          "TS4": 9.5e-05,
+          "VS1": 9.3e-05
+        },
+        "accumulator": {
+          "PS4": 0.000164,
+          "TS2": 8.5e-05,
+          "TS4": 7.5e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 0.0003148093819618225,
+          "TS1": 0.00027474472881294787,
+          "TS2": 0.00024374222266487777
+        },
+        "valve": {
+          "PS4": 0.00020498571393545717,
+          "PS5": 7.056214235490188e-05,
+          "TS4": 5.139295171829872e-05
+        },
+        "pump": {
+          "PS4": 0.0002103574515786022,
+          "TS4": 9.513006079941988e-05,
+          "VS1": 9.308073640568182e-05
+        },
+        "accumulator": {
+          "PS4": 0.00016410629905294627,
+          "TS2": 8.452104520983994e-05,
+          "TS4": 7.487807306461036e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1792",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 8.1e-05,
+          "TS2": 6.4e-05,
+          "PS5": 5.8e-05
+        },
+        "valve": {
+          "PS4": 0.000153,
+          "VS1": 5.9e-05,
+          "PS5": 4.4e-05
+        },
+        "pump": {
+          "PS4": 0.000199,
+          "VS1": 0.00011,
+          "TS4": 7.5e-05
+        },
+        "accumulator": {
+          "PS4": 0.000126,
+          "VS1": 6e-05,
+          "TS2": 5.7e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 8.086654997896403e-05,
+          "TS2": 6.403447332559153e-05,
+          "PS5": 5.841385427629575e-05
+        },
+        "valve": {
+          "PS4": 0.00015346160216722637,
+          "VS1": 5.8796100347535685e-05,
+          "PS5": 4.3877455027541146e-05
+        },
+        "pump": {
+          "PS4": 0.00019912832067348063,
+          "VS1": 0.00011012007598765194,
+          "TS4": 7.509753049816936e-05
+        },
+        "accumulator": {
+          "PS4": 0.00012617980246432126,
+          "VS1": 5.952469291514717e-05,
+          "TS2": 5.665810749633238e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1821",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 0.000504,
+          "TS1": 0.00049,
+          "PS6": 0.000377
+        },
+        "valve": {
+          "PS4": 0.000207,
+          "PS5": 7.5e-05,
+          "PS6": 6.1e-05
+        },
+        "pump": {
+          "PS4": 0.000252,
+          "TS4": 0.000114,
+          "VS1": 0.000107
+        },
+        "accumulator": {
+          "PS4": 0.000195,
+          "TS2": 0.000102,
+          "TS1": 9.2e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 0.0005035497015342116,
+          "TS1": 0.0004900264902971685,
+          "PS6": 0.00037737758248113096
+        },
+        "valve": {
+          "PS4": 0.0002065918961307034,
+          "PS5": 7.546605047537014e-05,
+          "PS6": 6.058011786080897e-05
+        },
+        "pump": {
+          "PS4": 0.00025204214034602046,
+          "TS4": 0.00011403633834561333,
+          "VS1": 0.00010659018153091893
+        },
+        "accumulator": {
+          "PS4": 0.00019487632380332798,
+          "TS2": 0.00010169362212764099,
+          "TS1": 9.162552305497229e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1842",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 0.003605,
+          "TS1": 0.003385,
+          "PS6": 0.002427
+        },
+        "valve": {
+          "PS4": 0.00044,
+          "TS1": 0.000301,
+          "PS6": 0.000227
+        },
+        "pump": {
+          "PS4": 0.000707,
+          "TS1": 0.000516,
+          "TS4": 0.000403
+        },
+        "accumulator": {
+          "PS4": 0.000301,
+          "TS1": 0.000189,
+          "TS2": 0.000166
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 0.0036053736694157124,
+          "TS1": 0.003384989919140935,
+          "PS6": 0.0024266322143375874
+        },
+        "valve": {
+          "PS4": 0.00044001260539516807,
+          "TS1": 0.00030058162519708276,
+          "PS6": 0.00022737612016499043
+        },
+        "pump": {
+          "PS4": 0.000707462546415627,
+          "TS1": 0.0005160358268767595,
+          "TS4": 0.00040256668580695987
+        },
+        "accumulator": {
+          "PS4": 0.00030062327277846634,
+          "TS1": 0.00018861737044062465,
+          "TS2": 0.00016555837646592408
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1876",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "TS1": 0.000384,
+          "PS4": 0.000383,
+          "PS6": 0.000308
+        },
+        "valve": {
+          "PS4": 0.000215,
+          "PS5": 7.2e-05,
+          "VS1": 7.2e-05
+        },
+        "pump": {
+          "PS4": 0.000252,
+          "VS1": 0.000129,
+          "TS4": 0.000113
+        },
+        "accumulator": {
+          "PS4": 0.000173,
+          "TS2": 9.8e-05,
+          "PS6": 8.6e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS1": 0.00038381386548280716,
+          "PS4": 0.00038251944351941347,
+          "PS6": 0.0003075353743042797
+        },
+        "valve": {
+          "PS4": 0.0002147121704183519,
+          "PS5": 7.194723730208352e-05,
+          "VS1": 7.176015787990764e-05
+        },
+        "pump": {
+          "PS4": 0.0002524541923776269,
+          "VS1": 0.00012906061601825058,
+          "TS4": 0.00011311857815599069
+        },
+        "accumulator": {
+          "PS4": 0.0001729203067952767,
+          "TS2": 9.847332694334909e-05,
+          "PS6": 8.620192238595337e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_1919",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "TS2": 7.7e-05,
+          "PS4": 7.4e-05,
+          "PS5": 7.2e-05
+        },
+        "valve": {
+          "PS4": 0.000217,
+          "PS5": 8e-05,
+          "VS1": 6.7e-05
+        },
+        "pump": {
+          "PS4": 0.000294,
+          "TS4": 0.000148,
+          "VS1": 0.000132
+        },
+        "accumulator": {
+          "PS4": 0.000235,
+          "TS4": 0.000103,
+          "PS5": 8.6e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "TS2": 7.65624427003786e-05,
+          "PS4": 7.420816109515727e-05,
+          "PS5": 7.183158595580608e-05
+        },
+        "valve": {
+          "PS4": 0.00021700521756429225,
+          "PS5": 7.999323861440644e-05,
+          "VS1": 6.707137799821794e-05
+        },
+        "pump": {
+          "PS4": 0.0002938414691016078,
+          "TS4": 0.00014815667236689478,
+          "VS1": 0.00013177949585951865
+        },
+        "accumulator": {
+          "PS4": 0.0002354886382818222,
+          "TS4": 0.00010313185339327902,
+          "PS5": 8.610638178652152e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "a39/cycle_2169",
+      "ok": true,
+      "expected": {
+        "cooler": {
+          "PS4": 0.000212,
+          "TS1": 0.00018,
+          "PS5": 0.000175
+        },
+        "valve": {
+          "PS4": 0.000235,
+          "PS5": 8.8e-05,
+          "VS1": 5.5e-05
+        },
+        "pump": {
+          "PS4": 0.000212,
+          "VS1": 0.000105,
+          "TS4": 8.4e-05
+        },
+        "accumulator": {
+          "PS4": 0.000157,
+          "TS4": 6.4e-05,
+          "TS2": 5.8e-05
+        }
+      },
+      "obtained": {
+        "cooler": {
+          "PS4": 0.000212166560231708,
+          "TS1": 0.00018001296848524362,
+          "PS5": 0.00017463827680330724
+        },
+        "valve": {
+          "PS4": 0.00023542689450550824,
+          "PS5": 8.80244406289421e-05,
+          "VS1": 5.547826367546804e-05
+        },
+        "pump": {
+          "PS4": 0.00021208927500993013,
+          "VS1": 0.00010497627226868644,
+          "TS4": 8.350553252967075e-05
+        },
+        "accumulator": {
+          "PS4": 0.00015666481340304017,
+          "TS4": 6.401309656212106e-05,
+          "TS2": 5.845073610544205e-05
+        }
+      },
+      "diff": {
+        "ranking_ok": true,
+        "values_off": {}
+      },
+      "tolerance": {
+        "ranking": "exact top-3",
+        "ig_rtol": 0.01
+      },
+      "note": ""
+    }
+  ],
+  "notes": [
+    "keras backend used: tensorflow"
+  ],
+  "version_warnings": [],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:04:13.629006: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "WARNING: All log messages before absl::InitializeLog() is called are written to STDERR",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "E0000 00:00:1797861853.641274  609696 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "E0000 00:00:1797861853.644964  609696 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "W0000 00:00:1797861853.654970  609696 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "W0000 00:00:1797861853.654988  609696 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "W0000 00:00:1797861853.654991  609696 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "W0000 00:00:1797861853.654992  609696 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 15:04:16.248247: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected",
+      "count": 1
+    }
+  ]
+}

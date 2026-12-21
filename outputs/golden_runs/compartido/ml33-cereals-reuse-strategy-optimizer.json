@@ -1,0 +1,203 @@
+{
+  "model_id": "ml33-cereals-reuse-strategy-optimizer",
+  "use_case": "a33",
+  "sources": [
+    "inbox/a33/manifest.yaml",
+    "outputs/a33/datos_prueba/predict_inline_*.json",
+    "outputs/a33/datos_prueba/predict_batch_test_completo.csv",
+    "outputs/a33/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.26,
+  "seconds_total": 131.6,
+  "cases_total": 3,
+  "cases_ok": 3,
+  "cases": [
+    {
+      "id": "bloque_001_filas_1_15",
+      "ok": true,
+      "expected": {
+        "ai_assigned_strategy": [
+          "Animal feed",
+          "Composting",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Composting"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "obtained": {
+        "ai_assigned_strategy": [
+          "Animal feed",
+          "Composting",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Biochar",
+          "Composting"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "diff": {},
+      "tolerance": "exact_match",
+      "note": ""
+    },
+    {
+      "id": "bloque_002_filas_16_30",
+      "ok": true,
+      "expected": {
+        "ai_assigned_strategy": [
+          "Composting",
+          "Composting",
+          "Biochar",
+          "Biomass combustion",
+          "Composting",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Animal feed",
+          "Biomass combustion",
+          "Animal feed",
+          "Animal feed"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "obtained": {
+        "ai_assigned_strategy": [
+          "Composting",
+          "Composting",
+          "Biochar",
+          "Biomass combustion",
+          "Composting",
+          "Biomass combustion",
+          "Biomass combustion",
+          "Composting",
+          "Animal feed",
+          "Composting",
+          "Biochar",
+          "Animal feed",
+          "Biomass combustion",
+          "Animal feed",
+          "Animal feed"
+        ],
+        "ai_assignment_source": [
+          "exact_min_emissions"
+        ],
+        "ai_is_fallback": false
+      },
+      "diff": {},
+      "tolerance": "exact_match",
+      "note": ""
+    },
+    {
+      "id": "batch_full_test_split_distribution",
+      "ok": true,
+      "expected": {
+        "n_rows": 10000,
+        "distribution_pct": {
+          "composting": 37.18,
+          "animal_feed": 27.27,
+          "biomass_combustion": 17.86,
+          "biochar": 17.69
+        },
+        "total_estimated_emissions_kg": 30893908.4,
+        "capacity_fallback_count": 0
+      },
+      "obtained": {
+        "n_rows": 10000,
+        "distribution_pct": {
+          "composting": 37.18,
+          "animal_feed": 27.27,
+          "biomass_combustion": 17.86,
+          "biochar": 17.69
+        },
+        "total_estimated_emissions_kg": 30893908.4023,
+        "capacity_fallback_count": 0
+      },
+      "diff": {
+        "n_rows": 0.0,
+        "total_estimated_emissions_kg": 0.0023000016808509827,
+        "capacity_fallback_count": 0.0,
+        "distribution_pct.composting": 0.0,
+        "distribution_pct.animal_feed": 0.0,
+        "distribution_pct.biomass_combustion": 0.0,
+        "distribution_pct.biochar": 0.0
+      },
+      "tolerance": "rtol 0.5%",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

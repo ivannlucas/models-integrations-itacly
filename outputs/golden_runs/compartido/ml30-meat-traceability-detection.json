@@ -1,0 +1,400 @@
+{
+  "model_id": "ml30-meat-traceability-detection",
+  "use_case": "a30",
+  "sources": [
+    "inbox/a30/manifest.yaml",
+    "outputs/a30/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.67,
+  "seconds_total": 1.8,
+  "cases_total": 19,
+  "cases_ok": 19,
+  "cases": [
+    {
+      "id": "obs_OBS0000269",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.199724
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.19972364604473114
+      },
+      "diff": 3.5395526887249673e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000325",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.041464
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.04146403446793556
+      },
+      "diff": 3.4467935561277585e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000475",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.143161
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.1431606411933899
+      },
+      "diff": 3.5880661011788995e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000675",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.114083
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.11408314853906631
+      },
+      "diff": 1.485390663108488e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000721",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.033278
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.03327832743525505
+      },
+      "diff": 3.274352550486359e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000795",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.113355
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.11335545033216476
+      },
+      "diff": 4.5033216476697557e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001067",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.081986
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.08198613673448563
+      },
+      "diff": 1.3673448562290247e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001335",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.992749
+      },
+      "obtained": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.9927489161491394
+      },
+      "diff": 8.385086058826374e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001351",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 2e-06
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 1.9384467577765463e-06
+      },
+      "diff": 6.155324222345362e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001565",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.992749
+      },
+      "obtained": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.9927489161491394
+      },
+      "diff": 8.385086058826374e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001779",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.032766
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.03276597708463669
+      },
+      "diff": 2.291536331522348e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001880",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.006805
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.006804652977734804
+      },
+      "diff": 3.4702226519613133e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001947",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.003004
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.003004038706421852
+      },
+      "diff": 3.870642185195214e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0001997",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.043638
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.04363838583230972
+      },
+      "diff": 3.858323097197247e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0002013",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.131462
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.1314622014760971
+      },
+      "diff": 2.0147609711140824e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0002150",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.004608
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.004608471877872944
+      },
+      "diff": 4.7187787294376143e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0002190",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.966893
+      },
+      "obtained": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.9668925404548645
+      },
+      "diff": 4.5954513550050535e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0002226",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.992749
+      },
+      "obtained": {
+        "pred_traceability_incident": 1,
+        "pred_score": 0.9927489161491394
+      },
+      "diff": 8.385086058826374e-08,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "obs_OBS0000776",
+      "ok": true,
+      "expected": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.083688
+      },
+      "obtained": {
+        "pred_traceability_incident": 0,
+        "pred_score": 0.08368757367134094
+      },
+      "diff": 4.2632865905611883e-07,
+      "tolerance": {
+        "pred_traceability_incident": "exact",
+        "pred_score": 0.005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

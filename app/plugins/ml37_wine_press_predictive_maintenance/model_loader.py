@@ -1,10 +1,10 @@
 """Model loading for ml37 — LSTM multitask classifier (4 heads), served variant
 no_virtual_v1__rand_scool.
 
-CRITICAL (faithful to src/training/train.py, inbox/a37/codigo/): KERAS_BACKEND=torch MUST be set
-before keras is imported for the first time anywhere in the process — same pattern verified
-working for ml1 (Keras 3 with backend=torch needs no TensorFlow at all, which resolves the real
-tensorflow==2.19.0 wheel gap for this sandbox's Python version, see manifest known_issues).
+Keras backend: TensorFlow, as the delivered code (inbox/a37/codigo/src/training/trainer.py and
+src/predict/predictor.py import tensorflow; KERAS_BACKEND is never set). The model ran on torch
+while every model shared one image whose Python had no tensorflow 2.19.0 wheel; the ml37 image
+(Python 3.10) installs the team's tensorflow 2.19.0. Set before keras is first imported.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import os
 
 import numpy as np
 
-os.environ.setdefault("KERAS_BACKEND", "torch")
+os.environ.setdefault("KERAS_BACKEND", "tensorflow")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import keras  # noqa: E402  pylint: disable=wrong-import-position

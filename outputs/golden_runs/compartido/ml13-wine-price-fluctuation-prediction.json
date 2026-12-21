@@ -1,0 +1,1125 @@
+{
+  "model_id": "ml13-wine-price-fluctuation-prediction",
+  "use_case": "a13",
+  "sources": [
+    "inbox/a13/manifest.yaml",
+    "inbox/a13/codigo/data/raw/mapa_wine_prices_raw.csv",
+    "outputs/a13/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.1,
+  "seconds_total": 2.8,
+  "cases_total": 24,
+  "cases_ok": 13,
+  "cases": [
+    {
+      "id": "caso_2025-05-19",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-05-19",
+        "price": 47.2,
+        "logret": -0.0004236390659,
+        "distsma12": 0.02798375706,
+        "rsi14": 65.45961003,
+        "bollingerpos": 0.5479413458,
+        "weeksin": 0.5680647467,
+        "weekcos": -0.8229838659
+      },
+      "obtained": {
+        "alerta_subida": 0,
+        "fecha": "2025-05-19",
+        "price": 47.2,
+        "logret": -0.0004236390658570669,
+        "distsma12": 0.027983757062147032,
+        "rsi14": 65.4596100278552,
+        "bollingerpos": 0.5479413458102966,
+        "weeksin": 0.5680647467311558,
+        "weekcos": -0.8229838658936564,
+        "pred_proba_up": 0.2891685728337812
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 4.293310498781899e-14,
+        "distsma12": 2.1470325517469746e-12,
+        "rsi14": 2.1447874587465776e-09,
+        "bollingerpos": 1.0296652419583552e-11,
+        "weeksin": 3.115585567314838e-11,
+        "weekcos": 6.3435923181032194e-12
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-05-26",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-05-26",
+        "price": 45.74,
+        "logret": -0.031420704,
+        "distsma12": -0.00666812418,
+        "rsi14": 60.72351421,
+        "bollingerpos": 0.08228958342,
+        "weeksin": 0.464723172,
+        "weekcos": -0.8854560257
+      },
+      "obtained": {
+        "alerta_subida": 0,
+        "fecha": "2025-05-26",
+        "price": 45.74,
+        "logret": -0.0314207039968746,
+        "distsma12": -0.006668124180148505,
+        "rsi14": 60.72351421188634,
+        "bollingerpos": 0.08228958341882624,
+        "weeksin": 0.46472317204376906,
+        "weekcos": -0.8854560256532096,
+        "pred_proba_up": 0.4522811675962492
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.125402714410086e-12,
+        "distsma12": 1.4850447260794652e-13,
+        "rsi14": 1.8863417494685564e-09,
+        "bollingerpos": 1.173769414997139e-12,
+        "weeksin": 4.376904394476355e-11,
+        "weekcos": 4.6790460395129685e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-06-02",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-06-02",
+        "price": 45.97,
+        "logret": 0.005015821224,
+        "distsma12": -0.008012471902,
+        "rsi14": 57.18309859,
+        "bollingerpos": 0.1530933114,
+        "weeksin": 0.354604887,
+        "weekcos": -0.9350162427
+      },
+      "obtained": {
+        "alerta_subida": 0,
+        "fecha": "2025-06-02",
+        "price": 45.97,
+        "logret": 0.0050158212235013894,
+        "distsma12": -0.008012471901965027,
+        "rsi14": 57.18309859154932,
+        "bollingerpos": 0.15309331143832994,
+        "weeksin": 0.35460488704253584,
+        "weekcos": -0.9350162426854147,
+        "pred_proba_up": 0.48204208112840324
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 4.986107013382757e-13,
+        "distsma12": 3.497202527569243e-14,
+        "rsi14": 1.5493171190428257e-09,
+        "bollingerpos": 3.832995032482245e-11,
+        "weeksin": 4.253586372016116e-11,
+        "weekcos": 1.458533294140807e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-06-09",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-06-09",
+        "price": 43.78,
+        "logret": -0.04881191772,
+        "distsma12": -0.05835998173,
+        "rsi14": 50.12345679,
+        "bollingerpos": -0.4910371359,
+        "weeksin": 0.2393156643,
+        "weekcos": -0.9709418174
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-06-09",
+        "price": 43.78,
+        "logret": -0.048811917723419675,
+        "distsma12": -0.05835998172681589,
+        "rsi14": 50.12345679012347,
+        "bollingerpos": -0.4910371359404078,
+        "weeksin": 0.23931566428755768,
+        "weekcos": -0.970941817426052,
+        "pred_proba_up": 0.719937936773727
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.4196742659808876e-12,
+        "distsma12": 3.184112695731045e-12,
+        "rsi14": 1.234710111930326e-10,
+        "bollingerpos": 4.040784373771089e-11,
+        "weeksin": 1.244232494812536e-11,
+        "weekcos": 2.6052049406644073e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-06-16",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-06-16",
+        "price": 44.52,
+        "logret": 0.01676143431,
+        "distsma12": -0.04142333034,
+        "rsi14": 58.93011217,
+        "bollingerpos": -0.2570306214,
+        "weeksin": 0.1205366803,
+        "weekcos": -0.9927088741
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-06-16",
+        "price": 44.52,
+        "logret": 0.016761434312627263,
+        "distsma12": -0.041423330338424665,
+        "rsi14": 58.93011216566007,
+        "bollingerpos": -0.25703062144899996,
+        "weeksin": 0.12053668025532308,
+        "weekcos": -0.992708874098054,
+        "pred_proba_up": 0.6551696895219505
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 2.627262990495538e-12,
+        "distsma12": 1.575337083004058e-12,
+        "rsi14": 4.3399310811764735e-09,
+        "bollingerpos": 4.899997074758744e-11,
+        "weeksin": 4.4676928823150774e-11,
+        "weekcos": 1.9459989175629744e-12
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-06-23",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-06-23",
+        "price": 46.03,
+        "logret": 0.03335483142,
+        "distsma12": -0.008128756608,
+        "rsi14": 59.42028986,
+        "bollingerpos": 0.1871817697,
+        "weeksin": -3.216245299e-16,
+        "weekcos": -1
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-06-23",
+        "price": 46.03,
+        "logret": 0.03335483142180605,
+        "distsma12": -0.008128756608009286,
+        "rsi14": 59.42028985507248,
+        "bollingerpos": 0.1871817697019461,
+        "weeksin": -3.216245299353273e-16,
+        "weekcos": -1.0,
+        "pred_proba_up": 0.5463284797449992
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.8060483664150695e-12,
+        "distsma12": 9.285974766903848e-15,
+        "rsi14": 4.927514396513288e-09,
+        "bollingerpos": 1.946109939865437e-12,
+        "weeksin": 3.532731139947969e-26,
+        "weekcos": 0.0
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-06-30",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-06-30",
+        "price": 48.12,
+        "logret": 0.04440453328,
+        "distsma12": 0.03402950956,
+        "rsi14": 64.66221232,
+        "bollingerpos": 0.7240723092,
+        "weeksin": -0.1205366803,
+        "weekcos": -0.9927088741
+      },
+      "obtained": {
+        "alerta_subida": 0,
+        "fecha": "2025-06-30",
+        "price": 48.12,
+        "logret": 0.04440453327732801,
+        "distsma12": 0.03402950955943451,
+        "rsi14": 64.66221232368227,
+        "bollingerpos": 0.7240723091945277,
+        "weeksin": -0.12053668025532283,
+        "weekcos": -0.992708874098054,
+        "pred_proba_up": 0.39065870614383796
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 2.671987631153172e-12,
+        "distsma12": 5.654851586989196e-13,
+        "rsi14": 3.6822740412389976e-09,
+        "bollingerpos": 5.4722892883773966e-12,
+        "weeksin": 4.4677178623331315e-11,
+        "weekcos": 1.9459989175629744e-12
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-07-07",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-07-07",
+        "price": 47.22,
+        "logret": -0.01888035945,
+        "distsma12": 0.0150183538,
+        "rsi14": 56.42802156,
+        "bollingerpos": 0.420440133,
+        "weeksin": -0.2393156643,
+        "weekcos": -0.9709418174
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-07-07",
+        "price": 47.22,
+        "logret": -0.01888035944911127,
+        "distsma12": 0.015018353804884971,
+        "rsi14": 56.428021555042356,
+        "bollingerpos": 0.42044013304970335,
+        "weeksin": -0.23931566428755743,
+        "weekcos": -0.9709418174260521,
+        "pred_proba_up": 0.5168798109310444
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 8.887300617654859e-13,
+        "distsma12": 4.884970900009833e-12,
+        "rsi14": 4.957641408509517e-09,
+        "bollingerpos": 4.970335254483871e-11,
+        "weeksin": 1.2442574748305901e-11,
+        "weekcos": 2.6052160428946536e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-07-14",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-07-14",
+        "price": 44.67,
+        "logret": -0.05551539629,
+        "distsma12": -0.03682561003,
+        "rsi14": 40.97771387,
+        "bollingerpos": -0.3499326928,
+        "weeksin": -0.354604887,
+        "weekcos": -0.9350162427
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-07-14",
+        "price": 44.67,
+        "logret": -0.05551539629333953,
+        "distsma12": -0.036825610029102215,
+        "rsi14": 40.97771387491012,
+        "bollingerpos": -0.3499326927729108,
+        "weeksin": -0.3546048870425356,
+        "weekcos": -0.9350162426854148,
+        "pred_proba_up": 0.7524274876283348
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.339530041390759e-12,
+        "distsma12": 8.977818488631328e-13,
+        "rsi14": 4.910120310341881e-09,
+        "bollingerpos": 2.7089219756248895e-11,
+        "weeksin": 4.2535641675556235e-11,
+        "weekcos": 1.4585221919105607e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-07-21",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-07-21",
+        "price": 45.08,
+        "logret": 0.009136553808,
+        "distsma12": -0.02197944395,
+        "rsi14": 43.58059914,
+        "bollingerpos": -0.255936046,
+        "weeksin": -0.464723172,
+        "weekcos": -0.8854560257
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-07-21",
+        "price": 45.08,
+        "logret": 0.009136553807548206,
+        "distsma12": -0.02197944395149367,
+        "rsi14": 43.580599144079855,
+        "bollingerpos": -0.25593604602757186,
+        "weeksin": -0.46472317204376806,
+        "weekcos": -0.8854560256532101,
+        "pred_proba_up": 0.6993597187062836
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 4.517948515303516e-13,
+        "distsma12": 1.493669771202022e-12,
+        "rsi14": 4.079858229033562e-09,
+        "bollingerpos": 2.757188921620468e-11,
+        "weeksin": 4.376804474404139e-11,
+        "weekcos": 4.678990528361737e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-07-28",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-07-28",
+        "price": 45.97,
+        "logret": 0.01955032065,
+        "distsma12": 0.0002175331738,
+        "rsi14": 46.44549763,
+        "bollingerpos": -0.03730925272,
+        "weeksin": -0.5680647467,
+        "weekcos": -0.8229838659
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-07-28",
+        "price": 45.97,
+        "logret": 0.01955032064656117,
+        "distsma12": 0.0002175331738089626,
+        "rsi14": 46.44549763033173,
+        "bollingerpos": -0.03730925271807699,
+        "weeksin": -0.5680647467311556,
+        "weekcos": -0.8229838658936565,
+        "pred_proba_up": 0.6268720310396781
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.4388325520495755e-12,
+        "distsma12": 8.962584363905735e-15,
+        "rsi14": 3.3173108704431797e-10,
+        "bollingerpos": 1.9230103620593297e-12,
+        "weeksin": 3.1155633628543455e-11,
+        "weekcos": 6.343481295800757e-12
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-08-04",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-04",
+        "price": 43.91,
+        "logret": -0.04584692524,
+        "distsma12": -0.0404046155,
+        "rsi14": 37.05808081,
+        "bollingerpos": -0.7931844627,
+        "weeksin": -0.6631226582,
+        "weekcos": -0.7485107482
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-04",
+        "price": 43.91,
+        "logret": -0.045846925244510596,
+        "distsma12": -0.04040461550140454,
+        "rsi14": 37.058080808080796,
+        "bollingerpos": -0.7931844626532932,
+        "weeksin": -0.663122658240795,
+        "weekcos": -0.7485107481711013,
+        "pred_proba_up": 0.7895267010082311
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 4.510593287765374e-12,
+        "distsma12": 1.4045431484532855e-12,
+        "rsi14": 1.919204350997461e-09,
+        "bollingerpos": 4.670674957907295e-11,
+        "weeksin": 4.079492299524645e-11,
+        "weekcos": 2.8898661241782975e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-08-11",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-11",
+        "price": 43.57,
+        "logret": -0.007773244444,
+        "distsma12": -0.04158059827,
+        "rsi14": 37.94440853,
+        "bollingerpos": -0.8747828875,
+        "weeksin": -0.7485107482,
+        "weekcos": -0.6631226582
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-11",
+        "price": 43.57,
+        "logret": -0.007773244444275234,
+        "distsma12": -0.041580598270981414,
+        "rsi14": 37.94440853264382,
+        "bollingerpos": -0.8747828874649817,
+        "weeksin": -0.7485107481711011,
+        "weekcos": -0.6631226582407952,
+        "pred_proba_up": 0.7924184100462451
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 2.752338287836942e-13,
+        "distsma12": 9.814163370869267e-13,
+        "rsi14": 2.6438229383529688e-09,
+        "bollingerpos": 3.50183215758193e-11,
+        "weeksin": 2.88988832863879e-11,
+        "weekcos": 4.079514503985138e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-08-18",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-08-18",
+        "price": 45.63,
+        "logret": 0.04619655481,
+        "distsma12": 0.005643217182,
+        "rsi14": 45.44412607,
+        "bollingerpos": -0.1488248693,
+        "weeksin": -0.8229838659,
+        "weekcos": -0.5680647467
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-18",
+        "price": 45.63,
+        "logret": 0.046196554809960405,
+        "distsma12": 0.005643217181678726,
+        "rsi14": 45.44412607449858,
+        "bollingerpos": -0.14882486930389233,
+        "weeksin": -0.8229838658936564,
+        "weekcos": -0.5680647467311559,
+        "pred_proba_up": 0.6348177519833655
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.9593328615694645e-14,
+        "distsma12": 3.2127425719785663e-13,
+        "rsi14": 4.498573957789631e-09,
+        "bollingerpos": 3.892330902033336e-12,
+        "weeksin": 6.3435923181032194e-12,
+        "weekcos": 3.115596669545084e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-08-25",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-08-25",
+        "price": 47.24,
+        "logret": 0.03467559639,
+        "distsma12": 0.03729184307,
+        "rsi14": 50.10504202,
+        "bollingerpos": 0.4184909244,
+        "weeksin": -0.8854560257,
+        "weekcos": -0.464723172
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-08-25",
+        "price": 47.24,
+        "logret": 0.03467559638985043,
+        "distsma12": 0.037291843070843995,
+        "rsi14": 50.10504201680673,
+        "bollingerpos": 0.41849092441321323,
+        "weeksin": -0.8854560256532096,
+        "weekcos": -0.4647231720437691,
+        "pred_proba_up": 0.527477148080595
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.495678580987203e-13,
+        "distsma12": 8.439984822139479e-13,
+        "rsi14": 3.193271425061539e-09,
+        "bollingerpos": 1.3213208305273838e-11,
+        "weeksin": 4.6790460395129685e-11,
+        "weekcos": 4.3769099455914784e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-09-01",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-09-01",
+        "price": 45.35,
+        "logret": -0.04083081477,
+        "distsma12": -0.005714810731,
+        "rsi14": 48.99845917,
+        "bollingerpos": -0.2223057448,
+        "weeksin": -0.9350162427,
+        "weekcos": -0.354604887
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-01",
+        "price": 45.35,
+        "logret": -0.04083081476801591,
+        "distsma12": -0.005714810731348898,
+        "rsi14": 48.998459167950685,
+        "bollingerpos": -0.2223057448295491,
+        "weeksin": -0.9350162426854147,
+        "weekcos": -0.3546048870425359,
+        "pred_proba_up": 0.7122787267384428
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.984093445095425e-12,
+        "distsma12": 3.488979938293113e-13,
+        "rsi14": 2.049311831342493e-09,
+        "bollingerpos": 2.954908540075962e-11,
+        "weeksin": 1.458533294140807e-11,
+        "weekcos": 4.253591923131239e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-09-08",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-08",
+        "price": 44.44,
+        "logret": -0.02027021179,
+        "distsma12": -0.02615886589,
+        "rsi14": 46.20347395,
+        "bollingerpos": -0.4928812973,
+        "weeksin": -0.9709418174,
+        "weekcos": -0.2393156643
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-08",
+        "price": 44.44,
+        "logret": -0.020270211789716497,
+        "distsma12": -0.02615886588658869,
+        "rsi14": 46.20347394540943,
+        "bollingerpos": -0.4928812972562557,
+        "weeksin": -0.970941817426052,
+        "weekcos": -0.23931566428755774,
+        "pred_proba_up": 0.7775410599784752
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 2.8350238823193763e-13,
+        "distsma12": 3.4113094293797275e-12,
+        "rsi14": 4.590575031215849e-09,
+        "bollingerpos": 4.374434148246564e-11,
+        "weeksin": 2.6052049406644073e-11,
+        "weekcos": 1.244226943697413e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-09-15",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-09-15",
+        "price": 44.78,
+        "logret": 0.007621646399,
+        "distsma12": -0.01604138752,
+        "rsi14": 52.73224044,
+        "bollingerpos": -0.3353901558,
+        "weeksin": -0.9927088741,
+        "weekcos": -0.1205366803
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-15",
+        "price": 44.78,
+        "logret": 0.007621646399179509,
+        "distsma12": -0.016041387524192357,
+        "rsi14": 52.732240437158474,
+        "bollingerpos": -0.33539015577958703,
+        "weeksin": -0.992708874098054,
+        "weekcos": -0.12053668025532357,
+        "pred_proba_up": 0.7371154463383781
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.7950918529408e-13,
+        "distsma12": 4.192358266097429e-12,
+        "rsi14": 2.841524349150859e-09,
+        "bollingerpos": 2.0412949108816747e-11,
+        "weeksin": 1.9459989175629744e-12,
+        "weekcos": 4.467642922278969e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-09-22",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-09-22",
+        "price": 46.7,
+        "logret": 0.0419825535,
+        "distsma12": 0.02826552463,
+        "rsi14": 55.59548255,
+        "bollingerpos": 0.3948431347,
+        "weeksin": -1,
+        "weekcos": -1.836970199e-16
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-22",
+        "price": 46.7,
+        "logret": 0.04198255350424279,
+        "distsma12": 0.02826552462526767,
+        "rsi14": 55.59548254620123,
+        "bollingerpos": 0.394843134666358,
+        "weeksin": -1.0,
+        "weekcos": -1.8369701987210297e-16,
+        "pred_proba_up": 0.5740128336406289
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 4.242793616437979e-12,
+        "distsma12": 4.732329111911682e-12,
+        "rsi14": 3.798767522766866e-09,
+        "bollingerpos": 3.3641978092191493e-11,
+        "weeksin": 0.0,
+        "weekcos": 2.789703053320298e-26
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-09-29",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-29",
+        "price": 44.75,
+        "logret": -0.04265271995,
+        "distsma12": -0.00947858473,
+        "rsi14": 46.78714859,
+        "bollingerpos": -0.3056149098,
+        "weeksin": -0.9927088741,
+        "weekcos": 0.1205366803
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-09-29",
+        "price": 44.75,
+        "logret": -0.042652719953987346,
+        "distsma12": -0.00947858472998149,
+        "rsi14": 46.78714859437751,
+        "bollingerpos": -0.305614909848117,
+        "weeksin": -0.992708874098054,
+        "weekcos": 0.1205366802553232,
+        "pred_proba_up": 0.7293164942052762
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.987345176259538e-12,
+        "distsma12": 1.8509499488672532e-14,
+        "rsi14": 4.377511686470825e-09,
+        "bollingerpos": 4.811701037610305e-11,
+        "weeksin": 1.9459989175629744e-12,
+        "weekcos": 4.4676803923060504e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-10-06",
+      "ok": false,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-10-06",
+        "price": 46.2,
+        "logret": 0.03188835337,
+        "distsma12": 0.01944444444,
+        "rsi14": 45.02074689,
+        "bollingerpos": 0.2907994434,
+        "weeksin": -0.9709418174,
+        "weekcos": 0.2393156643
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-10-06",
+        "price": 46.2,
+        "logret": 0.03188835336682881,
+        "distsma12": 0.019444444444444445,
+        "rsi14": 45.02074688796682,
+        "bollingerpos": 0.2907994433581855,
+        "weeksin": -0.9709418174260521,
+        "weekcos": 0.23931566428755738,
+        "pred_proba_up": 0.6188496668869254
+      },
+      "diff": {
+        "alerta_subida": 1.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 3.171185536388066e-12,
+        "distsma12": 4.444444812179427e-12,
+        "rsi14": 2.033175405813381e-09,
+        "bollingerpos": 4.1814496309910965e-11,
+        "weeksin": 2.6052160428946536e-11,
+        "weekcos": 1.2442630259457133e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": "false positive declared in Tabla 6 (verification_report)"
+    },
+    {
+      "id": "caso_2025-10-13",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-10-13",
+        "price": 45.18,
+        "logret": -0.02232528705,
+        "distsma12": -0.002877379371,
+        "rsi14": 44.74226804,
+        "bollingerpos": -0.1117940967,
+        "weeksin": -0.9350162427,
+        "weekcos": 0.354604887
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-10-13",
+        "price": 45.18,
+        "logret": -0.02232528704783602,
+        "distsma12": -0.0028773793714033324,
+        "rsi14": 44.74226804123712,
+        "bollingerpos": -0.11179409668421803,
+        "weeksin": -0.9350162426854148,
+        "weekcos": 0.35460488704253557,
+        "pred_proba_up": 0.6986859348529513
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 2.163980800107268e-12,
+        "distsma12": 4.0333231546285653e-13,
+        "rsi14": 1.2371188518045528e-09,
+        "bollingerpos": 1.5781972950712486e-11,
+        "weeksin": 1.4585221919105607e-11,
+        "weekcos": 4.2535586164405004e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-10-20",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 1,
+        "fecha": "2025-10-20",
+        "price": 46.59,
+        "logret": 0.03073141479,
+        "distsma12": 0.02636474208,
+        "rsi14": 55.25739321,
+        "bollingerpos": 0.4401964892,
+        "weeksin": -0.8854560257,
+        "weekcos": 0.464723172
+      },
+      "obtained": {
+        "alerta_subida": 1,
+        "fecha": "2025-10-20",
+        "price": 46.59,
+        "logret": 0.030731414788848156,
+        "distsma12": 0.026364742076268117,
+        "rsi14": 55.25739320920044,
+        "bollingerpos": 0.44019648917081455,
+        "weeksin": -0.8854560256532101,
+        "weekcos": 0.464723172043768,
+        "pred_proba_up": 0.559268497729842
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.151845979707744e-12,
+        "distsma12": 3.7318828582932895e-12,
+        "rsi14": 7.995595296961255e-10,
+        "bollingerpos": 2.918543184904365e-11,
+        "weeksin": 4.678990528361737e-11,
+        "weekcos": 4.376798923289016e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2025-10-27",
+      "ok": true,
+      "expected": {
+        "alerta_subida": 0,
+        "fecha": "2025-10-27",
+        "price": 47.88,
+        "logret": 0.02731195486,
+        "distsma12": 0.0456871345,
+        "rsi14": 57.31452456,
+        "bollingerpos": 0.8454746424,
+        "weeksin": -0.8229838659,
+        "weekcos": 0.5680647467
+      },
+      "obtained": {
+        "alerta_subida": 0,
+        "fecha": "2025-10-27",
+        "price": 47.88,
+        "logret": 0.02731195486106704,
+        "distsma12": 0.04568713450292412,
+        "rsi14": 57.314524555903866,
+        "bollingerpos": 0.8454746423802704,
+        "weeksin": -0.822983865893657,
+        "weekcos": 0.5680647467311548,
+        "pred_proba_up": 0.47486303686790376
+      },
+      "diff": {
+        "alerta_subida": 0.0,
+        "fecha": null,
+        "price": 0.0,
+        "logret": 1.06703881841419e-12,
+        "distsma12": 2.924126218939449e-12,
+        "rsi14": 4.0961367631098256e-09,
+        "bollingerpos": 1.9729662348311194e-11,
+        "weeksin": 6.342926184288444e-12,
+        "weekcos": 3.115485647242622e-11
+      },
+      "tolerance": {
+        "alerta_subida/fecha/price": "exact",
+        "features": "rtol 5e-10"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LogisticRegression from version 1.3.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.3.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LogisticRegression from version 1.3.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.3.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ]
+}

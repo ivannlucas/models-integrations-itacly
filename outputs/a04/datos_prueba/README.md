@@ -17,8 +17,16 @@ modelo y los golden usan los recortes (`TIDS_cropped`).
 | `expected_golden.csv` | — | Salida esperada del checkpoint servido (`real_served_output`) y etiqueta clínica real |
 | `train_tids_50.zip` | `POST .../train` con `{"data_path": "<ruta>", "mlflow_run_id": "<run>"}` | `ID_Labels.csv` + `TIDS_cropped/{healthy,SCM}/<ID>.jpg`: los 25 primeros IDs de cada clase que no son golden |
 
-El modelo acierta 11 de los 18 frente a la etiqueta real (la memoria da accuracy 0,595 en test). Los
+El modelo acierta 13 de los 18 frente a la etiqueta real (la memoria da accuracy 0,595 en test). Los
 fallos son del modelo, no de los datos: `expected_golden.csv` recoge la salida real servida.
+
+**2026-12-21: cambio de checkpoint.** Hasta esa fecha se servía
+`experiments/results/rigorous/baseline_efficientnet_final_model.pth`, que no es el modelo de la
+memoria. Ahora se sirve `experiments/results/rigorous_final/baseline_efficientnet_final_model.pth`
+(md5 `b2f34636…`), el de la memoria y el README del equipo, y los valores esperados de
+`expected_golden.csv` y del manifest se han regenerado con él: el plugin real, en el entorno de su
+imagen, reproduce las probabilidades por imagen del CSV de predicciones del equipo con |Δ| ≤ 9,3e-4.
+Cambia la clase de 147, 365, 011 y 371. Detalle en el primer `known_issues` de `inbox/a04/manifest.yaml`.
 
 ## Resultados comprobados en local (2026-11-10)
 

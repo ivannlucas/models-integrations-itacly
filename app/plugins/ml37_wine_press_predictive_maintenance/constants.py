@@ -19,8 +19,8 @@ MODEL_ID = "ml37-wine-press-predictive-maintenance"
 ARTIFACT_FOLDER_NAME = "ml37_wine_press_predictive_maintenance"
 VERSION = "1.1.1"
 FRAMEWORK = (
-    "keras3(backend=torch) + scikit-learn (StandardScaler) + numpy/pandas; XAI: Integrated "
-    "Gradients (torch autograd) + shap (GradientExplainer)"
+    "keras3(backend=tensorflow) + scikit-learn (StandardScaler) + numpy/pandas; XAI: Integrated "
+    "Gradients (tf.GradientTape) + shap (GradientExplainer)"
 )
 
 # --- Artefactos (artifacts/ml37_wine_press_predictive_maintenance/, variante

@@ -1,4 +1,9 @@
-"""MLflowPredictJobStore against a real local MLflow (sqlite) and a mocked client."""
+"""MLflowPredictJobStore against a real local MLflow (file store) and a mocked client.
+
+The images carry mlflow-skinny (tracking client only), which has no sqlite backend: the real
+MLflow here is a local file store, which MLflow 3 keeps in maintenance and only opens with
+MLFLOW_ALLOW_FILE_STORE=true.
+"""
 from __future__ import annotations
 
 import gzip
@@ -26,10 +31,17 @@ from app.infrastructure.predict_jobs.mlflow_job_store import (
 EXPERIMENT = "test-async-predict"
 
 
+@pytest.fixture(autouse=True, scope="module")
+def _allow_file_store():
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("MLFLOW_ALLOW_FILE_STORE", "true")
+        yield
+
+
 @pytest.fixture(name="mlflow_uri", scope="module")
 def _mlflow_uri(tmp_path_factory):
     root = tmp_path_factory.mktemp("mlflow")
-    uri = f"sqlite:///{root}/mlflow.db"
+    uri = (root / "mlruns").as_uri()
     MlflowClient(tracking_uri=uri).create_experiment(
         EXPERIMENT, artifact_location=(root / "artifacts").as_uri()
     )
@@ -75,7 +87,7 @@ def test_failed_job_closes_the_run_failed(mlflow_uri):
 
 
 def test_missing_experiment_is_no_job_and_is_created_on_first_job(tmp_path, monkeypatch):
-    uri = f"sqlite:///{tmp_path}/m.db"
+    uri = (tmp_path / "mlruns").as_uri()
     store = MLflowPredictJobStore(tracking_uri=uri, experiment_name="nuevo")
     assert store.get("task-1") is None
     monkeypatch.chdir(tmp_path)  # default artifact root of a new experiment is ./mlruns

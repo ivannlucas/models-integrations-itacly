@@ -1,0 +1,8 @@
+# Test and lint tooling installed on top of a model's lock (or of requirements/base.txt in the
+# shared env) to run its unit and golden tests, and flake8/pylint with its real imports.
+pytest>=7.4.0
+pytest-cov>=4.1.0
+httpx==0.28.1
+PyYAML
+flake8==7.3.0
+pylint==4.0.8

@@ -1,0 +1,602 @@
+{
+  "model_id": "ml40-meat-refrigeration-aeration-fault-diagnosis",
+  "use_case": "a40",
+  "sources": [
+    "inbox/a40/manifest.yaml",
+    "outputs/a40/verification_report.md",
+    "test-modelos/modelo 40/aireado_test.csv",
+    "test-modelos/modelo 40/refrigeracion_test.csv"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 6.52,
+  "seconds_total": 20.1,
+  "cases_total": 23,
+  "cases_ok": 23,
+  "cases": [
+    {
+      "id": "air_001",
+      "ok": true,
+      "expected": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.956912
+      },
+      "obtained": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.9569124203022531
+      },
+      "diff": 4.2030225311240343e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_002",
+      "ok": true,
+      "expected": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.959454
+      },
+      "obtained": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.9594542000758124
+      },
+      "diff": 2.0007581236214378e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_003",
+      "ok": true,
+      "expected": {
+        "prediction": 1,
+        "prediction_name": "ENCOSTRAMIENTO",
+        "confidence": 0.98102
+      },
+      "obtained": {
+        "prediction": 1,
+        "prediction_name": "ENCOSTRAMIENTO",
+        "confidence": 0.9810201513546062
+      },
+      "diff": 1.5135460618154184e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_004",
+      "ok": true,
+      "expected": {
+        "prediction": 1,
+        "prediction_name": "ENCOSTRAMIENTO",
+        "confidence": 0.966762
+      },
+      "obtained": {
+        "prediction": 1,
+        "prediction_name": "ENCOSTRAMIENTO",
+        "confidence": 0.9667616881365448
+      },
+      "diff": 3.1186345517131286e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_005",
+      "ok": true,
+      "expected": {
+        "prediction": 2,
+        "prediction_name": "SATURACION_HIELO",
+        "confidence": 0.982461
+      },
+      "obtained": {
+        "prediction": 2,
+        "prediction_name": "SATURACION_HIELO",
+        "confidence": 0.9824607365618959
+      },
+      "diff": 2.634381041088929e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_006",
+      "ok": true,
+      "expected": {
+        "prediction": 2,
+        "prediction_name": "SATURACION_HIELO",
+        "confidence": 0.988564
+      },
+      "obtained": {
+        "prediction": 2,
+        "prediction_name": "SATURACION_HIELO",
+        "confidence": 0.9885639034504783
+      },
+      "diff": 9.654952171089803e-08,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_007",
+      "ok": true,
+      "expected": {
+        "prediction": 3,
+        "prediction_name": "FALLO_VENTILADOR",
+        "confidence": 0.959579
+      },
+      "obtained": {
+        "prediction": 3,
+        "prediction_name": "FALLO_VENTILADOR",
+        "confidence": 0.9595789201470031
+      },
+      "diff": 7.985299688151315e-08,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "air_008",
+      "ok": true,
+      "expected": {
+        "prediction": 3,
+        "prediction_name": "FALLO_VENTILADOR",
+        "confidence": 0.96143
+      },
+      "obtained": {
+        "prediction": 3,
+        "prediction_name": "FALLO_VENTILADOR",
+        "confidence": 0.9614302472965717
+      },
+      "diff": 2.4729657166489005e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_001",
+      "ok": true,
+      "expected": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.953922
+      },
+      "obtained": {
+        "prediction": 0,
+        "prediction_name": "NORMAL",
+        "confidence": 0.9539222467599597
+      },
+      "diff": 2.467599596878145e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_002",
+      "ok": true,
+      "expected": {
+        "prediction": 1,
+        "prediction_name": "COND_FOUL_MILD",
+        "confidence": 0.913105
+      },
+      "obtained": {
+        "prediction": 1,
+        "prediction_name": "COND_FOUL_MILD",
+        "confidence": 0.9131045759736758
+      },
+      "diff": 4.24026324274962e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_003",
+      "ok": true,
+      "expected": {
+        "prediction": 2,
+        "prediction_name": "COND_FOUL_SEVERE",
+        "confidence": 0.574579
+      },
+      "obtained": {
+        "prediction": 2,
+        "prediction_name": "COND_FOUL_SEVERE",
+        "confidence": 0.5745786380809916
+      },
+      "diff": 3.619190083181678e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_004",
+      "ok": true,
+      "expected": {
+        "prediction": 3,
+        "prediction_name": "EVAP_FAN_DEG",
+        "confidence": 0.999154
+      },
+      "obtained": {
+        "prediction": 3,
+        "prediction_name": "EVAP_FAN_DEG",
+        "confidence": 0.999154086114575
+      },
+      "diff": 8.611457502638586e-08,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_005",
+      "ok": true,
+      "expected": {
+        "prediction": 4,
+        "prediction_name": "EVAP_FAN_FAIL",
+        "confidence": 0.999873
+      },
+      "obtained": {
+        "prediction": 4,
+        "prediction_name": "EVAP_FAN_FAIL",
+        "confidence": 0.9998725441043045
+      },
+      "diff": 4.5589569552806353e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_006",
+      "ok": true,
+      "expected": {
+        "prediction": 5,
+        "prediction_name": "UNDERCHARGE_MILD",
+        "confidence": 0.968246
+      },
+      "obtained": {
+        "prediction": 5,
+        "prediction_name": "UNDERCHARGE_MILD",
+        "confidence": 0.9682455015437756
+      },
+      "diff": 4.98456224407029e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_007",
+      "ok": true,
+      "expected": {
+        "prediction": 6,
+        "prediction_name": "UNDERCHARGE_SEVERE",
+        "confidence": 0.974143
+      },
+      "obtained": {
+        "prediction": 6,
+        "prediction_name": "UNDERCHARGE_SEVERE",
+        "confidence": 0.974143242152618
+      },
+      "diff": 2.4215261806848076e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_008",
+      "ok": true,
+      "expected": {
+        "prediction": 7,
+        "prediction_name": "OVERCHARGE",
+        "confidence": 0.961318
+      },
+      "obtained": {
+        "prediction": 7,
+        "prediction_name": "OVERCHARGE",
+        "confidence": 0.96131784454093
+      },
+      "diff": 1.5545906995040326e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_009",
+      "ok": true,
+      "expected": {
+        "prediction": 8,
+        "prediction_name": "SENSOR_DRIFT_PLUS",
+        "confidence": 0.994084
+      },
+      "obtained": {
+        "prediction": 8,
+        "prediction_name": "SENSOR_DRIFT_PLUS",
+        "confidence": 0.9940844473410222
+      },
+      "diff": 4.473410222249896e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_010",
+      "ok": true,
+      "expected": {
+        "prediction": 9,
+        "prediction_name": "SENSOR_DRIFT_MINUS",
+        "confidence": 0.992502
+      },
+      "obtained": {
+        "prediction": 9,
+        "prediction_name": "SENSOR_DRIFT_MINUS",
+        "confidence": 0.9925022655848139
+      },
+      "diff": 2.655848139188066e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_011",
+      "ok": true,
+      "expected": {
+        "prediction": 10,
+        "prediction_name": "COMP_INEFFICIENCY",
+        "confidence": 0.963926
+      },
+      "obtained": {
+        "prediction": 10,
+        "prediction_name": "COMP_INEFFICIENCY",
+        "confidence": 0.9639263635522155
+      },
+      "diff": 3.6355221555428585e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_012",
+      "ok": true,
+      "expected": {
+        "prediction": 11,
+        "prediction_name": "NON_CONDENSABLES",
+        "confidence": 0.67754
+      },
+      "obtained": {
+        "prediction": 11,
+        "prediction_name": "NON_CONDENSABLES",
+        "confidence": 0.6775403791743924
+      },
+      "diff": 3.791743923287072e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_013",
+      "ok": true,
+      "expected": {
+        "prediction": 12,
+        "prediction_name": "UNDERCHARGE_AND_COND_FOUL",
+        "confidence": 0.917532
+      },
+      "obtained": {
+        "prediction": 12,
+        "prediction_name": "UNDERCHARGE_AND_COND_FOUL",
+        "confidence": 0.9175315469853594
+      },
+      "diff": 4.5301464057789786e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_014",
+      "ok": true,
+      "expected": {
+        "prediction": 11,
+        "prediction_name": "NON_CONDENSABLES",
+        "confidence": 0.581579
+      },
+      "obtained": {
+        "prediction": 11,
+        "prediction_name": "NON_CONDENSABLES",
+        "confidence": 0.5815785799998948
+      },
+      "diff": 4.200001051390956e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "ref_015",
+      "ok": true,
+      "expected": {
+        "prediction": 2,
+        "prediction_name": "COND_FOUL_SEVERE",
+        "confidence": 0.602035
+      },
+      "obtained": {
+        "prediction": 2,
+        "prediction_name": "COND_FOUL_SEVERE",
+        "confidence": 0.6020354457533309
+      },
+      "diff": 4.4575333091323444e-07,
+      "tolerance": {
+        "prediction_exact": true,
+        "confidence_atol": 0.005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 201
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator RandomForestClassifier from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator DecisionTreeClassifier from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 201
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator RandomForestClassifier from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator DecisionTreeClassifier from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 201
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator RandomForestClassifier from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator DecisionTreeClassifier from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 201
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator RandomForestClassifier from version 1.9.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ]
+}

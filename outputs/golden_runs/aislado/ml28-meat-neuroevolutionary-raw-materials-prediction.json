@@ -1,0 +1,207 @@
+{
+  "model_id": "ml28-meat-neuroevolutionary-raw-materials-prediction",
+  "use_case": "a28",
+  "sources": [
+    "inbox/a28/manifest.yaml",
+    "outputs/a28/datos_prueba/predict_inline_*.json",
+    "outputs/a28/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml28_meat_neuroevolutionary_raw_materials_prediction/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.2,
+  "seconds_total": 1.3,
+  "cases_total": 5,
+  "cases_ok": 5,
+  "cases": [
+    {
+      "id": "case_001_do_not_buy_low",
+      "ok": true,
+      "expected": {
+        "purchase_trigger_proba": 0.2658,
+        "purchase_trigger_flag": 0,
+        "recommended_action": "DO_NOT_BUY",
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": "LOW",
+        "coverage_gap_tons": 0.0
+      },
+      "obtained": {
+        "purchase_trigger_proba": 0.2658,
+        "purchase_trigger_flag": 0,
+        "recommended_action": "DO_NOT_BUY",
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": "LOW",
+        "coverage_gap_tons": 0.0
+      },
+      "diff": {
+        "purchase_trigger_proba": 0.0,
+        "purchase_trigger_flag": 0.0,
+        "recommended_action": null,
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": null,
+        "coverage_gap_tons": 0.0
+      },
+      "tolerance": {
+        "exact_match": true
+      },
+      "note": ""
+    },
+    {
+      "id": "case_002_buy_high_risk",
+      "ok": true,
+      "expected": {
+        "purchase_trigger_proba": 0.8588,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 29.817,
+        "order_quantity_tons": 29.817,
+        "risk_level": "HIGH",
+        "coverage_gap_tons": 22.286
+      },
+      "obtained": {
+        "purchase_trigger_proba": 0.8588,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 29.817,
+        "order_quantity_tons": 29.817,
+        "risk_level": "HIGH",
+        "coverage_gap_tons": 22.286
+      },
+      "diff": {
+        "purchase_trigger_proba": 0.0,
+        "purchase_trigger_flag": 0.0,
+        "recommended_action": null,
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": null,
+        "coverage_gap_tons": 0.0
+      },
+      "tolerance": {
+        "exact_match": true
+      },
+      "note": ""
+    },
+    {
+      "id": "case_003_buy_medium_risk",
+      "ok": true,
+      "expected": {
+        "purchase_trigger_proba": 0.6681,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 20.379,
+        "order_quantity_tons": 20.379,
+        "risk_level": "MEDIUM",
+        "coverage_gap_tons": 6.714
+      },
+      "obtained": {
+        "purchase_trigger_proba": 0.6681,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 20.379,
+        "order_quantity_tons": 20.379,
+        "risk_level": "MEDIUM",
+        "coverage_gap_tons": 6.714
+      },
+      "diff": {
+        "purchase_trigger_proba": 0.0,
+        "purchase_trigger_flag": 0.0,
+        "recommended_action": null,
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": null,
+        "coverage_gap_tons": 0.0
+      },
+      "tolerance": {
+        "exact_match": true
+      },
+      "note": ""
+    },
+    {
+      "id": "case_004_buy_high_risk_near_zero_stock",
+      "ok": true,
+      "expected": {
+        "purchase_trigger_proba": 0.9241,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 44.183,
+        "order_quantity_tons": 44.183,
+        "risk_level": "HIGH",
+        "coverage_gap_tons": 28.0
+      },
+      "obtained": {
+        "purchase_trigger_proba": 0.9241,
+        "purchase_trigger_flag": 1,
+        "recommended_action": "BUY",
+        "quantity_optimizer_recommendation_tons": 44.183,
+        "order_quantity_tons": 44.183,
+        "risk_level": "HIGH",
+        "coverage_gap_tons": 28.0
+      },
+      "diff": {
+        "purchase_trigger_proba": 0.0,
+        "purchase_trigger_flag": 0.0,
+        "recommended_action": null,
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": null,
+        "coverage_gap_tons": 0.0
+      },
+      "tolerance": {
+        "exact_match": true
+      },
+      "note": ""
+    },
+    {
+      "id": "case_005_gating_forces_zero_despite_positive_raw_recommendation",
+      "ok": true,
+      "expected": {
+        "purchase_trigger_proba": 0.3883,
+        "purchase_trigger_flag": 0,
+        "recommended_action": "DO_NOT_BUY",
+        "quantity_optimizer_recommendation_tons": 1.638,
+        "order_quantity_tons": 0.0,
+        "risk_level": "LOW",
+        "coverage_gap_tons": 0.0
+      },
+      "obtained": {
+        "purchase_trigger_proba": 0.3883,
+        "purchase_trigger_flag": 0,
+        "recommended_action": "DO_NOT_BUY",
+        "quantity_optimizer_recommendation_tons": 1.638,
+        "order_quantity_tons": 0.0,
+        "risk_level": "LOW",
+        "coverage_gap_tons": 0.0
+      },
+      "diff": {
+        "purchase_trigger_proba": 0.0,
+        "purchase_trigger_flag": 0.0,
+        "recommended_action": null,
+        "quantity_optimizer_recommendation_tons": 0.0,
+        "order_quantity_tons": 0.0,
+        "risk_level": null,
+        "coverage_gap_tons": 0.0
+      },
+      "tolerance": {
+        "exact_match": true
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

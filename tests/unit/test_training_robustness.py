@@ -5,10 +5,10 @@ Real plugin code, no mocks.
 # pylint: disable=protected-access  # ml10's split helper is what this test checks
 
 import numpy as np
-import pandas as pd
 import pytest
-import torch
-from torch.utils.data import DataLoader, TensorDataset
+
+# Every test here is one model's (test_mlNN_*): ml10, ml5 and ml23 all have torch in their env.
+torch = pytest.importorskip("torch")
 
 
 # ── ml10: reproducible split with the original tick cap, and test-split metrics ─────────────
@@ -73,7 +73,9 @@ def test_ml10_test_metrics_follow_the_original_predictor_formulas():
     x = torch.tensor([[0.0], [0.0], [1.0], [2.0]])
     y = torch.tensor([0, 1, 1, 2])  # one "mos" predicted as "fly"
     m = _cls_test_metrics(
-        Fixed(), DataLoader(TensorDataset(x, y), batch_size=2), ["fly", "mos", "tick"], "cpu"
+        Fixed(),
+        torch.utils.data.DataLoader(torch.utils.data.TensorDataset(x, y), batch_size=2),
+        ["fly", "mos", "tick"], "cpu"
     )
     assert m["test_accuracy"] == 0.75
     assert m["test_per_class"]["fly"] == {
@@ -124,6 +126,7 @@ def test_ml5_training_without_validation_clips_is_rejected():
 def test_ml23_dataset_without_rows_beyond_the_horizon_is_a_clear_error():
     """ml23 rejects empty or too-short series with a clear 6-month error."""
     # Lazy: heavy plugin deps, loaded only when this test runs.
+    import pandas as pd  # pylint: disable=import-outside-toplevel  # not in every env (ml10 has none)
     from app.plugins.ml23_lactic_market_price_forecast.training import (  # pylint: disable=import-outside-toplevel
         prepare_horizon_dataset,
     )

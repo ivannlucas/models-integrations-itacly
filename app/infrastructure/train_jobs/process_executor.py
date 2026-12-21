@@ -76,12 +76,11 @@ def _to_jsonable(response: Any) -> dict:
 def _import_keras_like_the_server() -> None:
     """Import Keras before the plugin can import TensorFlow, as the serving process does.
 
-    With ``KERAS_BACKEND=torch`` (set by registry.py and inherited by this spawned child),
-    importing Keras loads torch._dynamo and Triton. Loading Triton's native library after
-    TensorFlow's segfaults the process (SIGSEGV), and ml3 imports ``tensorflow.keras`` first when
-    it loads its models. The serving process never hits this because the registry imports Keras
-    before any TensorFlow, but this child does not import the registry. Importing Keras first
-    keeps the same import order here.
+    With ``KERAS_BACKEND=torch`` (set by ml1, whose team trained on that backend, and inherited by
+    this spawned child), importing Keras loads torch._dynamo and Triton.
+    Loading Triton's native library after TensorFlow's segfaults the process (SIGSEGV). Each image
+    now serves one model, so torch and TensorFlow only meet when a model's own code uses both;
+    importing Keras first keeps the serving process's import order here.
     """
     if os.environ.get("KERAS_BACKEND") == "torch":
         import keras  # noqa: F401  # pylint: disable=import-outside-toplevel,unused-import

@@ -10,24 +10,27 @@
 The router tests use the FakePlugin wiring; the ml15 tests run the real plugin code with
 the training step and MLflow replaced, so they catch regressions the fakes cannot.
 """
-import pandas as pd
+import re
+from pathlib import Path
+
 import pytest
-from sklearn.preprocessing import StandardScaler
 
 from app.domain.services import mlflow_artifacts
 from app.domain.services.exceptions import ModelPersistenceError, UserModelUnavailableError
 from app.domain.services.mlflow_tracker import require_user_model
-from app.plugins.ml15_wine_ipi_price_forecast import mlflow_utils as ml15_mlflow_utils
-from app.plugins.ml15_wine_ipi_price_forecast import plugin as ml15_plugin
 from app.registry import REGISTRY
 from tests.conftest import TEST_REGISTRY
 
 # Models whose /train publishes the new base (BASE_ARTIFACT_FOLDER on the real plugin class):
-# they accept /train without a run (spec D4). Read from the real registry so the list cannot drift.
+# they accept /train without a run (spec D4). Read from the real registry and plugin sources so the
+# list cannot drift, without importing the plugins (each one only imports in its own env).
+_REPO = Path(__file__).resolve().parents[2]
 PROMOTING_MODEL_IDS = {
     entry.model_id
     for entry in REGISTRY
-    if getattr(entry.plugin_class, "BASE_ARTIFACT_FOLDER", None)
+    if re.search(r"^\s+BASE_ARTIFACT_FOLDER\s*=",
+                 (_REPO / (entry.plugin_path.partition(":")[0].replace(".", "/") + ".py"))
+                 .read_text(encoding="utf-8"), re.MULTILINE)
 }
 TRAINABLE = [entry for entry in TEST_REGISTRY
              if entry.train_request_type is not None and entry.model_id not in PROMOTING_MODEL_IDS]
@@ -130,8 +133,12 @@ def test_require_user_model_lets_loader_bugs_surface_as_500(error):
 @pytest.fixture(name="ml15")
 def fixture_ml15(monkeypatch, tmp_path):
     """Real ml15 plugin with training stubbed out, plus a tiny training CSV."""
-    plugin = ml15_plugin
-    mlflow_utils = ml15_mlflow_utils
+    # pylint: disable=import-outside-toplevel  # ml15's libraries are only installed in its env
+    import pandas as pd
+    from sklearn.preprocessing import StandardScaler
+
+    from app.plugins.ml15_wine_ipi_price_forecast import mlflow_utils
+    from app.plugins.ml15_wine_ipi_price_forecast import plugin
 
     metrics = {"rmse": 1.0, "mae": 1.0, "mape_pct": 1.0, "r2": 0.5, "mda_pct": 100.0}
     monkeypatch.setattr(plugin.training, "train_model", lambda df: {

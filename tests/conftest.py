@@ -459,6 +459,7 @@ from app.plugins.ml13_wine_price_fluctuation_prediction.train_dto import (
     TrainRequest as Ml13_TrainReq,
     TrainResponse as Ml13TrainResp,
 )
+from tests import plugin_env
 from tests.unit.train_job_fakes import InMemoryJobStore, RecordingExecutor
 
 # ── ModelEntry dataclass (local copy — avoids importing app.registry which loads real plugins) ───
@@ -3612,3 +3613,30 @@ def isolated_base_store(monkeypatch, tmp_path_factory):
         lambda folder: artifact_store.ArtifactStore(folder, root=root, use_s3=False),
     )
     return root
+
+
+# ── Model environments (tests/plugin_env.py) ──────────────────────────────────
+
+def pytest_configure(config):
+    """Registers the ``plugin`` marker."""
+    config.addinivalue_line(
+        "markers", "plugin(code): runs only in that model's env (tests/plugin_env.py)")
+
+
+def pytest_ignore_collect(collection_path, config):  # pylint: disable=unused-argument
+    """Test files of another model are not even imported: their libraries are not installed."""
+    code = plugin_env.owner_of(collection_path.name)
+    if code and code != plugin_env.current_code():
+        return True
+    return None
+
+
+def pytest_collection_modifyitems(config, items):  # pylint: disable=unused-argument
+    """Tests of another model (by name or marker) are skipped with the env that runs them."""
+    here = plugin_env.current_code()
+    for item in items:
+        codes = {plugin_env.owner_of(getattr(item, "originalname", item.name))}
+        codes |= {plugin_env.plugin_code(mark.args[0]) for mark in item.iter_markers("plugin")}
+        codes.discard("")
+        if codes and here not in codes:
+            item.add_marker(pytest.mark.skip(reason=plugin_env.skip_reason(sorted(codes)[0])))

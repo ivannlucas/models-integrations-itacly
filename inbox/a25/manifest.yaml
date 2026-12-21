@@ -19,6 +19,8 @@ artifacts:
     - quality_rf.pkl    # RandomForestRegressor(n_estimators=300, random_state=42, n_jobs=-1) -> quality (0-10)
     - bound_rf.pkl      # RandomForestRegressor(n_estimators=300, random_state=42, n_jobs=-1) -> log1p(bound_so2)
     - metadata.json      # metrics, features, hyperparameters, bound_monotonicity, reproducibility
+    # bound_xgb.{json,pkl} y quality_xgb.{json,pkl}: legacy del equipo (comparativa), no los carga el
+    # plugin ni explicabilidad; retirados de artifacts/ el 2026-12-21.
     - bound_xgb.json      # legacy, no usado por el plugin actual
     - bound_xgb.pkl        # legacy
     - quality_xgb.json      # legacy

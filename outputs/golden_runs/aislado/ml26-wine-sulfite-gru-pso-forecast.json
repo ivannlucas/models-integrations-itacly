@@ -1,0 +1,522 @@
+{
+  "model_id": "ml26-wine-sulfite-gru-pso-forecast",
+  "use_case": "a26",
+  "sources": [
+    "inbox/a26/manifest.yaml",
+    "outputs/a26/datos_prueba/expected_predictions.csv",
+    "inbox/a26/codigo/data/splits/test_seq_X.npy",
+    "outputs/a26/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml26_wine_sulfite_gru_pso_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "torch": "2.9.1",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.37,
+  "seconds_total": 3.2,
+  "cases_total": 18,
+  "cases_ok": 18,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 34.195343,
+        "underprotection_risk_72h": 0.327868
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 34.195343,
+          "underprotection_risk_72h": 0.327868
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 21.993731,
+        "underprotection_risk_72h": 0.755099
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 21.993731,
+          "underprotection_risk_72h": 0.755099
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 28.697739,
+        "underprotection_risk_72h": 0.240347
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 28.697739,
+          "underprotection_risk_72h": 0.240347
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 22.813425,
+        "underprotection_risk_72h": 0.74778
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 22.813425,
+          "underprotection_risk_72h": 0.74778
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 21.564476,
+        "underprotection_risk_72h": 0.755285
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 21.564478,
+          "underprotection_risk_72h": 0.755284
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 2.0000000020559128e-06,
+          "underprotection_risk_72h": 1.0000000000287557e-06
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 30.57539,
+        "underprotection_risk_72h": 0.404583
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 30.57539,
+          "underprotection_risk_72h": 0.404583
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 35.890995,
+        "underprotection_risk_72h": 0.253687
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 35.890999,
+          "underprotection_risk_72h": 0.253687
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 4.0000000041118255e-06,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 34.954269,
+        "underprotection_risk_72h": 0.245949
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 34.954269,
+          "underprotection_risk_72h": 0.245949
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 19.008781,
+        "underprotection_risk_72h": 0.879491
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 19.008781,
+          "underprotection_risk_72h": 0.879491
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 21.952858,
+        "underprotection_risk_72h": 0.798608
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 21.952858,
+          "underprotection_risk_72h": 0.798608
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 10.537428,
+        "underprotection_risk_72h": 0.990975
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 10.537429,
+          "underprotection_risk_72h": 0.990975
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 9.999999992515995e-07,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 24.541862,
+        "underprotection_risk_72h": 0.635372
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 24.541862,
+          "underprotection_risk_72h": 0.635372
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 25.994129,
+        "underprotection_risk_72h": 0.265753
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 25.994127,
+          "underprotection_risk_72h": 0.265753
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 2.0000000020559128e-06,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 18.721996,
+        "underprotection_risk_72h": 0.360338
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 18.721996,
+          "underprotection_risk_72h": 0.360338
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 18.499367,
+        "underprotection_risk_72h": 0.430528
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 18.499367,
+          "underprotection_risk_72h": 0.430528
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 27.656008,
+        "underprotection_risk_72h": 0.565374
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 27.656006,
+          "underprotection_risk_72h": 0.565374
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 1.999999998503199e-06,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 32.123852,
+        "underprotection_risk_72h": 0.439011
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 32.123852,
+          "underprotection_risk_72h": 0.439011
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "future_free_sulfite_72h": 27.144464,
+        "underprotection_risk_72h": 0.271133
+      },
+      "obtained": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 27.144464,
+          "underprotection_risk_72h": 0.271133
+        }
+      },
+      "diff": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 0.0,
+          "underprotection_risk_72h": 0.0
+        }
+      },
+      "tolerance": {
+        "raw_pipeline": {
+          "future_free_sulfite_72h": 3.0165,
+          "underprotection_risk_72h": 0.0857
+        }
+      },
+      "note": ""
+    }
+  ],
+  "notes": [
+    "inbox/a26/codigo/data/splits/test_seq_X.npy not on disk: model_window level not run"
+  ],
+  "version_warnings": [],
+  "warnings": []
+}

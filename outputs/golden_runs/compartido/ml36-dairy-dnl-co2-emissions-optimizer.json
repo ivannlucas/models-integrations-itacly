@@ -1,0 +1,861 @@
+{
+  "model_id": "ml36-dairy-dnl-co2-emissions-optimizer",
+  "use_case": "a36",
+  "sources": [
+    "inbox/a36/manifest.yaml",
+    "outputs/a36/datos_prueba/predict_inline_*.json",
+    "outputs/a36/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 5.24,
+  "seconds_total": 9.6,
+  "cases_total": 22,
+  "cases_ok": 16,
+  "cases": [
+    {
+      "id": "predict_001",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 77.19326,
+          "CO2_emissions": 18.408106
+        },
+        "real": {
+          "T_out": 77.18,
+          "CO2_emissions": 18.574
+        }
+      },
+      "obtained": {
+        "T_out": 77.1933,
+        "CO2_emissions": 18.4081
+      },
+      "diff": {
+        "model.T_out": 3.999999999848569e-05,
+        "model.CO2_emissions": 5.999999999062311e-06,
+        "real.T_out": 0.013299999999986767,
+        "real.CO2_emissions": 0.1659000000000006
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_002",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 79.37327,
+          "CO2_emissions": 23.192757
+        },
+        "real": {
+          "T_out": 79.39,
+          "CO2_emissions": 23.393
+        }
+      },
+      "obtained": {
+        "T_out": 79.3733,
+        "CO2_emissions": 23.1928
+      },
+      "diff": {
+        "model.T_out": 2.9999999995311555e-05,
+        "model.CO2_emissions": 4.299999999801685e-05,
+        "real.T_out": 0.01670000000000016,
+        "real.CO2_emissions": 0.20020000000000238
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_003",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 78.369255,
+          "CO2_emissions": 18.336058
+        },
+        "real": {
+          "T_out": 78.38,
+          "CO2_emissions": 17.867
+        }
+      },
+      "obtained": {
+        "T_out": 78.3693,
+        "CO2_emissions": 18.3361
+      },
+      "diff": {
+        "model.T_out": 4.500000000007276e-05,
+        "model.CO2_emissions": 4.199999999698889e-05,
+        "real.T_out": 0.010699999999999932,
+        "real.CO2_emissions": 0.4690999999999974
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_004",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 76.24816,
+          "CO2_emissions": 16.955738
+        },
+        "real": {
+          "T_out": 76.2,
+          "CO2_emissions": 16.316
+        }
+      },
+      "obtained": {
+        "T_out": 76.2482,
+        "CO2_emissions": 16.9557
+      },
+      "diff": {
+        "model.T_out": 3.999999999848569e-05,
+        "model.CO2_emissions": 3.799999999998249e-05,
+        "real.T_out": 0.04819999999999425,
+        "real.CO2_emissions": 0.6397000000000013
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_005",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 80.021484,
+          "CO2_emissions": 22.215536
+        },
+        "real": {
+          "T_out": 80.0,
+          "CO2_emissions": 22.572
+        }
+      },
+      "obtained": {
+        "T_out": 80.0215,
+        "CO2_emissions": 22.2155
+      },
+      "diff": {
+        "model.T_out": 1.6000000002236447e-05,
+        "model.CO2_emissions": 3.600000000147929e-05,
+        "real.T_out": 0.021500000000003183,
+        "real.CO2_emissions": 0.3565000000000005
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_006",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 79.355034,
+          "CO2_emissions": 21.826887
+        },
+        "real": {
+          "T_out": 79.35,
+          "CO2_emissions": 22.142
+        }
+      },
+      "obtained": {
+        "T_out": 79.355,
+        "CO2_emissions": 21.8269
+      },
+      "diff": {
+        "model.T_out": 3.399999999942338e-05,
+        "model.CO2_emissions": 1.2999999999152578e-05,
+        "real.T_out": 0.005000000000009663,
+        "real.CO2_emissions": 0.31510000000000105
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_007",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 79.19327,
+          "CO2_emissions": 20.677544
+        },
+        "real": {
+          "T_out": 79.13,
+          "CO2_emissions": 20.779
+        }
+      },
+      "obtained": {
+        "T_out": 79.1933,
+        "CO2_emissions": 20.6775
+      },
+      "diff": {
+        "model.T_out": 2.9999999995311555e-05,
+        "model.CO2_emissions": 4.400000000259752e-05,
+        "real.T_out": 0.06329999999999814,
+        "real.CO2_emissions": 0.10150000000000148
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_008",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 76.13303,
+          "CO2_emissions": 19.504335
+        },
+        "real": {
+          "T_out": 76.1,
+          "CO2_emissions": 19.866
+        }
+      },
+      "obtained": {
+        "T_out": 76.133,
+        "CO2_emissions": 19.5043
+      },
+      "diff": {
+        "model.T_out": 3.000000000952241e-05,
+        "model.CO2_emissions": 3.500000000045134e-05,
+        "real.T_out": 0.03300000000000125,
+        "real.CO2_emissions": 0.361699999999999
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_009",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 77.03275,
+          "CO2_emissions": 18.281004
+        },
+        "real": {
+          "T_out": 77.05,
+          "CO2_emissions": 18.159
+        }
+      },
+      "obtained": {
+        "T_out": 77.0328,
+        "CO2_emissions": 18.281
+      },
+      "diff": {
+        "model.T_out": 5.000000000165983e-05,
+        "model.CO2_emissions": 4.000000000559112e-06,
+        "real.T_out": 0.017200000000002547,
+        "real.CO2_emissions": 0.12199999999999989
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_010",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 77.30152,
+          "CO2_emissions": 19.461609
+        },
+        "real": {
+          "T_out": 77.3,
+          "CO2_emissions": 19.676
+        }
+      },
+      "obtained": {
+        "T_out": 77.3015,
+        "CO2_emissions": 19.4616
+      },
+      "diff": {
+        "model.T_out": 1.9999999992137418e-05,
+        "model.CO2_emissions": 8.999999998593466e-06,
+        "real.T_out": 0.0015000000000071623,
+        "real.CO2_emissions": 0.2143999999999977
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_011",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 77.97424,
+          "CO2_emissions": 19.491762
+        },
+        "real": {
+          "T_out": 77.93,
+          "CO2_emissions": 19.318
+        }
+      },
+      "obtained": {
+        "T_out": 77.9742,
+        "CO2_emissions": 19.4918
+      },
+      "diff": {
+        "model.T_out": 3.999999999848569e-05,
+        "model.CO2_emissions": 3.799999999998249e-05,
+        "real.T_out": 0.04419999999998936,
+        "real.CO2_emissions": 0.17379999999999995
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_012",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 77.82393,
+          "CO2_emissions": 17.293304
+        },
+        "real": {
+          "T_out": 77.84,
+          "CO2_emissions": 17.26
+        }
+      },
+      "obtained": {
+        "T_out": 77.8239,
+        "CO2_emissions": 17.2933
+      },
+      "diff": {
+        "model.T_out": 3.000000000952241e-05,
+        "model.CO2_emissions": 4.000000000559112e-06,
+        "real.T_out": 0.016100000000008663,
+        "real.CO2_emissions": 0.033299999999997
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_013",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 76.07592,
+          "CO2_emissions": 20.678883
+        },
+        "real": {
+          "T_out": 76.05,
+          "CO2_emissions": 20.343
+        }
+      },
+      "obtained": {
+        "T_out": 76.0759,
+        "CO2_emissions": 20.6789
+      },
+      "diff": {
+        "model.T_out": 1.9999999992137418e-05,
+        "model.CO2_emissions": 1.699999999971169e-05,
+        "real.T_out": 0.02590000000000714,
+        "real.CO2_emissions": 0.33589999999999876
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_014",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 76.79213,
+          "CO2_emissions": 20.57707
+        },
+        "real": {
+          "T_out": 76.8,
+          "CO2_emissions": 21.02
+        }
+      },
+      "obtained": {
+        "T_out": 76.7921,
+        "CO2_emissions": 20.5771
+      },
+      "diff": {
+        "model.T_out": 2.9999999995311555e-05,
+        "model.CO2_emissions": 3.0000000002416982e-05,
+        "real.T_out": 0.007899999999992247,
+        "real.CO2_emissions": 0.4428999999999981
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "predict_015",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 76.88675,
+          "CO2_emissions": 19.968191
+        },
+        "real": {
+          "T_out": 76.84,
+          "CO2_emissions": 19.415
+        }
+      },
+      "obtained": {
+        "T_out": 76.8867,
+        "CO2_emissions": 19.9682
+      },
+      "diff": {
+        "model.T_out": 5.000000000165983e-05,
+        "model.CO2_emissions": 8.999999998593466e-06,
+        "real.T_out": 0.046700000000001296,
+        "real.CO2_emissions": 0.5532000000000004
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_016",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 76.85466,
+          "CO2_emissions": 19.557316
+        },
+        "real": {
+          "T_out": 76.81,
+          "CO2_emissions": 20.256
+        }
+      },
+      "obtained": {
+        "T_out": 76.8547,
+        "CO2_emissions": 19.5573
+      },
+      "diff": {
+        "model.T_out": 3.999999999848569e-05,
+        "model.CO2_emissions": 1.5999999998683734e-05,
+        "real.T_out": 0.044699999999991746,
+        "real.CO2_emissions": 0.6986999999999988
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_017",
+      "ok": false,
+      "expected": {
+        "model": {
+          "T_out": 78.92705,
+          "CO2_emissions": 21.413357
+        },
+        "real": {
+          "T_out": 78.9,
+          "CO2_emissions": 20.756
+        }
+      },
+      "obtained": {
+        "T_out": 78.927,
+        "CO2_emissions": 21.4134
+      },
+      "diff": {
+        "model.T_out": 4.999999998744897e-05,
+        "model.CO2_emissions": 4.299999999801685e-05,
+        "real.T_out": 0.027000000000001023,
+        "real.CO2_emissions": 0.6573999999999991
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": "known model error vs real value (verification_report)"
+    },
+    {
+      "id": "predict_018",
+      "ok": true,
+      "expected": {
+        "model": {
+          "T_out": 80.55128,
+          "CO2_emissions": 21.01972
+        },
+        "real": {
+          "T_out": 80.57,
+          "CO2_emissions": 21.096
+        }
+      },
+      "obtained": {
+        "T_out": 80.5513,
+        "CO2_emissions": 21.0197
+      },
+      "diff": {
+        "model.T_out": 1.9999999992137418e-05,
+        "model.CO2_emissions": 1.9999999999242846e-05,
+        "real.T_out": 0.018699999999995498,
+        "real.CO2_emissions": 0.07629999999999981
+      },
+      "tolerance": {
+        "model": 0.001,
+        "real": {
+          "T_out": 0.038184,
+          "CO2_emissions": 0.615174
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "optimize_001",
+      "ok": true,
+      "expected": {
+        "policy_T_serv": 73.55013,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.603968,
+        "policy_T_out_pred": 72.791527,
+        "current_CO2_pred": 18.143688,
+        "current_T_out_pred": 78.388786,
+        "recommended_T_serv": 73.410186,
+        "recommended_Delta_P": 0.605209,
+        "recommended_Regeneration_perc": 93.39825,
+        "recommended_CO2_pred": 15.5859,
+        "recommended_T_out_pred": 72.659409
+      },
+      "obtained": {
+        "policy_T_serv": 73.5501,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.604,
+        "policy_T_out_pred": 72.7915,
+        "current_CO2_pred": 18.1437,
+        "current_T_out_pred": 78.3888,
+        "recommended_T_serv": 73.4102,
+        "recommended_Delta_P": 0.6052,
+        "recommended_Regeneration_perc": 93.3983,
+        "recommended_CO2_pred": 15.5859,
+        "recommended_T_out_pred": 72.6594
+      },
+      "diff": {
+        "policy_T_serv": 2.9999999995311555e-05,
+        "policy_Delta_P": 0.0,
+        "policy_Regeneration_perc": 0.0,
+        "policy_CO2_pred": 3.1999999999143824e-05,
+        "policy_T_out_pred": 2.7000000002885827e-05,
+        "current_CO2_pred": 1.1999999998124622e-05,
+        "current_T_out_pred": 1.4000000007285962e-05,
+        "recommended_T_serv": 1.4000000007285962e-05,
+        "recommended_Delta_P": 9.000000000036756e-06,
+        "recommended_Regeneration_perc": 5.000000000165983e-05,
+        "recommended_CO2_pred": 0.0,
+        "recommended_T_out_pred": 8.999999991488039e-06
+      },
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "id": "optimize_002",
+      "ok": true,
+      "expected": {
+        "policy_T_serv": 73.55013,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.691304,
+        "policy_T_out_pred": 72.776001,
+        "current_CO2_pred": 18.510902,
+        "current_T_out_pred": 76.660973,
+        "recommended_T_serv": 73.432359,
+        "recommended_Delta_P": 0.765963,
+        "recommended_Regeneration_perc": 93.4,
+        "recommended_CO2_pred": 15.757544,
+        "recommended_T_out_pred": 72.72229
+      },
+      "obtained": {
+        "policy_T_serv": 73.5501,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.6913,
+        "policy_T_out_pred": 72.776,
+        "current_CO2_pred": 18.5109,
+        "current_T_out_pred": 76.661,
+        "recommended_T_serv": 73.4324,
+        "recommended_Delta_P": 0.766,
+        "recommended_Regeneration_perc": 93.4,
+        "recommended_CO2_pred": 15.7575,
+        "recommended_T_out_pred": 72.7223
+      },
+      "diff": {
+        "policy_T_serv": 2.9999999995311555e-05,
+        "policy_Delta_P": 0.0,
+        "policy_Regeneration_perc": 0.0,
+        "policy_CO2_pred": 4.000000000559112e-06,
+        "policy_T_out_pred": 9.999999974752427e-07,
+        "current_CO2_pred": 2.0000000020559128e-06,
+        "current_T_out_pred": 2.7000000002885827e-05,
+        "recommended_T_serv": 4.0999999995960934e-05,
+        "recommended_Delta_P": 3.700000000006476e-05,
+        "recommended_Regeneration_perc": 0.0,
+        "recommended_CO2_pred": 4.39999999990448e-05,
+        "recommended_T_out_pred": 1.0000000003174137e-05
+      },
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "id": "optimize_003",
+      "ok": true,
+      "expected": {
+        "policy_T_serv": 73.55013,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.561646,
+        "policy_T_out_pred": 72.667969,
+        "current_CO2_pred": 21.176714,
+        "current_T_out_pred": 78.906128,
+        "recommended_T_serv": 77.426759,
+        "recommended_Delta_P": 0.808163,
+        "recommended_Regeneration_perc": 93.34158,
+        "recommended_CO2_pred": 16.260206,
+        "recommended_T_out_pred": 76.590958
+      },
+      "obtained": {
+        "policy_T_serv": 73.5501,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.5616,
+        "policy_T_out_pred": 72.668,
+        "current_CO2_pred": 21.1767,
+        "current_T_out_pred": 78.9061,
+        "recommended_T_serv": 77.4268,
+        "recommended_Delta_P": 0.8082,
+        "recommended_Regeneration_perc": 93.3416,
+        "recommended_CO2_pred": 16.2602,
+        "recommended_T_out_pred": 76.591
+      },
+      "diff": {
+        "policy_T_serv": 2.9999999995311555e-05,
+        "policy_Delta_P": 0.0,
+        "policy_Regeneration_perc": 0.0,
+        "policy_CO2_pred": 4.599999999932436e-05,
+        "policy_T_out_pred": 3.100000000699765e-05,
+        "current_CO2_pred": 1.4000000000180535e-05,
+        "current_T_out_pred": 2.800000000036107e-05,
+        "recommended_T_serv": 4.0999999995960934e-05,
+        "recommended_Delta_P": 3.700000000006476e-05,
+        "recommended_Regeneration_perc": 2.0000000006348273e-05,
+        "recommended_CO2_pred": 5.999999999062311e-06,
+        "recommended_T_out_pred": 4.199999999343618e-05
+      },
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "id": "optimize_004",
+      "ok": true,
+      "expected": {
+        "policy_T_serv": 73.55013,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.406671,
+        "policy_T_out_pred": 72.647728,
+        "current_CO2_pred": 20.334961,
+        "current_T_out_pred": 77.37384,
+        "recommended_T_serv": 73.521238,
+        "recommended_Delta_P": 1.032503,
+        "recommended_Regeneration_perc": 93.397171,
+        "recommended_CO2_pred": 15.711964,
+        "recommended_T_out_pred": 72.704651
+      },
+      "obtained": {
+        "policy_T_serv": 73.5501,
+        "policy_Delta_P": 0.6,
+        "policy_Regeneration_perc": 93.4,
+        "policy_CO2_pred": 15.4067,
+        "policy_T_out_pred": 72.6477,
+        "current_CO2_pred": 20.335,
+        "current_T_out_pred": 77.3738,
+        "recommended_T_serv": 73.5212,
+        "recommended_Delta_P": 1.0325,
+        "recommended_Regeneration_perc": 93.3972,
+        "recommended_CO2_pred": 15.712,
+        "recommended_T_out_pred": 72.7047
+      },
+      "diff": {
+        "policy_T_serv": 2.9999999995311555e-05,
+        "policy_Delta_P": 0.0,
+        "policy_Regeneration_perc": 0.0,
+        "policy_CO2_pred": 2.9000000001389026e-05,
+        "policy_T_out_pred": 2.800000000036107e-05,
+        "current_CO2_pred": 3.900000000101045e-05,
+        "current_T_out_pred": 3.999999999848569e-05,
+        "recommended_T_serv": 3.8000000003535206e-05,
+        "recommended_Delta_P": 2.9999999999752447e-06,
+        "recommended_Regeneration_perc": 2.8999999997836312e-05,
+        "recommended_CO2_pred": 3.5999999999702936e-05,
+        "recommended_T_out_pred": 4.9000000004184585e-05
+      },
+      "tolerance": 0.001,
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator MinMaxScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator MinMaxScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ]
+}

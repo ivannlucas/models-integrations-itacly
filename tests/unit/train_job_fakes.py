@@ -8,8 +8,12 @@ import time
 from dataclasses import asdict, replace
 
 import numpy as np
-import pandas as pd
 from pydantic import BaseModel
+
+try:
+    import pandas as pd
+except ModuleNotFoundError:  # a model image without pandas (ml6, ml10…): its errors cannot occur
+    pd = None  # pylint: disable=invalid-name
 
 from app.domain.ports.train_executor_port import TrainExecutorPort
 from app.domain.services.exceptions import (
@@ -136,13 +140,14 @@ TRAIN_ERRORS = {
     "archive": (ArchiveLimitExceededError("zip demasiado grande"), 413),
     "missing": (FileNotFoundError("no existe"), 400),
     "value": (ValueError("columna x vacía"), 400),
-    "parser": (pd.errors.ParserError("Error tokenizing data"), 400),
-    "empty": (pd.errors.EmptyDataError("No columns to parse from file"), 400),
     "decode": (UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte"), 400),
     "persist": (ModelPersistenceError("MLflow caído"), 502),
     "reload": (BaseReloadError("v3 no carga"), 500),
     "boom": (RuntimeError("bug"), 500),
 }
+if pd is not None:  # pandas read errors are ValueErrors: 400 like "value"
+    TRAIN_ERRORS["parser"] = (pd.errors.ParserError("Error tokenizing data"), 400)
+    TRAIN_ERRORS["empty"] = (pd.errors.EmptyDataError("No columns to parse from file"), 400)
 
 
 class RaisingTrainPlugin(EchoTrainPlugin):

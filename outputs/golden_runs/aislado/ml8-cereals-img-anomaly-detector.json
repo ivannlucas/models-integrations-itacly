@@ -1,0 +1,35 @@
+{
+  "model_id": "ml8-cereals-img-anomaly-detector",
+  "use_case": "a08",
+  "sources": [
+    "inbox/a08/manifest.yaml",
+    "outputs/a08/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml8_cereals_img_anomaly_detector/bin/python",
+    "libraries": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.6.0",
+      "torch": "2.5.1",
+      "torchvision": "0.20.1",
+      "Pillow": "12.2.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.43,
+  "seconds_total": 3.5,
+  "cases_total": 0,
+  "cases_ok": 0,
+  "cases": [],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

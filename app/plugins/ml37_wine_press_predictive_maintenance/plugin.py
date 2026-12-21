@@ -177,9 +177,9 @@ class Ml37WinePressPredictiveMaintenancePlugin(PluginRuntimeMixin, ModelPluginPo
         """
         tracker = require_train_tracker(mlflow_run_id)
         self._require_loaded()
-        # Passed straight from the reader, never bound to a local name here: the training frees
-        # the table once its tensors exist (≈0.4 GiB with the full 2205-cycle dataset).
-        result = training.train_lstm_multitask(_read_training_table(data_path))
+        # The training reads the table itself, so it holds the only reference and frees it once
+        # its tensors exist (≈0.4 GiB with the full 2205-cycle dataset).
+        result = training.train_lstm_multitask(lambda: _read_training_table(data_path))
 
         def _write(model_dir: str) -> None:
             result.model.save(os.path.join(model_dir, MODEL_FILENAME))

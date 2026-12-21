@@ -1,0 +1,21 @@
+# Libraries of ml22_dairy_raw_milk_price_forecast (use case a22), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.13: inbox/a22: README y memoria v7.0, Python 3.13.0 (requirements-v15.txt).
+-r ../../../requirements/base.in
+
+tensorflow==2.21.0                       # [equipo] inbox/a22/codigo/requirements-v15.txt
+keras==3.15.1                            # [equipo] inbox/a22/codigo/requirements-v15.txt
+numpy==2.5.3                             # [equipo] inbox/a22/codigo/requirements-v15.txt
+pandas==3.0.6                            # [equipo] inbox/a22/codigo/requirements-v15.txt
+scikit-learn==1.9.1                      # [equipo] inbox/a22/codigo/requirements-v15.txt (= .joblib)
+xgboost==3.4.1                           # [equipo] inbox/a22/codigo/requirements-v15.txt
+lightgbm==4.7.0                          # [equipo] inbox/a22/codigo/requirements-v15.txt
+catboost==1.2.10                         # [equipo] inbox/a22/codigo/requirements-v15.txt
+joblib==1.6.0                            # [equipo] inbox/a22/codigo/requirements-v15.txt
+pyyaml==6.0.3                            # [equipo] inbox/a22/codigo/requirements-v15.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): scipy, statsmodels, matplotlib, openpyxl (no usados por el plugin).

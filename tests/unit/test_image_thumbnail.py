@@ -3,9 +3,13 @@ import base64
 import io
 
 import numpy as np
-from PIL import Image
+import pytest
 
-from app.domain.services.image_thumbnail import encode_thumbnail, encode_thumbnail_bgr
+# Shared service used by the image models: tested in their envs (tests/plugin_env.py).
+Image = pytest.importorskip("PIL.Image")
+
+# pylint: disable-next=wrong-import-position  # needs PIL, checked just above
+from app.domain.services.image_thumbnail import encode_thumbnail, encode_thumbnail_bgr  # noqa: E402
 
 
 def _decode(b64: str) -> Image.Image:

@@ -22,9 +22,5 @@ BASE_FREE_SO2_P1 = 6.0
 BASE_FREE_SO2_P99 = 81.0
 
 BOUND_RF_MODEL_FILENAME = "bound_rf.pkl"
-BOUND_XGB_MODEL_FILENAME = "bound_xgb.pkl"
 QUALITY_RF_MODEL_FILENAME = "quality_rf.pkl"
-QUALITY_XGB_MODEL_FILENAME = "quality_xgb.pkl"
 METADATA_FILENAME = "metadata.json"
-BOUND_XGB_JSON_FILENAME = "bound_xgb.json"
-QUALITY_XGB_JSON_FILENAME = "quality_xgb.json"

@@ -1,0 +1,269 @@
+{
+  "model_id": "ml17-meat-market-price-analysis",
+  "use_case": "a17",
+  "sources": [
+    "inbox/a17/manifest.yaml",
+    "outputs/a17/datos_prueba",
+    "outputs/a17/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml17_meat_market_price_analysis/bin/python",
+    "libraries": {
+      "numpy": "1.26.4",
+      "pandas": "3.0.2",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.78,
+  "seconds_total": 2.0,
+  "cases_total": 18,
+  "cases_ok": 16,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "y_pred": 247.403
+      },
+      "obtained": {
+        "y_pred": 251.3830915559519
+      },
+      "diff": 3.9800915559519012,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "y_pred": 243.1503
+      },
+      "obtained": {
+        "y_pred": 245.2388947805013
+      },
+      "diff": 2.0885947805013245,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "y_pred": 216.1513
+      },
+      "obtained": {
+        "y_pred": 223.3220680337764
+      },
+      "diff": 7.1707680337763975,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "y_pred": 201.9853
+      },
+      "obtained": {
+        "y_pred": 208.31762484394554
+      },
+      "diff": 6.332324843945543,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "y_pred": 199.3013
+      },
+      "obtained": {
+        "y_pred": 200.55009226970066
+      },
+      "diff": 1.2487922697006582,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": false,
+      "expected": {
+        "y_pred": 217.5032
+      },
+      "obtained": {
+        "y_pred": 207.9528508323998
+      },
+      "diff": 9.550349167600189,
+      "tolerance": 8.921,
+      "note": "documented model error (verification_report)"
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "y_pred": 219.0539
+      },
+      "obtained": {
+        "y_pred": 225.21966882402532
+      },
+      "diff": 6.165768824025321,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "y_pred": 220.7743
+      },
+      "obtained": {
+        "y_pred": 223.22431157520936
+      },
+      "diff": 2.450011575209345,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "y_pred": 222.3274
+      },
+      "obtained": {
+        "y_pred": 219.03724570924481
+      },
+      "diff": 3.290154290755197,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "y_pred": 201.8261
+      },
+      "obtained": {
+        "y_pred": 204.84548740539907
+      },
+      "diff": 3.0193874053990726,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "y_pred": 198.2364
+      },
+      "obtained": {
+        "y_pred": 192.17720820786283
+      },
+      "diff": 6.05919179213717,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "y_pred": 193.3597
+      },
+      "obtained": {
+        "y_pred": 197.4827678275782
+      },
+      "diff": 4.123067827578183,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "y_pred": 204.8623
+      },
+      "obtained": {
+        "y_pred": 201.78386417909567
+      },
+      "diff": 3.078435820904332,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "y_pred": 217.8161
+      },
+      "obtained": {
+        "y_pred": 222.5526451965799
+      },
+      "diff": 4.736545196579897,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "y_pred": 220.4077
+      },
+      "obtained": {
+        "y_pred": 220.25077010140896
+      },
+      "diff": 0.156929898591045,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "y_pred": 211.1016
+      },
+      "obtained": {
+        "y_pred": 215.92802871137445
+      },
+      "diff": 4.8264287113744615,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "y_pred": 182.6052
+      },
+      "obtained": {
+        "y_pred": 188.61644700185585
+      },
+      "diff": 6.01124700185585,
+      "tolerance": 8.921,
+      "note": ""
+    },
+    {
+      "id": "caso_018",
+      "ok": false,
+      "expected": {
+        "y_pred": 140.2247
+      },
+      "obtained": {
+        "y_pred": 166.8262937741953
+      },
+      "diff": 26.601593774195294,
+      "tolerance": 8.921,
+      "note": "documented model error (verification_report)"
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

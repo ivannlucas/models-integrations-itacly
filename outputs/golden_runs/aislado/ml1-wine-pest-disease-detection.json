@@ -1,0 +1,441 @@
+{
+  "model_id": "ml1-wine-pest-disease-detection",
+  "use_case": "a01",
+  "sources": [
+    "inbox/a01/manifest.yaml",
+    "outputs/a01/datos_prueba/expected_golden.csv",
+    "outputs/a01/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml1_wine_pest_disease_detection/bin/python",
+    "libraries": {
+      "numpy": "1.26.4",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.6.0",
+      "keras": "3.15.1",
+      "torch": "2.5.1",
+      "torchvision": "0.20.1",
+      "ultralytics": "8.4.7",
+      "opencv-python": "4.11.0.86",
+      "Pillow": "12.3.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "torch"
+  },
+  "load_error": null,
+  "load_seconds": 7.58,
+  "seconds_total": 23.3,
+  "cases_total": 20,
+  "cases_ok": 17,
+  "cases": [
+    {
+      "id": "caso_01",
+      "ok": true,
+      "expected": {
+        "clase": "ALTICA",
+        "riesgo": 0.071
+      },
+      "obtained": {
+        "clase": "ALTICA",
+        "riesgo": 0.3263,
+        "confianza_pct": 69.41,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.25529999999999997,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_02",
+      "ok": true,
+      "expected": {
+        "clase": "BLACK_ROT",
+        "riesgo": 0.077
+      },
+      "obtained": {
+        "clase": "BLACK_ROT",
+        "riesgo": 0.3423,
+        "confianza_pct": 48.41,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2653,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_03",
+      "ok": true,
+      "expected": {
+        "clase": "BOTRYTIS",
+        "riesgo": 0.016
+      },
+      "obtained": {
+        "clase": "BOTRYTIS",
+        "riesgo": 0.3184,
+        "confianza_pct": 39.97,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.3024,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_04",
+      "ok": true,
+      "expected": {
+        "clase": "EMPOASCA",
+        "riesgo": 0.456
+      },
+      "obtained": {
+        "clase": "EMPOASCA",
+        "riesgo": 0.2237,
+        "confianza_pct": 39.92,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2323,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_05",
+      "ok": true,
+      "expected": {
+        "clase": "ERINOSIS",
+        "riesgo": 0.604
+      },
+      "obtained": {
+        "clase": "ERINOSIS",
+        "riesgo": 0.3233,
+        "confianza_pct": 66.75,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2807,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_06",
+      "ok": true,
+      "expected": {
+        "clase": "ESCA_HOJA",
+        "riesgo": 0.373
+      },
+      "obtained": {
+        "clase": "ESCA_HOJA",
+        "riesgo": 0.0621,
+        "confianza_pct": 87.52,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.3109,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_07",
+      "ok": true,
+      "expected": {
+        "clase": "ESCA_RACIMO",
+        "riesgo": 0.354
+      },
+      "obtained": {
+        "clase": "ESCA_RACIMO",
+        "riesgo": 0.3408,
+        "confianza_pct": 39.09,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.01319999999999999,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_08",
+      "ok": true,
+      "expected": {
+        "clase": "HEALTHY_HOJA",
+        "riesgo": 0.233
+      },
+      "obtained": {
+        "clase": "HEALTHY_HOJA",
+        "riesgo": 0.2113,
+        "confianza_pct": 76.7,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.021700000000000025,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_09",
+      "ok": true,
+      "expected": {
+        "clase": "HEALTHY_RACIMO",
+        "riesgo": 0.18
+      },
+      "obtained": {
+        "clase": "HEALTHY_RACIMO",
+        "riesgo": 0.2785,
+        "confianza_pct": 65.47,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.09850000000000003,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_10",
+      "ok": true,
+      "expected": {
+        "clase": "ISARIOPSIS",
+        "riesgo": 0.029
+      },
+      "obtained": {
+        "clase": "ISARIOPSIS",
+        "riesgo": 0.3099,
+        "confianza_pct": 53.06,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2809,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_11",
+      "ok": false,
+      "expected": {
+        "clase": "LOBESIA",
+        "riesgo": 0.227
+      },
+      "obtained": {
+        "clase": "LOBESIA",
+        "riesgo": 0.7934,
+        "confianza_pct": 39.54,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.5664,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": "documented model error (risk, verification_report)"
+    },
+    {
+      "id": "caso_12",
+      "ok": true,
+      "expected": {
+        "clase": "MILDIU",
+        "riesgo": 0.133
+      },
+      "obtained": {
+        "clase": "MILDIU",
+        "riesgo": 0.2812,
+        "confianza_pct": 67.34,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.1482,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_13",
+      "ok": false,
+      "expected": {
+        "clase": "OIDIO",
+        "riesgo": 0.041
+      },
+      "obtained": {
+        "clase": "HEALTHY_HOJA",
+        "riesgo": 0.229,
+        "confianza_pct": 41.57,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.188,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": "documented model error (class, verification_report)"
+    },
+    {
+      "id": "caso_14",
+      "ok": true,
+      "expected": {
+        "clase": "OIDIO_RACIMO",
+        "riesgo": 0.059
+      },
+      "obtained": {
+        "clase": "OIDIO_RACIMO",
+        "riesgo": 0.2085,
+        "confianza_pct": 39.6,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.1495,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_15",
+      "ok": true,
+      "expected": {
+        "clase": "RED_MITE",
+        "riesgo": 0.524
+      },
+      "obtained": {
+        "clase": "RED_MITE",
+        "riesgo": 0.3282,
+        "confianza_pct": 36.74,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.19580000000000003,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_16",
+      "ok": true,
+      "expected": {
+        "clase": "MILDIU",
+        "riesgo": 0.053
+      },
+      "obtained": {
+        "clase": "MILDIU",
+        "riesgo": 0.1373,
+        "confianza_pct": 67.02,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.08430000000000001,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_17",
+      "ok": false,
+      "expected": {
+        "clase": "OIDIO",
+        "riesgo": 0.049
+      },
+      "obtained": {
+        "clase": "OIDIO_RACIMO",
+        "riesgo": 0.2773,
+        "confianza_pct": 31.13,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2283,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": "documented model error (class, verification_report)"
+    },
+    {
+      "id": "caso_18",
+      "ok": true,
+      "expected": {
+        "clase": "BLACK_ROT",
+        "riesgo": 0.099
+      },
+      "obtained": {
+        "clase": "BLACK_ROT",
+        "riesgo": 0.3399,
+        "confianza_pct": 38.19,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.24089999999999998,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_19",
+      "ok": true,
+      "expected": {
+        "clase": "BOTRYTIS",
+        "riesgo": 0.013
+      },
+      "obtained": {
+        "clase": "BOTRYTIS",
+        "riesgo": 0.2399,
+        "confianza_pct": 56.68,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.2269,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_20",
+      "ok": true,
+      "expected": {
+        "clase": "ESCA_HOJA",
+        "riesgo": 0.246
+      },
+      "obtained": {
+        "clase": "ESCA_HOJA",
+        "riesgo": 0.1318,
+        "confianza_pct": 75.57,
+        "metodo": "HIBRIDO_ENSAMBLE"
+      },
+      "diff": 0.1142,
+      "tolerance": {
+        "clase": "exact",
+        "riesgo": 0.378
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

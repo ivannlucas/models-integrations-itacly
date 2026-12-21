@@ -16,15 +16,17 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
-import joblib
 import numpy as np
-import pandas as pd
 import pytest
 from pydantic import TypeAdapter
 
 from app.infrastructure.artifact_store import ArtifactStore
 from app.infrastructure.http.dependencies.container import ModelContainer
 from app.registry import REGISTRY
+
+# Every test here is one model's (test_mlNN_*) and runs in its env, which has pandas and joblib.
+pd = pytest.importorskip("pandas")
+joblib = pytest.importorskip("joblib")
 
 REPO_ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
 
@@ -43,7 +45,9 @@ class _RecordingStore(ArtifactStore):
 
 
 def _entry(plugin_cls):
-    return next(e for e in REGISTRY if e.plugin_class is plugin_cls)
+    # By path, not plugin_class: reading it imports the plugin, and only this model's imports here.
+    return next(e for e in REGISTRY
+                if e.plugin_path == f"{plugin_cls.__module__}:{plugin_cls.__name__}")
 
 
 def _start_on_v0(  # pylint: disable=too-many-arguments,too-many-positional-arguments

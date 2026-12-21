@@ -7,7 +7,8 @@ ignore-paths=^inbox/.*$,
              ^outputs/.*$,
              ^artifacts/.*$,
              ^runs/.*$,
-             ^\.venv/.*$
+             ^\.venv/.*$,
+             ^\.venvs/.*$
 # OpenCV es una extensión C: sin esto pylint no ve cv2.resize, cv2.imread...
 extension-pkg-allow-list=cv2
 jobs=0

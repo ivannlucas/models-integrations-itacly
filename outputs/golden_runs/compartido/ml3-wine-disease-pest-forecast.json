@@ -1,0 +1,604 @@
+{
+  "model_id": "ml3-wine-disease-pest-forecast",
+  "use_case": "a03",
+  "sources": [
+    "inbox/a03/manifest.yaml",
+    "outputs/a03/datos_prueba/expected_golden.csv",
+    "outputs/a03/datos_prueba/predict_batch_golden.parquet",
+    "outputs/a03/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "tensorflow"
+  },
+  "load_error": null,
+  "load_seconds": 4.19,
+  "seconds_total": 9.9,
+  "cases_total": 20,
+  "cases_ok": 12,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.960752,
+        "grado_severidad": 0.758976
+      },
+      "obtained": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.960619,
+        "grado_severidad": 0.759614
+      },
+      "diff": {
+        "confianza_clasificacion": 0.00013300000000004975,
+        "grado_severidad": 0.0006380000000000274
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.757278,
+        "grado_severidad": 0.720613
+      },
+      "obtained": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.822081,
+        "grado_severidad": 0.727804
+      },
+      "diff": {
+        "confianza_clasificacion": 0.06480299999999994,
+        "grado_severidad": 0.0071910000000000585
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.33255,
+        "grado_severidad": 0.301255
+      },
+      "obtained": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.334306,
+        "grado_severidad": 0.290241
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0017559999999999798,
+        "grado_severidad": 0.011013999999999968
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.568258,
+        "grado_severidad": 0.780486
+      },
+      "obtained": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.568257,
+        "grado_severidad": 0.780486
+      },
+      "diff": {
+        "confianza_clasificacion": 1.0000000000287557e-06,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.422017,
+        "grado_severidad": 0.091516
+      },
+      "obtained": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.426884,
+        "grado_severidad": 0.091108
+      },
+      "diff": {
+        "confianza_clasificacion": 0.00486700000000001,
+        "grado_severidad": 0.0004080000000000056
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "ESCA",
+        "confianza_clasificacion": 0.400751,
+        "grado_severidad": 0.494715
+      },
+      "obtained": {
+        "diagnostico_ia": "ESCA",
+        "confianza_clasificacion": 0.400751,
+        "grado_severidad": 0.494715
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.997361,
+        "grado_severidad": 0.049236
+      },
+      "obtained": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.997302,
+        "grado_severidad": 0.049427
+      },
+      "diff": {
+        "confianza_clasificacion": 5.900000000003125e-05,
+        "grado_severidad": 0.00019099999999999673
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.782021,
+        "grado_severidad": 0.807961
+      },
+      "obtained": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.776612,
+        "grado_severidad": 0.807428
+      },
+      "diff": {
+        "confianza_clasificacion": 0.005408999999999997,
+        "grado_severidad": 0.0005330000000000057
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.756275,
+        "grado_severidad": 0.629311
+      },
+      "obtained": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.827772,
+        "grado_severidad": 0.62885
+      },
+      "diff": {
+        "confianza_clasificacion": 0.07149699999999992,
+        "grado_severidad": 0.0004609999999999337
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.604654,
+        "grado_severidad": 0.814065
+      },
+      "obtained": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.604654,
+        "grado_severidad": 0.814065
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "EMPOASCA",
+        "confianza_clasificacion": 0.710688,
+        "grado_severidad": 0.573809
+      },
+      "obtained": {
+        "diagnostico_ia": "EMPOASCA",
+        "confianza_clasificacion": 0.716474,
+        "grado_severidad": 0.572911
+      },
+      "diff": {
+        "confianza_clasificacion": 0.005786000000000069,
+        "grado_severidad": 0.0008980000000000654
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.936209,
+        "grado_severidad": 0.766861
+      },
+      "obtained": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.936209,
+        "grado_severidad": 0.766861
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.477046,
+        "grado_severidad": 0.59883
+      },
+      "obtained": {
+        "diagnostico_ia": "BLACK_ROT",
+        "confianza_clasificacion": 0.49607,
+        "grado_severidad": 0.571533
+      },
+      "diff": {
+        "confianza_clasificacion": 0.019023999999999985,
+        "grado_severidad": 0.027297000000000016
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "BOTRYTIS",
+        "confianza_clasificacion": 0.798503,
+        "grado_severidad": 0.409982
+      },
+      "obtained": {
+        "diagnostico_ia": "BOTRYTIS",
+        "confianza_clasificacion": 0.73181,
+        "grado_severidad": 0.397074
+      },
+      "diff": {
+        "confianza_clasificacion": 0.066693,
+        "grado_severidad": 0.01290800000000003
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.351673,
+        "grado_severidad": 0.813663
+      },
+      "obtained": {
+        "diagnostico_ia": "ALTICA",
+        "confianza_clasificacion": 0.351674,
+        "grado_severidad": 0.813663
+      },
+      "diff": {
+        "confianza_clasificacion": 9.999999999732445e-07,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.302824,
+        "grado_severidad": 0.137262
+      },
+      "obtained": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.302824,
+        "grado_severidad": 0.137262
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0,
+        "grado_severidad": 0.0
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.322408,
+        "grado_severidad": 0.525987
+      },
+      "obtained": {
+        "diagnostico_ia": "MILDIU",
+        "confianza_clasificacion": 0.323472,
+        "grado_severidad": 0.528179
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0010640000000000094,
+        "grado_severidad": 0.0021919999999999717
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.925176,
+        "grado_severidad": 0.15889
+      },
+      "obtained": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.923844,
+        "grado_severidad": 0.157626
+      },
+      "diff": {
+        "confianza_clasificacion": 0.0013319999999999999,
+        "grado_severidad": 0.0012640000000000151
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_019",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.561803,
+        "grado_severidad": 0.825139
+      },
+      "obtained": {
+        "diagnostico_ia": "OIDIO",
+        "confianza_clasificacion": 0.576417,
+        "grado_severidad": 0.82579
+      },
+      "diff": {
+        "confianza_clasificacion": 0.014613999999999905,
+        "grado_severidad": 0.0006510000000000682
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_020",
+      "ok": false,
+      "expected": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.321775,
+        "grado_severidad": 0.137297
+      },
+      "obtained": {
+        "diagnostico_ia": "HEALTHY",
+        "confianza_clasificacion": 0.331012,
+        "grado_severidad": 0.135868
+      },
+      "diff": {
+        "confianza_clasificacion": 0.009236999999999995,
+        "grado_severidad": 0.0014290000000000136
+      },
+      "tolerance": {
+        "diagnostico_ia": "exact",
+        "float_rtol": 0.01
+      },
+      "note": ""
+    }
+  ],
+  "notes": [
+    "keras backend used: tensorflow"
+  ],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LabelEncoder from version 1.7.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LabelEncoder from version 1.7.2 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "WARNING: All log messages before absl::InitializeLog() is called are written to STDERR",
+      "count": 2
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797606014.211397  433931 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797606014.261618  433931 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797606015.749018  433931 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "E0000 00:00:1797606016.541378  433931 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected",
+      "count": 1
+    }
+  ]
+}

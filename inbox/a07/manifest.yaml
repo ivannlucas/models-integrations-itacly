@@ -176,6 +176,16 @@ metrics_reported:
 # contra el servidor HTTP real (ver outputs/a07/verification_report.md, Ciclo 2): los 23
 # casos reproducen exactamente la misma salida vía API que en proceso.
 # ---------------------------------------------------------------------------
+# REGENERADOS 2026-12-21 con el entorno del equipo: los `expected` de arriba se calcularon en el
+# ciclo 2 con el ultralytics de la plataforma (8.4.x reciente), que da confianzas ~0,1 más bajas y
+# pierde cajas cerca del umbral frente a la versión con la que el equipo entrenó y evaluó (8.4.6;
+# Python 3.10.11, torch 2.5.1: salida de model.val en notebooks/evaluation.ipynb). Ahora `expected`
+# es la salida de su propio predictor (src/predict/predictor.py: load_model + model.predict con
+# eval.conf=0.28 e imgsz=512) en ese entorno, sobre las mismas 23 imágenes, decodificada con el orden
+# real de valid_classes y agregada con la regla del plugin
+# (outputs/a07/datos_prueba/regenerar_expected_equipo.py -> expected_equipo.json, que guarda también
+# las detecciones y los expected anteriores). caso_021 cambia de especie dominante (tc -> sz: ahora
+# 2 cajas sz frente a 1 tc). Imágenes, ground truth y tolerancias no cambian.
 golden_cases:
   tolerance:
     prediction_species: exact            # especie dominante (ganadora por conteo) debe coincidir exactamente
@@ -185,98 +195,98 @@ golden_cases:
     - id: caso_001
       input: {image: "data/splits/images/test/10478.jpg"}
       ground_truth_species: cf
-      expected: {prediction: cf, confidence: 0.6837, total_detections: 1, species_counts: {cf: 1}}
+      expected: {prediction: cf, confidence: 0.7764, total_detections: 1, species_counts: {cf: 1}}
       source: dataset_real_test_split
     - id: caso_002
       input: {image: "data/splits/images/test/12793.jpg"}
       ground_truth_species: cf
-      expected: {prediction: cf, confidence: 0.626, total_detections: 1, species_counts: {cf: 1}}
+      expected: {prediction: cf, confidence: 0.7088, total_detections: 1, species_counts: {cf: 1}}
       source: dataset_real_test_split
     - id: caso_003
       input: {image: "data/splits/images/test/17671.jpg"}
       ground_truth_species: cf
-      expected: {prediction: cf, confidence: 0.4423, total_detections: 1, species_counts: {cf: 1}}
+      expected: {prediction: cf, confidence: 0.5431, total_detections: 2, species_counts: {cf: 2}}
       source: dataset_real_test_split
     - id: caso_004
       input: {image: "data/splits/images/test/1992.jpg"}
       ground_truth_species: cf
-      expected: {prediction: cf, confidence: 0.4836, total_detections: 2, species_counts: {cf: 1, rd: 1}}
+      expected: {prediction: cf, confidence: 0.609, total_detections: 2, species_counts: {cf: 1, rd: 1}}
       source: dataset_real_test_split
-      note: "Ground truth de la imagen es solo 'cf' (único class_id en el .txt), pero el detector añade 1 caja 'rd' de baja confianza (0.3291) — falso positivo real del detector, no un bug de wiring (ver mAP real 0.871 en verification_report.md)."
+      note: "Ground truth de la imagen es solo 'cf' (único class_id en el .txt), pero el detector añade 1 caja 'rd' de baja confianza (0.353) — falso positivo real del detector, no un bug de wiring (ver mAP real 0.871 en verification_report.md)."
     - id: caso_005
       input: {image: "data/splits/images/test/11897.jpg"}
       ground_truth_species: sz
-      expected: {prediction: sz, confidence: 0.7134, total_detections: 1, species_counts: {sz: 1}}
+      expected: {prediction: sz, confidence: 0.8346, total_detections: 1, species_counts: {sz: 1}}
       source: dataset_real_test_split
     - id: caso_006
       input: {image: "data/splits/images/test/12517.jpg"}
       ground_truth_species: sz
-      expected: {prediction: sz, confidence: 0.74, total_detections: 1, species_counts: {sz: 1}}
+      expected: {prediction: sz, confidence: 0.817, total_detections: 2, species_counts: {sz: 2}}
       source: dataset_real_test_split
     - id: caso_007
       input: {image: "data/splits/images/test/13944.jpg"}
       ground_truth_species: sz
-      expected: {prediction: sz, confidence: 0.7341, total_detections: 1, species_counts: {sz: 1}}
+      expected: {prediction: sz, confidence: 0.839, total_detections: 1, species_counts: {sz: 1}}
       source: dataset_real_test_split
     - id: caso_008
       input: {image: "data/splits/images/test/6455.jpg"}
       ground_truth_species: sz
-      expected: {prediction: sz, confidence: 0.748, total_detections: 1, species_counts: {sz: 1}}
+      expected: {prediction: sz, confidence: 0.8596, total_detections: 1, species_counts: {sz: 1}}
       source: dataset_real_test_split
     - id: caso_009
       input: {image: "data/splits/images/test/11110.jpg"}
       ground_truth_species: rd
-      expected: {prediction: rd, confidence: 0.5671, total_detections: 2, species_counts: {rd: 2}}
+      expected: {prediction: rd, confidence: 0.6606, total_detections: 2, species_counts: {rd: 2}}
       source: dataset_real_test_split
     - id: caso_010
       input: {image: "data/splits/images/test/12705.jpg"}
       ground_truth_species: rd
-      expected: {prediction: rd, confidence: 0.6638, total_detections: 1, species_counts: {rd: 1}}
+      expected: {prediction: rd, confidence: 0.7817, total_detections: 1, species_counts: {rd: 1}}
       source: dataset_real_test_split
     - id: caso_011
       input: {image: "data/splits/images/test/634.jpg"}
       ground_truth_species: rd
-      expected: {prediction: rd, confidence: 0.6561, total_detections: 1, species_counts: {rd: 1}}
+      expected: {prediction: rd, confidence: 0.7687, total_detections: 1, species_counts: {rd: 1}}
       source: dataset_real_test_split
     - id: caso_012
       input: {image: "data/splits/images/test/9408.jpg"}
       ground_truth_species: rd
-      expected: {prediction: rd, confidence: 0.4917, total_detections: 2, species_counts: {rd: 2}}
+      expected: {prediction: rd, confidence: 0.567, total_detections: 2, species_counts: {rd: 2}}
       source: dataset_real_test_split
     - id: caso_013
       input: {image: "data/splits/images/test/1084.jpg"}
       ground_truth_species: tc
-      expected: {prediction: tc, confidence: 0.6825, total_detections: 1, species_counts: {tc: 1}}
+      expected: {prediction: tc, confidence: 0.7894, total_detections: 1, species_counts: {tc: 1}}
       source: dataset_real_test_split
     - id: caso_014
       input: {image: "data/splits/images/test/12389.jpg"}
       ground_truth_species: tc
-      expected: {prediction: tc, confidence: 0.7233, total_detections: 4, species_counts: {tc: 4}}
+      expected: {prediction: tc, confidence: 0.8233, total_detections: 8, species_counts: {tc: 8}}
       source: dataset_real_test_split
     - id: caso_015
       input: {image: "data/splits/images/test/15174.jpg"}
       ground_truth_species: tc
-      expected: {prediction: tc, confidence: 0.7074, total_detections: 1, species_counts: {tc: 1}}
+      expected: {prediction: tc, confidence: 0.8125, total_detections: 1, species_counts: {tc: 1}}
       source: dataset_real_test_split
     - id: caso_016
       input: {image: "data/splits/images/test/15454.jpg"}
       ground_truth_species: tc
-      expected: {prediction: tc, confidence: 0.7499, total_detections: 1, species_counts: {tc: 1}}
+      expected: {prediction: tc, confidence: 0.8721, total_detections: 1, species_counts: {tc: 1}}
       source: dataset_real_test_split
     - id: caso_017
       input: {image: "data/splits/images/test/10890.jpg"}
       ground_truth_species: os
-      expected: {prediction: os, confidence: 0.6966, total_detections: 1, species_counts: {os: 1}}
+      expected: {prediction: os, confidence: 0.7897, total_detections: 2, species_counts: {os: 2}}
       source: dataset_real_test_split
     - id: caso_018
       input: {image: "data/splits/images/test/15542.jpg"}
       ground_truth_species: os
-      expected: {prediction: os, confidence: 0.7051, total_detections: 2, species_counts: {os: 2}}
+      expected: {prediction: os, confidence: 0.8408, total_detections: 3, species_counts: {os: 3}}
       source: dataset_real_test_split
     - id: caso_019
       input: {image: "data/splits/images/test/8424.jpg"}
       ground_truth_species: os
-      expected: {prediction: os, confidence: 0.5906, total_detections: 1, species_counts: {os: 1}}
+      expected: {prediction: os, confidence: 0.7385, total_detections: 1, species_counts: {os: 1}}
       source: dataset_real_test_split
     - id: caso_020
       input: {image: "data/splits/images/test/968.jpg"}
@@ -287,19 +297,19 @@ golden_cases:
     - id: caso_021
       input: {image: "data/splits/images/test/9180.jpg"}
       ground_truth_species: multi (sz+tc)
-      expected: {prediction: tc, confidence: 0.706, total_detections: 2, species_counts: {tc: 1, sz: 1}}
+      expected: {prediction: sz, confidence: 0.6766, total_detections: 3, species_counts: {tc: 1, sz: 2}}
       source: dataset_real_test_split
     - id: caso_022
       input: {image: "data/splits/images/test/7670.jpg"}
       ground_truth_species: multi (sz+os)
-      expected: {prediction: sz, confidence: 0.6855, total_detections: 3, species_counts: {sz: 2, os: 1}}
+      expected: {prediction: sz, confidence: 0.8059, total_detections: 3, species_counts: {sz: 2, os: 1}}
       source: dataset_real_test_split
     - id: caso_023
       input: {image: "data/splits/images/test/8892.jpg"}
       ground_truth_species: multi (sz+rd)
-      expected: {prediction: rd, confidence: 0.6257, total_detections: 1, species_counts: {rd: 1}}
+      expected: {prediction: rd, confidence: 0.7244, total_detections: 2, species_counts: {rd: 2}}
       source: dataset_real_test_split
-      note: "Ground truth multi-especie (sz+rd) pero el detector solo recupera 1 caja 'rd' con conf>=0.28 — recall parcial real, coherente con recall=0.856 agregado, no un bug."
+      note: "Ground truth multi-especie (sz+rd) pero el detector solo recupera cajas 'rd' (2) con conf>=0.28 y ninguna 'sz' — recall parcial real, coherente con recall=0.856 agregado, no un bug."
 
 known_issues:
   - "[RESUELTO Ciclo 2, 2026-10-06] ENTREGA SIN DATASET: en el Ciclo 1, inbox/a07/codigo/ no

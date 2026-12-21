@@ -325,6 +325,7 @@ class TestArtifactStoreS3:
 # ── model_loader helper tests ─────────────────────────────────────────────
 
 
+@pytest.mark.plugin("ml10")
 class TestModelo10ModelLoader:
     """Tests for model_loader helper functions."""
 

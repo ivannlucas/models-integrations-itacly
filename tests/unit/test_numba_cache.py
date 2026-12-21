@@ -7,10 +7,13 @@ import sys
 import textwrap
 from pathlib import Path
 
-import numba
 import pytest
 
 from app.domain.services.numba_cache import configure_numba_cache, numba_cache_dir
+
+# Shared service used by the numba models: tested in their envs (tests/plugin_env.py).
+numba = pytest.importorskip("numba")
+
 
 # pylint: disable=no-member  # numba.config builds CACHE_DIR & co. dynamically from the env
 

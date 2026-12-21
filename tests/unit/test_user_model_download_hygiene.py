@@ -20,6 +20,7 @@ import pytest
 
 from app.domain.services import mlflow_artifacts
 from app.domain.services.exceptions import UserModelUnavailableError
+from tests import plugin_env
 
 PLUGINS_DIR = pathlib.Path(__file__).resolve().parents[2] / "app" / "plugins"
 # Runtime counters are per-instance bookkeeping, not model state.
@@ -111,8 +112,14 @@ class Plugin:
 
 
 def _download_helpers():
-    """Yields a pytest param per ``download_*`` function of each trainable plugin's mlflow_utils."""
+    """Yields a pytest param per ``download_*`` function of the env's plugin mlflow_utils.
+
+    Importing a plugin's mlflow_utils needs its libraries, so each env checks its own model's
+    (tests/plugin_env.py): none in the shared env, where the test is skipped as empty.
+    """
     for path in sorted(PLUGINS_DIR.glob("*/mlflow_utils.py")):
+        if plugin_env.plugin_code(path.parent.name) != plugin_env.current_code():
+            continue
         module = importlib.import_module(f"app.plugins.{path.parent.name}.mlflow_utils")
         for name, fn in inspect.getmembers(module, inspect.isfunction):
             # Only the require_user_model-wrapped helpers fetch from MLflow; the non-trainable

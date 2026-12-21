@@ -1,0 +1,15 @@
+# Libraries of ml31_cereals_residue_optimizer (use case a31), pinned to what its AI team delivered.
+# Compiled with the platform layer into requirements.txt by
+# deployment/images/compile_locks.sh: edit this file, never the lock.
+# Source of each pin: [equipo] exact pin of the delivery · [artefacto] version the delivered
+# artifact was saved with · [rango] team range, platform-verified version inside it ·
+# [rango→lock] team range, the lock resolves inside it · [plataforma] the team gave no version.
+# Python 3.11: notebooks de a31: Python 3.11.9 (README y memoria: 3.10+).
+-r ../../../requirements/base.in
+
+PuLP==3.3.2                              # [equipo] inbox/a31/codigo/.../requirements.txt
+numpy==2.4.6                             # [equipo] inbox/a31/codigo/.../requirements.txt
+pandas==3.0.3                            # [equipo] inbox/a31/codigo/.../requirements.txt
+packaging==26.2                          # [equipo] inbox/a31/codigo/a31-cnp-cereals-neuroevolutivo-reduccion-residuos-vegetales/requirements.txt (dependencia fijada por el equipo)
+
+# Not installed (in the delivery but not imported by this plugin): matplotlib; pydantic==2.11.7 del equipo: la capa de plataforma usa 2.9.2.

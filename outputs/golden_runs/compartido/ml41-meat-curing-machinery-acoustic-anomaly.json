@@ -1,0 +1,521 @@
+{
+  "model_id": "ml41-meat-curing-machinery-acoustic-anomaly",
+  "use_case": "a41",
+  "sources": [
+    "inbox/a41/manifest.yaml",
+    "outputs/a41/datos_prueba/expected_golden.csv",
+    "outputs/a41/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.29,
+  "seconds_total": 2.7,
+  "cases_total": 22,
+  "cases_ok": 22,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.5534037351608276,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.553404,
+        "predicted_label": 1
+      },
+      "diff": 2.648391723703014e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.5233354568481445,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.523335,
+        "predicted_label": 1
+      },
+      "diff": 4.568481445366146e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.5135931372642517,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.513593,
+        "predicted_label": 1
+      },
+      "diff": 1.3726425174276358e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.47206783294677734,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.472068,
+        "predicted_label": 1
+      },
+      "diff": 1.670532226438759e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.2910737097263336,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.291074,
+        "predicted_label": 1
+      },
+      "diff": 2.9027366638123553e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3760751187801361,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.376075,
+        "predicted_label": 1
+      },
+      "diff": 1.1878013611577032e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3436519205570221,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.343652,
+        "predicted_label": 1
+      },
+      "diff": 7.944297791828703e-08,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3500623404979706,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.350062,
+        "predicted_label": 1
+      },
+      "diff": 3.404979705967648e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.38256165385246277,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.382562,
+        "predicted_label": 1
+      },
+      "diff": 3.46147537244601e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.31388893723487854,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.313889,
+        "predicted_label": 1
+      },
+      "diff": 6.276512143355006e-08,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.39713555574417114,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.397136,
+        "predicted_label": 1
+      },
+      "diff": 4.4425582884644044e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.28895193338394165,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.288952,
+        "predicted_label": 1
+      },
+      "diff": 6.661605833624407e-08,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.2833644151687622,
+        "predicted_label": 0
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.283364,
+        "predicted_label": 0
+      },
+      "diff": 4.1516876220226706e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Normal correcto, a un 0,37 % por debajo del umbral 0.2844."
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.29724550247192383,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.297246,
+        "predicted_label": 1
+      },
+      "diff": 4.975280761820855e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.32200559973716736,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.322006,
+        "predicted_label": 1
+      },
+      "diff": 4.002628326560398e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3427360951900482,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.342736,
+        "predicted_label": 1
+      },
+      "diff": 9.519004823266286e-08,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.35788676142692566,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.357887,
+        "predicted_label": 1
+      },
+      "diff": 2.385730743514891e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.27680861949920654,
+        "predicted_label": 0
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.276809,
+        "predicted_label": 0
+      },
+      "diff": 3.805007934842841e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_019",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.26175233721733093,
+        "predicted_label": 0
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.261752,
+        "predicted_label": 0
+      },
+      "diff": 3.372173309479365e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_020",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.2932341694831848,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.293234,
+        "predicted_label": 1
+      },
+      "diff": 1.694831848197964e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_021",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3810696005821228,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.38107,
+        "predicted_label": 1
+      },
+      "diff": 3.9941787721708977e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    },
+    {
+      "id": "caso_022",
+      "ok": true,
+      "expected": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.3101522624492645,
+        "predicted_label": 1
+      },
+      "obtained": {
+        "model_type": "baseline_autoencoder",
+        "anomaly_score": 0.310152,
+        "predicted_label": 1
+      },
+      "diff": 2.624492645431076e-07,
+      "tolerance": {
+        "model_type": "exact",
+        "predicted_label": "exact",
+        "anomaly_score_rtol": 0.005
+      },
+      "note": "Falso positivo esperado: el umbral garantiza FNR <= 10 % a costa de FPR 0,7255 en esta combinación."
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

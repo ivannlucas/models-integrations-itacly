@@ -1,0 +1,331 @@
+{
+  "model_id": "ml18-meat-spatial-price-forecast",
+  "use_case": "a18",
+  "sources": [
+    "inbox/a18/manifest.yaml",
+    "inbox/a18/codigo/data/processed/model_ready/dataset_modelado_desde_2008.csv",
+    "outputs/a18/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml18_meat_spatial_price_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.0.2",
+      "pandas": "2.3.3",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.5.3",
+      "tensorflow": "2.20.0",
+      "keras": "3.10.0",
+      "Pillow": "11.3.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "tensorflow"
+  },
+  "load_error": null,
+  "load_seconds": 10.13,
+  "seconds_total": 13.3,
+  "cases_total": 5,
+  "cases_ok": 5,
+  "cases": [
+    {
+      "id": "caso_001_andalucia_carne_pollo",
+      "ok": true,
+      "expected": {
+        "ccaa": "ANDALUCIA",
+        "producto": "CARNE POLLO",
+        "fecha": "2022-01-01",
+        "predicted_price": 4.542946
+      },
+      "obtained": {
+        "fecha": "2022-01-01",
+        "predicted_price": 4.542946
+      },
+      "diff": {
+        "fecha": null,
+        "predicted_price": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0,
+        "fecha": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002_madrid_carne_vacuno",
+      "ok": true,
+      "expected": {
+        "ccaa": "MADRID",
+        "producto": "CARNE VACUNO",
+        "fecha": "2022-06-01",
+        "predicted_price": 10.615247
+      },
+      "obtained": {
+        "fecha": "2022-06-01",
+        "predicted_price": 10.615248
+      },
+      "diff": {
+        "fecha": null,
+        "predicted_price": 9.999999992515995e-07
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0,
+        "fecha": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003_castilla_y_leon_carne_cerdo_frontera_test",
+      "ok": true,
+      "expected": {
+        "ccaa": "CASTILLA Y LEON",
+        "producto": "CARNE CERDO",
+        "fecha": "2021-08-01",
+        "predicted_price": 6.440175
+      },
+      "obtained": {
+        "fecha": "2021-08-01",
+        "predicted_price": 6.440175
+      },
+      "diff": {
+        "fecha": null,
+        "predicted_price": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0,
+        "fecha": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004_baleares_pollo_entero_sin_vecinas",
+      "ok": true,
+      "expected": {
+        "ccaa": "BALEARES",
+        "producto": "POLLO ENTERO",
+        "fecha": "2022-03-01",
+        "predicted_price": 3.680698
+      },
+      "obtained": {
+        "fecha": "2022-03-01",
+        "predicted_price": 3.680698
+      },
+      "diff": {
+        "fecha": null,
+        "predicted_price": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0,
+        "fecha": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005_rechazo_historial_insuficiente",
+      "ok": true,
+      "expected": {
+        "status": 422
+      },
+      "obtained": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "too_short",
+              "loc": [
+                "body",
+                "inline",
+                "rows"
+              ],
+              "msg": "List should have at least 12 items after validation, not 11",
+              "input": [
+                {
+                  "Fecha": "2021-04-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1177723.817284848,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.237,
+                  "PENETRACION (%)": 23.613,
+                  "PRECIO MEDIO KG": 3.333
+                },
+                {
+                  "Fecha": "2021-05-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1179295.7563797974,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.172,
+                  "PENETRACION (%)": 14.767,
+                  "PRECIO MEDIO KG": 3.379
+                },
+                {
+                  "Fecha": "2021-06-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1180920.0934445783,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.176,
+                  "PENETRACION (%)": 11.298,
+                  "PRECIO MEDIO KG": 3.318
+                },
+                {
+                  "Fecha": "2021-07-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1182492.0325395276,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.144,
+                  "PENETRACION (%)": 19.573,
+                  "PRECIO MEDIO KG": 3.29
+                },
+                {
+                  "Fecha": "2021-08-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1184116.3696043086,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.216,
+                  "PENETRACION (%)": 17.24,
+                  "PRECIO MEDIO KG": 4.15
+                },
+                {
+                  "Fecha": "2021-09-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1185740.7066690896,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.124,
+                  "PENETRACION (%)": 15.095,
+                  "PRECIO MEDIO KG": 3.377
+                },
+                {
+                  "Fecha": "2021-10-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1187312.6457640391,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.256,
+                  "PENETRACION (%)": 20.421,
+                  "PRECIO MEDIO KG": 3.289
+                },
+                {
+                  "Fecha": "2021-11-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1188936.98282882,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.216,
+                  "PENETRACION (%)": 21.528,
+                  "PRECIO MEDIO KG": 3.241
+                },
+                {
+                  "Fecha": "2021-12-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1190508.9219237694,
+                  "RentaHogar": 29368.0,
+                  "CONSUMO X CAPITA": 0.265,
+                  "PENETRACION (%)": 21.846,
+                  "PRECIO MEDIO KG": 3.983
+                },
+                {
+                  "Fecha": "2022-01-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1192133.2589885504,
+                  "RentaHogar": 32404.0,
+                  "CONSUMO X CAPITA": 0.207,
+                  "PENETRACION (%)": 20.21,
+                  "PRECIO MEDIO KG": 3.396
+                },
+                {
+                  "Fecha": "2022-02-01",
+                  "CCAA": "BALEARES",
+                  "Producto": "POLLO ENTERO",
+                  "Poblacion": 1193784.0799878389,
+                  "RentaHogar": 32404.0,
+                  "CONSUMO X CAPITA": 0.12,
+                  "PENETRACION (%)": 14.036,
+                  "PRECIO MEDIO KG": 3.373
+                }
+              ],
+              "ctx": {
+                "field_type": "List",
+                "min_length": 12,
+                "actual_length": 11
+              }
+            }
+          ]
+        }
+      },
+      "diff": null,
+      "tolerance": "HTTP 422",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "ops.py:315",
+      "message": "Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 10:22:57.331380: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 10:22:58.552106: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 10:23:04.333989: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "2026-12-21 10:23:05.357452: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "ops.py:315",
+      "message": "Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)",
+      "count": 1
+    }
+  ]
+}

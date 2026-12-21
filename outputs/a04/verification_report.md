@@ -2,6 +2,17 @@
 
 > **[CORREGIDO 2026-10-07]** El patrón descrito más abajo para usar el modelo del usuario (sustituir `self._model`/`self._device` en `self` durante la petición y restaurarlo en `finally`) **no era seguro con peticiones concurrentes**: hay una sola instancia del plugin, así que una petición sin `mlflow_run_id` podía recibir el modelo de otro usuario, y dos peticiones solapadas podían dejar el de un usuario como modelo base. Se ha cambiado para resolver el modelo en variables locales, sin tocar `self` (rama `fix/retrain-mlflow-only-persistence`, cubierto por `tests/unit/test_user_model_isolation.py` y `test_user_model_download_hygiene.py`). Además, si el run pedido no tiene un modelo cargable, la petición falla con 422 en lugar de usar el modelo base. El texto de abajo se conserva como histórico.
 
+> **[CORREGIDO 2026-12-21] Checkpoint servido.** Este informe se hizo con
+> `experiments/results/rigorous/baseline_efficientnet_final_model.pth` (el de `INSTRUCTIONS.md`),
+> que no es el modelo de la memoria. Las métricas de la memoria, el README y el JSON auditado salen de
+> `rigorous_final/baseline_efficientnet_final_model.pth`, que es el que se sirve desde esa fecha. La
+> "deriva de versión de timm/PyTorch" que se cita más abajo era el checkpoint equivocado: con el
+> correcto, los casos 2 y 3 de la memoria dan 61,14 % y 62,58 % (memoria: 61,15 % y 62,55 %), y el
+> plugin reproduce el CSV de predicciones por imagen del equipo con |Δ| ≤ 9,3e-4. Los valores
+> esperados de los 18 golden se han regenerado (13/18 aciertan la etiqueta real, antes 11/18). Las
+> cifras de 42/42 de abajo son del checkpoint anterior. Detalle en `inbox/a04/manifest.yaml` y en
+> `outputs/entornos_por_modelo.md`.
+
 ## Contexto
 
 Este plugin ya estaba integrado en `app/plugins/` y registrado en `app/registry.py` **sin haber

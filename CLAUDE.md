@@ -13,7 +13,15 @@ navegación — el detalle de cada tarea vive en su skill correspondiente, no lo
   (`mlflow_artifacts`, `plugin_runtime`, `torch_device`, `batch_rows`, `xai_values`, `image_cam`,
   `ultralytics_settings`, `numba_cache`, `image_thumbnail`) y
   las bases de DTOs en `app/application/dto/plugin_dto.py`. Detalle en `plugin-integration`.
-- Tests: `pytest`, en `tests/unit/`.
+- Una imagen Docker por modelo, con solo sus librerías y en las versiones de su equipo de IA:
+  `app/plugins/<nombre>/requirements.in` → lock `requirements.txt` + `python-version`. No hay
+  `requirements.txt` raíz ni entorno con todos los modelos: `requirements/base.in` es lo único que
+  necesita el código compartido. Detalle en `deployment/images/README.md`.
+- Tests: `pytest`, en `tests/unit/`; golden cases de cada modelo contra el plugin real en
+  `tests/golden/` (informes en `outputs/golden_runs/<entorno>/`). Cada test corre en su entorno
+  (`tests/plugin_env.py`): `deployment/images/model_env.sh <plugin|shared> --test`, o
+  `deployment/images/test_all.sh` para todos. Un test de un modelo se llama `test_mlNN_*` o lleva
+  `@pytest.mark.plugin("mlNN")`; un fichero compartido no importa a nivel de módulo librerías de modelo.
 - Artefactos: local en `artifacts/<ARTIFACT_FOLDER_NAME>/` o en
   `s3://<STORAGE_BUCKET>/artifacts/fixed/<ARTIFACT_FOLDER_NAME>/`.
 
