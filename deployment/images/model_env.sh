@@ -7,7 +7,7 @@
 #   both              + requirements/dev.in (pytest, httpx, PyYAML, flake8, pylint).
 # Usage: deployment/images/model_env.sh <plugin|shared> [--test]
 #   --test  run the unit tests that belong to that env (tests/plugin_env.py decides which) and, for
-#           a model, its golden test (tests/golden/test_golden_<plugin>.py), reports in
+#           a model, its golden test if present (tests/golden/test_golden_<plugin>.py), reports in
 #           outputs/golden_runs/aislado/ (GOLDEN_REPORT_DIR overrides). Exit status != 0 if any fails.
 #           TEST_JUNIT_DIR=<dir> also writes <dir>/<plugin|shared>.{unit,golden}.xml.
 # The local Python is the same minor version as the image's (uv picks the patch it has).
@@ -37,7 +37,8 @@ if [ "${2:-}" = "--test" ]; then
   junit() { [ -n "${TEST_JUNIT_DIR:-}" ] && echo "--junitxml=${TEST_JUNIT_DIR}/${target}.$1.xml"; true; }
   CUDA_VISIBLE_DEVICES= TEST_PLUGIN="${test_plugin}" \
     "${venv}/bin/python" -m pytest -p no:cacheprovider -q $(junit unit) tests/unit || status=1
-  if [ -n "${dir}" ]; then
+  # The golden tests read inbox/ and outputs/: only in the integration repo (not in Bitbucket).
+  if [ -n "${dir}" ] && [ -f "tests/golden/test_golden_${target}.py" ]; then
     model_id="$(sed -nE 's/^MODEL_ID *= *"([^"]+)".*/\1/p' "${dir}/constants.py")"
     CUDA_VISIBLE_DEVICES= TEST_PLUGIN="${test_plugin}" GOLDEN_ENV_LABEL=aislado \
     GOLDEN_REPORT_DIR="${GOLDEN_REPORT_DIR:-outputs/golden_runs/aislado}" \
