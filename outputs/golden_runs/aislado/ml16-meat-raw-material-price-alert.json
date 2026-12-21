@@ -1,0 +1,456 @@
+{
+  "model_id": "ml16-meat-raw-material-price-alert",
+  "use_case": "a16",
+  "sources": [
+    "inbox/a16/manifest.yaml",
+    "inbox/a16/codigo/data/processed/dataset_clasificacion_base.csv",
+    "outputs/a16/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml16_meat_raw_material_price_alert/bin/python",
+    "libraries": {
+      "numpy": "2.0.2",
+      "pandas": "2.3.3",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.5.3",
+      "xgboost": "2.1.4",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.81,
+  "seconds_total": 3.6,
+  "cases_total": 12,
+  "cases_ok": 12,
+  "cases": [
+    {
+      "id": "caso_2023-09",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.2503
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3581
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.2503
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3581
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-10",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.1201
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3531
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.1201
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3531
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-11",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.0696
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3116
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.0696
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3116
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2023-12",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.3257
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2881
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.3257
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2881
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-01",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7624
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2914
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7624
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2914
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-02",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.4404
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2902
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.4404
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2902
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-03",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.1711
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2859
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 0,
+          "proba": 0.1711
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2859
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-04",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.5704
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2808
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.5704
+        },
+        "target_insumos": {
+          "pred": 0,
+          "proba": 0.2808
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-05",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7445
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3276
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7445
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3276
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-06",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7193
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3161
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.7193
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3161
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-07",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.9334
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3524
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.9334
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3524
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_2024-08",
+      "ok": true,
+      "expected": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.9339
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3345
+        }
+      },
+      "obtained": {
+        "target_animales": {
+          "pred": 1,
+          "proba": 0.9339
+        },
+        "target_insumos": {
+          "pred": 1,
+          "proba": 0.3345
+        }
+      },
+      "diff": {
+        "target_animales_pred": 0.0,
+        "target_animales_proba": 0.0,
+        "target_insumos_pred": 0.0,
+        "target_insumos_proba": 0.0
+      },
+      "tolerance": {
+        "pred": "exact",
+        "proba_atol": 0.0005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

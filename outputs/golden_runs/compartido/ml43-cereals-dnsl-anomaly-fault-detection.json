@@ -1,0 +1,553 @@
+{
+  "model_id": "ml43-cereals-dnsl-anomaly-fault-detection",
+  "use_case": "a43",
+  "sources": [
+    "inbox/a43/manifest.yaml",
+    "outputs/a43/verification_report.md",
+    "test-modelos/modelo 43-44/datos_entrenamiento _original_43.csv"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 4.61,
+  "seconds_total": 42.8,
+  "cases_total": 7,
+  "cases_ok": 7,
+  "cases": [
+    {
+      "id": "cycle_2400_normal",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0007
+        ],
+        "2": [
+          0,
+          0.0001
+        ],
+        "3": [
+          0,
+          0.0
+        ],
+        "4": [
+          0,
+          0.0
+        ],
+        "5": [
+          0,
+          0.0006
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.000687
+        ],
+        "2": [
+          0,
+          0.000108
+        ],
+        "3": [
+          0,
+          4e-06
+        ],
+        "4": [
+          0,
+          3e-06
+        ],
+        "5": [
+          0,
+          0.000578
+        ]
+      },
+      "diff": {
+        "1": 1.299999999999999e-05,
+        "2": 7.999999999999991e-06,
+        "3": 4e-06,
+        "4": 3e-06,
+        "5": 2.1999999999999993e-05
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2407_resistencia_degradada",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0361
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          0.5996
+        ],
+        "4": [
+          0,
+          0.0
+        ],
+        "5": [
+          0,
+          0.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.036125
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          1,
+          0.599634
+        ],
+        "4": [
+          0,
+          5e-06
+        ],
+        "5": [
+          0,
+          1.7e-05
+        ]
+      },
+      "diff": {
+        "1": 2.4999999999997247e-05,
+        "2": 0.0,
+        "3": 3.399999999997849e-05,
+        "4": 5e-06,
+        "5": 1.7e-05
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2417_refractario_erosionado",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0
+        ],
+        "2": [
+          0,
+          0.0001
+        ],
+        "3": [
+          0,
+          0.0153
+        ],
+        "4": [
+          1,
+          1.0
+        ],
+        "5": [
+          0,
+          0.0035
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          2.5e-05
+        ],
+        "2": [
+          0,
+          0.000128
+        ],
+        "3": [
+          0,
+          0.015287
+        ],
+        "4": [
+          1,
+          1.0
+        ],
+        "5": [
+          0,
+          0.003507
+        ]
+      },
+      "diff": {
+        "1": 2.5e-05,
+        "2": 2.799999999999999e-05,
+        "3": 1.2999999999999123e-05,
+        "4": 0.0,
+        "5": 7.000000000000062e-06
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2424_sensor_descalibrado_zona1_drift",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0005
+        ],
+        "2": [
+          0,
+          0.0001
+        ],
+        "3": [
+          1,
+          0.4916
+        ],
+        "4": [
+          0,
+          0.0049
+        ],
+        "5": [
+          0,
+          0.0015
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          0.000528
+        ],
+        "2": [
+          0,
+          0.00013
+        ],
+        "3": [
+          1,
+          0.491602
+        ],
+        "4": [
+          0,
+          0.00486
+        ],
+        "5": [
+          0,
+          0.001541
+        ]
+      },
+      "diff": {
+        "1": 2.800000000000003e-05,
+        "2": 2.9999999999999984e-05,
+        "3": 2.000000000002e-06,
+        "4": 4.0000000000000105e-05,
+        "5": 4.100000000000002e-05
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2430_ventilador_defectuoso",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0001
+        ],
+        "2": [
+          0,
+          0.0
+        ],
+        "3": [
+          0,
+          0.0
+        ],
+        "4": [
+          0,
+          0.0
+        ],
+        "5": [
+          1,
+          1.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          5.5e-05
+        ],
+        "2": [
+          0,
+          2e-06
+        ],
+        "3": [
+          0,
+          4e-06
+        ],
+        "4": [
+          0,
+          1e-06
+        ],
+        "5": [
+          1,
+          0.999998
+        ]
+      },
+      "diff": {
+        "1": 4.5e-05,
+        "2": 2e-06,
+        "3": 4e-06,
+        "4": 1e-06,
+        "5": 1.999999999946489e-06
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2443_aislamiento_degradado",
+      "ok": true,
+      "expected": {
+        "1": [
+          1,
+          1.0
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          0,
+          0.0128
+        ],
+        "4": [
+          0,
+          0.0
+        ],
+        "5": [
+          0,
+          0.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          1,
+          0.99997
+        ],
+        "2": [
+          1,
+          1.0
+        ],
+        "3": [
+          0,
+          0.012803
+        ],
+        "4": [
+          0,
+          4e-06
+        ],
+        "5": [
+          0,
+          2e-06
+        ]
+      },
+      "diff": {
+        "1": 2.999999999997449e-05,
+        "2": 0.0,
+        "3": 2.999999999999531e-06,
+        "4": 4e-06,
+        "5": 2e-06
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    },
+    {
+      "id": "cycle_2519_valvula_obstruida",
+      "ok": true,
+      "expected": {
+        "1": [
+          0,
+          0.0
+        ],
+        "2": [
+          0,
+          0.098
+        ],
+        "3": [
+          0,
+          0.2266
+        ],
+        "4": [
+          0,
+          0.0
+        ],
+        "5": [
+          0,
+          0.0
+        ]
+      },
+      "obtained": {
+        "1": [
+          0,
+          4.3e-05
+        ],
+        "2": [
+          0,
+          0.097984
+        ],
+        "3": [
+          0,
+          0.226551
+        ],
+        "4": [
+          0,
+          8e-06
+        ],
+        "5": [
+          0,
+          3e-05
+        ]
+      },
+      "diff": {
+        "1": 4.3e-05,
+        "2": 1.6000000000002124e-05,
+        "3": 4.899999999999349e-05,
+        "4": 8e-06,
+        "5": 3e-05
+      },
+      "tolerance": {
+        "prediction_exact": true,
+        "probability_atol": 0.005
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:47",
+      "message": "The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:48",
+      "message": "The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:49",
+      "message": "The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "UserWarning",
+      "source": "base.py:493",
+      "message": "X does not have valid feature names, but StandardScaler was fitted with feature names",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:47",
+      "message": "The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:48",
+      "message": "The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PendingDeprecationWarning",
+      "source": "_colors.py:49",
+      "message": "The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,1384 @@
+{
+  "model_id": "ml10-dairy-disease-vector-detection",
+  "use_case": "a10",
+  "sources": [
+    "inbox/a10/manifest.yaml",
+    "outputs/a10/datos_prueba/expected_golden.csv",
+    "outputs/a10/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 4.31,
+  "seconds_total": 12.1,
+  "cases_total": 25,
+  "cases_ok": 25,
+  "cases": [
+    {
+      "id": "crop_fly_01",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 0.9762,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8202,
+            "cls_conf": 0.9762,
+            "bbox": {
+              "x1": 1,
+              "y1": 54,
+              "x2": 222,
+              "y2": 223
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 0.9762,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8202,
+            "cls_conf": 0.9762,
+            "bbox": {
+              "x1": 1,
+              "y1": 54,
+              "x2": 222,
+              "y2": 223
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_fly_02",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8467,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 12,
+              "y1": 11,
+              "x2": 212,
+              "y2": 210
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8467,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 12,
+              "y1": 11,
+              "x2": 212,
+              "y2": 210
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_fly_03",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 0.9928,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8013,
+            "cls_conf": 0.9928,
+            "bbox": {
+              "x1": 21,
+              "y1": 24,
+              "x2": 197,
+              "y2": 218
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 0.9928,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8013,
+            "cls_conf": 0.9928,
+            "bbox": {
+              "x1": 21,
+              "y1": 24,
+              "x2": 197,
+              "y2": 218
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_fly_04",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 0.9823,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.756,
+            "cls_conf": 0.9823,
+            "bbox": {
+              "x1": 26,
+              "y1": 20,
+              "x2": 205,
+              "y2": 194
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 0.9823,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.756,
+            "cls_conf": 0.9823,
+            "bbox": {
+              "x1": 26,
+              "y1": 20,
+              "x2": 205,
+              "y2": 194
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_fly_05",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8742,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 9,
+              "y1": 5,
+              "x2": 219,
+              "y2": 223
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8742,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 9,
+              "y1": 5,
+              "x2": 219,
+              "y2": 223
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_fly_06",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 0.8824,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.7874,
+            "cls_conf": 0.8824,
+            "bbox": {
+              "x1": 0,
+              "y1": 3,
+              "x2": 210,
+              "y2": 203
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 0.8824,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.7874,
+            "cls_conf": 0.8824,
+            "bbox": {
+              "x1": 0,
+              "y1": 3,
+              "x2": 210,
+              "y2": 203
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_01",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 0.9997,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7751,
+            "cls_conf": 0.9997,
+            "bbox": {
+              "x1": 17,
+              "y1": 18,
+              "x2": 212,
+              "y2": 209
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 0.9997,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7751,
+            "cls_conf": 0.9997,
+            "bbox": {
+              "x1": 17,
+              "y1": 18,
+              "x2": 212,
+              "y2": 209
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_02",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 0.9847,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7238,
+            "cls_conf": 0.9847,
+            "bbox": {
+              "x1": 21,
+              "y1": 23,
+              "x2": 193,
+              "y2": 194
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 0.9847,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7238,
+            "cls_conf": 0.9847,
+            "bbox": {
+              "x1": 21,
+              "y1": 23,
+              "x2": 193,
+              "y2": 194
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_03",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.6533,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 36,
+              "y1": 28,
+              "x2": 202,
+              "y2": 192
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.6533,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 36,
+              "y1": 28,
+              "x2": 202,
+              "y2": 192
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_04",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7358,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 22,
+              "y1": 22,
+              "x2": 223,
+              "y2": 200
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.7358,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 22,
+              "y1": 22,
+              "x2": 223,
+              "y2": 200
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_05",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.791,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 18,
+              "y1": 20,
+              "x2": 206,
+              "y2": 204
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.791,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 18,
+              "y1": 20,
+              "x2": 206,
+              "y2": 204
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_mos_06",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 0.976,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.3855,
+            "cls_conf": 0.976,
+            "bbox": {
+              "x1": 3,
+              "y1": 0,
+              "x2": 221,
+              "y2": 212
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 0.976,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.3855,
+            "cls_conf": 0.976,
+            "bbox": {
+              "x1": 3,
+              "y1": 0,
+              "x2": 221,
+              "y2": 212
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_01",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.6761,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 3,
+              "y1": 0,
+              "x2": 218,
+              "y2": 224
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.6761,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 3,
+              "y1": 0,
+              "x2": 218,
+              "y2": 224
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_02",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8839,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 0,
+              "y1": 5,
+              "x2": 215,
+              "y2": 220
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8839,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 0,
+              "y1": 5,
+              "x2": 215,
+              "y2": 220
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_03",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8988,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 16,
+              "y1": 5,
+              "x2": 217,
+              "y2": 215
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8988,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 16,
+              "y1": 5,
+              "x2": 217,
+              "y2": 215
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_04",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8652,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 11,
+              "y1": 20,
+              "x2": 208,
+              "y2": 212
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8652,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 11,
+              "y1": 20,
+              "x2": 208,
+              "y2": 212
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_05",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8691,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 0,
+              "y1": 10,
+              "x2": 210,
+              "y2": 223
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8691,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 0,
+              "y1": 10,
+              "x2": 210,
+              "y2": 223
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "crop_tick_06",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.94,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 4,
+              "y1": 0,
+              "x2": 223,
+              "y2": 222
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.94,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 4,
+              "y1": 0,
+              "x2": 223,
+              "y2": 222
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_fly_01",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8409,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 36,
+              "y1": 66,
+              "x2": 183,
+              "y2": 170
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 0.9999,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8409,
+            "cls_conf": 0.9999,
+            "bbox": {
+              "x1": 36,
+              "y1": 66,
+              "x2": 183,
+              "y2": 170
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_fly_02",
+      "ok": true,
+      "expected": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8997,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 136,
+              "y1": 65,
+              "x2": 434,
+              "y2": 350
+            }
+          }
+        ],
+        "species_summary": {
+          "fly": 1
+        }
+      },
+      "obtained": {
+        "prediction": "fly",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "fly": 1
+        },
+        "detections": [
+          {
+            "species": "fly",
+            "det_conf": 0.8997,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 136,
+              "y1": 65,
+              "x2": 434,
+              "y2": 350
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_mos_03",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.8132,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 5,
+              "y1": 0,
+              "x2": 281,
+              "y2": 227
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.8132,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 5,
+              "y1": 0,
+              "x2": 281,
+              "y2": 227
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_mos_04",
+      "ok": true,
+      "expected": {
+        "prediction": "mos",
+        "confidence": 0.9995,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.8168,
+            "cls_conf": 0.9995,
+            "bbox": {
+              "x1": 147,
+              "y1": 108,
+              "x2": 319,
+              "y2": 213
+            }
+          }
+        ],
+        "species_summary": {
+          "mos": 1
+        }
+      },
+      "obtained": {
+        "prediction": "mos",
+        "confidence": 0.9995,
+        "vectors_count": 1,
+        "species_summary": {
+          "mos": 1
+        },
+        "detections": [
+          {
+            "species": "mos",
+            "det_conf": 0.8168,
+            "cls_conf": 0.9995,
+            "bbox": {
+              "x1": 147,
+              "y1": 108,
+              "x2": 319,
+              "y2": 213
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_tick_05",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8811,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 280,
+              "y1": 299,
+              "x2": 385,
+              "y2": 385
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.8811,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 280,
+              "y1": 299,
+              "x2": 385,
+              "y2": 385
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "fullraw_tick_06",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.7422,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 131,
+              "y1": 270,
+              "x2": 310,
+              "y2": 460
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 1.0,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.7422,
+            "cls_conf": 1.0,
+            "bbox": {
+              "x1": 131,
+              "y1": 270,
+              "x2": 310,
+              "y2": 460
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_001_test_jpg",
+      "ok": true,
+      "expected": {
+        "prediction": "tick",
+        "confidence": 0.9996,
+        "vectors_count": 1,
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.6819,
+            "cls_conf": 0.9996,
+            "bbox": {
+              "x1": 755,
+              "y1": 280,
+              "x2": 840,
+              "y2": 374
+            }
+          }
+        ],
+        "species_summary": {
+          "tick": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tick",
+        "confidence": 0.9996,
+        "vectors_count": 1,
+        "species_summary": {
+          "tick": 1
+        },
+        "detections": [
+          {
+            "species": "tick",
+            "det_conf": 0.6819,
+            "cls_conf": 0.9996,
+            "bbox": {
+              "x1": 755,
+              "y1": 280,
+              "x2": 840,
+              "y2": 374
+            }
+          }
+        ]
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "conf": 0.01,
+        "bbox_px": 2,
+        "rest": "exact"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

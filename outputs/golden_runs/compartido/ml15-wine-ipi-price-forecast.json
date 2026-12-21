@@ -1,0 +1,394 @@
+{
+  "model_id": "ml15-wine-ipi-price-forecast",
+  "use_case": "a15",
+  "sources": [
+    "inbox/a15/manifest.yaml",
+    "outputs/a15/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 0.81,
+  "seconds_total": 1.1,
+  "cases_total": 13,
+  "cases_ok": 13,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "y_pred": 125.48069826420476,
+        "y_anchor": 123.85,
+        "y_true": 126.55
+      },
+      "obtained": {
+        "y_pred": 125.48069826420476,
+        "y_anchor": 123.85,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.42019517720777,
+        "y_anchor": 124.4,
+        "y_true": 127.07
+      },
+      "obtained": {
+        "y_pred": 126.42019517720777,
+        "y_anchor": 124.4,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.32274004023533,
+        "y_anchor": 125.02,
+        "y_true": 127.69
+      },
+      "obtained": {
+        "y_pred": 126.32274004023533,
+        "y_anchor": 125.02,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "y_pred": 126.1130040260697,
+        "y_anchor": 125.7,
+        "y_true": 125.72
+      },
+      "obtained": {
+        "y_pred": 126.1130040260697,
+        "y_anchor": 125.7,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "y_pred": 127.22654687320716,
+        "y_anchor": 126.44,
+        "y_true": 128.87
+      },
+      "obtained": {
+        "y_pred": 127.22654687320716,
+        "y_anchor": 126.44,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "y_pred": 127.99860145615254,
+        "y_anchor": 126.46,
+        "y_true": 128.9
+      },
+      "obtained": {
+        "y_pred": 127.99860145615254,
+        "y_anchor": 126.46,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "y_pred": 128.48974893074552,
+        "y_anchor": 126.55,
+        "y_true": 128.82
+      },
+      "obtained": {
+        "y_pred": 128.48974893074552,
+        "y_anchor": 126.55,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "y_pred": 129.80745910687543,
+        "y_anchor": 127.07,
+        "y_true": 128.61
+      },
+      "obtained": {
+        "y_pred": 129.80745910687543,
+        "y_anchor": 127.07,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "y_pred": 131.7418608027342,
+        "y_anchor": 127.69,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 131.7418608027342,
+        "y_anchor": 127.69,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.38528672382583,
+        "y_anchor": 125.72,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.38528672382583,
+        "y_anchor": 125.72,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.10210007899934,
+        "y_anchor": 128.87,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.10210007899934,
+        "y_anchor": 128.87,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "y_pred": 130.20420678675205,
+        "y_anchor": 128.9,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 130.20420678675205,
+        "y_anchor": 128.9,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "y_pred": 129.98026231564273,
+        "y_anchor": 128.82,
+        "y_true": null
+      },
+      "obtained": {
+        "y_pred": 129.98026231564273,
+        "y_anchor": 128.82,
+        "y_true": null
+      },
+      "diff": {
+        "y_pred": 0.0,
+        "y_anchor": 0.0
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator Ridge from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator Pipeline from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator Ridge from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator Pipeline from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1
+    }
+  ]
+}

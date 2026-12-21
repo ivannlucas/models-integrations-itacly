@@ -1,0 +1,682 @@
+{
+  "model_id": "ml7-cereals-grain-pest-detection",
+  "use_case": "a07",
+  "sources": [
+    "inbox/a07/manifest.yaml",
+    "outputs/a07/datos_prueba/expected_golden.csv",
+    "outputs/a07/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 1.69,
+  "seconds_total": 4.3,
+  "cases_total": 23,
+  "cases_ok": 23,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "prediction": "cf",
+        "confidence": 0.6837,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "obtained": {
+        "prediction": "cf",
+        "confidence": 0.6837,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth cf"
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "prediction": "cf",
+        "confidence": 0.626,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "obtained": {
+        "prediction": "cf",
+        "confidence": 0.626,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth cf"
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "prediction": "cf",
+        "confidence": 0.4423,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "obtained": {
+        "prediction": "cf",
+        "confidence": 0.4423,
+        "total_detections": 1,
+        "species_counts": {
+          "cf": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth cf"
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "prediction": "cf",
+        "confidence": 0.4836,
+        "total_detections": 2,
+        "species_counts": {
+          "cf": 1,
+          "rd": 1
+        }
+      },
+      "obtained": {
+        "prediction": "cf",
+        "confidence": 0.4836,
+        "total_detections": 2,
+        "species_counts": {
+          "cf": 1,
+          "rd": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth cf"
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "prediction": "sz",
+        "confidence": 0.7134,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "obtained": {
+        "prediction": "sz",
+        "confidence": 0.7134,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth sz"
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "prediction": "sz",
+        "confidence": 0.74,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "obtained": {
+        "prediction": "sz",
+        "confidence": 0.74,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth sz"
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "prediction": "sz",
+        "confidence": 0.7341,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "obtained": {
+        "prediction": "sz",
+        "confidence": 0.7341,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth sz"
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "prediction": "sz",
+        "confidence": 0.748,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "obtained": {
+        "prediction": "sz",
+        "confidence": 0.748,
+        "total_detections": 1,
+        "species_counts": {
+          "sz": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth sz"
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "prediction": "rd",
+        "confidence": 0.5671,
+        "total_detections": 2,
+        "species_counts": {
+          "rd": 2
+        }
+      },
+      "obtained": {
+        "prediction": "rd",
+        "confidence": 0.5671,
+        "total_detections": 2,
+        "species_counts": {
+          "rd": 2
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth rd"
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "prediction": "rd",
+        "confidence": 0.6638,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "obtained": {
+        "prediction": "rd",
+        "confidence": 0.6638,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth rd"
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "prediction": "rd",
+        "confidence": 0.6561,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "obtained": {
+        "prediction": "rd",
+        "confidence": 0.6561,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth rd"
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "prediction": "rd",
+        "confidence": 0.4917,
+        "total_detections": 2,
+        "species_counts": {
+          "rd": 2
+        }
+      },
+      "obtained": {
+        "prediction": "rd",
+        "confidence": 0.4917,
+        "total_detections": 2,
+        "species_counts": {
+          "rd": 2
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth rd"
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "prediction": "tc",
+        "confidence": 0.6825,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tc",
+        "confidence": 0.6825,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth tc"
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "prediction": "tc",
+        "confidence": 0.7233,
+        "total_detections": 4,
+        "species_counts": {
+          "tc": 4
+        }
+      },
+      "obtained": {
+        "prediction": "tc",
+        "confidence": 0.7233,
+        "total_detections": 4,
+        "species_counts": {
+          "tc": 4
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth tc"
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "prediction": "tc",
+        "confidence": 0.7074,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tc",
+        "confidence": 0.7074,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth tc"
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "prediction": "tc",
+        "confidence": 0.7499,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tc",
+        "confidence": 0.7499,
+        "total_detections": 1,
+        "species_counts": {
+          "tc": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth tc"
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "prediction": "os",
+        "confidence": 0.6966,
+        "total_detections": 1,
+        "species_counts": {
+          "os": 1
+        }
+      },
+      "obtained": {
+        "prediction": "os",
+        "confidence": 0.6966,
+        "total_detections": 1,
+        "species_counts": {
+          "os": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth os"
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "prediction": "os",
+        "confidence": 0.7051,
+        "total_detections": 2,
+        "species_counts": {
+          "os": 2
+        }
+      },
+      "obtained": {
+        "prediction": "os",
+        "confidence": 0.7051,
+        "total_detections": 2,
+        "species_counts": {
+          "os": 2
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth os"
+    },
+    {
+      "id": "caso_019",
+      "ok": true,
+      "expected": {
+        "prediction": "os",
+        "confidence": 0.5906,
+        "total_detections": 1,
+        "species_counts": {
+          "os": 1
+        }
+      },
+      "obtained": {
+        "prediction": "os",
+        "confidence": 0.5906,
+        "total_detections": 1,
+        "species_counts": {
+          "os": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth os"
+    },
+    {
+      "id": "caso_020",
+      "ok": true,
+      "expected": {
+        "prediction": "none",
+        "confidence": 0.0,
+        "total_detections": 0,
+        "species_counts": {}
+      },
+      "obtained": {
+        "prediction": "none",
+        "confidence": 0.0,
+        "total_detections": 0,
+        "species_counts": {}
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth os"
+    },
+    {
+      "id": "caso_021",
+      "ok": true,
+      "expected": {
+        "prediction": "tc",
+        "confidence": 0.706,
+        "total_detections": 2,
+        "species_counts": {
+          "tc": 1,
+          "sz": 1
+        }
+      },
+      "obtained": {
+        "prediction": "tc",
+        "confidence": 0.706,
+        "total_detections": 2,
+        "species_counts": {
+          "tc": 1,
+          "sz": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth multi (sz+tc)"
+    },
+    {
+      "id": "caso_022",
+      "ok": true,
+      "expected": {
+        "prediction": "sz",
+        "confidence": 0.6855,
+        "total_detections": 3,
+        "species_counts": {
+          "sz": 2,
+          "os": 1
+        }
+      },
+      "obtained": {
+        "prediction": "sz",
+        "confidence": 0.6855,
+        "total_detections": 3,
+        "species_counts": {
+          "sz": 2,
+          "os": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth multi (sz+os)"
+    },
+    {
+      "id": "caso_023",
+      "ok": true,
+      "expected": {
+        "prediction": "rd",
+        "confidence": 0.6257,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "obtained": {
+        "prediction": "rd",
+        "confidence": 0.6257,
+        "total_detections": 1,
+        "species_counts": {
+          "rd": 1
+        }
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction_species": "exact",
+        "confidence": 0.001,
+        "total_detections": "exact"
+      },
+      "note": "ground truth multi (sz+rd)"
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

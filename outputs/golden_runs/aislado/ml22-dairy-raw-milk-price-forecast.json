@@ -1,0 +1,590 @@
+{
+  "model_id": "ml22-dairy-raw-milk-price-forecast",
+  "use_case": "a22",
+  "sources": [
+    "inbox/a22/manifest.yaml",
+    "outputs/a22/datos_prueba/expected_golden.csv",
+    "outputs/a22/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml22_dairy_raw_milk_price_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "Pillow": "13.0.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "tensorflow"
+  },
+  "load_error": null,
+  "load_seconds": 4.03,
+  "seconds_total": 25.5,
+  "cases_total": 22,
+  "cases_ok": 22,
+  "cases": [
+    {
+      "id": "tabla18_4w",
+      "ok": true,
+      "expected": {
+        "fecha_referencia": "2026-10-03",
+        "fecha_objetivo": "2026-10-31",
+        "mes_objetivo": "2026-08",
+        "precio_publicado_actual": 45.05,
+        "prediccion": 45.15,
+        "delta_aprox": 0.1,
+        "dato_provisional_en_entrada": true
+      },
+      "obtained": {
+        "fecha_referencia": "2026-10-03",
+        "fecha_objetivo": "2026-10-31",
+        "mes_objetivo": "2026-08",
+        "precio_publicado_actual": 45.05,
+        "prediccion": 45.15,
+        "delta_aprox": 0.099,
+        "dato_provisional_en_entrada": true
+      },
+      "diff": {
+        "precio_publicado_actual": 0.0,
+        "prediccion": 0.0,
+        "delta_aprox": 0.0010000000000000009
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "tabla18_12w",
+      "ok": true,
+      "expected": {
+        "fecha_objetivo": "2026-12-26",
+        "mes_objetivo": "2026-10",
+        "prediccion": 45.03
+      },
+      "obtained": {
+        "fecha_objetivo": "2026-12-26",
+        "mes_objetivo": "2026-10",
+        "prediccion": 45.03
+      },
+      "diff": {
+        "prediccion": 0.0
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "tabla18_26w",
+      "ok": true,
+      "expected": {
+        "fecha_objetivo": "2027-04-03",
+        "mes_objetivo": "2027-02",
+        "prediccion": 43.23
+      },
+      "obtained": {
+        "fecha_objetivo": "2027-04-03",
+        "mes_objetivo": "2027-02",
+        "prediccion": 43.23
+      },
+      "diff": {
+        "prediccion": 0.0
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f1",
+      "ok": true,
+      "expected": {
+        "current": 32.52,
+        "y_pred_ensemble": 32.624347
+      },
+      "obtained": {
+        "current": 32.52,
+        "y_pred_ensemble": 32.624346163570884
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 8.364291161910842e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_1"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f3",
+      "ok": true,
+      "expected": {
+        "current": 29.709999,
+        "y_pred_ensemble": 29.351833
+      },
+      "obtained": {
+        "current": 29.71,
+        "y_pred_ensemble": 29.35183384180069
+      },
+      "diff": {
+        "current": 1.0000000010279564e-06,
+        "y_pred_ensemble": 8.418006913757381e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_3"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f5",
+      "ok": true,
+      "expected": {
+        "current": 31.549999,
+        "y_pred_ensemble": 31.737764
+      },
+      "obtained": {
+        "current": 31.55,
+        "y_pred_ensemble": 31.737764316797257
+      },
+      "diff": {
+        "current": 1.0000000010279564e-06,
+        "y_pred_ensemble": 3.1679725864819375e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_5"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f7a",
+      "ok": true,
+      "expected": {
+        "current": 40.68,
+        "y_pred_ensemble": 41.042668
+      },
+      "obtained": {
+        "current": 40.68,
+        "y_pred_ensemble": 41.04266732215881
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 6.778411858476829e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f7b",
+      "ok": true,
+      "expected": {
+        "current": 53.98,
+        "y_pred_ensemble": 54.147054
+      },
+      "obtained": {
+        "current": 53.98,
+        "y_pred_ensemble": 54.14705453395843
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 5.33958434800752e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_4w_f8",
+      "ok": true,
+      "expected": {
+        "current": 50.580002,
+        "y_pred_ensemble": 50.473081
+      },
+      "obtained": {
+        "current": 50.58,
+        "y_pred_ensemble": 50.473078960478304
+      },
+      "diff": {
+        "current": 2.0000000020559128e-06,
+        "y_pred_ensemble": 2.0395216964175233e-06
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "4w/fold_8"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f1",
+      "ok": true,
+      "expected": {
+        "current": 32.330002,
+        "y_pred_ensemble": 30.949748
+      },
+      "obtained": {
+        "current": 32.33,
+        "y_pred_ensemble": 30.94974561214447
+      },
+      "diff": {
+        "current": 2.0000000020559128e-06,
+        "y_pred_ensemble": 2.387855531083005e-06
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_1"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f3",
+      "ok": true,
+      "expected": {
+        "current": 29.42,
+        "y_pred_ensemble": 28.91459
+      },
+      "obtained": {
+        "current": 29.42,
+        "y_pred_ensemble": 28.914589626789095
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 3.7321090573527727e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_3"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f5",
+      "ok": true,
+      "expected": {
+        "current": 31.549999,
+        "y_pred_ensemble": 31.543084
+      },
+      "obtained": {
+        "current": 31.55,
+        "y_pred_ensemble": 31.543085026275367
+      },
+      "diff": {
+        "current": 1.0000000010279564e-06,
+        "y_pred_ensemble": 1.0262753669110225e-06
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_5"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f7a",
+      "ok": true,
+      "expected": {
+        "current": 37.18,
+        "y_pred_ensemble": 39.40823
+      },
+      "obtained": {
+        "current": 37.18,
+        "y_pred_ensemble": 39.40822976112366
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 2.3887634625907594e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f7b",
+      "ok": true,
+      "expected": {
+        "current": 53.98,
+        "y_pred_ensemble": 53.884832
+      },
+      "obtained": {
+        "current": 53.98,
+        "y_pred_ensemble": 53.88483197569847
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 2.4301535006543418e-08
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_12w_f8",
+      "ok": true,
+      "expected": {
+        "current": 50.68,
+        "y_pred_ensemble": 50.829705
+      },
+      "obtained": {
+        "current": 50.68,
+        "y_pred_ensemble": 50.82970424771309
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 7.522869083231853e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "12w/fold_8"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f1",
+      "ok": true,
+      "expected": {
+        "current": 30.780001,
+        "y_pred_ensemble": 31.097385
+      },
+      "obtained": {
+        "current": 30.78,
+        "y_pred_ensemble": 31.09738466024399
+      },
+      "diff": {
+        "current": 9.999999974752427e-07,
+        "y_pred_ensemble": 3.3975600999269773e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_1"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f3",
+      "ok": true,
+      "expected": {
+        "current": 28.83,
+        "y_pred_ensemble": 28.73472
+      },
+      "obtained": {
+        "current": 28.83,
+        "y_pred_ensemble": 28.73471952408552
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 4.7591447938089004e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_3"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f5",
+      "ok": true,
+      "expected": {
+        "current": 31.549999,
+        "y_pred_ensemble": 30.771948
+      },
+      "obtained": {
+        "current": 31.55,
+        "y_pred_ensemble": 30.771949219703675
+      },
+      "diff": {
+        "current": 1.0000000010279564e-06,
+        "y_pred_ensemble": 1.2197036767247482e-06
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_5"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f7a",
+      "ok": true,
+      "expected": {
+        "current": 35.34,
+        "y_pred_ensemble": 39.078172
+      },
+      "obtained": {
+        "current": 35.34,
+        "y_pred_ensemble": 39.078172292709354
+      },
+      "diff": {
+        "current": 0.0,
+        "y_pred_ensemble": 2.927093518678703e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f7b",
+      "ok": true,
+      "expected": {
+        "current": 44.950001,
+        "y_pred_ensemble": 43.520578
+      },
+      "obtained": {
+        "current": 44.95,
+        "y_pred_ensemble": 43.520577144622806
+      },
+      "diff": {
+        "current": 9.999999974752427e-07,
+        "y_pred_ensemble": 8.553771948527356e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_7"
+      },
+      "note": ""
+    },
+    {
+      "id": "wf_26w_f8",
+      "ok": true,
+      "expected": {
+        "current": 50.290001,
+        "y_pred_ensemble": 46.883092
+      },
+      "obtained": {
+        "current": 50.29,
+        "y_pred_ensemble": 46.88309148788452
+      },
+      "diff": {
+        "current": 9.999999974752427e-07,
+        "y_pred_ensemble": 5.121154771359215e-07
+      },
+      "tolerance": {
+        "numbers": 0.001,
+        "fold": "26w/fold_8"
+      },
+      "note": ""
+    },
+    {
+      "id": "dataset_reconstruccion",
+      "ok": true,
+      "expected": {
+        "shape": [
+          1081,
+          49
+        ],
+        "fecha_min": "2006-01-21",
+        "fecha_max": "2026-10-03",
+        "max_abs_diff_vs_reduced_dataset_csv": 1e-06
+      },
+      "obtained": {
+        "shape": [
+          1081,
+          49
+        ],
+        "fecha_min": "2006-01-21",
+        "fecha_max": "2026-10-03",
+        "max_abs_diff_vs_reduced_dataset_csv": 5.684341886080802e-14
+      },
+      "diff": {
+        "max_abs_diff": 5.684341886080802e-14
+      },
+      "tolerance": {
+        "max_abs_diff": 1e-06,
+        "rest": "exact"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "WARNING: All log messages before absl::InitializeLog() is called are written to STDERR",
+      "count": 2
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797861204.599885  593332 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797861204.641056  593332 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "I0000 00:00:1797861205.645160  593332 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.",
+      "count": 1
+    },
+    {
+      "phase": "load",
+      "kind": "stderr",
+      "level": "stderr",
+      "source": "fd2",
+      "message": "E0000 00:00:1797861206.377474  593332 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "tensorflow",
+      "message": "5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7489e85a5c60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "tensorflow",
+      "message": "6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7489a43168e0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.",
+      "count": 1
+    }
+  ]
+}

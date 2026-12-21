@@ -1,0 +1,383 @@
+{
+  "model_id": "ml2-fungal-cnn-disease-detection",
+  "use_case": "a02",
+  "sources": [
+    "inbox/a02/manifest.yaml",
+    "outputs/a02/datos_prueba/expected_golden.csv",
+    "outputs/a02/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 3.13,
+  "seconds_total": 3.8,
+  "cases_total": 18,
+  "cases_ok": 18,
+  "cases": [
+    {
+      "id": "caso_001_black_rot",
+      "ok": true,
+      "expected": {
+        "prediction": "black_rot",
+        "confidence": 0.999735
+      },
+      "obtained": {
+        "prediction": "black_rot",
+        "confidence": 0.999735
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002_black_rot",
+      "ok": true,
+      "expected": {
+        "prediction": "black_rot",
+        "confidence": 0.999979
+      },
+      "obtained": {
+        "prediction": "black_rot",
+        "confidence": 0.999979
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003_black_rot",
+      "ok": true,
+      "expected": {
+        "prediction": "black_rot",
+        "confidence": 0.999964
+      },
+      "obtained": {
+        "prediction": "black_rot",
+        "confidence": 0.999964
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004_black_rot",
+      "ok": true,
+      "expected": {
+        "prediction": "black_rot",
+        "confidence": 0.969956
+      },
+      "obtained": {
+        "prediction": "black_rot",
+        "confidence": 0.969956
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005_downy_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "downy_mildew",
+        "confidence": 0.989935
+      },
+      "obtained": {
+        "prediction": "downy_mildew",
+        "confidence": 0.989935
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006_downy_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "downy_mildew",
+        "confidence": 0.99994
+      },
+      "obtained": {
+        "prediction": "downy_mildew",
+        "confidence": 0.99994
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007_downy_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "downy_mildew",
+        "confidence": 0.999888
+      },
+      "obtained": {
+        "prediction": "downy_mildew",
+        "confidence": 0.999888
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "confidence": 0.999701
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "confidence": 0.999701
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "confidence": 0.999681
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "confidence": 0.999681
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "confidence": 0.999975
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "confidence": 0.999975
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011_healthy",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "confidence": 0.999244
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "confidence": 0.999244
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012_powdery_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.998776
+      },
+      "obtained": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.998776
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013_powdery_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.961269
+      },
+      "obtained": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.961269
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014_powdery_mildew",
+      "ok": true,
+      "expected": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.999012
+      },
+      "obtained": {
+        "prediction": "powdery_mildew",
+        "confidence": 0.999012
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015_trunk_disease",
+      "ok": true,
+      "expected": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999995
+      },
+      "obtained": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999995
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016_trunk_disease",
+      "ok": true,
+      "expected": {
+        "prediction": "trunk_disease",
+        "confidence": 0.984186
+      },
+      "obtained": {
+        "prediction": "trunk_disease",
+        "confidence": 0.984186
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017_trunk_disease",
+      "ok": true,
+      "expected": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999808
+      },
+      "obtained": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999808
+      },
+      "diff": 0.0,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_018_trunk_disease",
+      "ok": true,
+      "expected": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999289
+      },
+      "obtained": {
+        "prediction": "trunk_disease",
+        "confidence": 0.999288
+      },
+      "diff": 1.0000000000287557e-06,
+      "tolerance": {
+        "prediction": "exact",
+        "confidence": 0.0001
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

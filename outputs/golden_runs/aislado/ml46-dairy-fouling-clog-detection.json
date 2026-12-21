@@ -1,0 +1,805 @@
+{
+  "model_id": "ml46-dairy-fouling-clog-detection",
+  "use_case": "a46",
+  "sources": [
+    "inbox/a46/manifest.yaml",
+    "outputs/a46/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.10.21",
+    "executable": ".venvs/ml46_dairy_fouling_clog_detection/bin/python",
+    "libraries": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "torch": "2.13.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 7.29,
+  "seconds_total": 94.0,
+  "cases_total": 14,
+  "cases_ok": 14,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000111,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.602255e-12,
+        "p_stage2": 5.286889e-11,
+        "p_foul_h": 0.000795,
+        "p_actionable_foul_h": 1.389806e-08,
+        "p_clog_h": 0.13158,
+        "pred_tte_foul_min": 229.383197,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 360.0
+      },
+      "obtained": {
+        "pred_severity": 0.00011110302875749767,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.6022554377020937e-12,
+        "p_stage2": 5.286888635214204e-11,
+        "p_foul_h": 0.0007945531979203224,
+        "p_actionable_foul_h": 1.3898061368422532e-08,
+        "p_clog_h": 0.13157972693443298,
+        "pred_tte_foul_min": 229.38319681379662,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 359.9999999999999
+      },
+      "diff": {
+        "pred_severity": 1.0302875749766715e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 0.0,
+        "p_stage1": 4.377020936432354e-19,
+        "p_stage2": 3.647857958134088e-18,
+        "p_foul_h": 4.46802079677607e-07,
+        "p_actionable_foul_h": 1.3684225311089394e-15,
+        "p_clog_h": 2.730655670191151e-07,
+        "pred_tte_foul_min": 1.862033798261109e-07,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 1.1368683772161603e-13
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000155,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 2.59787e-09,
+        "p_stage2": 4.549395e-10,
+        "p_foul_h": 0.001175,
+        "p_actionable_foul_h": 8.387808e-08,
+        "p_clog_h": 0.021652,
+        "pred_tte_foul_min": 224.964891,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 360.0
+      },
+      "obtained": {
+        "pred_severity": 0.00015544253983534873,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 2.5978703632745237e-09,
+        "p_stage2": 4.5493953049202673e-10,
+        "p_foul_h": 0.001175170880742371,
+        "p_actionable_foul_h": 8.387807781673473e-08,
+        "p_clog_h": 0.021651530638337135,
+        "pred_tte_foul_min": 224.96489123163744,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 359.9999999999999
+      },
+      "diff": {
+        "pred_severity": 4.4253983534872534e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 0.0,
+        "p_stage1": 3.6327452385787856e-16,
+        "p_stage2": 3.049202675582753e-17,
+        "p_foul_h": 1.7088074237103616e-07,
+        "p_actionable_foul_h": 2.1832652733327896e-15,
+        "p_clog_h": 4.693616628657915e-07,
+        "pred_tte_foul_min": 2.316374434485624e-07,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 1.1368683772161603e-13
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000109,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.554238e-10,
+        "p_stage2": 1.536963e-10,
+        "p_foul_h": 0.000142,
+        "p_actionable_foul_h": 6.975363e-08,
+        "p_clog_h": 0.013931,
+        "pred_tte_foul_min": 236.889105,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 360.0
+      },
+      "obtained": {
+        "pred_severity": 0.00010892524005612358,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.5542379883104473e-10,
+        "p_stage2": 1.5369627792694018e-10,
+        "p_foul_h": 0.00014244570047594607,
+        "p_actionable_foul_h": 6.975363220362851e-08,
+        "p_clog_h": 0.013931269757449627,
+        "pred_tte_foul_min": 236.88910479265704,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 359.9999999999999
+      },
+      "diff": {
+        "pred_severity": 7.47599438764222e-08,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 0.0,
+        "p_stage1": 1.1689552531440525e-18,
+        "p_stage2": 2.207305982265009e-17,
+        "p_foul_h": 4.457004759460595e-07,
+        "p_actionable_foul_h": 2.2036285144850444e-15,
+        "p_clog_h": 2.6975744962624837e-07,
+        "pred_tte_foul_min": 2.073429641313851e-07,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 1.1368683772161603e-13
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "pred_severity": 9.3e-05,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 2.293454e-11,
+        "p_stage2": 4.910848e-10,
+        "p_foul_h": 2e-06,
+        "p_actionable_foul_h": 2.34563e-08,
+        "p_clog_h": 0.012979,
+        "pred_tte_foul_min": 240.0,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 360.0
+      },
+      "obtained": {
+        "pred_severity": 9.308319567935541e-05,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 2.293454488822011e-11,
+        "p_stage2": 4.910847839489918e-10,
+        "p_foul_h": 2.4698840661585564e-06,
+        "p_actionable_foul_h": 2.3456301789792633e-08,
+        "p_clog_h": 0.012978966347873211,
+        "pred_tte_foul_min": 239.99999999999994,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 359.9999999999999
+      },
+      "diff": {
+        "pred_severity": 8.319567935541545e-08,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 0.0,
+        "p_stage1": 4.888220110800535e-18,
+        "p_stage2": 1.6051008205106902e-17,
+        "p_foul_h": 4.6988406615855647e-07,
+        "p_actionable_foul_h": 1.7897926315195533e-15,
+        "p_clog_h": 3.365212678831109e-08,
+        "pred_tte_foul_min": 5.684341886080802e-14,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 1.1368683772161603e-13
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000143,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.190036e-09,
+        "p_stage2": 1.341292e-09,
+        "p_foul_h": 0.000178,
+        "p_actionable_foul_h": 2.036783e-07,
+        "p_clog_h": 0.025313,
+        "pred_tte_foul_min": 240.0,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 360.0
+      },
+      "obtained": {
+        "pred_severity": 0.00014270286192186177,
+        "pred_stage": 0,
+        "pred_stage_name": "stable",
+        "p_stage0": 1.0,
+        "p_stage1": 1.1900362917316443e-09,
+        "p_stage2": 1.3412924104727608e-09,
+        "p_foul_h": 0.00017814351303968579,
+        "p_actionable_foul_h": 2.036782689174288e-07,
+        "p_clog_h": 0.025313299149274826,
+        "pred_tte_foul_min": 239.99999999999994,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 359.9999999999999
+      },
+      "diff": {
+        "pred_severity": 2.971380781382387e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 0.0,
+        "p_stage1": 2.917316443472312e-16,
+        "p_stage2": 4.104727607754992e-16,
+        "p_foul_h": 1.4351303968579594e-07,
+        "p_actionable_foul_h": 3.108257121349126e-14,
+        "p_clog_h": 2.9914927482735387e-07,
+        "pred_tte_foul_min": 5.684341886080802e-14,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 1.1368683772161603e-13
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000532,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.48778,
+        "p_stage1": 0.5122198,
+        "p_stage2": 1.345731e-07,
+        "p_foul_h": 0.989732,
+        "p_actionable_foul_h": 0.336849,
+        "p_clog_h": 0.087594,
+        "pred_tte_foul_min": 46.372268,
+        "pred_tte_clog_min": 54.563559,
+        "pred_ttu_min": 95.35561
+      },
+      "obtained": {
+        "pred_severity": 0.0005319141200743616,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.48778006434440613,
+        "p_stage1": 0.5122197866439819,
+        "p_stage2": 1.3457309933073702e-07,
+        "p_foul_h": 0.9897323250770569,
+        "p_actionable_foul_h": 0.33684903383255005,
+        "p_clog_h": 0.08759428560733795,
+        "pred_tte_foul_min": 46.37226803507929,
+        "pred_tte_clog_min": 54.56355941957108,
+        "pred_ttu_min": 95.35560978454879
+      },
+      "diff": {
+        "pred_severity": 8.587992563846656e-08,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 6.434440613656278e-08,
+        "p_stage1": 1.3356018069288211e-08,
+        "p_stage2": 6.692629662404881e-16,
+        "p_foul_h": 3.2507705693962663e-07,
+        "p_actionable_foul_h": 3.38325500393033e-08,
+        "p_clog_h": 2.8560733794646964e-07,
+        "pred_tte_foul_min": 3.5079288807082776e-08,
+        "pred_tte_clog_min": 4.1957108010137745e-07,
+        "pred_ttu_min": 2.1545120887367375e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000549,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.486686,
+        "p_stage1": 0.5133135,
+        "p_stage2": 3.960502e-08,
+        "p_foul_h": 0.998612,
+        "p_actionable_foul_h": 0.01221269,
+        "p_clog_h": 0.000344,
+        "pred_tte_foul_min": 29.79993,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 342.657781
+      },
+      "obtained": {
+        "pred_severity": 0.0005485510919243097,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.48668649792671204,
+        "p_stage1": 0.5133134722709656,
+        "p_stage2": 3.960501970823316e-08,
+        "p_foul_h": 0.9986122846603394,
+        "p_actionable_foul_h": 0.012212693691253662,
+        "p_clog_h": 0.00034438533475622535,
+        "pred_tte_foul_min": 29.799929693638735,
+        "pred_tte_clog_min": 120.0,
+        "pred_ttu_min": 342.65778095945825
+      },
+      "diff": {
+        "pred_severity": 4.489080756902783e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 4.979267120286401e-07,
+        "p_stage1": 2.772903440195762e-08,
+        "p_stage2": 2.9176684481140326e-16,
+        "p_foul_h": 2.846603393003022e-07,
+        "p_actionable_foul_h": 3.6912536621053205e-09,
+        "p_clog_h": 3.853347562253343e-07,
+        "pred_tte_foul_min": 3.0636126524541396e-07,
+        "pred_tte_clog_min": 0.0,
+        "pred_ttu_min": 4.054174951306777e-08
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000614,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.18724,
+        "p_stage1": 0.8127595,
+        "p_stage2": 3.1243e-07,
+        "p_foul_h": 0.99074,
+        "p_actionable_foul_h": 0.005027527,
+        "p_clog_h": 0.004135,
+        "pred_tte_foul_min": 63.236766,
+        "pred_tte_clog_min": 85.149138,
+        "pred_ttu_min": 202.031022
+      },
+      "obtained": {
+        "pred_severity": 0.0006142689962871373,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.18724030256271362,
+        "p_stage1": 0.8127594590187073,
+        "p_stage2": 3.1242996101354947e-07,
+        "p_foul_h": 0.9907399415969849,
+        "p_actionable_foul_h": 0.0050275265239179134,
+        "p_clog_h": 0.004134800285100937,
+        "pred_tte_foul_min": 63.23676573246635,
+        "pred_tte_clog_min": 85.14913823685285,
+        "pred_ttu_min": 202.03102172013936
+      },
+      "diff": {
+        "pred_severity": 2.689962871373075e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 3.025627136332698e-07,
+        "p_stage1": 4.09812926926989e-08,
+        "p_stage2": 3.898645052599194e-14,
+        "p_foul_h": 5.8403015090746635e-08,
+        "p_actionable_foul_h": 4.760820869476046e-10,
+        "p_clog_h": 1.997148990628972e-07,
+        "pred_tte_foul_min": 2.6753365034437593e-07,
+        "pred_tte_clog_min": 2.3685285555075097e-07,
+        "pred_ttu_min": 2.798606431042572e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000639,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.397052,
+        "p_stage1": 0.6029457,
+        "p_stage2": 2.198237e-06,
+        "p_foul_h": 0.989981,
+        "p_actionable_foul_h": 0.002993983,
+        "p_clog_h": 0.004176,
+        "pred_tte_foul_min": 33.494112,
+        "pred_tte_clog_min": 75.76423,
+        "pred_ttu_min": 176.967857
+      },
+      "obtained": {
+        "pred_severity": 0.0006385403103195131,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.3970520794391632,
+        "p_stage1": 0.6029456853866577,
+        "p_stage2": 2.198236643380369e-06,
+        "p_foul_h": 0.9899812340736389,
+        "p_actionable_foul_h": 0.002993982983753085,
+        "p_clog_h": 0.004176415503025055,
+        "pred_tte_foul_min": 33.494112265855115,
+        "pred_tte_clog_min": 75.7642297619005,
+        "pred_ttu_min": 176.96785691642452
+      },
+      "diff": {
+        "pred_severity": 4.5968968048694554e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 7.943916319197442e-08,
+        "p_stage1": 1.4613342314007127e-08,
+        "p_stage2": 3.5661963087977623e-13,
+        "p_foul_h": 2.3407363891614352e-07,
+        "p_actionable_foul_h": 1.6246914837786397e-11,
+        "p_clog_h": 4.1550302505490716e-07,
+        "pred_tte_foul_min": 2.6585511392340777e-07,
+        "pred_tte_clog_min": 2.3809950278064207e-07,
+        "pred_ttu_min": 8.357548608728393e-08
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.000584,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.450692,
+        "p_stage1": 0.5493075,
+        "p_stage2": 1.435457e-07,
+        "p_foul_h": 0.996914,
+        "p_actionable_foul_h": 0.00104768,
+        "p_clog_h": 0.00083,
+        "pred_tte_foul_min": 29.083911,
+        "pred_tte_clog_min": 95.922313,
+        "pred_ttu_min": 246.593638
+      },
+      "obtained": {
+        "pred_severity": 0.0005841534584760666,
+        "pred_stage": 1,
+        "pred_stage_name": "incipient",
+        "p_stage0": 0.45069247484207153,
+        "p_stage1": 0.5493074655532837,
+        "p_stage2": 1.435456766785137e-07,
+        "p_foul_h": 0.9969139099121094,
+        "p_actionable_foul_h": 0.0010476800380274653,
+        "p_clog_h": 0.0008300699410028756,
+        "pred_tte_foul_min": 29.083910896188474,
+        "pred_tte_clog_min": 95.92231288510735,
+        "pred_ttu_min": 246.59363781449025
+      },
+      "diff": {
+        "pred_severity": 1.5345847606659715e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 4.7484207155168434e-07,
+        "p_stage1": 3.444671625718598e-08,
+        "p_stage2": 2.3321486303425483e-14,
+        "p_foul_h": 9.008789059183897e-08,
+        "p_actionable_foul_h": 3.8027465291273765e-11,
+        "p_clog_h": 6.994100287555788e-08,
+        "pred_tte_foul_min": 1.0381152648619718e-07,
+        "pred_tte_clog_min": 1.1489265716591035e-07,
+        "pred_ttu_min": 1.855097480074619e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.001061,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 3.6e-05,
+        "p_stage1": 0.3512112,
+        "p_stage2": 0.648753,
+        "p_foul_h": 0.000959,
+        "p_actionable_foul_h": 0.8005151,
+        "p_clog_h": 0.959181,
+        "pred_tte_foul_min": 153.703974,
+        "pred_tte_clog_min": 41.251333,
+        "pred_ttu_min": 76.3746
+      },
+      "obtained": {
+        "pred_severity": 0.0010610877070575953,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 3.5724635381484404e-05,
+        "p_stage1": 0.3512112498283386,
+        "p_stage2": 0.6487529873847961,
+        "p_foul_h": 0.0009586465312168002,
+        "p_actionable_foul_h": 0.8005151152610779,
+        "p_clog_h": 0.9591812491416931,
+        "pred_tte_foul_min": 153.7039735845994,
+        "pred_tte_clog_min": 41.251332546503825,
+        "pred_ttu_min": 76.37460002658423
+      },
+      "diff": {
+        "pred_severity": 8.770705759515891e-08,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 2.753646185155967e-07,
+        "p_stage1": 4.9828338621882295e-08,
+        "p_stage2": 1.2615203881516379e-08,
+        "p_foul_h": 3.5346878319978715e-07,
+        "p_actionable_foul_h": 1.526107784588504e-08,
+        "p_clog_h": 2.4914169316492263e-07,
+        "pred_tte_foul_min": 4.154005921463977e-07,
+        "pred_tte_clog_min": 4.5349617749934623e-07,
+        "pred_ttu_min": 2.6584231704873673e-08
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.001155,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 3.1e-05,
+        "p_stage1": 0.1147267,
+        "p_stage2": 0.8852423,
+        "p_foul_h": 0.002122,
+        "p_actionable_foul_h": 0.1836485,
+        "p_clog_h": 0.998444,
+        "pred_tte_foul_min": 87.65168,
+        "pred_tte_clog_min": 12.508939,
+        "pred_ttu_min": 25.346178
+      },
+      "obtained": {
+        "pred_severity": 0.0011551163624972105,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 3.10138457280118e-05,
+        "p_stage1": 0.11472667753696442,
+        "p_stage2": 0.8852422833442688,
+        "p_foul_h": 0.00212197657674551,
+        "p_actionable_foul_h": 0.18364845216274261,
+        "p_clog_h": 0.9984439015388489,
+        "pred_tte_foul_min": 87.65168014383934,
+        "pred_tte_clog_min": 12.508938710211762,
+        "pred_ttu_min": 25.346177657812767
+      },
+      "diff": {
+        "pred_severity": 1.1636249721050894e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 1.3845728011800489e-08,
+        "p_stage1": 2.2463035584396884e-08,
+        "p_stage2": 1.6655731238657268e-08,
+        "p_foul_h": 2.3423254490086837e-08,
+        "p_actionable_foul_h": 4.783725737755873e-08,
+        "p_clog_h": 9.846115112122078e-08,
+        "pred_tte_foul_min": 1.4383934399120335e-07,
+        "pred_tte_clog_min": 2.897882378505301e-07,
+        "pred_ttu_min": 3.421872314390839e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.001194,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 9e-06,
+        "p_stage1": 0.3806165,
+        "p_stage2": 0.6193748,
+        "p_foul_h": 7e-06,
+        "p_actionable_foul_h": 0.02695034,
+        "p_clog_h": 0.033222,
+        "pred_tte_foul_min": 208.264666,
+        "pred_tte_clog_min": 90.601833,
+        "pred_ttu_min": 180.387465
+      },
+      "obtained": {
+        "pred_severity": 0.001194381038658321,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 8.792161679593846e-06,
+        "p_stage1": 0.3806164562702179,
+        "p_stage2": 0.6193748116493225,
+        "p_foul_h": 6.998796834523091e-06,
+        "p_actionable_foul_h": 0.026950335130095482,
+        "p_clog_h": 0.03322204574942589,
+        "pred_tte_foul_min": 208.26466620312644,
+        "pred_tte_clog_min": 90.60183335898928,
+        "pred_ttu_min": 180.38746487972122
+      },
+      "diff": {
+        "pred_severity": 3.810386583209379e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 2.0783832040615403e-07,
+        "p_stage1": 4.372978212874301e-08,
+        "p_stage2": 1.1649322506634974e-08,
+        "p_foul_h": 1.2031654769088023e-09,
+        "p_actionable_foul_h": 4.869904517840196e-09,
+        "p_clog_h": 4.574942588653208e-08,
+        "pred_tte_foul_min": 2.0312643300712807e-07,
+        "pred_tte_clog_min": 3.589892827449148e-07,
+        "pred_ttu_min": 1.2027877005493792e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "pred_severity": 0.00115,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 7e-06,
+        "p_stage1": 0.4779586,
+        "p_stage2": 0.5220348,
+        "p_foul_h": 6e-06,
+        "p_actionable_foul_h": 0.04352891,
+        "p_clog_h": 0.02298,
+        "pred_tte_foul_min": 177.396329,
+        "pred_tte_clog_min": 79.230934,
+        "pred_ttu_min": 147.01597
+      },
+      "obtained": {
+        "pred_severity": 0.0011504476424306631,
+        "pred_stage": 2,
+        "pred_stage_name": "advanced",
+        "p_stage0": 6.627205038967077e-06,
+        "p_stage1": 0.477958619594574,
+        "p_stage2": 0.522034764289856,
+        "p_foul_h": 6.400784513971303e-06,
+        "p_actionable_foul_h": 0.04352891445159912,
+        "p_clog_h": 0.022979822009801865,
+        "pred_tte_foul_min": 177.39632936988482,
+        "pred_tte_clog_min": 79.23093414090295,
+        "pred_ttu_min": 147.01597026979573
+      },
+      "diff": {
+        "pred_severity": 4.4764243066312825e-07,
+        "pred_stage": null,
+        "pred_stage_name": null,
+        "p_stage0": 3.727949610329232e-07,
+        "p_stage1": 1.9594573963388484e-08,
+        "p_stage2": 3.571014406400508e-08,
+        "p_foul_h": 4.007845139713025e-07,
+        "p_actionable_foul_h": 4.451599124044581e-09,
+        "p_clog_h": 1.779901981358023e-07,
+        "pred_tte_foul_min": 3.6988481610933377e-07,
+        "pred_tte_clog_min": 1.4090294087054644e-07,
+        "pred_ttu_min": 2.6979571998708707e-07
+      },
+      "tolerance": {
+        "exact": [
+          "pred_stage",
+          "pred_stage_name"
+        ],
+        "float_rtol": 0.0001,
+        "atol": 1e-06
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

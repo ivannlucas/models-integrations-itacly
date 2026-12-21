@@ -115,99 +115,100 @@ golden_cases:
   # IDs en orden numérico ascendente de cada clase — regla de selección determinista y sin
   # sesgo por resultado, NO se filtra por si aciertan o fallan) como golden_cases ejecutables.
   # `expected` = el label real de TIDS Dataset/ID_Labels.csv (columna 'label', ground truth
-  # clínico) para esa fila/ID — nunca inventado. `real_served_output` = lo que devuelve HOY
-  # el checkpoint real servido (baseline_efficientnet_final_model.pth vía /predict, este
-  # ciclo, device=cuda real) sobre esa misma imagen real — ver outputs/a04/verification_report.md
-  # Parte B para el resultado completo de los 42/42 (no solo los 18 aquí documentados).
+  # clínico) para esa fila/ID — nunca inventado. `real_served_output` = lo que devuelve el
+  # checkpoint servido vía /predict sobre esa misma imagen real. Regenerado el 2026-12-21 al
+  # pasar a servir el checkpoint de rigorous_final/ (ver known_issues): el plugin real, en el
+  # entorno aislado de ml4 (CPU), reproduce las probabilidades del CSV de predicciones del
+  # equipo (rigorous/baseline_efficientnet_predictions_20260526_074452.csv) con |Δ| ≤ 9.3e-4.
   - id: tids_test_017_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/17.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: SCM, confidence: 0.6106}
+    real_served_output: {prediction: SCM, confidence: 0.5380}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=17)
   - id: tids_test_109_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/109.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: SCM, confidence: 0.5199}
+    real_served_output: {prediction: SCM, confidence: 0.5041}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=109)
   - id: tids_test_147_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/147.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.5650}
+    real_served_output: {prediction: SCM, confidence: 0.5006}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=147)
   - id: tids_test_326_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/326.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.5583}
+    real_served_output: {prediction: Healthy, confidence: 0.5050}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=326)
   - id: tids_test_365_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/365.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: SCM, confidence: 0.6326}
+    real_served_output: {prediction: Healthy, confidence: 0.5265}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=365)
   - id: tids_test_382_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/382.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.6229}
+    real_served_output: {prediction: Healthy, confidence: 0.6313}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=382)
   - id: tids_test_404_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/404.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.5405}
+    real_served_output: {prediction: Healthy, confidence: 0.5547}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=404)
   - id: tids_test_413_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/413.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.5627}
+    real_served_output: {prediction: Healthy, confidence: 0.5540}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=413)
   - id: tids_test_423_healthy
     input: {image_path: "TIDS Dataset/TIDS_cropped/healthy/423.jpg"}
     expected: {label: Healthy}
-    real_served_output: {prediction: Healthy, confidence: 0.5159}
+    real_served_output: {prediction: Healthy, confidence: 0.5348}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=423)
   - id: tids_test_011_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/11.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: Healthy, confidence: 0.5096}
+    real_served_output: {prediction: SCM, confidence: 0.5115}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=11)
   - id: tids_test_083_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/83.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: Healthy, confidence: 0.5443}
+    real_served_output: {prediction: Healthy, confidence: 0.5937}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=83)
   - id: tids_test_133_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/133.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: Healthy, confidence: 0.6126}
+    real_served_output: {prediction: Healthy, confidence: 0.6043}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=133)
   - id: tids_test_309_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/309.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: SCM, confidence: 0.5840}
+    real_served_output: {prediction: SCM, confidence: 0.5321}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=309)
   - id: tids_test_311_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/311.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: SCM, confidence: 0.5797}
+    real_served_output: {prediction: SCM, confidence: 0.5365}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=311)
   - id: tids_test_315_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/315.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: SCM, confidence: 0.5377}
+    real_served_output: {prediction: SCM, confidence: 0.5648}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=315)
   - id: tids_test_366_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/366.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: SCM, confidence: 0.6233}
+    real_served_output: {prediction: SCM, confidence: 0.6384}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=366)
   - id: tids_test_371_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/371.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: Healthy, confidence: 0.5688}
+    real_served_output: {prediction: SCM, confidence: 0.5009}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=371)
   - id: tids_test_372_scm
     input: {image_path: "TIDS Dataset/TIDS_cropped/SCM/372.jpg"}
     expected: {label: SCM}
-    real_served_output: {prediction: SCM, confidence: 0.5760}
+    real_served_output: {prediction: SCM, confidence: 0.5673}
     source: dataset_test_split (test_ids_20260526_074452.txt, ID=372)
 
   # Validación externa complementaria (ciclo 1, conservada): 3 escenarios de la memoria con
@@ -236,6 +237,17 @@ golden_cases:
     source: memoria_caso_de_prueba_3 + imagen real descargada de la fuente pública original
 
 known_issues:
+  - "CHECKPOINT CORREGIDO (2026-12-21): hasta esta fecha se servía
+    experiments/results/rigorous/baseline_efficientnet_final_model.pth (el que cita
+    INSTRUCTIONS.md, md5 486e7eea…), que NO es el modelo de la memoria. Las métricas de la memoria,
+    el README y el informe/JSON auditado salen de rigorous_final/baseline_efficientnet_final_model.pth
+    (= rigorous/baseline_efficientnet_final_model_20260526_074452.pth, md5 b2f34636…), el que esta
+    misma sección `artifacts.folder` ya declaraba. Comprobado con el código del equipo y con el plugin:
+    los casos 2/3 de la memoria (61.15 % / 62.55 %) dan 61.14 % / 62.58 % con rigorous_final/ y
+    56.14 % / 65.67 % con el anterior; frente al CSV de predicciones por imagen del equipo,
+    rigorous_final/ difiere ≤ 9.3e-4 y el anterior hasta 1.7e-2. Decisión del usuario: se sirve
+    rigorous_final/. La 'deriva de versión de timm/PyTorch' citada abajo era en realidad el
+    checkpoint equivocado; las cifras 26/42 (61.90 %) se midieron con él."
   - "ACTUALIZADO (ciclo 2): TIDS Dataset ya se entrega en inbox/a04/codigo/.../TIDS Dataset/
     (862 imágenes). test_images/ (vacío en la entrega) se ha poblado con las 42 imágenes del
     split test oficial (test_ids_20260526_074452.txt) — ver golden_cases arriba. Sobre los
@@ -275,4 +287,4 @@ known_issues:
   - "El modelo tiene rendimiento moderado (F1 test=0.60, apenas por encima del azar en accuracy);
     esto es del modelo entregado, no un bug de integración — documentado tal cual en LIMITATIONS.md
     y en la memoria. Confirmado de nuevo este ciclo sobre el split de test real completo (42/42
-    casos, accuracy=61.90%)."
+    casos, accuracy=61.90%, con el checkpoint anterior; ver primer known_issue)."

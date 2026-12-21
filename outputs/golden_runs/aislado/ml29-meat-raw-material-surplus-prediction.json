@@ -1,0 +1,1253 @@
+{
+  "model_id": "ml29-meat-raw-material-surplus-prediction",
+  "use_case": "a29",
+  "sources": [
+    "inbox/a29/manifest.yaml",
+    "inbox/a29/codigo/data/splits/test.csv",
+    "outputs/a29/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml29_meat_raw_material_surplus_prediction/bin/python",
+    "libraries": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 4.03,
+  "seconds_total": 7.3,
+  "cases_total": 20,
+  "cases_ok": 20,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 130.09,
+        "excedente_estimado_pct_mp_asignada": 13.009,
+        "umbral_relevancia_kg": 25.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 63.1
+      },
+      "obtained": {
+        "excedente_estimado_kg": 130.09,
+        "excedente_estimado_pct_mp_asignada": 13.009,
+        "umbral_relevancia_kg": 25.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 63.1
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 42.63,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 88.78,
+        "excedente_estimado_pct_mp_asignada": 8.537,
+        "umbral_relevancia_kg": 26.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 13.6
+      },
+      "obtained": {
+        "excedente_estimado_kg": 88.78,
+        "excedente_estimado_pct_mp_asignada": 8.537,
+        "umbral_relevancia_kg": 26.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 13.6
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 44.34,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 124.75,
+        "excedente_estimado_pct_mp_asignada": 12.475,
+        "umbral_relevancia_kg": 25.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "obtained": {
+        "excedente_estimado_kg": 124.75,
+        "excedente_estimado_pct_mp_asignada": 12.475,
+        "umbral_relevancia_kg": 25.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 42.63,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 223.25,
+        "excedente_estimado_pct_mp_asignada": 9.707,
+        "umbral_relevancia_kg": 57.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "obtained": {
+        "excedente_estimado_kg": 223.25,
+        "excedente_estimado_pct_mp_asignada": 9.707,
+        "umbral_relevancia_kg": 57.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 98.06,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 62.87,
+        "excedente_estimado_pct_mp_asignada": 3.03,
+        "umbral_relevancia_kg": 51.88,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 92.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 62.87,
+        "excedente_estimado_pct_mp_asignada": 3.03,
+        "umbral_relevancia_kg": 51.88,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 92.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 88.47,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 478.66,
+        "excedente_estimado_pct_mp_asignada": 18.41,
+        "umbral_relevancia_kg": 65.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 60.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 478.66,
+        "excedente_estimado_pct_mp_asignada": 18.41,
+        "umbral_relevancia_kg": 65.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 60.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 110.85,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 13.62,
+        "excedente_estimado_pct_mp_asignada": 3.404,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 2.9
+      },
+      "obtained": {
+        "excedente_estimado_kg": 13.62,
+        "excedente_estimado_pct_mp_asignada": 3.404,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 2.9
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 17.05,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 384.17,
+        "excedente_estimado_pct_mp_asignada": 14.228,
+        "umbral_relevancia_kg": 67.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 152.0
+      },
+      "obtained": {
+        "excedente_estimado_kg": 384.17,
+        "excedente_estimado_pct_mp_asignada": 14.228,
+        "umbral_relevancia_kg": 67.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 152.0
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 115.11,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 23.5,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 30.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 23.5,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 30.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 40.08,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 72.97,
+        "excedente_estimado_pct_mp_asignada": 13.899,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 34.8
+      },
+      "obtained": {
+        "excedente_estimado_kg": 72.97,
+        "excedente_estimado_pct_mp_asignada": 13.899,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 34.8
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 22.38,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 39.13,
+        "excedente_estimado_pct_mp_asignada": 3.558,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 44.3
+      },
+      "obtained": {
+        "excedente_estimado_kg": 39.13,
+        "excedente_estimado_pct_mp_asignada": 3.558,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 44.3
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 46.9,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 1.64,
+        "excedente_estimado_pct_mp_asignada": 0.149,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "obtained": {
+        "excedente_estimado_kg": 1.64,
+        "excedente_estimado_pct_mp_asignada": 0.149,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 46.9,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 72.56,
+        "excedente_estimado_pct_mp_asignada": 7.638,
+        "umbral_relevancia_kg": 23.75,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 7.9
+      },
+      "obtained": {
+        "excedente_estimado_kg": 72.56,
+        "excedente_estimado_pct_mp_asignada": 7.638,
+        "umbral_relevancia_kg": 23.75,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 7.9
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 40.5,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 128.34,
+        "excedente_estimado_pct_mp_asignada": 9.006,
+        "umbral_relevancia_kg": 35.62,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 40.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 128.34,
+        "excedente_estimado_pct_mp_asignada": 9.006,
+        "umbral_relevancia_kg": 35.62,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 40.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 60.75,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 57.2,
+        "excedente_estimado_pct_mp_asignada": 5.2,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 39.3
+      },
+      "obtained": {
+        "excedente_estimado_kg": 57.2,
+        "excedente_estimado_pct_mp_asignada": 5.2,
+        "umbral_relevancia_kg": 27.5,
+        "supera_umbral_relevancia": 1,
+        "kg_sobre_necesidad_estimada": 39.3
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 46.9,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 33.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 20.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 33.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 33.26,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "excedente_estimado_kg": 41.88,
+        "excedente_estimado_pct_mp_asignada": 2.228,
+        "umbral_relevancia_kg": 47.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 6.5
+      },
+      "obtained": {
+        "excedente_estimado_kg": 41.88,
+        "excedente_estimado_pct_mp_asignada": 2.228,
+        "umbral_relevancia_kg": 47.0,
+        "supera_umbral_relevancia": 0,
+        "kg_sobre_necesidad_estimada": 6.5
+      },
+      "diff": {
+        "excedente_estimado_kg": 0.0,
+        "excedente_estimado_pct_mp_asignada": 0.0,
+        "umbral_relevancia_kg": 0.0,
+        "supera_umbral_relevancia": 0.0,
+        "kg_sobre_necesidad_estimada": 0.0
+      },
+      "tolerance": {
+        "excedente_estimado_kg": 80.15,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "dia_2025-11-14",
+      "ok": true,
+      "expected": {
+        "OP-007503": {
+          "id_orden": "OP-007503",
+          "excedente_estimado_kg": 250.78,
+          "rango_dia": 1,
+          "revisar": 1,
+          "accion_sugerida": "revisar_estado_mp"
+        },
+        "OP-007502": {
+          "id_orden": "OP-007502",
+          "excedente_estimado_kg": 212.85,
+          "rango_dia": 2,
+          "revisar": 1,
+          "accion_sugerida": "buscar_orden_compatible_72h"
+        },
+        "OP-007496": {
+          "id_orden": "OP-007496",
+          "excedente_estimado_kg": 130.93,
+          "rango_dia": 3,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007500": {
+          "id_orden": "OP-007500",
+          "excedente_estimado_kg": 117.04,
+          "rango_dia": 4,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007497": {
+          "id_orden": "OP-007497",
+          "excedente_estimado_kg": 97.85,
+          "rango_dia": 5,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007514": {
+          "id_orden": "OP-007514",
+          "excedente_estimado_kg": 87.8,
+          "rango_dia": 6,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007513": {
+          "id_orden": "OP-007513",
+          "excedente_estimado_kg": 80.08,
+          "rango_dia": 7,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007512": {
+          "id_orden": "OP-007512",
+          "excedente_estimado_kg": 80.05,
+          "rango_dia": 8,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007498": {
+          "id_orden": "OP-007498",
+          "excedente_estimado_kg": 72.72,
+          "rango_dia": 9,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007501": {
+          "id_orden": "OP-007501",
+          "excedente_estimado_kg": 68.12,
+          "rango_dia": 10,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007516": {
+          "id_orden": "OP-007516",
+          "excedente_estimado_kg": 54.36,
+          "rango_dia": 11,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007515": {
+          "id_orden": "OP-007515",
+          "excedente_estimado_kg": 41.84,
+          "rango_dia": 12,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007510": {
+          "id_orden": "OP-007510",
+          "excedente_estimado_kg": 33.06,
+          "rango_dia": 13,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007499": {
+          "id_orden": "OP-007499",
+          "excedente_estimado_kg": 26.75,
+          "rango_dia": 14,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007505": {
+          "id_orden": "OP-007505",
+          "excedente_estimado_kg": 24.51,
+          "rango_dia": 15,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007504": {
+          "id_orden": "OP-007504",
+          "excedente_estimado_kg": 23.83,
+          "rango_dia": 16,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007495": {
+          "id_orden": "OP-007495",
+          "excedente_estimado_kg": 19.41,
+          "rango_dia": 17,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007511": {
+          "id_orden": "OP-007511",
+          "excedente_estimado_kg": 15.92,
+          "rango_dia": 18,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007508": {
+          "id_orden": "OP-007508",
+          "excedente_estimado_kg": 7.97,
+          "rango_dia": 19,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007509": {
+          "id_orden": "OP-007509",
+          "excedente_estimado_kg": 4.18,
+          "rango_dia": 20,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007506": {
+          "id_orden": "OP-007506",
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 21,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007507": {
+          "id_orden": "OP-007507",
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 22,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "obtained": {
+        "OP-007503": {
+          "excedente_estimado_kg": 250.78,
+          "rango_dia": 1,
+          "revisar": 1,
+          "accion_sugerida": "revisar_estado_mp"
+        },
+        "OP-007502": {
+          "excedente_estimado_kg": 212.85,
+          "rango_dia": 2,
+          "revisar": 1,
+          "accion_sugerida": "buscar_orden_compatible_72h"
+        },
+        "OP-007496": {
+          "excedente_estimado_kg": 130.93,
+          "rango_dia": 3,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007500": {
+          "excedente_estimado_kg": 117.04,
+          "rango_dia": 4,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007497": {
+          "excedente_estimado_kg": 97.85,
+          "rango_dia": 5,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007514": {
+          "excedente_estimado_kg": 87.8,
+          "rango_dia": 6,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007513": {
+          "excedente_estimado_kg": 80.08,
+          "rango_dia": 7,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007512": {
+          "excedente_estimado_kg": 80.05,
+          "rango_dia": 8,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007498": {
+          "excedente_estimado_kg": 72.72,
+          "rango_dia": 9,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007501": {
+          "excedente_estimado_kg": 68.12,
+          "rango_dia": 10,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007516": {
+          "excedente_estimado_kg": 54.36,
+          "rango_dia": 11,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007515": {
+          "excedente_estimado_kg": 41.84,
+          "rango_dia": 12,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007510": {
+          "excedente_estimado_kg": 33.06,
+          "rango_dia": 13,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007499": {
+          "excedente_estimado_kg": 26.75,
+          "rango_dia": 14,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007505": {
+          "excedente_estimado_kg": 24.51,
+          "rango_dia": 15,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007504": {
+          "excedente_estimado_kg": 23.83,
+          "rango_dia": 16,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007495": {
+          "excedente_estimado_kg": 19.41,
+          "rango_dia": 17,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007511": {
+          "excedente_estimado_kg": 15.92,
+          "rango_dia": 18,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007508": {
+          "excedente_estimado_kg": 7.97,
+          "rango_dia": 19,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007509": {
+          "excedente_estimado_kg": 4.18,
+          "rango_dia": 20,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007506": {
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 21,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-007507": {
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 22,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "diff": {
+        "OP-007503.kg": 0.0,
+        "OP-007503.rango_dia": 0.0,
+        "OP-007503.revisar": 0.0,
+        "OP-007502.kg": 0.0,
+        "OP-007502.rango_dia": 0.0,
+        "OP-007502.revisar": 0.0,
+        "OP-007496.kg": 0.0,
+        "OP-007496.rango_dia": 0.0,
+        "OP-007496.revisar": 0.0,
+        "OP-007500.kg": 0.0,
+        "OP-007500.rango_dia": 0.0,
+        "OP-007500.revisar": 0.0,
+        "OP-007497.kg": 0.0,
+        "OP-007497.rango_dia": 0.0,
+        "OP-007497.revisar": 0.0,
+        "OP-007514.kg": 0.0,
+        "OP-007514.rango_dia": 0.0,
+        "OP-007514.revisar": 0.0,
+        "OP-007513.kg": 0.0,
+        "OP-007513.rango_dia": 0.0,
+        "OP-007513.revisar": 0.0,
+        "OP-007512.kg": 0.0,
+        "OP-007512.rango_dia": 0.0,
+        "OP-007512.revisar": 0.0,
+        "OP-007498.kg": 0.0,
+        "OP-007498.rango_dia": 0.0,
+        "OP-007498.revisar": 0.0,
+        "OP-007501.kg": 0.0,
+        "OP-007501.rango_dia": 0.0,
+        "OP-007501.revisar": 0.0,
+        "OP-007516.kg": 0.0,
+        "OP-007516.rango_dia": 0.0,
+        "OP-007516.revisar": 0.0,
+        "OP-007515.kg": 0.0,
+        "OP-007515.rango_dia": 0.0,
+        "OP-007515.revisar": 0.0,
+        "OP-007510.kg": 0.0,
+        "OP-007510.rango_dia": 0.0,
+        "OP-007510.revisar": 0.0,
+        "OP-007499.kg": 0.0,
+        "OP-007499.rango_dia": 0.0,
+        "OP-007499.revisar": 0.0,
+        "OP-007505.kg": 0.0,
+        "OP-007505.rango_dia": 0.0,
+        "OP-007505.revisar": 0.0,
+        "OP-007504.kg": 0.0,
+        "OP-007504.rango_dia": 0.0,
+        "OP-007504.revisar": 0.0,
+        "OP-007495.kg": 0.0,
+        "OP-007495.rango_dia": 0.0,
+        "OP-007495.revisar": 0.0,
+        "OP-007511.kg": 0.0,
+        "OP-007511.rango_dia": 0.0,
+        "OP-007511.revisar": 0.0,
+        "OP-007508.kg": 0.0,
+        "OP-007508.rango_dia": 0.0,
+        "OP-007508.revisar": 0.0,
+        "OP-007509.kg": 0.0,
+        "OP-007509.rango_dia": 0.0,
+        "OP-007509.revisar": 0.0,
+        "OP-007506.kg": 0.0,
+        "OP-007506.rango_dia": 0.0,
+        "OP-007506.revisar": 0.0,
+        "OP-007507.kg": 0.0,
+        "OP-007507.rango_dia": 0.0,
+        "OP-007507.revisar": 0.0
+      },
+      "tolerance": "kg: 2 x 0.021317 x cantidad_mp_asignada_kg; rest exact",
+      "note": ""
+    },
+    {
+      "id": "dia_2025-09-12",
+      "ok": true,
+      "expected": {
+        "OP-006834": {
+          "id_orden": "OP-006834",
+          "excedente_estimado_kg": 189.86,
+          "rango_dia": 1,
+          "revisar": 1,
+          "accion_sugerida": "adelantar_consumo_mp_vida_corta"
+        },
+        "OP-006841": {
+          "id_orden": "OP-006841",
+          "excedente_estimado_kg": 156.29,
+          "rango_dia": 2,
+          "revisar": 1,
+          "accion_sugerida": "buscar_orden_compatible_72h"
+        },
+        "OP-006831": {
+          "id_orden": "OP-006831",
+          "excedente_estimado_kg": 151.25,
+          "rango_dia": 3,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006840": {
+          "id_orden": "OP-006840",
+          "excedente_estimado_kg": 143.6,
+          "rango_dia": 4,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006827": {
+          "id_orden": "OP-006827",
+          "excedente_estimado_kg": 113.34,
+          "rango_dia": 5,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006844": {
+          "id_orden": "OP-006844",
+          "excedente_estimado_kg": 112.32,
+          "rango_dia": 6,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006832": {
+          "id_orden": "OP-006832",
+          "excedente_estimado_kg": 102.91,
+          "rango_dia": 7,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006829": {
+          "id_orden": "OP-006829",
+          "excedente_estimado_kg": 93.66,
+          "rango_dia": 8,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006830": {
+          "id_orden": "OP-006830",
+          "excedente_estimado_kg": 90.0,
+          "rango_dia": 9,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006842": {
+          "id_orden": "OP-006842",
+          "excedente_estimado_kg": 85.87,
+          "rango_dia": 10,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006833": {
+          "id_orden": "OP-006833",
+          "excedente_estimado_kg": 60.71,
+          "rango_dia": 11,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006828": {
+          "id_orden": "OP-006828",
+          "excedente_estimado_kg": 30.31,
+          "rango_dia": 12,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006843": {
+          "id_orden": "OP-006843",
+          "excedente_estimado_kg": 19.86,
+          "rango_dia": 13,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006839": {
+          "id_orden": "OP-006839",
+          "excedente_estimado_kg": 12.74,
+          "rango_dia": 14,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006835": {
+          "id_orden": "OP-006835",
+          "excedente_estimado_kg": 11.62,
+          "rango_dia": 15,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006836": {
+          "id_orden": "OP-006836",
+          "excedente_estimado_kg": 7.47,
+          "rango_dia": 16,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006826": {
+          "id_orden": "OP-006826",
+          "excedente_estimado_kg": 6.64,
+          "rango_dia": 17,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006837": {
+          "id_orden": "OP-006837",
+          "excedente_estimado_kg": 1.0,
+          "rango_dia": 18,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006838": {
+          "id_orden": "OP-006838",
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 19,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "obtained": {
+        "OP-006834": {
+          "excedente_estimado_kg": 189.86,
+          "rango_dia": 1,
+          "revisar": 1,
+          "accion_sugerida": "adelantar_consumo_mp_vida_corta"
+        },
+        "OP-006841": {
+          "excedente_estimado_kg": 156.29,
+          "rango_dia": 2,
+          "revisar": 1,
+          "accion_sugerida": "buscar_orden_compatible_72h"
+        },
+        "OP-006831": {
+          "excedente_estimado_kg": 151.25,
+          "rango_dia": 3,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006840": {
+          "excedente_estimado_kg": 143.6,
+          "rango_dia": 4,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006827": {
+          "excedente_estimado_kg": 113.34,
+          "rango_dia": 5,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006844": {
+          "excedente_estimado_kg": 112.32,
+          "rango_dia": 6,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006832": {
+          "excedente_estimado_kg": 102.91,
+          "rango_dia": 7,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006829": {
+          "excedente_estimado_kg": 93.66,
+          "rango_dia": 8,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006830": {
+          "excedente_estimado_kg": 90.0,
+          "rango_dia": 9,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006842": {
+          "excedente_estimado_kg": 85.87,
+          "rango_dia": 10,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006833": {
+          "excedente_estimado_kg": 60.71,
+          "rango_dia": 11,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006828": {
+          "excedente_estimado_kg": 30.31,
+          "rango_dia": 12,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006843": {
+          "excedente_estimado_kg": 19.86,
+          "rango_dia": 13,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006839": {
+          "excedente_estimado_kg": 12.74,
+          "rango_dia": 14,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006835": {
+          "excedente_estimado_kg": 11.62,
+          "rango_dia": 15,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006836": {
+          "excedente_estimado_kg": 7.47,
+          "rango_dia": 16,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006826": {
+          "excedente_estimado_kg": 6.64,
+          "rango_dia": 17,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006837": {
+          "excedente_estimado_kg": 1.0,
+          "rango_dia": 18,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        },
+        "OP-006838": {
+          "excedente_estimado_kg": 0.0,
+          "rango_dia": 19,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "diff": {
+        "OP-006834.kg": 0.0,
+        "OP-006834.rango_dia": 0.0,
+        "OP-006834.revisar": 0.0,
+        "OP-006841.kg": 0.0,
+        "OP-006841.rango_dia": 0.0,
+        "OP-006841.revisar": 0.0,
+        "OP-006831.kg": 0.0,
+        "OP-006831.rango_dia": 0.0,
+        "OP-006831.revisar": 0.0,
+        "OP-006840.kg": 0.0,
+        "OP-006840.rango_dia": 0.0,
+        "OP-006840.revisar": 0.0,
+        "OP-006827.kg": 0.0,
+        "OP-006827.rango_dia": 0.0,
+        "OP-006827.revisar": 0.0,
+        "OP-006844.kg": 0.0,
+        "OP-006844.rango_dia": 0.0,
+        "OP-006844.revisar": 0.0,
+        "OP-006832.kg": 0.0,
+        "OP-006832.rango_dia": 0.0,
+        "OP-006832.revisar": 0.0,
+        "OP-006829.kg": 0.0,
+        "OP-006829.rango_dia": 0.0,
+        "OP-006829.revisar": 0.0,
+        "OP-006830.kg": 0.0,
+        "OP-006830.rango_dia": 0.0,
+        "OP-006830.revisar": 0.0,
+        "OP-006842.kg": 0.0,
+        "OP-006842.rango_dia": 0.0,
+        "OP-006842.revisar": 0.0,
+        "OP-006833.kg": 0.0,
+        "OP-006833.rango_dia": 0.0,
+        "OP-006833.revisar": 0.0,
+        "OP-006828.kg": 0.0,
+        "OP-006828.rango_dia": 0.0,
+        "OP-006828.revisar": 0.0,
+        "OP-006843.kg": 0.0,
+        "OP-006843.rango_dia": 0.0,
+        "OP-006843.revisar": 0.0,
+        "OP-006839.kg": 0.0,
+        "OP-006839.rango_dia": 0.0,
+        "OP-006839.revisar": 0.0,
+        "OP-006835.kg": 0.0,
+        "OP-006835.rango_dia": 0.0,
+        "OP-006835.revisar": 0.0,
+        "OP-006836.kg": 0.0,
+        "OP-006836.rango_dia": 0.0,
+        "OP-006836.revisar": 0.0,
+        "OP-006826.kg": 0.0,
+        "OP-006826.rango_dia": 0.0,
+        "OP-006826.revisar": 0.0,
+        "OP-006837.kg": 0.0,
+        "OP-006837.rango_dia": 0.0,
+        "OP-006837.revisar": 0.0,
+        "OP-006838.kg": 0.0,
+        "OP-006838.rango_dia": 0.0,
+        "OP-006838.revisar": 0.0
+      },
+      "tolerance": "kg: 2 x 0.021317 x cantidad_mp_asignada_kg; rest exact",
+      "note": ""
+    },
+    {
+      "id": "dia_2025-10-22",
+      "ok": true,
+      "expected": {
+        "OP-007239": {
+          "id_orden": "OP-007239",
+          "excedente_estimado_kg": 1.65,
+          "rango_dia": 1,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "obtained": {
+        "OP-007239": {
+          "excedente_estimado_kg": 1.65,
+          "rango_dia": 1,
+          "revisar": 0,
+          "accion_sugerida": "ninguna"
+        }
+      },
+      "diff": {
+        "OP-007239.kg": 0.0,
+        "OP-007239.rango_dia": 0.0,
+        "OP-007239.revisar": 0.0
+      },
+      "tolerance": "kg: 2 x 0.021317 x cantidad_mp_asignada_kg; rest exact",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

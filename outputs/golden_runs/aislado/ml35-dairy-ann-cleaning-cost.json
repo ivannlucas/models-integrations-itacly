@@ -1,0 +1,930 @@
+{
+  "model_id": "ml35-dairy-ann-cleaning-cost",
+  "use_case": "a35",
+  "sources": [
+    "inbox/a35/manifest.yaml",
+    "inbox/a35/codigo/data/predictions/optimization_results_single_mode.csv",
+    "inbox/a35/codigo/data/predictions/optimization_results_massive_mode.csv",
+    "outputs/a35/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml35_dairy_ann_cleaning_cost/bin/python",
+    "libraries": {
+      "numpy": "2.4.1",
+      "pandas": "3.0.0",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "torch": "2.10.0",
+      "Pillow": "12.1.0",
+      "pygad": "3.5.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 13.23,
+  "seconds_total": 43.6,
+  "cases_total": 36,
+  "cases_ok": 36,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": 13617.42,
+      "obtained": 13617.43,
+      "diff": 0.010000000000218279,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": 18119.62,
+      "obtained": 18119.62,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": 19064.95,
+      "obtained": 19064.95,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": 19857.45,
+      "obtained": 19857.45,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": 21133.78,
+      "obtained": 21133.79,
+      "diff": 0.010000000002037268,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": 22181.56,
+      "obtained": 22181.56,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": 23843.57,
+      "obtained": 23843.57,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": 24892.93,
+      "obtained": 24892.93,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": true,
+      "expected": 25657.72,
+      "obtained": 25657.71,
+      "diff": 0.010000000002037268,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": 26083.58,
+      "obtained": 26083.59,
+      "diff": 0.00999999999839929,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": 28087.46,
+      "obtained": 28087.46,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": 28898.4,
+      "obtained": 28898.4,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": 30021.03,
+      "obtained": 30021.03,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": 31926.97,
+      "obtained": 31926.97,
+      "diff": 0.0,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": 35372.06,
+      "obtained": 35372.05,
+      "diff": 0.00999999999476131,
+      "tolerance": "rtol 2.0%",
+      "note": ""
+    },
+    {
+      "id": "optimize_single_001",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.02595024383646,
+        "opt_temp_agua": 91.92316834197236,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 26723.205078125,
+        "consumo_optimizado": 17079.13671875,
+        "ahorro_l": 9644.068359375,
+        "ahorro_pct": 36.08874134364,
+        "pu_logrado": 23.143797939474133
+      },
+      "obtained": {
+        "opt_temp_leche": 72.026,
+        "opt_temp_agua": 91.9232,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 26723.21,
+        "consumo_optimizado": 17079.14,
+        "ahorro_l": 9644.07,
+        "ahorro_pct": 36.0887,
+        "pu_logrado": 23.1438
+      },
+      "diff": {
+        "opt_temp_leche": 4.9756163534198095e-05,
+        "opt_temp_agua": 3.165802763760439e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.004921874999126885,
+        "consumo_optimizado": 0.0032812499994179234,
+        "ahorro_l": 0.0016406249997089617,
+        "ahorro_pct": 4.134363999952484e-05,
+        "pu_logrado": 2.0605258654882164e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_001",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.09072404652726,
+        "opt_temp_agua": 86.33851578884543,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 29038.9765625,
+        "consumo_optimizado": 18906.814453125,
+        "ahorro_l": 10132.162109375,
+        "ahorro_pct": 34.89159505180134,
+        "pu_logrado": 23.642207755293345
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0907,
+        "opt_temp_agua": 86.3385,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 29038.98,
+        "consumo_optimizado": 18906.81,
+        "ahorro_l": 10132.16,
+        "ahorro_pct": 34.8916,
+        "pu_logrado": 23.6422
+      },
+      "diff": {
+        "opt_temp_leche": 2.4046527258292372e-05,
+        "opt_temp_agua": 1.578884543107506e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0034374999995634425,
+        "consumo_optimizado": 0.004453124998690328,
+        "ahorro_l": 0.002109375000145519,
+        "ahorro_pct": 4.94819865792806e-06,
+        "pu_logrado": 7.75529334617886e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_002",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 89.05626102310191,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 29797.3046875,
+        "consumo_optimizado": 19113.9296875,
+        "ahorro_l": 10683.375,
+        "ahorro_pct": 35.8534945091248,
+        "pu_logrado": 23.024920364061387
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 89.0563,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 29797.3,
+        "consumo_optimizado": 19113.93,
+        "ahorro_l": 10683.38,
+        "ahorro_pct": 35.8535,
+        "pu_logrado": 23.0249
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 3.8976898082410116e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.004687500000727596,
+        "consumo_optimizado": 0.0003125000002910383,
+        "ahorro_l": 0.004999999999199645,
+        "ahorro_pct": 5.490875196301204e-06,
+        "pu_logrado": 2.0364061388278287e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_003",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.09072404652726,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 24291.388671875,
+        "consumo_optimizado": 16105.42578125,
+        "ahorro_l": 8185.962890625,
+        "ahorro_pct": 33.69903220108142,
+        "pu_logrado": 23.564561776002137
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0907,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 24291.39,
+        "consumo_optimizado": 16105.43,
+        "ahorro_l": 8185.96,
+        "ahorro_pct": 33.699,
+        "pu_logrado": 23.5646
+      },
+      "diff": {
+        "opt_temp_leche": 2.4046527258292372e-05,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.0013281249994179234,
+        "consumo_optimizado": 0.004218750000291038,
+        "ahorro_l": 0.00289062499996362,
+        "ahorro_pct": 3.220108142443223e-05,
+        "pu_logrado": 3.822399786201913e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_004",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 91.78369419835406,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 21185.234375,
+        "consumo_optimizado": 13965.62109375,
+        "ahorro_l": 7219.61328125,
+        "ahorro_pct": 34.07851503294969,
+        "pu_logrado": 23.024920364061387
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 91.7837,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 21185.23,
+        "consumo_optimizado": 13965.62,
+        "ahorro_l": 7219.61,
+        "ahorro_pct": 34.0785,
+        "pu_logrado": 23.0249
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 5.80164594055077e-06,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0043750000004365575,
+        "consumo_optimizado": 0.0010937499991996447,
+        "ahorro_l": 0.003281250000327418,
+        "ahorro_pct": 1.5032949690407804e-05,
+        "pu_logrado": 2.0364061388278287e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_005",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 22546.603515625,
+        "consumo_optimizado": 15024.2705078125,
+        "ahorro_l": 7522.3330078125,
+        "ahorro_pct": 33.36348644530629,
+        "pu_logrado": 23.024920364061387
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 22546.6,
+        "consumo_optimizado": 15024.27,
+        "ahorro_l": 7522.33,
+        "ahorro_pct": 33.3635,
+        "pu_logrado": 23.0249
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0035156250014551915,
+        "consumo_optimizado": 0.0005078124995634425,
+        "ahorro_l": 0.0030078125000727596,
+        "ahorro_pct": 1.3554693708783816e-05,
+        "pu_logrado": 2.0364061388278287e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_006",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 26584.90625,
+        "consumo_optimizado": 17526.455078125,
+        "ahorro_l": 9058.451171875,
+        "ahorro_pct": 34.073662275468806,
+        "pu_logrado": 22.94930168630193
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 26584.91,
+        "consumo_optimizado": 17526.46,
+        "ahorro_l": 9058.45,
+        "ahorro_pct": 34.0737,
+        "pu_logrado": 22.9493
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.003749999999854481,
+        "consumo_optimizado": 0.004921874999126885,
+        "ahorro_l": 0.0011718749992724042,
+        "ahorro_pct": 3.772453119665897e-05,
+        "pu_logrado": 1.6863019283164249e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_007",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.09072404652726,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 29004.365234375,
+        "consumo_optimizado": 18843.44921875,
+        "ahorro_l": 10160.916015625,
+        "ahorro_pct": 35.03236817464504,
+        "pu_logrado": 23.564561776002137
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0907,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 29004.37,
+        "consumo_optimizado": 18843.45,
+        "ahorro_l": 10160.92,
+        "ahorro_pct": 35.0324,
+        "pu_logrado": 23.5646
+      },
+      "diff": {
+        "opt_temp_leche": 2.4046527258292372e-05,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.004765624998981366,
+        "consumo_optimizado": 0.0007812500007275958,
+        "ahorro_l": 0.00398437500007276,
+        "ahorro_pct": 3.182535495938055e-05,
+        "pu_logrado": 3.822399786201913e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_008",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 87.79127196446473,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 29232.796875,
+        "consumo_optimizado": 18826.029296875,
+        "ahorro_l": 10406.767578125,
+        "ahorro_pct": 35.59963017779153,
+        "pu_logrado": 23.024920364061387
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 87.7913,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 29232.8,
+        "consumo_optimizado": 18826.03,
+        "ahorro_l": 10406.77,
+        "ahorro_pct": 35.5996,
+        "pu_logrado": 23.0249
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 2.8035535279968826e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0031249999992724042,
+        "consumo_optimizado": 0.0007031249988358468,
+        "ahorro_l": 0.0024218750004365575,
+        "ahorro_pct": 3.017779152969524e-05,
+        "pu_logrado": 2.0364061388278287e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_009",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.09072404652726,
+        "opt_temp_agua": 91.34831751123184,
+        "opt_flujo": 2510.3697255479738,
+        "consumo_estandar": 19043.37109375,
+        "consumo_optimizado": 12167.328125,
+        "ahorro_l": 6876.04296875,
+        "ahorro_pct": 36.10727814366179,
+        "pu_logrado": 23.63988571803128
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0907,
+        "opt_temp_agua": 91.3483,
+        "opt_flujo": 2510.37,
+        "consumo_estandar": 19043.37,
+        "consumo_optimizado": 12167.33,
+        "ahorro_l": 6876.04,
+        "ahorro_pct": 36.1073,
+        "pu_logrado": 23.6399
+      },
+      "diff": {
+        "opt_temp_leche": 2.4046527258292372e-05,
+        "opt_temp_agua": 1.751123184590142e-05,
+        "opt_flujo": 0.0002744520261330763,
+        "consumo_estandar": 0.001093750001018634,
+        "consumo_optimizado": 0.0018749999999272404,
+        "ahorro_l": 0.00296875000003638,
+        "ahorro_pct": 2.1856338214831794e-05,
+        "pu_logrado": 1.4281968720553095e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_010",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.02595024383646,
+        "opt_temp_agua": 80.29223088565206,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 27201.0,
+        "consumo_optimizado": 17643.015625,
+        "ahorro_l": 9557.984375,
+        "ahorro_pct": 35.13835658615492,
+        "pu_logrado": 23.06778884277182
+      },
+      "obtained": {
+        "opt_temp_leche": 72.026,
+        "opt_temp_agua": 80.2922,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 27201.0,
+        "consumo_optimizado": 17643.02,
+        "ahorro_l": 9557.98,
+        "ahorro_pct": 35.1384,
+        "pu_logrado": 23.0678
+      },
+      "diff": {
+        "opt_temp_leche": 4.9756163534198095e-05,
+        "opt_temp_agua": 3.088565206610383e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.0,
+        "consumo_optimizado": 0.0043750000004365575,
+        "ahorro_l": 0.0043750000004365575,
+        "ahorro_pct": 4.3413845077111546e-05,
+        "pu_logrado": 1.1157228179570211e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_011",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.12154474689817,
+        "opt_temp_agua": 91.8161434668271,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 26252.115234375,
+        "consumo_optimizado": 17449.212890625,
+        "ahorro_l": 8802.90234375,
+        "ahorro_pct": 33.53216403767465,
+        "pu_logrado": 23.883115920501016
+      },
+      "obtained": {
+        "opt_temp_leche": 72.1215,
+        "opt_temp_agua": 91.8161,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 26252.12,
+        "consumo_optimizado": 17449.21,
+        "ahorro_l": 8802.9,
+        "ahorro_pct": 33.5322,
+        "pu_logrado": 23.8831
+      },
+      "diff": {
+        "opt_temp_leche": 4.474689816902355e-05,
+        "opt_temp_agua": 4.346682709410743e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.004765624998981366,
+        "consumo_optimizado": 0.002890625000873115,
+        "ahorro_l": 0.002343750000363798,
+        "ahorro_pct": 3.5962325355853864e-05,
+        "pu_logrado": 1.592050101706377e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_012",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.12154474689817,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 21258.462890625,
+        "consumo_optimizado": 14225.0478515625,
+        "ahorro_l": 7033.4150390625,
+        "ahorro_pct": 33.08524739182456,
+        "pu_logrado": 23.80467874816217
+      },
+      "obtained": {
+        "opt_temp_leche": 72.1215,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 21258.46,
+        "consumo_optimizado": 14225.05,
+        "ahorro_l": 7033.42,
+        "ahorro_pct": 33.0852,
+        "pu_logrado": 23.8047
+      },
+      "diff": {
+        "opt_temp_leche": 4.474689816902355e-05,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.002890625000873115,
+        "consumo_optimizado": 0.0021484374992724042,
+        "ahorro_l": 0.00496093750007276,
+        "ahorro_pct": 4.7391824558928874e-05,
+        "pu_logrado": 2.1251837829083797e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_013",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 91.34831751123184,
+        "opt_flujo": 2511.517320996243,
+        "consumo_estandar": 20967.060546875,
+        "consumo_optimizado": 14008.2451171875,
+        "ahorro_l": 6958.8154296875,
+        "ahorro_pct": 33.1892752163806,
+        "pu_logrado": 23.01213913873315
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 91.3483,
+        "opt_flujo": 2511.52,
+        "consumo_estandar": 20967.06,
+        "consumo_optimizado": 14008.25,
+        "ahorro_l": 6958.82,
+        "ahorro_pct": 33.1893,
+        "pu_logrado": 23.0121
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 1.751123184590142e-05,
+        "opt_flujo": 0.002679003756838938,
+        "consumo_estandar": 0.0005468749986903276,
+        "consumo_optimizado": 0.0048828125,
+        "ahorro_l": 0.004570312499708962,
+        "ahorro_pct": 2.4783619402057866e-05,
+        "pu_logrado": 3.913873315042338e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_014",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.02595024383646,
+        "opt_temp_agua": 91.8161434668271,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 24443.10546875,
+        "consumo_optimizado": 16253.990234375,
+        "ahorro_l": 8189.115234375,
+        "ahorro_pct": 33.50276111537715,
+        "pu_logrado": 23.143797939474133
+      },
+      "obtained": {
+        "opt_temp_leche": 72.026,
+        "opt_temp_agua": 91.8161,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 24443.11,
+        "consumo_optimizado": 16253.99,
+        "ahorro_l": 8189.12,
+        "ahorro_pct": 33.5028,
+        "pu_logrado": 23.1438
+      },
+      "diff": {
+        "opt_temp_leche": 4.9756163534198095e-05,
+        "opt_temp_agua": 4.346682709410743e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.004531250000582077,
+        "consumo_optimizado": 0.00023437500021827873,
+        "ahorro_l": 0.004765624999890861,
+        "ahorro_pct": 3.888462285317473e-05,
+        "pu_logrado": 2.0605258654882164e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_015",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 88.52367631883885,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 29718.30078125,
+        "consumo_optimizado": 19191.1640625,
+        "ahorro_l": 10527.13671875,
+        "ahorro_pct": 35.423077504457545,
+        "pu_logrado": 23.024920364061387
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 88.5237,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 29718.3,
+        "consumo_optimizado": 19191.16,
+        "ahorro_l": 10527.14,
+        "ahorro_pct": 35.4231,
+        "pu_logrado": 23.0249
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 2.368116115292196e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0007812500007275958,
+        "consumo_optimizado": 0.004062500000145519,
+        "ahorro_l": 0.0032812499994179234,
+        "ahorro_pct": 2.2495542452816153e-05,
+        "pu_logrado": 2.0364061388278287e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_016",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.02595024383646,
+        "opt_temp_agua": 76.86094917754495,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 24031.40234375,
+        "consumo_optimizado": 16049.58203125,
+        "ahorro_l": 7981.8203125,
+        "ahorro_pct": 33.214126243347934,
+        "pu_logrado": 23.143797939474133
+      },
+      "obtained": {
+        "opt_temp_leche": 72.026,
+        "opt_temp_agua": 76.8609,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 24031.4,
+        "consumo_optimizado": 16049.58,
+        "ahorro_l": 7981.82,
+        "ahorro_pct": 33.2141,
+        "pu_logrado": 23.1438
+      },
+      "diff": {
+        "opt_temp_leche": 4.9756163534198095e-05,
+        "opt_temp_agua": 4.9177544951817254e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0023437499985448085,
+        "consumo_optimizado": 0.0020312500000727596,
+        "ahorro_l": 0.0003125000002910383,
+        "ahorro_pct": 2.6243347932108918e-05,
+        "pu_logrado": 2.0605258654882164e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_017",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 91.40701783941276,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 27514.4140625,
+        "consumo_optimizado": 18024.744140625,
+        "ahorro_l": 9489.669921875,
+        "ahorro_pct": 34.4898128679712,
+        "pu_logrado": 22.94930168630193
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 91.407,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 27514.41,
+        "consumo_optimizado": 18024.74,
+        "ahorro_l": 9489.67,
+        "ahorro_pct": 34.4898,
+        "pu_logrado": 22.9493
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 1.7839412763009932e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.004062500000145519,
+        "consumo_optimizado": 0.004140624998399289,
+        "ahorro_l": 7.812500007275958e-05,
+        "ahorro_pct": 1.286797120059191e-05,
+        "pu_logrado": 1.6863019283164249e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_018",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.01029479845633,
+        "opt_temp_agua": 86.56224282875867,
+        "opt_flujo": 2510.3697255479738,
+        "consumo_estandar": 28520.90625,
+        "consumo_optimizado": 18514.6953125,
+        "ahorro_l": 10006.2109375,
+        "ahorro_pct": 35.08377626499859,
+        "pu_logrado": 23.022658954145918
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0103,
+        "opt_temp_agua": 86.5622,
+        "opt_flujo": 2510.37,
+        "consumo_estandar": 28520.91,
+        "consumo_optimizado": 18514.7,
+        "ahorro_l": 10006.21,
+        "ahorro_pct": 35.0838,
+        "pu_logrado": 23.0227
+      },
+      "diff": {
+        "opt_temp_leche": 5.201543672228581e-06,
+        "opt_temp_agua": 4.282875866579161e-05,
+        "opt_flujo": 0.0002744520261330763,
+        "consumo_estandar": 0.003749999999854481,
+        "consumo_optimizado": 0.004687500000727596,
+        "ahorro_l": 0.0009375000008731149,
+        "ahorro_pct": 2.3735001406066658e-05,
+        "pu_logrado": 4.1045854082710775e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_019",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.09072404652726,
+        "opt_temp_agua": 91.77326408554148,
+        "opt_flujo": 2518.394103233259,
+        "consumo_estandar": 26097.013671875,
+        "consumo_optimizado": 17092.90625,
+        "ahorro_l": 9004.107421875,
+        "ahorro_pct": 34.50244359406844,
+        "pu_logrado": 23.564561776002137
+      },
+      "obtained": {
+        "opt_temp_leche": 72.0907,
+        "opt_temp_agua": 91.7733,
+        "opt_flujo": 2518.39,
+        "consumo_estandar": 26097.01,
+        "consumo_optimizado": 17092.91,
+        "ahorro_l": 9004.11,
+        "ahorro_pct": 34.5024,
+        "pu_logrado": 23.5646
+      },
+      "diff": {
+        "opt_temp_leche": 2.4046527258292372e-05,
+        "opt_temp_agua": 3.591445852180186e-05,
+        "opt_flujo": 0.004103233259229455,
+        "consumo_estandar": 0.0036718750016007107,
+        "consumo_optimizado": 0.003749999999854481,
+        "ahorro_l": 0.0025781250005820766,
+        "ahorro_pct": 4.3594068436902944e-05,
+        "pu_logrado": 3.822399786201913e-05
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    },
+    {
+      "id": "optimize_massive_020",
+      "ok": true,
+      "expected": {
+        "opt_temp_leche": 72.02595024383646,
+        "opt_temp_agua": 89.41817762293702,
+        "opt_flujo": 2510.123167692437,
+        "consumo_estandar": 29794.02734375,
+        "consumo_optimizado": 19325.23828125,
+        "ahorro_l": 10468.7890625,
+        "ahorro_pct": 35.13720700365832,
+        "pu_logrado": 23.143797939474133
+      },
+      "obtained": {
+        "opt_temp_leche": 72.026,
+        "opt_temp_agua": 89.4182,
+        "opt_flujo": 2510.12,
+        "consumo_estandar": 29794.03,
+        "consumo_optimizado": 19325.24,
+        "ahorro_l": 10468.79,
+        "ahorro_pct": 35.1372,
+        "pu_logrado": 23.1438
+      },
+      "diff": {
+        "opt_temp_leche": 4.9756163534198095e-05,
+        "opt_temp_agua": 2.2377062975920126e-05,
+        "opt_flujo": 0.0031676924372732174,
+        "consumo_estandar": 0.0026562499988358468,
+        "consumo_optimizado": 0.0017187500016007107,
+        "ahorro_l": 0.0009375000008731149,
+        "ahorro_pct": 7.00365831818317e-06,
+        "pu_logrado": 2.0605258654882164e-06
+      },
+      "tolerance": "rtol 0.0001",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

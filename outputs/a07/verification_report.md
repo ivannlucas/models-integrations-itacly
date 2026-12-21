@@ -293,3 +293,24 @@ Pendiente de seguimiento humano, no bloqueante (sin cambios respecto al Ciclo 1)
   contra el dataset real completo vía `model.val()`/`model.predict()` (sin reentrenar). Si
   se reentrena desde cero con el código entregado, el fix de `create_dataset_yaml()`
   aplicado en este ciclo evita que el nuevo checkpoint repita la inconsistencia de nombres.
+
+## Actualización 2026-12-21 — golden regenerados con el entorno del equipo
+
+Con una imagen por modelo, ml7 se ejecuta con las librerías del equipo de IA: **ultralytics 8.4.6,
+torch 2.5.1 y Python 3.10**, las que muestra la salida de `model.val` en
+`notebooks/evaluation.ipynb` de la entrega. El ultralytics de la plataforma (8.4.x reciente) da,
+con el mismo `best.pt` y la misma imagen, confianzas unos 0,1 más bajas y pierde cajas cercanas al
+umbral (`conf=0.28`); las versiones 8.4.6 y 8.4.17 coinciden entre sí. Los `expected` del ciclo 2 se
+habían calculado con la versión de la plataforma.
+
+| Cambio | Detalle |
+|---|---|
+| `expected` de los 23 casos | Salida del predictor del propio equipo (`src/predict/predictor.py`: `load_model` + `model.predict`, `conf=0.28`, `imgsz=512`, CPU) en su entorno, decodificada con el orden de `valid_classes` y agregada con la regla del plugin. Script: `outputs/a07/datos_prueba/regenerar_expected_equipo.py`; resultado con las detecciones y los valores anteriores en `expected_equipo.json`. |
+| Diferencias | Confianzas +0,08 a +0,15; más detecciones en caso_003, 006, 014 (4 → 8), 017, 018, 021 y 023; **caso_021** cambia de especie dominante (tc → sz, ahora 2 cajas sz frente a 1 tc). caso_020 sigue sin detecciones. |
+| Sin cambios | Imágenes, ground truth, tolerancias (especie y nº de detecciones exactos, confianza ±0,001). |
+| Carga en Linux | `best.pt` se guardó en Windows y contiene rutas `WindowsPath`, que ultralytics 8.4.6 no reconstruye en Linux (8.4.17+ lo hace internamente). `model_loader._windows_paths_as_posix` aplica el mismo mapeo al cargar; son metadatos de entrenamiento, no cambian pesos ni predicciones. |
+
+Resultado: **23/23** golden con el plugin en su entorno aislado (`deployment/images/model_env.sh
+ml7_cereals_grain_pest_detection --test`): el plugin reproduce exactamente al predictor del equipo.
+En el entorno compartido antiguo (ultralytics de la plataforma) estos `expected` ya no se cumplen, como
+es de esperar. Las métricas de `/stats` (mAP50 0.87 de la memoria) no cambian: son las del equipo.

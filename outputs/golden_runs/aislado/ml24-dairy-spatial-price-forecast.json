@@ -1,0 +1,522 @@
+{
+  "model_id": "ml24-dairy-spatial-price-forecast",
+  "use_case": "a24",
+  "sources": [
+    "inbox/a24/manifest.yaml",
+    "outputs/a24/datos_prueba/expected_golden.csv",
+    "outputs/a24/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.11.16",
+    "executable": ".venvs/ml24_dairy_spatial_price_forecast/bin/python",
+    "libraries": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.2",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "catboost": "1.2.10",
+      "Pillow": "12.2.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 3.13,
+  "seconds_total": 24.1,
+  "cases_total": 20,
+  "cases_ok": 15,
+  "cases": [
+    {
+      "id": "h1_2020-01_CYL",
+      "ok": true,
+      "expected": {
+        "y_true": 0.663144,
+        "target_period": "2020-01"
+      },
+      "obtained": {
+        "y_pred": 0.6766574839145022,
+        "rel_error": 0.02037790270967127,
+        "y_pred_original_predictor": 0.676657,
+        "diff_vs_original_predictor": 4.839145022472735e-07
+      },
+      "diff": 0.013513483914502245,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": ""
+    },
+    {
+      "id": "h1_2020-03_AND",
+      "ok": true,
+      "expected": {
+        "y_true": 0.673777,
+        "target_period": "2020-03"
+      },
+      "obtained": {
+        "y_pred": 0.6767953136790672,
+        "rel_error": 0.0044796923597380765,
+        "y_pred_original_predictor": 0.676795,
+        "diff_vs_original_predictor": 3.136790671653955e-07
+      },
+      "diff": 0.0030183136790672416,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": ""
+    },
+    {
+      "id": "h1_2020-05_CAN",
+      "ok": true,
+      "expected": {
+        "y_true": 0.687172,
+        "target_period": "2020-05"
+      },
+      "obtained": {
+        "y_pred": 0.682663710724006,
+        "rel_error": 0.006560641696684388,
+        "y_pred_original_predictor": 0.682664,
+        "diff_vs_original_predictor": 2.8927599404759974e-07
+      },
+      "diff": 0.004508289275994004,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": ""
+    },
+    {
+      "id": "h1_2020-07_CAT",
+      "ok": false,
+      "expected": {
+        "y_true": 0.699593,
+        "target_period": "2020-07"
+      },
+      "obtained": {
+        "y_pred": 0.726118882853231,
+        "rel_error": 0.03791616390277059,
+        "y_pred_original_predictor": 0.726119,
+        "diff_vs_original_predictor": 1.1714676895202558e-07
+      },
+      "diff": 0.026525882853230986,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "h1_2020-09_RIO",
+      "ok": false,
+      "expected": {
+        "y_true": 0.735028,
+        "target_period": "2020-09"
+      },
+      "obtained": {
+        "y_pred": 0.6901817089740231,
+        "rel_error": 0.061013037633909084,
+        "y_pred_original_predictor": 0.690182,
+        "diff_vs_original_predictor": 2.910259768729162e-07
+      },
+      "diff": 0.044846291025976925,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "h1_2020-11_GAL",
+      "ok": true,
+      "expected": {
+        "y_true": 0.688321,
+        "target_period": "2020-11"
+      },
+      "obtained": {
+        "y_pred": 0.6891188708968204,
+        "rel_error": 0.0011591552441673073,
+        "y_pred_original_predictor": 0.689119,
+        "diff_vs_original_predictor": 1.2910317959136108e-07
+      },
+      "diff": 0.0007978708968204851,
+      "tolerance": {
+        "rel": 0.03742
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-01_MAD",
+      "ok": true,
+      "expected": {
+        "y_true": 0.695547,
+        "target_period": "2020-01"
+      },
+      "obtained": {
+        "y_pred": 0.6906972801115986,
+        "rel_error": 0.006972526498427048,
+        "y_pred_original_predictor": 0.690697,
+        "diff_vs_original_predictor": 2.8011159858287726e-07
+      },
+      "diff": 0.004849719888401438,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-03_CYL",
+      "ok": true,
+      "expected": {
+        "y_true": 0.655166,
+        "target_period": "2020-03"
+      },
+      "obtained": {
+        "y_pred": 0.6744800231331151,
+        "rel_error": 0.029479587055975174,
+        "y_pred_original_predictor": 0.67448,
+        "diff_vs_original_predictor": 2.3133115090168133e-08
+      },
+      "diff": 0.019314023133115032,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-05_BAL",
+      "ok": true,
+      "expected": {
+        "y_true": 0.732004,
+        "target_period": "2020-05"
+      },
+      "obtained": {
+        "y_pred": 0.7049916942981665,
+        "rel_error": 0.03690185532023519,
+        "y_pred_original_predictor": 0.704992,
+        "diff_vs_original_predictor": 3.057018334029493e-07
+      },
+      "diff": 0.02701230570183344,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-07_VAL",
+      "ok": true,
+      "expected": {
+        "y_true": 0.687657,
+        "target_period": "2020-07"
+      },
+      "obtained": {
+        "y_pred": 0.6810596598776643,
+        "rel_error": 0.0095939401799672,
+        "y_pred_original_predictor": 0.68106,
+        "diff_vs_original_predictor": 3.4012233574021167e-07
+      },
+      "diff": 0.006597340122335704,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-09_PVA",
+      "ok": true,
+      "expected": {
+        "y_true": 0.716457,
+        "target_period": "2020-09"
+      },
+      "obtained": {
+        "y_pred": 0.7137716423788731,
+        "rel_error": 0.0037481071733919433,
+        "y_pred_original_predictor": 0.713772,
+        "diff_vs_original_predictor": 3.576211268230267e-07
+      },
+      "diff": 0.0026853576211268715,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h3_2020-11_EXT",
+      "ok": true,
+      "expected": {
+        "y_true": 0.683649,
+        "target_period": "2020-11"
+      },
+      "obtained": {
+        "y_pred": 0.6770137718530241,
+        "rel_error": 0.00970560645444638,
+        "y_pred_original_predictor": 0.677014,
+        "diff_vs_original_predictor": 2.2814697586692745e-07
+      },
+      "diff": 0.006635228146975813,
+      "tolerance": {
+        "rel": 0.03962
+      },
+      "note": ""
+    },
+    {
+      "id": "h6_2020-01_AST",
+      "ok": true,
+      "expected": {
+        "y_true": 0.686111,
+        "target_period": "2020-01"
+      },
+      "obtained": {
+        "y_pred": 0.6832725763760985,
+        "rel_error": 0.004136974372807782,
+        "y_pred_original_predictor": 0.683273,
+        "diff_vs_original_predictor": 4.236239015131815e-07
+      },
+      "diff": 0.0028384236239015204,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": ""
+    },
+    {
+      "id": "h6_2020-03_MUR",
+      "ok": false,
+      "expected": {
+        "y_true": 0.652137,
+        "target_period": "2020-03"
+      },
+      "obtained": {
+        "y_pred": 0.7074162538520017,
+        "rel_error": 0.08476632034680094,
+        "y_pred_original_predictor": 0.707416,
+        "diff_vs_original_predictor": 2.538520016415191e-07
+      },
+      "diff": 0.05527925385200172,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "h6_2020-05_ARA",
+      "ok": true,
+      "expected": {
+        "y_true": 0.7322,
+        "target_period": "2020-05"
+      },
+      "obtained": {
+        "y_pred": 0.7116249891644628,
+        "rel_error": 0.028100260633074494,
+        "y_pred_original_predictor": 0.711625,
+        "diff_vs_original_predictor": 1.0835537134212814e-08
+      },
+      "diff": 0.020575010835537144,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": ""
+    },
+    {
+      "id": "h6_2020-07_NAV",
+      "ok": false,
+      "expected": {
+        "y_true": 0.732923,
+        "target_period": "2020-07"
+      },
+      "obtained": {
+        "y_pred": 0.6990757657942267,
+        "rel_error": 0.04618115982957731,
+        "y_pred_original_predictor": 0.699076,
+        "diff_vs_original_predictor": 2.342057733306646e-07
+      },
+      "diff": 0.03384723420577329,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "h6_2020-09_CTB",
+      "ok": false,
+      "expected": {
+        "y_true": 0.646598,
+        "target_period": "2020-09"
+      },
+      "obtained": {
+        "y_pred": 0.7075886207237692,
+        "rel_error": 0.09432540886883219,
+        "y_pred_original_predictor": 0.707589,
+        "diff_vs_original_predictor": 3.7927623086631e-07
+      },
+      "diff": 0.06099062072376915,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "h6_2020-11_CLM",
+      "ok": true,
+      "expected": {
+        "y_true": 0.678695,
+        "target_period": "2020-11"
+      },
+      "obtained": {
+        "y_pred": 0.677581453566684,
+        "rel_error": 0.0016407170132623201,
+        "y_pred_original_predictor": 0.677581,
+        "diff_vs_original_predictor": 4.535666839888819e-07
+      },
+      "diff": 0.0011135464333160705,
+      "tolerance": {
+        "rel": 0.04098
+      },
+      "note": ""
+    },
+    {
+      "id": "rechazo_ccaa_espana",
+      "ok": true,
+      "expected": {
+        "http_status": 422,
+        "error_contains": "T.ESPANA/ESP no se predice"
+      },
+      "obtained": {
+        "http_status": 422,
+        "body": "{\"detail\": \"CCAA no reconocida(s) o no servida(s) por el modelo: ['ESP']. Códigos válidos: AND, ARA, NAV, CAN, CTB, CLM, CYL, CAT, MAD, VAL, EXT, GAL, BAL, RIO, PVA, AST, MUR (o el nombre oficial de la columna ccaa). T.ESPANA/ESP no se predice: los paneles oficiales usan include_spain=false.\"}"
+      },
+      "diff": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "id": "rechazo_historial_insuficiente",
+      "ok": true,
+      "expected": {
+        "http_status": 422,
+        "error_contains": "13 meses consecutivos"
+      },
+      "obtained": {
+        "http_status": 422,
+        "body": "{\"detail\": \"Ninguna CCAA solicitada tiene los 13 meses consecutivos de precio del producto ancla que necesitan los rezagos estacionales (lag_12): {'ANDALUCIA': 'faltan 7 de los 13 precios mensuales del producto ancla hasta 1999-06', 'ARAGON': 'faltan 7 de los 13 precios mensuales del producto ancla hasta 1999-06', 'C. FORAL DE NAVARRA': 'faltan 7 de los 13 precios mensuales del producto ancla hasta 1999-06', 'CANARIAS': 'faltan 7 de los 13 precios mensuales del producto ancla hasta 1999-06', 'CA"
+      },
+      "diff": null,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": [
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:297",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 612
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:296",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 594
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:303",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 840
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:307",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 210
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:311",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 210
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:315",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:316",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:380",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:381",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:382",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:383",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 18
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:448",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 12384
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:286",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 192
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "PerformanceWarning",
+      "source": "spatial_price_model.py:290",
+      "message": "DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+      "count": 768
+    }
+  ]
+}

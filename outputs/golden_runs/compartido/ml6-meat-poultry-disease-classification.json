@@ -1,0 +1,1507 @@
+{
+  "model_id": "ml6-meat-poultry-disease-classification",
+  "use_case": "a06",
+  "sources": [
+    "inbox/a06/manifest.yaml",
+    "outputs/a06/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 20.91,
+  "seconds_total": 58.2,
+  "cases_total": 63,
+  "cases_ok": 63,
+  "cases": [
+    {
+      "id": "thermal_test_001",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_002",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_003",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_004",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_005",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_006",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_007",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_008",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_009",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_010",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_011",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_012",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_013",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_014",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "thermal_test_015",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_016",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_017",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_018",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_019",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_020",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_021",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_022",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_023",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_024",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "healthy",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_025",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_026",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_027",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_028",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_029",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_030",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_031",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_032",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_033",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_034",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_035",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_036",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_037",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_038",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_039",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "sick",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "thermal_test_040",
+      "ok": true,
+      "expected": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "obtained": {
+        "prediction": "sick",
+        "model_predictions": {
+          "densenet121": "sick",
+          "efficientnet_v2s": "healthy",
+          "resnet50": "sick"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class sick"
+    },
+    {
+      "id": "rgb_test_001",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_test_002",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_test_003",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_test_004",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_test_005",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_test_006",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_test_007",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_test_008",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_test_009",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_test_010",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_test_011",
+      "ok": true,
+      "expected": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "obtained": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class ncd"
+    },
+    {
+      "id": "rgb_test_012",
+      "ok": true,
+      "expected": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "obtained": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class ncd"
+    },
+    {
+      "id": "rgb_test_013",
+      "ok": true,
+      "expected": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "obtained": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class ncd"
+    },
+    {
+      "id": "rgb_test_014",
+      "ok": true,
+      "expected": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "obtained": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class ncd"
+    },
+    {
+      "id": "rgb_test_015",
+      "ok": true,
+      "expected": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "obtained": {
+        "prediction": "ncd",
+        "model_predictions": {
+          "vgg19_bn": "ncd",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "ncd"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class ncd"
+    },
+    {
+      "id": "rgb_test_016",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class salmo"
+    },
+    {
+      "id": "rgb_test_017",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class salmo"
+    },
+    {
+      "id": "rgb_test_018",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class salmo"
+    },
+    {
+      "id": "rgb_test_019",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class salmo"
+    },
+    {
+      "id": "rgb_test_020",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "salmo",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class salmo"
+    },
+    {
+      "id": "rgb_tie_001",
+      "ok": true,
+      "expected": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "obtained": {
+        "prediction": "healthy",
+        "model_predictions": {
+          "vgg19_bn": "healthy",
+          "efficientnet_b7": "cocci",
+          "mobilenet_v3l": "salmo"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class cocci"
+    },
+    {
+      "id": "rgb_tie_002",
+      "ok": true,
+      "expected": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "obtained": {
+        "prediction": "salmo",
+        "model_predictions": {
+          "vgg19_bn": "salmo",
+          "efficientnet_b7": "healthy",
+          "mobilenet_v3l": "cocci"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    },
+    {
+      "id": "rgb_tie_003",
+      "ok": true,
+      "expected": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "obtained": {
+        "prediction": "cocci",
+        "model_predictions": {
+          "vgg19_bn": "cocci",
+          "efficientnet_b7": "ncd",
+          "mobilenet_v3l": "healthy"
+        }
+      },
+      "diff": null,
+      "tolerance": "exact",
+      "note": "true_class healthy"
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

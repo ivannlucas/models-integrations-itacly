@@ -1,0 +1,441 @@
+{
+  "model_id": "ml5-meat-cow-behaviour",
+  "use_case": "a05",
+  "sources": [
+    "inbox/a05/manifest.yaml",
+    "outputs/a05/datos_prueba/expected_golden.csv",
+    "outputs/a05/verification_report.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.12.14",
+    "executable": ".venvs/ml5_meat_cow_behaviour/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "torch": "2.9.1",
+      "torchvision": "0.24.1",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "Pillow": "13.0.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 7.08,
+  "seconds_total": 27.8,
+  "cases_total": 25,
+  "cases_ok": 24,
+  "cases": [
+    {
+      "id": "caso_001_drinking_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "drinking"
+      },
+      "obtained": {
+        "prediction": "drinking",
+        "confidence": 0.985788881778717
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002_drinking_track3",
+      "ok": true,
+      "expected": {
+        "prediction": "drinking"
+      },
+      "obtained": {
+        "prediction": "drinking",
+        "confidence": 0.9835872054100037
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003_grazing_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "grazing"
+      },
+      "obtained": {
+        "prediction": "grazing",
+        "confidence": 0.9973770380020142
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004_grazing_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "grazing"
+      },
+      "obtained": {
+        "prediction": "grazing",
+        "confidence": 0.8257293105125427
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005_grazing_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "grazing"
+      },
+      "obtained": {
+        "prediction": "grazing",
+        "confidence": 0.9689009785652161
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006_grooming_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "grooming"
+      },
+      "obtained": {
+        "prediction": "grooming",
+        "confidence": 0.9841640591621399
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007_grooming_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "grooming"
+      },
+      "obtained": {
+        "prediction": "grooming",
+        "confidence": 0.991571307182312
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008_hidden_track3",
+      "ok": true,
+      "expected": {
+        "prediction": "hidden"
+      },
+      "obtained": {
+        "prediction": "hidden",
+        "confidence": 0.6779423952102661
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009_hidden_track2",
+      "ok": true,
+      "expected": {
+        "prediction": "hidden"
+      },
+      "obtained": {
+        "prediction": "hidden",
+        "confidence": 0.8318564891815186
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_010_none_track2",
+      "ok": true,
+      "expected": {
+        "prediction": "none"
+      },
+      "obtained": {
+        "prediction": "none",
+        "confidence": 0.971771776676178
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011_none_track4",
+      "ok": true,
+      "expected": {
+        "prediction": "none"
+      },
+      "obtained": {
+        "prediction": "none",
+        "confidence": 0.9977471232414246
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012_other_track4",
+      "ok": true,
+      "expected": {
+        "prediction": "other"
+      },
+      "obtained": {
+        "prediction": "other",
+        "confidence": 0.985723078250885
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013_other_track6",
+      "ok": true,
+      "expected": {
+        "prediction": "other"
+      },
+      "obtained": {
+        "prediction": "other",
+        "confidence": 0.8879262804985046
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014_resting-lying_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "resting-lying"
+      },
+      "obtained": {
+        "prediction": "resting-lying",
+        "confidence": 0.6931540966033936
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015_resting-lying_track2",
+      "ok": true,
+      "expected": {
+        "prediction": "resting-lying"
+      },
+      "obtained": {
+        "prediction": "resting-lying",
+        "confidence": 0.9911481142044067
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016_resting-standing_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "resting-standing"
+      },
+      "obtained": {
+        "prediction": "resting-standing",
+        "confidence": 0.9795077443122864
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017_resting-standing_track1",
+      "ok": false,
+      "expected": {
+        "prediction": "resting-standing"
+      },
+      "obtained": {
+        "prediction": "hidden",
+        "confidence": 0.8807149529457092
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": "documented model error (verification_report a05)"
+    },
+    {
+      "id": "caso_018_ruminating-lying_track2",
+      "ok": true,
+      "expected": {
+        "prediction": "ruminating-lying"
+      },
+      "obtained": {
+        "prediction": "ruminating-lying",
+        "confidence": 0.973160445690155
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_019_ruminating-lying_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "ruminating-lying"
+      },
+      "obtained": {
+        "prediction": "ruminating-lying",
+        "confidence": 0.9304690957069397
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_020_ruminating-standing_track2",
+      "ok": true,
+      "expected": {
+        "prediction": "ruminating-standing"
+      },
+      "obtained": {
+        "prediction": "ruminating-standing",
+        "confidence": 0.9936851859092712
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_021_ruminating-standing_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "ruminating-standing"
+      },
+      "obtained": {
+        "prediction": "ruminating-standing",
+        "confidence": 0.9976136684417725
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_022_running_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "running"
+      },
+      "obtained": {
+        "prediction": "running",
+        "confidence": 0.9943037629127502
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_023_running_track0",
+      "ok": true,
+      "expected": {
+        "prediction": "running"
+      },
+      "obtained": {
+        "prediction": "running",
+        "confidence": 0.993396520614624
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_024_walking_track1",
+      "ok": true,
+      "expected": {
+        "prediction": "walking"
+      },
+      "obtained": {
+        "prediction": "walking",
+        "confidence": 0.9762913584709167
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_025_walking_track7",
+      "ok": true,
+      "expected": {
+        "prediction": "walking"
+      },
+      "obtained": {
+        "prediction": "walking",
+        "confidence": 0.7310758233070374
+      },
+      "diff": null,
+      "tolerance": {
+        "prediction": "exact"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

@@ -1,0 +1,730 @@
+{
+  "model_id": "ml21-cereals-price-spatial",
+  "use_case": "a21",
+  "sources": [
+    "inbox/a21/manifest.yaml",
+    "outputs/a21/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.27,
+  "seconds_total": 9.4,
+  "cases_total": 18,
+  "cases_ok": 17,
+  "cases": [
+    {
+      "id": "caso_001",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.0424,
+        "ret_h2": 0.08068,
+        "ret_h3": 0.125364,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.0013028479523809968,
+        "dir_h1": "down",
+        "ret_h2": -0.0038655987193999012,
+        "dir_h2": "down",
+        "ret_h3": -0.0019058837788179517,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.043702847952380997,
+        "ret_h2": 0.0845455987193999,
+        "ret_h3": 0.12726988377881795
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.041337,
+        "ret_h2": -0.110143,
+        "ret_h3": -0.113224,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.025597065280302936,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.07990428805351257,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.015739934719697063,
+        "ret_h2": 0.086025038006793,
+        "ret_h3": 0.03331971194648743
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.034054,
+        "ret_h2": -0.081957,
+        "ret_h3": -0.079019,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.025597065280302932,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.07010515034198761,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.008456934719697069,
+        "ret_h2": 0.05783903800679299,
+        "ret_h3": 0.008913849658012396
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.031841,
+        "ret_h2": -0.015915,
+        "ret_h3": -0.069991,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.025001979716840643,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.11246588826179504,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.006839020283159358,
+        "ret_h2": 0.008202961993207011,
+        "ret_h3": 0.042474888261795046
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.003224,
+        "ret_h2": -0.051904,
+        "ret_h3": -0.095441,
+        "dir_h1": "up",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.025001979716840646,
+        "dir_h1": "down",
+        "ret_h2": -0.024117961993207013,
+        "dir_h2": "down",
+        "ret_h3": -0.12201056629419327,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.028225979716840648,
+        "ret_h2": 0.027786038006792985,
+        "ret_h3": 0.02656956629419327
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_006",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.06181,
+        "ret_h2": -0.102877,
+        "ret_h3": -0.089166,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.024147401604224027,
+        "dir_h1": "down",
+        "ret_h2": -0.023957499095284468,
+        "dir_h2": "down",
+        "ret_h3": -0.12152374535799026,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.03766259839577597,
+        "ret_h2": 0.07891950090471553,
+        "ret_h3": 0.03235774535799027
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_007",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.081597,
+        "ret_h2": 0.134693,
+        "ret_h3": 0.181763,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": 0.004281972520568047,
+        "dir_h1": "up",
+        "ret_h2": 0.007414885891782772,
+        "dir_h2": "up",
+        "ret_h3": 0.016191832721233368,
+        "dir_h3": "up"
+      },
+      "diff": {
+        "ret_h1": 0.07731502747943196,
+        "ret_h2": 0.12727811410821724,
+        "ret_h3": 0.16557116727876664
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_008",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.012553,
+        "ret_h2": 0.032328,
+        "ret_h3": -0.020019,
+        "dir_h1": "down",
+        "dir_h2": "up",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.01361884458742484,
+        "dir_h1": "down",
+        "ret_h2": -0.019357780430233135,
+        "dir_h2": "down",
+        "ret_h3": -0.060364048928022385,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.0010658445874248395,
+        "ret_h2": 0.05168578043023314,
+        "ret_h3": 0.04034504892802239
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_009",
+      "ok": false,
+      "expected": {
+        "ret_h1": 0.170403,
+        "ret_h2": 0.275378,
+        "ret_h3": 0.350544,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.025597065280302932,
+        "dir_h1": "down",
+        "ret_h2": -0.024117961993207013,
+        "dir_h2": "down",
+        "ret_h3": -0.06762060523033142,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.19600006528030292,
+        "ret_h2": 0.29949596199320705,
+        "ret_h3": 0.41816460523033144
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": "known model limitation (verification_report)"
+    },
+    {
+      "id": "caso_010",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.058597,
+        "ret_h2": -0.086164,
+        "ret_h3": -0.067383,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.024147401604224027,
+        "dir_h1": "down",
+        "ret_h2": -0.02395749909528446,
+        "dir_h2": "down",
+        "ret_h3": -0.11580982059240341,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.03444959839577598,
+        "ret_h2": 0.06220650090471554,
+        "ret_h3": 0.04842682059240341
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_011",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.042115,
+        "ret_h2": 0.057271,
+        "ret_h3": 0.034659,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.0227547873214121,
+        "dir_h1": "down",
+        "ret_h2": -0.02085925148454369,
+        "dir_h2": "down",
+        "ret_h3": -0.09588535875082016,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.0648697873214121,
+        "ret_h2": 0.0781302514845437,
+        "ret_h3": 0.13054435875082016
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_012",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.016168,
+        "ret_h2": -0.025066,
+        "ret_h3": -0.038341,
+        "dir_h1": "up",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.023110446950777967,
+        "dir_h1": "down",
+        "ret_h2": -0.0190301949031559,
+        "dir_h2": "down",
+        "ret_h3": -0.11547847837209702,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.039278446950777965,
+        "ret_h2": 0.0060358050968441004,
+        "ret_h3": 0.07713747837209702
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_013",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.021831,
+        "ret_h2": 0.016924,
+        "ret_h3": 0.072758,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.010956665579498835,
+        "dir_h1": "down",
+        "ret_h2": -0.01602218260613745,
+        "dir_h2": "down",
+        "ret_h3": -0.050642043352127075,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.03278766557949883,
+        "ret_h2": 0.03294618260613745,
+        "ret_h3": 0.12340004335212708
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_014",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.009442,
+        "ret_h2": 0.038123,
+        "ret_h3": 0.023997,
+        "dir_h1": "down",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.01353622077009693,
+        "dir_h1": "down",
+        "ret_h2": -0.019357780430233132,
+        "dir_h2": "down",
+        "ret_h3": -0.0589592307806015,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.00409422077009693,
+        "ret_h2": 0.05748078043023313,
+        "ret_h3": 0.0829562307806015
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_015",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.076161,
+        "ret_h2": 0.039835,
+        "ret_h3": 0.018532,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "up"
+      },
+      "obtained": {
+        "ret_h1": -0.025296422382313864,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.06484758853912354,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.10145742238231387,
+        "ret_h2": 0.06395296199320702,
+        "ret_h3": 0.08337958853912353
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_016",
+      "ok": true,
+      "expected": {
+        "ret_h1": 0.027698,
+        "ret_h2": 0.002038,
+        "ret_h3": -0.039825,
+        "dir_h1": "up",
+        "dir_h2": "up",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.02494761882263932,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.04444964602589607,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.05264561882263932,
+        "ret_h2": 0.026155961993207008,
+        "ret_h3": 0.004624646025896073
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_017",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.110579,
+        "ret_h2": -0.095667,
+        "ret_h3": -0.122295,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.025228066092709757,
+        "dir_h1": "down",
+        "ret_h2": -0.02411796199320701,
+        "dir_h2": "down",
+        "ret_h3": -0.0729934424161911,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.08535093390729023,
+        "ret_h2": 0.07154903800679299,
+        "ret_h3": 0.0493015575838089
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_018",
+      "ok": true,
+      "expected": {
+        "ret_h1": -0.115509,
+        "ret_h2": -0.081236,
+        "ret_h3": -0.07293,
+        "dir_h1": "down",
+        "dir_h2": "down",
+        "dir_h3": "down"
+      },
+      "obtained": {
+        "ret_h1": -0.023812838732936468,
+        "dir_h1": "down",
+        "ret_h2": -0.023565501236686538,
+        "dir_h2": "down",
+        "ret_h3": -0.10730478167533875,
+        "dir_h3": "down"
+      },
+      "diff": {
+        "ret_h1": 0.09169616126706354,
+        "ret_h2": 0.05767049876331347,
+        "ret_h3": 0.03437478167533875
+      },
+      "tolerance": {
+        "ret_h1": 0.1022,
+        "ret_h2": 0.1352,
+        "ret_h3": 0.2028
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator ExtraTreeRegressor from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1002
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator ExtraTreesRegressor from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 18
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator _SigmoidCalibration from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 15
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator CalibratedClassifierCV from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "Pandas4Warning",
+      "source": "preprocessing.py:167",
+      "message": "For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.\nSee https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "Pandas4Warning",
+      "source": "preprocessing.py:44",
+      "message": "For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.\nSee https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.",
+      "count": 144
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator ExtraTreeRegressor from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 1002
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator ExtraTreesRegressor from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 2
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 18
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator _SigmoidCalibration from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 15
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator CalibratedClassifierCV from version 1.8.0 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "Pandas4Warning",
+      "source": "preprocessing.py:167",
+      "message": "For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.\nSee https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "Pandas4Warning",
+      "source": "preprocessing.py:44",
+      "message": "For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.\nSee https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.",
+      "count": 144
+    }
+  ]
+}

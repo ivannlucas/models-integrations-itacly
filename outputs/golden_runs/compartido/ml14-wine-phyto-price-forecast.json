@@ -1,0 +1,412 @@
+{
+  "model_id": "ml14-wine-phyto-price-forecast",
+  "use_case": "a14",
+  "sources": [
+    "inbox/a14/manifest.yaml",
+    "inbox/a14/codigo/data/processed/final_dataset_for_modeling.csv",
+    "outputs/a14/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.49,
+  "seconds_total": 2.8,
+  "cases_total": 5,
+  "cases_ok": 5,
+  "cases": [
+    {
+      "id": "caso_001_ultima_ventana_minima",
+      "ok": true,
+      "expected": {
+        "current_price": 125.035925,
+        "drift_baseline": 117.656436,
+        "predicted_price": 121.394124,
+        "last_observed_date": "2025-10-26",
+        "prediction_date": "2026-02-15"
+      },
+      "obtained": {
+        "current_price": 125.035925,
+        "drift_baseline": 117.656436,
+        "predicted_price": 121.394124,
+        "last_observed_date": "2025-10-26",
+        "prediction_date": "2026-02-15"
+      },
+      "diff": {
+        "current_price": 0.0,
+        "drift_baseline": 0.0,
+        "predicted_price": 0.0,
+        "last_observed_date": null,
+        "prediction_date": null
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_002_ventana_extendida_mismo_resultado",
+      "ok": true,
+      "expected": {
+        "current_price": 125.035925,
+        "drift_baseline": 117.656436,
+        "predicted_price": 121.394124,
+        "last_observed_date": "2025-10-26"
+      },
+      "obtained": {
+        "current_price": 125.035925,
+        "drift_baseline": 117.656436,
+        "predicted_price": 121.394124,
+        "last_observed_date": "2025-10-26"
+      },
+      "diff": {
+        "current_price": 0.0,
+        "drift_baseline": 0.0,
+        "predicted_price": 0.0,
+        "last_observed_date": null
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_003_ventana_historica_2012",
+      "ok": true,
+      "expected": {
+        "current_price": 95.908903,
+        "drift_baseline": 100.212898,
+        "predicted_price": 97.071318,
+        "last_observed_date": "2012-11-25",
+        "prediction_date": "2013-03-17"
+      },
+      "obtained": {
+        "current_price": 95.908903,
+        "drift_baseline": 100.212898,
+        "predicted_price": 97.071318,
+        "last_observed_date": "2012-11-25",
+        "prediction_date": "2013-03-17"
+      },
+      "diff": {
+        "current_price": 0.0,
+        "drift_baseline": 0.0,
+        "predicted_price": 0.0,
+        "last_observed_date": null,
+        "prediction_date": null
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_004_frontera_inicio_test",
+      "ok": true,
+      "expected": {
+        "current_price": 101.746827,
+        "drift_baseline": 103.146819,
+        "predicted_price": 104.271455,
+        "last_observed_date": "2021-06-27",
+        "prediction_date": "2021-10-17"
+      },
+      "obtained": {
+        "current_price": 101.746827,
+        "drift_baseline": 103.146819,
+        "predicted_price": 104.271455,
+        "last_observed_date": "2021-06-27",
+        "prediction_date": "2021-10-17"
+      },
+      "diff": {
+        "current_price": 0.0,
+        "drift_baseline": 0.0,
+        "predicted_price": 0.0,
+        "last_observed_date": null,
+        "prediction_date": null
+      },
+      "tolerance": {
+        "tolerance_pct": 1.0
+      },
+      "note": ""
+    },
+    {
+      "id": "caso_005_rechazo_historial_insuficiente",
+      "ok": true,
+      "expected": {
+        "status": 422
+      },
+      "obtained": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "too_short",
+              "loc": [
+                "body",
+                "inline",
+                "rows"
+              ],
+              "msg": "List should have at least 24 items after validation, not 23",
+              "input": [
+                {
+                  "date": "2025-05-25",
+                  "PROTECCION_FITO": 126.4299767571617,
+                  "CARBURANTES": 131.00425286780865,
+                  "COPPER_EUR_TON": 8470.255388694795,
+                  "GAS_EUR_MMBTU": 10.449066092823164,
+                  "COIL_EUR_BARRIL": 58.31931284866732,
+                  "DEXUSEU": 1.1293
+                },
+                {
+                  "date": "2025-06-01",
+                  "PROTECCION_FITO": 126.43925552914058,
+                  "CARBURANTES": 128.95689074996292,
+                  "COPPER_EUR_TON": 8599.397583749818,
+                  "GAS_EUR_MMBTU": 11.03256234094022,
+                  "COIL_EUR_BARRIL": 57.130250617719724,
+                  "DEXUSEU": 1.1332
+                },
+                {
+                  "date": "2025-06-08",
+                  "PROTECCION_FITO": 126.4320046511639,
+                  "CARBURANTES": 129.9983011161904,
+                  "COPPER_EUR_TON": 8566.087662859713,
+                  "GAS_EUR_MMBTU": 10.905424534811162,
+                  "COIL_EUR_BARRIL": 58.86270042933498,
+                  "DEXUSEU": 1.1413
+                },
+                {
+                  "date": "2025-06-15",
+                  "PROTECCION_FITO": 126.44319593177843,
+                  "CARBURANTES": 131.2343736947122,
+                  "COPPER_EUR_TON": 8528.178775283803,
+                  "GAS_EUR_MMBTU": 10.699813775633611,
+                  "COIL_EUR_BARRIL": 61.80948238364506,
+                  "DEXUSEU": 1.1495
+                },
+                {
+                  "date": "2025-06-22",
+                  "PROTECCION_FITO": 126.47119128061452,
+                  "CARBURANTES": 132.48607257852183,
+                  "COPPER_EUR_TON": 8489.113910445674,
+                  "GAS_EUR_MMBTU": 10.459022022164566,
+                  "COIL_EUR_BARRIL": 67.81350203657163,
+                  "DEXUSEU": 1.1539
+                },
+                {
+                  "date": "2025-06-29",
+                  "PROTECCION_FITO": 126.51435260730256,
+                  "CARBURANTES": 133.57436186061258,
+                  "COPPER_EUR_TON": 8452.33605776891,
+                  "GAS_EUR_MMBTU": 10.226341233161037,
+                  "COIL_EUR_BARRIL": 60.097929731122754,
+                  "DEXUSEU": 1.1641
+                },
+                {
+                  "date": "2025-07-06",
+                  "PROTECCION_FITO": 126.39931343722309,
+                  "CARBURANTES": 135.90889787186268,
+                  "COPPER_EUR_TON": 8399.35365581979,
+                  "GAS_EUR_MMBTU": 9.98059652458562,
+                  "COIL_EUR_BARRIL": 59.121793782911496,
+                  "DEXUSEU": 1.1774
+                },
+                {
+                  "date": "2025-07-13",
+                  "PROTECCION_FITO": 126.4772796123841,
+                  "CARBURANTES": 136.3135776271252,
+                  "COPPER_EUR_TON": 8375.448159571393,
+                  "GAS_EUR_MMBTU": 9.852001646533733,
+                  "COIL_EUR_BARRIL": 61.3104390910644,
+                  "DEXUSEU": 1.1706
+                },
+                {
+                  "date": "2025-07-20",
+                  "PROTECCION_FITO": 126.58634914871494,
+                  "CARBURANTES": 136.40059313118516,
+                  "COPPER_EUR_TON": 8359.532386741645,
+                  "GAS_EUR_MMBTU": 9.766930719931503,
+                  "COIL_EUR_BARRIL": 60.74621733149931,
+                  "DEXUSEU": 1.1632
+                },
+                {
+                  "date": "2025-07-27",
+                  "PROTECCION_FITO": 126.73705780167788,
+                  "CARBURANTES": 136.21693136982705,
+                  "COPPER_EUR_TON": 8352.360801834644,
+                  "GAS_EUR_MMBTU": 9.713798810088718,
+                  "COIL_EUR_BARRIL": 59.70695970695972,
+                  "DEXUSEU": 1.1739
+                },
+                {
+                  "date": "2025-08-03",
+                  "PROTECCION_FITO": 126.69856979928308,
+                  "CARBURANTES": 137.9924911501536,
+                  "COPPER_EUR_TON": 8233.024936081232,
+                  "GAS_EUR_MMBTU": 9.450024374473635,
+                  "COIL_EUR_BARRIL": 62.85590277777778,
+                  "DEXUSEU": 1.152
+                },
+                {
+                  "date": "2025-08-10",
+                  "PROTECCION_FITO": 126.93778820154525,
+                  "CARBURANTES": 137.41301065747746,
+                  "COPPER_EUR_TON": 8247.383551338411,
+                  "GAS_EUR_MMBTU": 9.42961300535235,
+                  "COIL_EUR_BARRIL": 58.671142094844654,
+                  "DEXUSEU": 1.1619
+                },
+                {
+                  "date": "2025-08-17",
+                  "PROTECCION_FITO": 127.15516859445226,
+                  "CARBURANTES": 136.7529678073156,
+                  "COPPER_EUR_TON": 8279.788523137038,
+                  "GAS_EUR_MMBTU": 9.417552162164114,
+                  "COIL_EUR_BARRIL": 57.56277315965378,
+                  "DEXUSEU": 1.1669
+                },
+                {
+                  "date": "2025-08-24",
+                  "PROTECCION_FITO": 127.28738039290702,
+                  "CARBURANTES": 136.0999571498381,
+                  "COPPER_EUR_TON": 8336.582626375526,
+                  "GAS_EUR_MMBTU": 9.411166022098962,
+                  "COIL_EUR_BARRIL": 58.16965434428338,
+                  "DEXUSEU": 1.1659
+                },
+                {
+                  "date": "2025-08-31",
+                  "PROTECCION_FITO": 127.27109301181234,
+                  "CARBURANTES": 135.54157323521525,
+                  "COPPER_EUR_TON": 8424.108635952292,
+                  "GAS_EUR_MMBTU": 9.407778762346938,
+                  "COIL_EUR_BARRIL": 58.11679958837149,
+                  "DEXUSEU": 1.1661
+                },
+                {
+                  "date": "2025-09-07",
+                  "PROTECCION_FITO": 128.39875657180184,
+                  "CARBURANTES": 134.3811731354674,
+                  "COPPER_EUR_TON": 8272.784740554514,
+                  "GAS_EUR_MMBTU": 9.377289525096137,
+                  "COIL_EUR_BARRIL": 57.21499486477233,
+                  "DEXUSEU": 1.1684
+                },
+                {
+                  "date": "2025-09-14",
+                  "PROTECCION_FITO": 128.0018965858721,
+                  "CARBURANTES": 134.14810703798722,
+                  "COPPER_EUR_TON": 8421.24385927495,
+                  "GAS_EUR_MMBTU": 9.374469892932805,
+                  "COIL_EUR_BARRIL": 57.32924021488872,
+                  "DEXUSEU": 1.1727
+                },
+                {
+                  "date": "2025-09-21",
+                  "PROTECCION_FITO": 127.478549250472,
+                  "CARBURANTES": 134.02476173937913,
+                  "COPPER_EUR_TON": 8590.534640792372,
+                  "GAS_EUR_MMBTU": 9.37161681129452,
+                  "COIL_EUR_BARRIL": 57.90677966101695,
+                  "DEXUSEU": 1.18
+                },
+                {
+                  "date": "2025-09-28",
+                  "PROTECCION_FITO": 126.8807975918541,
+                  "CARBURANTES": 133.9659580871663,
+                  "COPPER_EUR_TON": 8772.079341602135,
+                  "GAS_EUR_MMBTU": 9.3687440534945,
+                  "COIL_EUR_BARRIL": 58.980913428766186,
+                  "DEXUSEU": 1.1736
+                },
+                {
+                  "date": "2025-10-05",
+                  "PROTECCION_FITO": 126.51217582841328,
+                  "CARBURANTES": 133.55968380745134,
+                  "COPPER_EUR_TON": 8970.704691008654,
+                  "GAS_EUR_MMBTU": 9.365160425446533,
+                  "COIL_EUR_BARRIL": 57.26590482688044,
+                  "DEXUSEU": 1.1726
+                },
+                {
+                  "date": "2025-10-12",
+                  "PROTECCION_FITO": 125.92068898347551,
+                  "CARBURANTES": 133.4946047358483,
+                  "COPPER_EUR_TON": 9151.29384517894,
+                  "GAS_EUR_MMBTU": 9.362289851346668,
+                  "COIL_EUR_BARRIL": 57.29883081155434,
+                  "DEXUSEU": 1.1632
+                },
+                {
+                  "date": "2025-10-19",
+                  "PROTECCION_FITO": 125.41120988982614,
+                  "CARBURANTES": 133.35872431518527,
+                  "COPPER_EUR_TON": 9318.383516529477,
+                  "GAS_EUR_MMBTU": 9.35944091939559,
+                  "COIL_EUR_BARRIL": 53.546281985230976,
+                  "DEXUSEU": 1.1646
+                },
+                {
+                  "date": "2025-10-26",
+                  "PROTECCION_FITO": 125.03592529828504,
+                  "CARBURANTES": 133.10698714151496,
+                  "COPPER_EUR_TON": 9463.383125084045,
+                  "GAS_EUR_MMBTU": 9.356627401869796,
+                  "COIL_EUR_BARRIL": 54.38747419132828,
+                  "DEXUSEU": 1.1624
+                }
+              ],
+              "ctx": {
+                "field_type": "List",
+                "min_length": 24,
+                "actual_length": 23
+              }
+            }
+          ]
+        }
+      },
+      "diff": null,
+      "tolerance": "HTTP 422",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": []
+}

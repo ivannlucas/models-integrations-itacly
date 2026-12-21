@@ -318,8 +318,9 @@ class GoldenRun:  # pylint: disable=too-many-instance-attributes  # one record p
             # Inputs missing on this machine (inbox/*/codigo is never committed): the report of a
             # complete run is kept, and this one goes next to it.
             path = out_dir / f"{self.model_id}.partial.json"
-        path.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str),
-                        encoding="utf-8")
+        text = json.dumps(report, indent=2, ensure_ascii=False, default=str)
+        # Paths relative to the repo: the reports are committed, the checkout location is not.
+        path.write_text(text.replace(f"{REPO_ROOT}{os.sep}", ""), encoding="utf-8")
         return path
 
 

@@ -1,0 +1,1761 @@
+{
+  "model_id": "ml47-dairy-dnsl-pasteurization-fault-detection",
+  "use_case": "a47",
+  "sources": [
+    "inbox/a47/manifest.yaml",
+    "inbox/a48/manifest.yaml",
+    "outputs/a47/datos_prueba/expected_predictions.csv",
+    "outputs/a47/datos_prueba/xai_cu48/expected_predictions.csv",
+    "outputs/a47/golden_results.json",
+    "outputs/a47/verification_report.md",
+    "outputs/a47/verification_report_xai_cu48.md"
+  ],
+  "environment": {
+    "label": "aislado",
+    "python": "3.13.15",
+    "executable": ".venvs/ml47_dairy_dnsl_pasteurization_fault_detection/bin/python",
+    "libraries": {
+      "numpy": "2.1.0",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.5.3",
+      "torch": "2.12.0",
+      "numba": "0.68.1",
+      "shap": "0.51.0",
+      "mlflow-skinny": "3.16.1",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": null
+  },
+  "load_error": null,
+  "load_seconds": 2.21,
+  "seconds_total": 7.6,
+  "cases_total": 36,
+  "cases_ok": 33,
+  "cases": [
+    {
+      "id": "a47/cycle_020",
+      "ok": false,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "confidences": [
+          0.6572,
+          1.0,
+          1.0,
+          0.9358
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "confidences": [
+          0.6571,
+          1.0,
+          1.0,
+          0.9357
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.6570534110069275,
+          0.9999994039535522,
+          0.9999998807907104,
+          0.9357277154922485
+        ],
+        "abs_diff": [
+          0.00014658899307251616,
+          5.960464477539062e-07,
+          1.1920928955078125e-07,
+          7.228450775143003e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_023",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "confidences": [
+          0.973,
+          1.0,
+          1.0,
+          0.9995
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "confidences": [
+          0.973,
+          1.0,
+          1.0,
+          0.9995
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9729966521263123,
+          0.9999998807907104,
+          0.9999998807907104,
+          0.9994561076164246
+        ],
+        "abs_diff": [
+          3.34787368772016e-06,
+          1.1920928955078125e-07,
+          1.1920928955078125e-07,
+          4.389238357549452e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_210",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9994,
+          0.9943
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9994,
+          0.9943
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9998701810836792,
+          0.9999560117721558,
+          0.9993798732757568,
+          0.9942843317985535
+        ],
+        "abs_diff": [
+          2.9818916320811795e-05,
+          4.398822784423828e-05,
+          2.012672424311912e-05,
+          1.5668201446494834e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_211",
+      "ok": false,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          1.0,
+          0.826
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          1.0,
+          0.8259
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9999994039535522,
+          0.9999995231628418,
+          0.9999691247940063,
+          0.8259263634681702
+        ],
+        "abs_diff": [
+          5.960464477539062e-07,
+          4.76837158203125e-07,
+          3.0875205993652344e-05,
+          7.363653182979046e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_219",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          1.0,
+          0.9976,
+          0.9993
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          1.0,
+          0.9976,
+          0.9993
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9998396635055542,
+          0.9999971389770508,
+          0.9976344108581543,
+          0.9992504715919495
+        ],
+        "abs_diff": [
+          3.966350555417719e-05,
+          2.86102294921875e-06,
+          3.44108581542546e-05,
+          4.952840805050318e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_231",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9999,
+          0.9999
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9999,
+          0.9999
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.999943733215332,
+          0.9999743700027466,
+          0.9998663663864136,
+          0.9999388456344604
+        ],
+        "abs_diff": [
+          4.3733215332020237e-05,
+          2.562999725341797e-05,
+          3.3633613586436795e-05,
+          3.8845634460438205e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_233",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          0.9999,
+          0.9993,
+          0.9997
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          0.9999,
+          0.9993,
+          0.9997
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9998379945755005,
+          0.9999014139175415,
+          0.999312162399292,
+          0.999671459197998
+        ],
+        "abs_diff": [
+          3.7994575500466254e-05,
+          1.4139175414928928e-06,
+          1.2162399292026116e-05,
+          2.8540802001986165e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_251",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          0.9901,
+          0.9997
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          0.9901,
+          0.9997
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9999943971633911,
+          0.9999964237213135,
+          0.9900614023208618,
+          0.9996542930603027
+        ],
+        "abs_diff": [
+          5.602836608886719e-06,
+          3.5762786865234375e-06,
+          3.85976791381637e-05,
+          4.5706939697298665e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_254",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          0.9988,
+          0.9996
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "confidences": [
+          1.0,
+          1.0,
+          0.9988,
+          0.9996
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9999698400497437,
+          0.9999973773956299,
+          0.9987767338752747,
+          0.9995747208595276
+        ],
+        "abs_diff": [
+          3.0159950256347656e-05,
+          2.6226043701171875e-06,
+          2.3266124725362936e-05,
+          2.5279140472456163e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_256",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9993,
+          0.9988
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9993,
+          0.9988
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9998750686645508,
+          0.9999969005584717,
+          0.9993405938148499,
+          0.998766303062439
+        ],
+        "abs_diff": [
+          2.4931335449229763e-05,
+          3.0994415283203125e-06,
+          4.0593814849887444e-05,
+          3.3696937561056295e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_270",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          1.0,
+          0.9992,
+          0.9998
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9998,
+          1.0,
+          0.9992,
+          0.9998
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.999813973903656,
+          0.9999967813491821,
+          0.9992092847824097,
+          0.999750554561615
+        ],
+        "abs_diff": [
+          1.3973903655983833e-05,
+          3.2186508178710938e-06,
+          9.284782409690884e-06,
+          4.944543838503179e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_275",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9981,
+          0.9997
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          0.9981,
+          0.9997
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9998841285705566,
+          0.99997878074646,
+          0.9981105327606201,
+          0.9997244477272034
+        ],
+        "abs_diff": [
+          1.587142944337039e-05,
+          2.1219253540039062e-05,
+          1.0532760620129977e-05,
+          2.44477272033361e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_282",
+      "ok": false,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          0.9988,
+          0.9818,
+          0.9982
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          0.9988,
+          0.9817,
+          0.9982
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9999101161956787,
+          0.998806357383728,
+          0.9817473292350769,
+          0.9982364177703857
+        ],
+        "abs_diff": [
+          1.0116195678699924e-05,
+          6.357383728006205e-06,
+          5.267076492310174e-05,
+          3.641777038576599e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_294",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          1.0,
+          0.9979
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "confidences": [
+          0.9999,
+          1.0,
+          1.0,
+          0.9979
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9999402761459351,
+          0.9999874830245972,
+          0.9999799728393555,
+          0.9978668093681335
+        ],
+        "abs_diff": [
+          4.027614593504758e-05,
+          1.2516975402832031e-05,
+          2.002716064453125e-05,
+          3.3190631866464315e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a47/cycle_303",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "confidences": [
+          0.9991,
+          1.0,
+          0.9999,
+          0.9993
+        ]
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "confidences": [
+          0.9991,
+          1.0,
+          0.9999,
+          0.9993
+        ]
+      },
+      "diff": {
+        "raw_confidences": [
+          0.9991335272789001,
+          0.9999957084655762,
+          0.9998732805252075,
+          0.9993222951889038
+        ],
+        "abs_diff": [
+          3.3527278900158386e-05,
+          4.291534423828125e-06,
+          2.6719474792491482e-05,
+          2.2295188903842522e-05
+        ]
+      },
+      "tolerance": {
+        "classes": "exact",
+        "confidences": "equal at 4 decimals"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1737",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1087",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0073",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1078",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0840",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0544",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1618",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1116",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1809",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0398",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0281",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1966",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0949",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1612",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1264",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1084",
+      "ok": true,
+      "expected": {
+        "classes": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1832",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0482",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_0721",
+      "ok": true,
+      "expected": {
+        "classes": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "a48/cycle_1730",
+      "ok": true,
+      "expected": {
+        "classes": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "obtained": {
+        "classes": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xai_result": true
+      },
+      "diff": null,
+      "tolerance": {
+        "classes": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "xai_local_cycle_123",
+      "ok": true,
+      "expected": {
+        "Fouling": {
+          "prediccion": "Crítico",
+          "confianza": 0.9604,
+          "sensor_mas_relevante": "FS1",
+          "importancia_sensor": 0.2876,
+          "ventana_s": [
+            9.1,
+            11.1
+          ],
+          "intensidad": 0.9108,
+          "urgencia": "Alta",
+          "intervalo_ciclos": 0,
+          "riesgo_score": 1.0,
+          "riesgo_nivel": "CRÍTICO"
+        },
+        "Válvula": {
+          "prediccion": "Sano",
+          "confianza": 1.0,
+          "sensor_mas_relevante": "FS1",
+          "importancia_sensor": 0.3119,
+          "ventana_s": [
+            8.7,
+            10.5
+          ],
+          "intensidad": 0.8957,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL"
+        },
+        "Bomba": {
+          "prediccion": "Sano",
+          "confianza": 0.9999,
+          "sensor_mas_relevante": "TS2",
+          "importancia_sensor": 0.2526,
+          "ventana_s": [
+            37.6,
+            39.9
+          ],
+          "intensidad": 0.8957,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL"
+        },
+        "Acumulador": {
+          "prediccion": "Sano",
+          "confianza": 0.989,
+          "sensor_mas_relevante": "TS2",
+          "importancia_sensor": 0.355,
+          "ventana_s": [
+            9.0,
+            11.0
+          ],
+          "intensidad": 0.8978,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL"
+        }
+      },
+      "obtained": {
+        "Fouling": {
+          "prediccion": "Crítico",
+          "confianza": 0.9604,
+          "sensor_mas_relevante": "FS1",
+          "importancia_sensor": 0.2876,
+          "urgencia": "Alta",
+          "intervalo_ciclos": 0,
+          "riesgo_score": 1.0,
+          "riesgo_nivel": "CRÍTICO",
+          "ventana_s": [
+            9.1,
+            11.1
+          ],
+          "intensidad": 0.9108
+        },
+        "Válvula": {
+          "prediccion": "Sano",
+          "confianza": 1.0,
+          "sensor_mas_relevante": "FS1",
+          "importancia_sensor": 0.3119,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL",
+          "ventana_s": [
+            8.7,
+            10.5
+          ],
+          "intensidad": 0.8957
+        },
+        "Bomba": {
+          "prediccion": "Sano",
+          "confianza": 0.9999,
+          "sensor_mas_relevante": "TS2",
+          "importancia_sensor": 0.2526,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL",
+          "ventana_s": [
+            37.6,
+            39.9
+          ],
+          "intensidad": 0.8957
+        },
+        "Acumulador": {
+          "prediccion": "Sano",
+          "confianza": 0.989,
+          "sensor_mas_relevante": "TS2",
+          "importancia_sensor": 0.355,
+          "urgencia": "Ninguna",
+          "riesgo_score": 0.0,
+          "riesgo_nivel": "NORMAL",
+          "ventana_s": [
+            9.0,
+            11.0
+          ],
+          "intensidad": 0.8978
+        }
+      },
+      "diff": {},
+      "tolerance": "las 13 columnas del informe local deben coincidir (numericas con tolerancia 1e-4)",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [],
+  "warnings": [
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=20] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=23] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=210] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=211] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=219] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=231] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=233] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=251] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=254] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=256] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=270] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=275] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=282] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=294] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=303] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1737] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1087] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=73] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1078] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=840] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=544] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1618] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1116] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1809] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=398] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=281] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1966] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=949] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1612] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1264] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1084] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1832] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=482] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=721] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=1730] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    },
+    {
+      "phase": "predict",
+      "kind": "log",
+      "level": "WARNING",
+      "source": "app.plugins.ml47_dairy_dnsl_pasteurization_fault_detection.preprocessing",
+      "message": "[Cycle_ID=123] 601 timesteps available, expected 600; keeping only the first 600 (sorted by Time_Segundos). This usually means several physical cycles share the same Cycle_ID value in the source data - check upstream.",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "model_id": "ml22-dairy-raw-milk-price-forecast",
+  "use_case": "a22",
+  "sources": [
+    "inbox/a22/manifest.yaml",
+    "outputs/a22/datos_prueba/expected_golden.csv",
+    "outputs/a22/verification_report.md"
+  ],
+  "environment": {
+    "label": "compartido",
+    "python": "3.12.14",
+    "executable": ".venv/bin/python",
+    "libraries": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.6.0",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "timm": "1.0.30",
+      "ultralytics": "8.4.171",
+      "detectron2": "0.6",
+      "pytorchvideo": "0.1.5",
+      "fvcore": "0.1.5.post20221221",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "Pillow": "12.3.0",
+      "albumentations": "2.0.8",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1",
+      "numba": "0.67.0",
+      "shap": "0.52.0",
+      "pulp": "3.3.2",
+      "deap": "1.4.4",
+      "pygad": "3.5.0",
+      "mlflow": "3.16.1",
+      "mlflow-skinny": "3.15.2",
+      "pydantic": "2.9.2",
+      "fastapi": "0.136.1"
+    },
+    "keras_backend": "torch"
+  },
+  "load_error": null,
+  "load_seconds": 7.05,
+  "seconds_total": 7.9,
+  "cases_total": 3,
+  "cases_ok": 3,
+  "cases": [
+    {
+      "id": "tabla18_4w",
+      "ok": true,
+      "expected": {
+        "fecha_referencia": "2026-10-03",
+        "fecha_objetivo": "2026-10-31",
+        "mes_objetivo": "2026-08",
+        "precio_publicado_actual": 45.05,
+        "prediccion": 45.15,
+        "delta_aprox": 0.1,
+        "dato_provisional_en_entrada": true
+      },
+      "obtained": {
+        "fecha_referencia": "2026-10-03",
+        "fecha_objetivo": "2026-10-31",
+        "mes_objetivo": "2026-08",
+        "precio_publicado_actual": 45.05,
+        "prediccion": 45.15,
+        "delta_aprox": 0.099,
+        "dato_provisional_en_entrada": true
+      },
+      "diff": {
+        "precio_publicado_actual": 0.0,
+        "prediccion": 0.0,
+        "delta_aprox": 0.0010000000000000009
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "tabla18_12w",
+      "ok": true,
+      "expected": {
+        "fecha_objetivo": "2026-12-26",
+        "mes_objetivo": "2026-10",
+        "prediccion": 45.03
+      },
+      "obtained": {
+        "fecha_objetivo": "2026-12-26",
+        "mes_objetivo": "2026-10",
+        "prediccion": 45.03
+      },
+      "diff": {
+        "prediccion": 0.0
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    },
+    {
+      "id": "tabla18_26w",
+      "ok": true,
+      "expected": {
+        "fecha_objetivo": "2027-04-03",
+        "mes_objetivo": "2027-02",
+        "prediccion": 43.23
+      },
+      "obtained": {
+        "fecha_objetivo": "2027-04-03",
+        "mes_objetivo": "2027-02",
+        "prediccion": 43.23
+      },
+      "diff": {
+        "prediccion": 0.0
+      },
+      "tolerance": {
+        "numbers": 0.005,
+        "rest": "exact"
+      },
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "version_warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator PCA from version 1.9.1 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.9.1 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "core.py:276",
+      "message": "__array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword",
+      "count": 12
+    }
+  ],
+  "warnings": [
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator PCA from version 1.9.1 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "load",
+      "kind": "warning",
+      "level": "InconsistentVersionWarning",
+      "source": "base.py:376",
+      "message": "Trying to unpickle estimator StandardScaler from version 1.9.1 when using version 1.5.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+      "count": 3
+    },
+    {
+      "phase": "predict",
+      "kind": "warning",
+      "level": "DeprecationWarning",
+      "source": "core.py:276",
+      "message": "__array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword",
+      "count": 12
+    }
+  ]
+}
