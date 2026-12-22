@@ -27,11 +27,14 @@ ENV MODEL=${MODEL_ID}
 WORKDIR /app
 EXPOSE ${PORT}
 
+# libgomp1 (OpenMP runtime) is installed on its own so autoremove keeps it: build-essential
+# brings it in through gcc and removing build-essential would take it away. lightgbm (ml22)
+# links it from the system; the other OpenMP users (torch, xgboost, scikit-learn) bundle theirs.
 # post_install.sh is optional (ml5 builds detectron2 from a pinned commit after torch is in).
 COPY app/plugins/${PLUGIN}/requirements.txt app/plugins/${PLUGIN}/post_install.s[h] /tmp/plugin/
 
 RUN test -n "${PLUGIN}" && test -n "${MODEL_ID}" \
-    && apt update && apt install -y --no-install-recommends build-essential git libgl1 libglib2.0-0 \
+    && apt update && apt install -y --no-install-recommends build-essential git libgl1 libglib2.0-0 libgomp1 \
     && pip install --no-cache-dir -r /tmp/plugin/requirements.txt \
     && if [ -f /tmp/plugin/post_install.sh ]; then sh /tmp/plugin/post_install.sh; fi \
     && apt remove -y build-essential git \
