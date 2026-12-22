@@ -15,8 +15,8 @@
       "scipy": "1.15.3",
       "scikit-learn": "1.7.2",
       "joblib": "1.5.3",
-      "torch": "2.5.1",
-      "torchvision": "0.20.1",
+      "torch": "2.5.1+cpu",
+      "torchvision": "0.20.1+cpu",
       "ultralytics": "8.4.17",
       "opencv-python": "4.13.0.92",
       "Pillow": "12.0.0",
@@ -27,8 +27,8 @@
     "keras_backend": null
   },
   "load_error": null,
-  "load_seconds": 2.43,
-  "seconds_total": 6.7,
+  "load_seconds": 2.75,
+  "seconds_total": 7.3,
   "cases_total": 25,
   "cases_ok": 25,
   "cases": [

@@ -2,4 +2,6 @@
 # in the image (the Dockerfile only installs requirements.txt).
 # torchaudio: tests/unit/test_ml41_baseline.py runs the AI team's original preprocess_baseline to check
 # that the plugin's port of its log-Mel features (torch.stft + htk filterbank) is bit-identical.
-torchaudio==2.4.1                        # [equipo] inbox/a41/manifest.yaml (a la par que torch==2.4.1)
+# CPU build, like torch in the lock: the PyPI wheel is the CUDA one and does not load on torch+cpu.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torchaudio==2.4.1+cpu                    # [equipo] inbox/a41/manifest.yaml (a la par que torch==2.4.1)

@@ -245,7 +245,7 @@ resolvedor dentro de él.
 | a03 | Solo mínimos (`tensorflow>=2.15.0`, `numpy>=1.24.0`…). Se usa TensorFlow 2.21.0, el que muestran sus notebooks, y numpy 1.26.4, el de la verificación (ver hallazgo de ml3). |
 | a04 | **Comunicar que se sirve `rigorous_final/`** (ver hallazgo de ml4): su `INSTRUCTIONS.md` apunta a `rigorous/baseline_efficientnet_final_model.pth`, que no es el modelo de la memoria; conviene que lo corrijan. Su `requirements.txt` solo da mínimos (`torch>=2.0.0`, `timm>=0.9.0`, `numpy>=1.24.0`, `albumentations>=1.3.0`…): pedir versiones exactas; scikit-learn se toma de sus pickles (1.7.2). Python: INSTRUCTIONS dice 3.10 (`predict_image.ipynb` 3.10.19), pero el EDA se ejecutó con 3.12.3; se usa 3.10. La entrega no incluye el dataset TIDS ni las imágenes de los casos externos de la memoria. |
 | a05 | Solo mínimos (`torch>=2.0.0`, `numpy>=1.21.0`, `scikit-learn>=1.0.0`, `fvcore>=0.1.5`, `pytorchvideo>=0.1.5`, opencv). torch 2.9.1 sale de la salida de su notebook de benchmark. detectron2 se instala de git sin commit fijado (se usa uno fijo). El modelo descarga `facebookresearch/pytorchvideo` con `torch.hub` al arrancar, sin versión. |
-| a06 | Sin pendientes. Versiones de su lista, que coincide con el `requirements.txt` de la entrega; Python 3.12, el de sus notebooks (3.12.3). Instala torch del índice CUDA 12.6; la imagen usa las mismas versiones de PyPI. Golden 63/63. |
+| a06 | Sin pendientes. Versiones de su lista, que coincide con el `requirements.txt` de la entrega; Python 3.12, el de sus notebooks (3.12.3). Instala torch del índice CUDA 12.6; la imagen usa las mismas versiones de PyPI (CUDA 13), porque su pod corre en GPU. Golden 63/63. |
 | a07 | Resuelto: golden regenerados con su entorno (Python 3.10.11, torch 2.5.1, ultralytics 8.4.6). Confirmar que ese es su entorno de referencia. El `best.pt` contiene rutas de Windows. |
 | a08 | Versiones: las de su `requirements.txt`, que coinciden con lo fijado; los tres modelos son idénticos a los servidos. README y memoria dicen Python 3.10, pero sus notebooks usan 3.12.3 y su `numpy==2.4.4` exige ≥ 3.11; se usa 3.12. **Faltan las 19 imágenes de los golden**: la entrega regenerada tampoco incluye `data/` (su `.gitignore` la excluye; se descarga de 7 datasets de Kaggle y se procesa con sus scripts); pedir las imágenes de test o la carpeta `data/processed`. |
 | a09 | Datos recuperados (20/20). Solo mínimos (`numpy>=1.26`, `pandas>=2.2`, `scikit-learn>=1.5`, `torch>=2.2`): pedir versiones exactas. |
@@ -287,5 +287,24 @@ resolvedor dentro de él.
   (`…/xai/models-inference-svc/<model-id>:<versión>`) en lugar de la imagen única.
 - **Bitbucket (`itacyl-pan-modelsinference-svc`):** sincronizar esta rama y el pipeline nuevo, que
   construye una imagen por modelo.
-- **Explicabilidad y ODD** siguen con un único entorno (sklearn 1.5.2) y deserializan los mismos
-  pickles desde S3: el aislamiento de inferencia no los cubre.
+- **Explicabilidad y ODD** siguen con un único entorno cada uno. Revisado el 2026-12-21:
+  - **ODD** no carga artefactos ni código de los plugins, ni llama a inferencia: trabaja con los
+    datasets de S3 y CLIP, con ids `modelo-NN`. El cambio no le afecta.
+  - **Explicabilidad** vuelve a ejecutar 21 modelos con sus propias librerías (sklearn 1.5.2,
+    numpy 1.26.4, TensorFlow 2.17, torch 2.4.1, ultralytics 8.3.252). Cargando del S3 de INT los
+    mismos ficheros en su entorno y en el de cada modelo, las salidas coinciden: pickles de
+    sklearn de ml3, ml9, ml25, ml34, ml35, ml36, ml38 y ml40 con diferencia 0 o ≤ 1,8e-15 (con
+    aviso de versión en sus logs), modelos Keras de ml3 ≤ 5,4e-7 y YOLO de ml1 idéntico. Su
+    suite pasa (168 tests) contra el código y los artefactos actuales.
+  - **Versiones fijadas con un lock** (ramas `chore/lock-dependencias`, sin subir): cada repo
+    tiene `requirements.in` con sus dependencias directas y `requirements.txt` con el lock (todas
+    las librerías en versión exacta), que es lo único que instala su `Dockerfile`; Python
+    fijado a 3.12.16 en explicabilidad (1.1.37) y 3.11.17 en ODD (1.0.44). Explicabilidad: el
+    lock es exactamente el entorno con el que pasa su suite (Keras 3.16.0 y dice-ml 0.12, antes
+    libres). ODD: la resolución de hoy, la misma que instaló su imagen 1.0.43, con torch en build
+    CPU; 101 tests y extracción CLIP real en verde.
+  - **Corregido en explicabilidad 1.1.36** (rama `fix/ml8-ml31-ml33-explicabilidad`, sin subir):
+    ml8 explica el checkpoint que sirve el plugin (MobileNetV3-Large multitarea) con su mismo
+    preprocesado, y ml31/ml33 devuelven la explicación que ya calcula su runtime (sensibilidad
+    de la LP; emisiones de cada estrategia candidata), o 422 si la predicción no la trae.
+    Ninguno devuelve ya explicaciones de relleno.

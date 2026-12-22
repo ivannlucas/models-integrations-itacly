@@ -44,8 +44,20 @@ en 3.10) y pydantic-core 2.23 no tiene wheels para **3.14** (los de 3.14 van en 
 Los artefactos se sirven tal como los entregó el equipo. Los que se re-serializaron con scikit-learn
 1.5.2 para el entorno compartido (RF de ml1, scaler de ml47) vuelven al original.
 
-Las builds CUDA de la entrega (`torch==2.5.1+cu121`) se instalan como la misma versión de PyPI. Las
-librerías de la entrega que el plugin no importa no se instalan; cada `.in` lo indica al final.
+torch va en la build que necesita el pod, con la misma versión que fijó el equipo:
+
+- **GPU:** `app/plugins/<plugin>/torch-build` dice `cuda` en los modelos cuyo pod tiene GPU, es
+  decir, los que tienen `gpu-patch.yaml` en su overlay de los repos de INT y PRO. Desde el
+  2026-12-03 son ml2, ml5, ml6 y ml7. Su lock conserva la wheel de PyPI, con sus librerías CUDA.
+- **CPU:** el resto lleva la build de CPU (`torch==2.5.1+cpu` para `torch==2.5.1`). La wheel de
+  PyPI arrastra unos 3 GB de librerías CUDA (`nvidia-*`, `triton`) que no se usan sin GPU y
+  alargan el build, la subida y la descarga de cada imagen. `compile_locks.sh` recompila esos
+  locks con el índice CPU de PyTorch, y el lock nombra ese índice para que lo usen el `pip` de la
+  imagen y `model_env.sh`.
+
+Si un modelo pasa a GPU o deja de tenerla, cambia su `torch-build` y recompila su lock.
+`tests/unit/test_torch_build.py` falla si un lock no tiene la build que dice su `torch-build`. Las librerías
+de la entrega que el plugin no importa no se instalan; cada `.in` lo indica al final.
 
 ## Comandos
 
@@ -60,6 +72,12 @@ deployment/images/build.sh acr <versión> [plugin]      # ACR (lo llama bitbucke
 
 Cada imagen se publica como `<DOCKER_IMAGE_NAME>/<model-id>:<versión>`. Lleva `IMAGE_MODEL` y
 `MODEL` fijados, y `main.py` se niega a arrancar si alguien le pasa otro `MODEL`.
+
+`build.sh acr` lanza 6 builds a la vez (`BUILD_JOBS`). En serie, las 39 imágenes tardan más de
+3 h, y el paso de Bitbucket se corta a los 120 min. Las imágenes cuya etiqueta ya está en el
+registro se saltan, así que relanzar un paso cortado construye solo las que faltan.
+`FORCE_REBUILD=1` las vuelve a construir todas. El log de cada build sale entero al terminar
+ese build, sin mezclarse con los demás.
 
 ## Tests en local
 

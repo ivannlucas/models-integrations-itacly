@@ -22,13 +22,14 @@ else
   python_version="$(cat "${dir}/python-version")"; test_plugin="${target}"
 fi
 uv venv -q --allow-existing --python "${python_version%.*}" "${venv}"
-VIRTUAL_ENV="${venv}" uv pip install -q -r "${lock}"
+# unsafe-best-match: a lock with torch also names its CPU index, which mirrors other packages too
+VIRTUAL_ENV="${venv}" uv pip install -q --index-strategy unsafe-best-match -r "${lock}"
 if [ -n "${dir}" ] && [ -f "${dir}/post_install.sh" ]; then
   VIRTUAL_ENV="${venv}" uv pip install -q pip setuptools wheel
   PATH="${PWD}/${venv}/bin:${PATH}" sh "${dir}/post_install.sh"
 fi
 if [ -n "${dir}" ] && [ -f "${dir}/requirements-test.txt" ]; then
-  VIRTUAL_ENV="${venv}" uv pip install -q -r "${dir}/requirements-test.txt"
+  VIRTUAL_ENV="${venv}" uv pip install -q --index-strategy unsafe-best-match -r "${dir}/requirements-test.txt"
 fi
 VIRTUAL_ENV="${venv}" uv pip install -q -r requirements/dev.in
 echo "env ready: ${venv} ($("${venv}/bin/python" -V))"

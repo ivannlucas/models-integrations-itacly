@@ -15,7 +15,7 @@
       "scipy": "1.15.3",
       "scikit-learn": "1.7.2",
       "joblib": "1.5.3",
-      "torch": "2.5.1",
+      "torch": "2.5.1+cpu",
       "deap": "1.4.3",
       "mlflow-skinny": "3.16.1",
       "pydantic": "2.9.2",
@@ -24,8 +24,8 @@
     "keras_backend": null
   },
   "load_error": null,
-  "load_seconds": 1.93,
-  "seconds_total": 6.8,
+  "load_seconds": 2.25,
+  "seconds_total": 8.0,
   "cases_total": 20,
   "cases_ok": 20,
   "cases": [
