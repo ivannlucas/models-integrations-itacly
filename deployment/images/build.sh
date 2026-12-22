@@ -8,8 +8,10 @@
 # BUILD_JOBS images build at once (acr: 6, docker: 1). One after another, the 39 images take
 # over 3 h and the Bitbucket step stops at 120 min. Each build writes its own log, printed whole
 # when that build ends, so the logs never mix.
-# acr: an image whose tag is already in the registry is skipped, so re-running a step that was
-# cut short builds only the missing ones. FORCE_REBUILD=1 builds them all again.
+# BUILD_TAG (optional) adds a second tag to every image: the pipeline passes
+# <version with dashes>-<build number> (e.g. 0-2-91-1370), the tag the INT/PRO overlays use.
+# acr: an image whose tags are all in the registry already is skipped, so re-running a step that
+# was cut short builds only the missing ones. FORCE_REBUILD=1 builds them all again.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 builder="${1:?docker|acr}"; version="${2:?version}"; shift 2
@@ -26,12 +28,22 @@ logdir="$(mktemp -d)"
 trap 'rm -rf "${logdir}"' EXIT
 built=(); failed=(); skipped=()
 
-build_one() {  # <plugin> <model_id> <python_version> <tag>
+build_one() {  # <plugin> <model_id> <python_version> <tag> [<tag> ...]
   local args=(--build-arg "PLUGIN=$1" --build-arg "MODEL_ID=$2" --build-arg "PYTHON_VERSION=$3")
+  local tag
+  shift 3
+  for tag in "$@"; do args+=(-t "${tag}"); done
   case "${builder}" in
-    docker) docker build "${args[@]}" -t "$4" . ;;
-    acr) az acr build -r "${registry}" "${args[@]}" -t "$4" . ;;
+    docker) docker build "${args[@]}" . ;;
+    acr) az acr build -r "${registry}" "${args[@]}" . ;;
   esac
+}
+
+in_registry() {  # every given tag is already in the registry
+  local tag
+  for tag in "$@"; do
+    az acr repository show -n "${registry}" --image "${tag}" >/dev/null 2>&1 || return 1
+  done
 }
 
 report() {  # print the log of every build that has ended since the last call
@@ -61,16 +73,16 @@ for plugin in "${plugins[@]}"; do
   model_id="$(sed -nE 's/^MODEL_ID *= *"([^"]+)".*/\1/p' "${dir}/constants.py")"
   python_version="$(cat "${dir}/python-version")"
   [ -n "${model_id}" ] || { echo "no MODEL_ID in ${dir}/constants.py" >&2; exit 1; }
-  tag="${image_name}/${model_id}:${version}"
-  if [ "${builder}" = acr ] && [ "${FORCE_REBUILD:-0}" != 1 ] \
-     && az acr repository show -n "${registry}" --image "${tag}" >/dev/null 2>&1; then
-    skipped+=("${plugin}"); echo "== ${tag} already in ${registry}: skipped"
+  tags=("${image_name}/${model_id}:${version}")
+  [ -n "${BUILD_TAG:-}" ] && tags+=("${image_name}/${model_id}:${BUILD_TAG}")
+  if [ "${builder}" = acr ] && [ "${FORCE_REBUILD:-0}" != 1 ] && in_registry "${tags[@]}"; then
+    skipped+=("${plugin}"); echo "== ${tags[*]} already in ${registry}: skipped"
     continue
   fi
   wait_below "${jobs_max}"
-  echo "== ${tag} (plugin ${plugin}, Python ${python_version}): started $(date +%T)"
+  echo "== ${tags[*]} (plugin ${plugin}, Python ${python_version}): started $(date +%T)"
   (
-    if build_one "${plugin}" "${model_id}" "${python_version}" "${tag}" >"${logdir}/${plugin}.log" 2>&1
+    if build_one "${plugin}" "${model_id}" "${python_version}" "${tags[@]}" >"${logdir}/${plugin}.log" 2>&1
     then rc=0; else rc=$?; fi
     echo "${rc}" >"${logdir}/${plugin}.rc.tmp" && mv "${logdir}/${plugin}.rc.tmp" "${logdir}/${plugin}.rc"
   ) &
