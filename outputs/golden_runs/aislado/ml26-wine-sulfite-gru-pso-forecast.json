@@ -14,7 +14,7 @@
     "libraries": {
       "numpy": "2.3.5",
       "pandas": "2.3.3",
-      "torch": "2.9.1",
+      "torch": "2.9.1+cpu",
       "mlflow-skinny": "3.16.1",
       "pydantic": "2.9.2",
       "fastapi": "0.136.1"
@@ -23,7 +23,7 @@
   },
   "load_error": null,
   "load_seconds": 1.37,
-  "seconds_total": 3.2,
+  "seconds_total": 3.4,
   "cases_total": 18,
   "cases_ok": 18,
   "cases": [
