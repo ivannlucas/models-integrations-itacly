@@ -73,9 +73,16 @@ deployment/images/build.sh acr <versión> [plugin]      # ACR (lo llama bitbucke
 Cada imagen se publica como `<DOCKER_IMAGE_NAME>/<model-id>:<versión>`. Lleva `IMAGE_MODEL` y
 `MODEL` fijados, y `main.py` se niega a arrancar si alguien le pasa otro `MODEL`.
 
+En el pipeline de `develop`, cada imagen lleva además la etiqueta
+`<versión con guiones>-<número de build>` (`BUILD_TAG`, p. ej.
+`xai/models-inference-svc/ml1-wine-pest-disease-detection:0-2-91-1370`). Es la que ponen los
+overlays de INT y PRO en `newName: <registro>/xai/models-inference-svc/<model-id>` y `newTag`. El
+pipeline ya no usa el paso de despliegue compartido (`parent-develop-deploy-azure`): construía una
+sola imagen con el `Dockerfile` sin `PLUGIN` y fallaba.
+
 `build.sh acr` lanza 6 builds a la vez (`BUILD_JOBS`). En serie, las 39 imágenes tardan más de
-3 h, y el paso de Bitbucket se corta a los 120 min. Las imágenes cuya etiqueta ya está en el
-registro se saltan, así que relanzar un paso cortado construye solo las que faltan.
+3 h, y el paso de Bitbucket se corta a los 120 min. Las imágenes cuyas etiquetas ya están todas en
+el registro se saltan, así que relanzar un paso cortado construye solo las que faltan.
 `FORCE_REBUILD=1` las vuelve a construir todas. El log de cada build sale entero al terminar
 ese build, sin mezclarse con los demás.
 

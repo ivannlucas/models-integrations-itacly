@@ -64,7 +64,9 @@ pipelines:
             - luceit
           script:
             - VERSION=$(cat .VERSION)
-            - echo "Construimos una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION}"
+            # Second tag <version with dashes>-<build number> (e.g. 0-2-91-1370): the one the overlays use.
+            - export BUILD_TAG="${VERSION//./-}-${BITBUCKET_BUILD_NUMBER}"
+            - echo "Construimos una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION} y :${BUILD_TAG}"
             - az login --service-principal --username ${AZURE_APP_ID} --password ${AZURE_APP_SECRET} --tenant ${AZURE_TENANT_ID}
             # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
             # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
@@ -73,10 +75,8 @@ pipelines:
           name: Pipeline - Develop Common Steps
           type: pipeline
           custom: parent-develop-pipeline-common
-      - step:
-          name: Pipeline - Deploy to Develop
-          type: pipeline
-          custom: parent-develop-deploy-azure
+      # No parent-develop-deploy-azure: it builds a single image from the Dockerfile without PLUGIN,
+      # which fails since every model has its own image. The images are the ones built above.
     staging:
       - step:
           name: Pipeline - Staging Common Steps
