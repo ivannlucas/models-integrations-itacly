@@ -67,22 +67,22 @@
     {
       "nombre": "window_index",
       "descripcion": "Posición de la franja analizada dentro del fichero",
-      "interpretacion": "permite ordenar y localizar los resultados de un mismo ciclo"
+      "interpretacion": "Permite ordenar y localizar los resultados de un mismo ciclo"
     },
     {
       "nombre": "cycle_id",
       "descripcion": "Ciclo de secado al que pertenece la franja, si el fichero lo incluye",
-      "interpretacion": "permite agrupar los resultados por ciclo"
+      "interpretacion": "Permite agrupar los resultados por ciclo"
     },
     {
       "nombre": "timestamp_init",
       "descripcion": "Fecha y hora de la primera lectura de la franja",
-      "interpretacion": "marca el inicio de la ventana de 240 lecturas"
+      "interpretacion": "Marca el inicio de la ventana de 240 lecturas"
     },
     {
       "nombre": "timestamp_end",
       "descripcion": "Fecha y hora de la última lectura de la franja",
-      "interpretacion": "el resultado se refiere a esta franja de tiempo"
+      "interpretacion": "El resultado se refiere a esta franja de tiempo"
     },
     {
       "nombre": "predicted_anomaly_label",
@@ -92,27 +92,27 @@
     {
       "nombre": "anomaly_probability",
       "descripcion": "Nivel de confianza de que exista una anomalía en esa franja",
-      "interpretacion": "cuanto más cercano a 1, más seguro está el sistema de que hay una anomalía"
+      "interpretacion": "Cuanto más cercano a 1, más seguro está el sistema de que hay una anomalía"
     },
     {
       "nombre": "decision_threshold",
       "descripcion": "Umbral de alerta usado para decidir Fallo/No Fallo (0,73)",
-      "interpretacion": "permite comprobar con qué margen se ha tomado la decisión"
+      "interpretacion": "Permite comprobar con qué margen se ha tomado la decisión"
     },
     {
       "nombre": "Estado interpretativo",
       "descripcion": "Estado de atención: Normal, Vigilancia o Criticidad detectada",
-      "interpretacion": "indica el nivel de atención que requiere la franja (ver apartado 5)"
+      "interpretacion": "Indica el nivel de atención que requiere la franja (ver apartado 5)"
     },
     {
       "nombre": "Evidencia",
       "descripcion": "Explicación del patrón detectado, por ejemplo la combinación de partes de la secadora implicadas",
-      "interpretacion": "ayuda a entender por qué se ha asignado ese estado"
+      "interpretacion": "Ayuda a entender por qué se ha asignado ese estado"
     },
     {
       "nombre": "Recomendacion",
       "descripcion": "Acción sugerida al operador",
-      "interpretacion": "orienta qué revisar en la secadora; no sustituye el criterio del operador"
+      "interpretacion": "Orienta qué revisar en la secadora; no sustituye el criterio del operador"
     }
   ],
   "limitaciones": [
@@ -146,7 +146,6 @@
   "ejemplo_interpretacion": "Si para una ventana el modelo devuelve anomaly_probability=0,96 con Estado interpretativo='Criticidad detectada' y Evidencia referida a un perfil térmico-humedad, se interpreta como: alta probabilidad de fallo, con un patrón ya catalogado que combina temperatura y humedad — conviene revisar cuanto antes el sistema de transferencia térmica y evacuación de humedad. Si en cambio devuelve anomaly_probability=0,09 con Estado='Normal', la ventana no muestra indicios relevantes de anomalía.",
   "margen_error": "En el conjunto de prueba, cuando el modelo avisa de un fallo acierta en torno al 96% de las veces, pero solo detecta alrededor de 2 de cada 3 fallos reales — es decir, es fiable cuando avisa, pero no hay que confiar en un 'No Fallo' como confirmación absoluta de normalidad.",
   "revisar_manualmente": [
-    "El sistema de monitorización inteligente del secador de grano evalúa de forma continua el proceso para detectar anomalías y simplificar la toma de decisiones. Para ello, traduce los cálculos internos del modelo y las explicaciones de la capa de XAI en tres estados de atención operativos:",
     "Normal: El proceso opera de manera estable y dentro de los márgenes de seguridad. No requiere ninguna intervención.",
     "Vigilancia: Se detectan comportamientos ambiguos o ligeros desacoples en el sistema. No representa un fallo confirmado, sino un aviso preventivo para prestar mayor atención a la evolución del proceso.",
     "Criticidad detectada: Existe una alta probabilidad de anomalía respaldada de forma sólida por los patrones del proceso. Requiere una inspección visual y técnica directa.",
@@ -200,5 +199,6 @@
       }
     ],
     "nota": "Un resultado No Fallo no garantiza ausencia de problemas. Se mantienen las limitaciones de detección explicadas en esta ficha."
-  }
+  },
+  "revisar_intro": "El sistema de monitorización inteligente del secador de grano evalúa de forma continua el proceso para detectar anomalías y simplificar la toma de decisiones. Para ello, traduce los cálculos internos del modelo y las explicaciones de la capa de XAI en tres estados de atención operativos:"
 }

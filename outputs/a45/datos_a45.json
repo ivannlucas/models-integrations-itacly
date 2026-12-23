@@ -9,7 +9,7 @@
   "framework": "PyTorch (LSTM + capa neuro-difusa TSK) con capa de explicabilidad SHAP (GradientExplainer) integrada",
   "artefacto": "best_dnf_model.pt (checkpoint + configuración de arquitectura embebida), scaler.pkl (StandardScaler de secuencias y de estadísticas agregadas), xai_background.npy (background SHAP precalculado)",
   "objetivo": "Anticipar fallos de proceso y de maquinaria en secadoras de grano de flujo mixto (atasco de filtro, degradación del quemador, atasco de descarga, deriva del sensor de humedad, fuga térmica del plenum) antes de que afecten a la calidad del grano o provoquen una parada no planificada, devolviendo además una explicación interpretable en vez de un score aislado.",
-  "caso_uso": "El usuario sube un CSV con datos de uno o varios ciclos de secado, que debe incluir los 11 sensores monitorizados y una marca temporal, además de cycle_id cuando se quieran separar los ciclos. El modelo analiza ventanas de 240 lecturas y devuelve para cada una la clase predicha (No Fallo/Fallo), la probabilidad de anomalía y el umbral aplicado. Esta evaluación se complementa con un estado interpretativo PCC (Normal, Vigilancia o Criticidad detectada), basado en perfiles que relacionan los subsistemas operativos y el tramo temporal en el que se concentra la evidencia. Cuando se identifica un perfil catalogado, el sistema muestra los factores relevantes y una recomendación operativa asociada, formulada como sugerencia de supervisión o inspección preventiva para apoyar al personal de mantenimiento.",
+  "caso_uso": "El usuario sube un CSV con datos de uno o varios ciclos de secado, que debe incluir los 11 sensores monitorizados y una marca temporal, además de cycle_id cuando se quieran separar los ciclos. El modelo analiza ventanas de 240 lecturas y devuelve para cada una la clase predicha (No Fallo/Fallo), la probabilidad de anomalía y el umbral aplicado. Esta evaluación se complementa con un estado interpretativo PCC (Normal, Vigilancia o Criticidad detectada), basado en perfiles que relacionan los subsistemas operativos y el tramo temporal en el que se concentra la evidencia. Cuando se asocia un perfil catalogado, el reporte incluye un mensaje de evidencia y una recomendación operativa asociada, formulada como sugerencia de supervisión o inspección preventiva para apoyar al personal de mantenimiento.",
   "inputs": [
     {
       "nombre": "timestamp",
@@ -116,28 +116,28 @@
       "tipo": "int",
       "descripcion": "Índice secuencial de la ventana dentro de la serie analizada",
       "rango": "1, 2, 3…",
-      "interpretacion": "permite ordenar y referenciar los resultados de un mismo ciclo o serie"
+      "interpretacion": "Permite ordenar y referenciar los resultados de un mismo ciclo o serie"
     },
     {
       "nombre": "cycle_id",
       "tipo": "string/int",
       "descripcion": "Identificador del ciclo de origen de la ventana; solo aparece si el CSV incluye cycle_id",
       "rango": "-",
-      "interpretacion": "permite agrupar los resultados por ciclo de secado"
+      "interpretacion": "Permite agrupar los resultados por ciclo de secado"
     },
     {
       "nombre": "timestamp_init",
       "tipo": "datetime",
       "descripcion": "Marca temporal de la primera lectura de la ventana",
       "rango": "-",
-      "interpretacion": "inicio del intervalo de 240 lecturas analizado"
+      "interpretacion": "Inicio del intervalo de 240 lecturas analizado"
     },
     {
       "nombre": "timestamp_end",
       "tipo": "datetime",
       "descripcion": "Marca temporal de la última lectura de la ventana",
       "rango": "-",
-      "interpretacion": "fin del intervalo; el estado devuelto se refiere a esta franja"
+      "interpretacion": "Fin del intervalo; el estado devuelto se refiere a esta franja"
     },
     {
       "nombre": "predicted_anomaly_label",
@@ -151,14 +151,14 @@
       "tipo": "float",
       "descripcion": "Probabilidad de anomalía (fusión tardía de la rama LSTM y la rama fuzzy, λ = 0,8)",
       "rango": "[0, 1]",
-      "interpretacion": "valores cercanos a 1 indican alta confianza en anomalía"
+      "interpretacion": "Valores cercanos a 1 indican alta confianza en anomalía"
     },
     {
       "nombre": "decision_threshold",
       "tipo": "float",
       "descripcion": "Umbral de decisión aplicado",
       "rango": "0,73 (fijo, seleccionado en validación)",
-      "interpretacion": "trazabilidad del punto de corte usado en esa predicción"
+      "interpretacion": "Trazabilidad del punto de corte usado en esa predicción"
     },
     {
       "nombre": "Estado interpretativo",
@@ -171,15 +171,15 @@
       "nombre": "Evidencia",
       "tipo": "string",
       "descripcion": "Descripción del perfil catalogado que coincide con la ventana (subsistemas dominantes y tramo temporal), o aviso de que no se identifica ninguno",
-      "rango": "texto libre",
-      "interpretacion": "describe el perfil de variables que sustenta el estado"
+      "rango": "Texto libre",
+      "interpretacion": "Describe el perfil de variables que sustenta el estado"
     },
     {
       "nombre": "Recomendacion",
       "tipo": "string",
       "descripcion": "Acción operativa recomendada para el perfil detectado, o de vigilancia/monitorización ordinaria si no hay perfil",
-      "rango": "texto libre",
-      "interpretacion": "qué revisar en la secadora ante ese estado; orientativa, no un diagnóstico"
+      "rango": "Texto libre",
+      "interpretacion": "Qué revisar en la secadora ante ese estado; orientativa, no un diagnóstico"
     }
   ],
   "metricas": [
@@ -187,31 +187,31 @@
       "nombre": "Accuracy",
       "valor": "0,9254",
       "descripcion": "Sobre el conjunto de test (2.400 ventanas de 600 ciclos)",
-      "interpretacion": "el 92,5 % de las ventanas se clasifican correctamente"
+      "interpretacion": "El 92,5 % de las ventanas se clasifican correctamente"
     },
     {
       "nombre": "Macro F1",
       "valor": "0,8669",
       "descripcion": "F1 promedio entre las clases Fallo/No Fallo",
-      "interpretacion": "equilibrio razonable entre ambas clases pese al desbalance (80 % No Fallo)"
+      "interpretacion": "Equilibrio razonable entre ambas clases pese al desbalance (80 % No Fallo)"
     },
     {
       "nombre": "Macro Recall",
       "valor": "0,8245",
       "descripcion": "Sensibilidad promedio entre las clases Fallo/No Fallo",
-      "interpretacion": "detección equilibrada de ambas clases, por encima del criterio de éxito (≥ 0,750)"
+      "interpretacion": "Detección equilibrada de ambas clases, por encima del criterio de éxito (≥ 0,750)"
     },
     {
       "nombre": "Fallo F1",
       "valor": "0,7787",
       "descripcion": "F1 de la clase Fallo (minoritaria)",
-      "interpretacion": "peor que el macro F1, coherente con el desbalance de clases"
+      "interpretacion": "Peor que el macro F1, coherente con el desbalance de clases"
     },
     {
       "nombre": "AUC-ROC",
       "valor": "0,9122",
       "descripcion": "Área bajo la curva ROC para distinguir ventanas Fallo de ventanas No Fallo, considerando todos los umbrales posibles.",
-      "interpretacion": "buena capacidad de discriminación entre ventanas con y sin fallo"
+      "interpretacion": "Buena capacidad de discriminación entre ventanas con y sin fallo"
     },
     {
       "nombre": "Fallo Precision",
@@ -223,7 +223,7 @@
       "nombre": "Fallo Recall",
       "valor": "0,6563",
       "descripcion": "Sensibilidad sobre las ventanas con fallo real",
-      "interpretacion": "el modelo solo detecta el 65,6 % de los fallos reales — ver limitaciones"
+      "interpretacion": "El modelo solo detecta el 65,6 % de los fallos reales — ver limitaciones"
     }
   ],
   "limitaciones": [
@@ -255,7 +255,7 @@
   "fichero_nombre": "data/input/datos_cliente.csv (fichero de ejemplo incluido en el repositorio del modelo)",
   "fichero_registros": "30.000 registros (50 ciclos de 600 lecturas) → 200 ventanas de 240 lecturas",
   "fichero_resultado": "Con el modelo entregado y el umbral 0,73: 28 ventanas Fallo y 172 No Fallo. Cada ventana incluye además su estado interpretativo PCC, la evidencia y la recomendación asociadas.",
-  "observaciones_tecnicas": "El modelo está desplegado como microservicio de inferencia independiente. Solo admite predicción por CSV (una fila por lectura de sensor, ordenada por marca de tiempo), ya que como modelo de series temporales necesita un mínimo de 240 registros consecutivos para analizar la evolución temporal de las variables. El entrenamiento requiere un CSV etiquetado con las mismas 11 columnas de sensores más fault_name (NORMAL, FILTER_CLOGGED, BURNER_DEGRADED, DISCHARGE_JAM, HUMIDITY_SENSOR_DRIFT, PLENUM_THERMAL_LEAK). CPU estándar x86-64 (mínimo 2 vCPU) suficiente para inferencia; GPU CUDA con 4–8 GB de VRAM recomendable para reentrenamiento; RAM 8 GB mínimo, 16 GB recomendado. Librerías núcleo: torch, numpy, pandas, scikit-learn y shap. Artefactos: checkpoint ~147 KB, scaler ~3,5 KB, background SHAP ~2 MB. La inferencia ejecuta siempre predicción, explicación XAI y monitor PCC para cada ventana. Tras un reentrenamiento, el background SHAP se re-escala con el nuevo escalador y el catálogo PCC y la política del monitor deben revisarse con XAI.ipynb.",
+  "observaciones_tecnicas": "El modelo está desplegado como microservicio de inferencia independiente. Solo admite predicción por CSV (una fila por lectura de sensor, ordenada por marca de tiempo), ya que como modelo de series temporales necesita un mínimo de 240 registros consecutivos para analizar la evolución temporal de las variables. El entrenamiento requiere un CSV etiquetado con las mismas 11 columnas de sensores más fault_name (NORMAL, FILTER_CLOGGED, BURNER_DEGRADED, DISCHARGE_JAM, HUMIDITY_SENSOR_DRIFT, PLENUM_THERMAL_LEAK). CPU estándar x86-64 (mínimo 2 vCPU) suficiente para inferencia; GPU CUDA con 4–8 GB de VRAM recomendable para reentrenamiento; RAM 8 GB mínimo, 16 GB recomendado. Librerías núcleo: torch, numpy, pandas, scikit-learn y shap. Artefactos: checkpoint ~147 KB, scaler ~3,5 KB, background SHAP ~2 MB. La inferencia ejecuta siempre predicción, explicación XAI y monitor PCC para cada ventana. Tras un reentrenamiento, el background SHAP se re-escala con el nuevo escalador, pero el catálogo PCC y la política del monitor no se recalculan: siguen siendo los del modelo original y deben revisarse.",
   "uso_plataforma": {
     "intro": "El resultado identifica la ventana analizada y devuelve su etiqueta de fallo junto con la probabilidad y la interpretación operativa.",
     "filas": [
