@@ -81,7 +81,7 @@ con lanzamiento manual (`trigger: manual`) y las variables del entorno de despli
 (`test` en `develop`, `staging` en `staging` y `production` en `master`, los tres entornos por defecto de Bitbucket que tiene el repositorio): credenciales `AZURE_*` y registro `DOCKER_REGISTRY_SERVER` de
 INT en `develop` y de PRO en `master`. Solo cambia qué construye: el paso compartido hacía un
 `az acr build` del `Dockerfile` sin `PLUGIN`, una sola imagen, que ya no sirve; este llama a
-`build.sh acr`. Los pasos comunes y los posteriores al despliegue siguen siendo los compartidos.
+`build.sh acr`. Los pasos comunes y los posteriores al despliegue siguen siendo los compartidos. Antes del paso manual va uno automático que solo avisa («Deploy pendiente de lanzar a mano»), como en el pipe de infraestructura: Bitbucket no deja que el primer paso sea manual y no cuenta como primero los pasos `type: pipeline`.
 
 Cada imagen lleva además la etiqueta `<versión con guiones>-<número de build>` (`BUILD_TAG`, p. ej.
 `xai/models-inference-svc/ml1-wine-pest-disease-detection:0-2-93-1380`). Es la que ponen los
