@@ -15,8 +15,10 @@ navegación — el detalle de cada tarea vive en su skill correspondiente, no lo
   las bases de DTOs en `app/application/dto/plugin_dto.py`. Detalle en `plugin-integration`.
 - Una imagen Docker por modelo, con solo sus librerías y en las versiones de su equipo de IA:
   `app/plugins/<nombre>/requirements.in` → lock `requirements.txt` + `python-version`. No hay
-  `requirements.txt` raíz ni entorno con todos los modelos: `requirements/base.in` es lo único que
-  necesita el código compartido. Detalle en `deployment/images/README.md`.
+  entorno con todos los modelos: `requirements/base.in` es lo único que necesita el código
+  compartido. El `requirements.txt` raíz solo incluye eso y las herramientas de test, para los
+  pasos compartidos de infraestructura que ejecutan `pytest tests/unit/`; nunca lleva librerías de
+  modelo. Detalle en `deployment/images/README.md`.
 - Tests: `pytest`, en `tests/unit/`; golden cases de cada modelo contra el plugin real en
   `tests/golden/` (informes en `outputs/golden_runs/<entorno>/`). Cada test corre en su entorno
   (`tests/plugin_env.py`): `deployment/images/model_env.sh <plugin|shared> --test`, o

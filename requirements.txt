@@ -1,0 +1,8 @@
+# Only for the shared pipeline steps of infra (luce-bitbucket-pipes, "Common Steps"), which run
+#   pip install -r requirements.txt && pytest tests/unit/ ... --cov=.
+# It installs the shared code (requirements/base.txt) and the test tooling (requirements/dev.in), so
+# those steps test the shared code. The models' tests skip here: each runs in its own environment.
+# It is NOT the requirements of any image: every model image installs only
+# app/plugins/<plugin>/requirements.txt (deployment/images/README.md). Never add model libraries.
+-r requirements/base.txt
+-r requirements/dev.in
