@@ -10,7 +10,8 @@ de cualquier librería sin fijar.
 
 | Fichero | Qué es | Quién lo edita |
 |---|---|---|
-| `requirements/base.in` | Lo único que necesita el código compartido (`app/` fuera de `app/plugins/`): FastAPI, pydantic, boto3, mlflow-skinny y numpy sin fijar, porque su versión la pone cada modelo. Todas las imágenes lo instalan debajo de sus librerías. No hay `requirements.txt` raíz. | Plataforma |
+| `requirements/base.in` | Lo único que necesita el código compartido (`app/` fuera de `app/plugins/`): FastAPI, pydantic, boto3, mlflow-skinny y numpy sin fijar, porque su versión la pone cada modelo. Todas las imágenes lo instalan debajo de sus librerías. | Plataforma |
+| `requirements.txt` (raíz) | Solo `requirements/base.txt` + `requirements/dev.in`: lo instalan los pasos compartidos de infraestructura («Common Steps») para ejecutar `pytest tests/unit/`, que prueba el código compartido; los tests de cada modelo se saltan ahí. No lo usa ninguna imagen y no lleva librerías de modelo (`tests/unit/test_root_requirements.py`). | Plataforma |
 | `requirements/base.txt` + `requirements/python-version` | Lock y Python (3.12.16, el de PRO) del entorno compartido, donde se pasan los tests del código compartido. | `base.txt` solo `compile_locks.sh shared` |
 | `requirements/dev.in` | pytest, httpx, PyYAML, flake8 y pylint, para pasar tests y lint sobre el entorno de un modelo o el compartido. | Plataforma |
 | `app/plugins/<plugin>/requirements.in` | Librerías del modelo con la fuente de cada versión: `[equipo]`, `[artefacto]`, `[rango]`, `[rango→lock]` o `[plataforma]`. | A mano, al integrar o actualizar un modelo |
