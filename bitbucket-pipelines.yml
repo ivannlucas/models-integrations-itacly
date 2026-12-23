@@ -10,7 +10,8 @@ definitions:
     # only ran az acr build of the root Dockerfile (a single image, without PLUGIN, which fails
     # since every model has its own image). Same as infra's step: manual trigger and the variables
     # of the branch's deployment environment (AZURE_*, DOCKER_REGISTRY_SERVER: INT in develop, PRO
-    # in master). It runs in the main pipeline, so BITBUCKET_BUILD_NUMBER is that pipeline's number.
+    # in master). The repository has Bitbucket's three default environments, Test, Staging and
+    # Production: develop deploys to test, staging to staging and master to production. It runs in the main pipeline, so BITBUCKET_BUILD_NUMBER is that pipeline's number.
     - step: &deploy-imagen-por-modelo
         name: Deploy (una imagen por modelo)
         image: mcr.microsoft.com/azure-cli:latest
@@ -87,7 +88,7 @@ pipelines:
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Develop
-          deployment: develop
+          deployment: test             # Bitbucket environment "Test" (INT)
     staging:
       - step:
           name: Pipeline - Staging Common Steps
@@ -96,7 +97,7 @@ pipelines:
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Staging
-          deployment: staging
+          deployment: staging          # Bitbucket environment "Staging"
       - step:
           name: Pipeline - Post Deploy Testing
           type: pipeline
@@ -113,7 +114,7 @@ pipelines:
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Production
-          deployment: master
+          deployment: production       # Bitbucket environment "Production" (PRO)
       - step:
           name: Pipeline - Post Deploy Steps
           type: pipeline

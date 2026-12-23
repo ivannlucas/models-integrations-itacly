@@ -77,7 +77,7 @@ En el pipeline, las imágenes se construyen en el paso de despliegue de cada ram
 Develop» (`develop`), «Deploy to Staging» (`staging`) y «Deploy to Production» (`master`). Es el
 mismo paso que tenía infraestructura (`parent-<rama>-deploy-azure`), en el mismo sitio y también
 con lanzamiento manual (`trigger: manual`) y las variables del entorno de despliegue de Bitbucket
-(`develop`, `staging`, `master`): credenciales `AZURE_*` y registro `DOCKER_REGISTRY_SERVER` de
+(`test` en `develop`, `staging` en `staging` y `production` en `master`, los tres entornos por defecto de Bitbucket que tiene el repositorio): credenciales `AZURE_*` y registro `DOCKER_REGISTRY_SERVER` de
 INT en `develop` y de PRO en `master`. Solo cambia qué construye: el paso compartido hacía un
 `az acr build` del `Dockerfile` sin `PLUGIN`, una sola imagen, que ya no sirve; este llama a
 `build.sh acr`. Los pasos comunes y los posteriores al despliegue siguen siendo los compartidos.
