@@ -118,8 +118,8 @@ def _clean_and_resample(df):
 
 
 @pytest.mark.parametrize("chunk_rows", [7, 100_000])
-def test_100hz_training_csv_is_resampled_to_10hz_like_the_original(tmp_path, monkeypatch,
-                                                                    chunk_rows):
+def test_100hz_training_csv_is_resampled_to_10hz_like_the_original(
+        tmp_path, monkeypatch, chunk_rows):
     """A 100 Hz CSV trains on its whole cycles at 10 Hz, not on its first 600 rows.
 
     Chunks of 7 rows split most 0.1 s bins and cycles between chunks: the means must still be
