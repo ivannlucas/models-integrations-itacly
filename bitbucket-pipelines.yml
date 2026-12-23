@@ -29,6 +29,14 @@ definitions:
           # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
           # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
           - bash deployment/images/build.sh acr ${VERSION}
+    # Bitbucket does not count the type: pipeline steps ("Common Steps") as the first step, and
+    # the first step cannot be manual. Like infra's deploy pipe (an automatic step that only says
+    # the deploy is launched by hand, then the manual one), this step goes before ours.
+    - step: &aviso-despliegue-manual
+        name: Deploy pendiente de lanzar a mano
+        script:
+          - echo "Deploy pipeline invoked"
+          - echo "Launch the deployment step manually to build the images of ${BITBUCKET_BRANCH}"
 
 pipelines:
   # Heritage pipelines to combine common steps across different branches
@@ -85,6 +93,7 @@ pipelines:
           name: Pipeline - Develop Common Steps
           type: pipeline
           custom: parent-develop-pipeline-common
+      - step: *aviso-despliegue-manual
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Develop
@@ -94,6 +103,7 @@ pipelines:
           name: Pipeline - Staging Common Steps
           type: pipeline
           custom: parent-staging-pipeline-common
+      - step: *aviso-despliegue-manual
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Staging
@@ -111,6 +121,7 @@ pipelines:
           name: Pipeline - Master Common Steps
           type: pipeline
           custom: parent-master-pipeline-common
+      - step: *aviso-despliegue-manual
       - step:
           <<: *deploy-imagen-por-modelo
           name: Deploy to Production
