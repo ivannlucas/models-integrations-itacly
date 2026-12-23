@@ -4,6 +4,31 @@ options:
   docker: true
 clone:
   depth: full
+definitions:
+  steps:
+    # Deploy of one image per model, in place of the shared parent-<branch>-deploy-azure: that pipe
+    # only ran az acr build of the root Dockerfile (a single image, without PLUGIN, which fails
+    # since every model has its own image). Same as infra's step: manual trigger and the variables
+    # of the branch's deployment environment (AZURE_*, DOCKER_REGISTRY_SERVER: INT in develop, PRO
+    # in master). It runs in the main pipeline, so BITBUCKET_BUILD_NUMBER is that pipeline's number.
+    - step: &deploy-imagen-por-modelo
+        name: Deploy (una imagen por modelo)
+        image: mcr.microsoft.com/azure-cli:latest
+        runs-on:
+          - self.hosted
+          - linux
+          - luceit
+        trigger: manual
+        script:
+          - VERSION=$(cat .VERSION)
+          # Second tag <version with dashes>-<build number> (e.g. 0-2-93-1380): the one the overlays use.
+          - export BUILD_TAG="${VERSION//./-}-${BITBUCKET_BUILD_NUMBER}"
+          - echo "Desplegamos en ${BITBUCKET_DEPLOYMENT_ENVIRONMENT} una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION} y :${BUILD_TAG}"
+          - az login --service-principal --username ${AZURE_APP_ID} --password ${AZURE_APP_SECRET} --tenant ${AZURE_TENANT_ID}
+          # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
+          # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
+          - bash deployment/images/build.sh acr ${VERSION}
+
 pipelines:
   # Heritage pipelines to combine common steps across different branches
   custom:
@@ -56,43 +81,22 @@ pipelines:
             #      and deployment/images/model_env.sh <plugin> --test for every changed plugin.
     develop:
       - step:
-          name: Docker Build & Push
-          image: mcr.microsoft.com/azure-cli:latest
-          runs-on:
-            - self.hosted
-            - linux
-            - luceit
-          script:
-            - VERSION=$(cat .VERSION)
-            # Second tag <version with dashes>-<build number> (e.g. 0-2-91-1370): the one the overlays use.
-            - export BUILD_TAG="${VERSION//./-}-${BITBUCKET_BUILD_NUMBER}"
-            - echo "Construimos una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION} y :${BUILD_TAG}"
-            - az login --service-principal --username ${AZURE_APP_ID} --password ${AZURE_APP_SECRET} --tenant ${AZURE_TENANT_ID}
-            # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
-            # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
-            - bash deployment/images/build.sh acr ${VERSION}
-      - step:
           name: Pipeline - Develop Common Steps
           type: pipeline
           custom: parent-develop-pipeline-common
-      # No parent-develop-deploy-azure: it builds a single image from the Dockerfile without PLUGIN,
-      # which fails since every model has its own image. The images are the ones built above.
+      - step:
+          <<: *deploy-imagen-por-modelo
+          name: Deploy to Develop
+          deployment: develop
     staging:
       - step:
           name: Pipeline - Staging Common Steps
           type: pipeline
           custom: parent-staging-pipeline-common
       - step:
-          name: Pipeline - Deploy to Staging
-          type: pipeline
-          custom: parent-staging-deploy-azure
-          script:
-            - VERSION=$(cat .VERSION)
-            - echo "Construimos una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION}"
-            - az login --service-principal --username ${AZURE_APP_ID} --password ${AZURE_APP_SECRET} --tenant ${AZURE_TENANT_ID}
-            # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
-            # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
-            - bash deployment/images/build.sh acr ${VERSION}
+          <<: *deploy-imagen-por-modelo
+          name: Deploy to Staging
+          deployment: staging
       - step:
           name: Pipeline - Post Deploy Testing
           type: pipeline
@@ -107,16 +111,9 @@ pipelines:
           type: pipeline
           custom: parent-master-pipeline-common
       - step:
-          name: Pipeline - Deploy to Production
-          type: pipeline
-          custom: parent-master-deploy-azure
-          script:
-            - VERSION=$(cat .VERSION)
-            - echo "Construimos una imagen por modelo ${DOCKER_IMAGE_NAME}/<model-id>:${VERSION}"
-            - az login --service-principal --username ${AZURE_APP_ID} --password ${AZURE_APP_SECRET} --tenant ${AZURE_TENANT_ID}
-            # One image per model (Dockerfile + app/plugins/<plugin>/requirements.txt). To rebuild
-            # only some models: deployment/images/build.sh acr ${VERSION} <plugin> [<plugin> ...]
-            - bash deployment/images/build.sh acr ${VERSION}
+          <<: *deploy-imagen-por-modelo
+          name: Deploy to Production
+          deployment: master
       - step:
           name: Pipeline - Post Deploy Steps
           type: pipeline
