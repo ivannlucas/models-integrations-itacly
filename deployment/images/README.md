@@ -73,12 +73,21 @@ deployment/images/build.sh acr <versión> [plugin]      # ACR (lo llama bitbucke
 Cada imagen se publica como `<DOCKER_IMAGE_NAME>/<model-id>:<versión>`. Lleva `IMAGE_MODEL` y
 `MODEL` fijados, y `main.py` se niega a arrancar si alguien le pasa otro `MODEL`.
 
-En el pipeline de `develop`, cada imagen lleva además la etiqueta
-`<versión con guiones>-<número de build>` (`BUILD_TAG`, p. ej.
-`xai/models-inference-svc/ml1-wine-pest-disease-detection:0-2-91-1370`). Es la que ponen los
+En el pipeline, las imágenes se construyen en el paso de despliegue de cada rama: «Deploy to
+Develop» (`develop`), «Deploy to Staging» (`staging`) y «Deploy to Production» (`master`). Es el
+mismo paso que tenía infraestructura (`parent-<rama>-deploy-azure`), en el mismo sitio y también
+con lanzamiento manual (`trigger: manual`) y las variables del entorno de despliegue de Bitbucket
+(`develop`, `staging`, `master`): credenciales `AZURE_*` y registro `DOCKER_REGISTRY_SERVER` de
+INT en `develop` y de PRO en `master`. Solo cambia qué construye: el paso compartido hacía un
+`az acr build` del `Dockerfile` sin `PLUGIN`, una sola imagen, que ya no sirve; este llama a
+`build.sh acr`. Los pasos comunes y los posteriores al despliegue siguen siendo los compartidos.
+
+Cada imagen lleva además la etiqueta `<versión con guiones>-<número de build>` (`BUILD_TAG`, p. ej.
+`xai/models-inference-svc/ml1-wine-pest-disease-detection:0-2-93-1380`). Es la que ponen los
 overlays de INT y PRO en `newName: <registro>/xai/models-inference-svc/<model-id>` y `newTag`. El
-pipeline ya no usa el paso de despliegue compartido (`parent-develop-deploy-azure`): construía una
-sola imagen con el `Dockerfile` sin `PLUGIN` y fallaba.
+número es el de la ejecución principal, que muestra la lista de Pipelines y la primera línea del
+log del paso de despliegue («Desplegamos en …»). Las ejecuciones hijas de los pasos compartidos
+(«Common Steps», «Post Deploy») tienen su propio número: ese no vale para los overlays.
 
 `build.sh acr` lanza 6 builds a la vez (`BUILD_JOBS`). En serie, las 39 imágenes tardan más de
 3 h, y el paso de Bitbucket se corta a los 120 min. Las imágenes cuyas etiquetas ya están todas en
