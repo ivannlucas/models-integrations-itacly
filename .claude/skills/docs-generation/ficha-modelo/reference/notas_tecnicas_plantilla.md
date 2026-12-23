@@ -80,3 +80,16 @@ tiene un solo `w:type="page"`.
    campo, y `scripts/generar_ficha.py` si necesitas lógica nueva.
 5. Vuelve a probar con datos de ejemplo (ver "Verify the output" en el
    skill `docx`) antes de dar por bueno el cambio.
+
+## Estilo de la tabla de métricas (técnica)
+
+Las 7 tablas de la ficha técnica llevan `tblStyle` (`a`, `a0`, `a1`), que da la fuente
+Lato y el color `739A8A` al texto. La tabla de métricas (§4) no lo llevaba y salía en negro
+y con otra fuente que el resto (QA a45, 2026-12-23); ahora lleva `a` como las demás. Si
+regeneras la plantilla desde Word, comprueba que las 7 tablas tienen `tblStyle`.
+
+## Introducción opcional de "Cuándo debo revisar manualmente" (funcional)
+
+Antes de la lista de `revisar_manualmente` hay un bloque `{%p if revisar_intro %}` …
+`{%p endif %}` con un párrafo sin viñeta. Úsalo cuando el texto de §5 empiece con una
+frase introductoria: en la lista, esa frase saldría con "•".

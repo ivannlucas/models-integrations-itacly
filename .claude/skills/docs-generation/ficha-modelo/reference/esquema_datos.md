@@ -80,6 +80,7 @@ plataforma, mapas CAM, SHAP/OOD, modo solo por lotes o campos de compatibilidad:
 | `outputs` | lista de objetos | `{"nombre": ..., "descripcion": ..., "interpretacion": ...}` |
 | `ejemplo_interpretacion` | string | Ejemplo concreto de cómo leer un resultado típico |
 | `margen_error` | string | Explicación en lenguaje llano del margen de error esperado |
+| `revisar_intro` | string (opcional) | Párrafo introductorio de "5. Cuándo debo revisar manualmente", sin viñeta. Si se omite no se pinta. Sin él, una frase introductoria metida en `revisar_manualmente` saldría con viñeta |
 | `revisar_manualmente` | lista de strings | Frases, una por caso en que el usuario debe revisar a mano |
 | `que_no_hace` | lista de strings | Frases, una por cada cosa que el modelo NO hace/garantiza |
 | `puede_equivocarse` | string | Honestidad sobre el rendimiento: sí puede fallar, en qué medida, y que es una ayuda, no una garantía |
